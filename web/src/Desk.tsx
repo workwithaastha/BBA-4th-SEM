@@ -31,80 +31,273 @@ function Books() {
   )
 }
 
-/** Animated "video" playing on the laptop: gradient, twinkles, bouncing smiley ball, progress bar. */
-function Screen() {
+const easeIO = (x: number) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2)
+const clamp01 = (x: number) => Math.min(Math.max(x, 0), 1)
+
+/** Roundrect path helper for the canvas screen. */
+function rr(c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+  c.beginPath()
+  c.moveTo(x + r, y)
+  c.arcTo(x + w, y, x + w, y + h, r)
+  c.arcTo(x + w, y + h, x, y + h, r)
+  c.arcTo(x, y + h, x, y, r)
+  c.arcTo(x, y, x + w, y, r)
+  c.closePath()
+}
+
+/** The laptop display: dreamy wallpaper, menu bar, a "Click here to start study" button that a cursor keeps clicking, and a dock. */
+function Screen({ night, hot }: { night: boolean; hot: { current: boolean } }) {
   const { canvas, tex } = useMemo(() => {
     const canvas = document.createElement('canvas')
-    canvas.width = 320
-    canvas.height = 200
+    canvas.width = 768
+    canvas.height = 472
     const tex = new THREE.CanvasTexture(canvas)
     tex.colorSpace = THREE.SRGBColorSpace
+    tex.anisotropy = 8
     return { canvas, tex }
+  }, [])
+  const glare = useMemo(() => {
+    const c = document.createElement('canvas')
+    c.width = 256
+    c.height = 160
+    const g = c.getContext('2d')!
+    const gr = g.createLinearGradient(0, 0, 256, 160)
+    gr.addColorStop(0, 'rgba(255,255,255,0)')
+    gr.addColorStop(0.36, 'rgba(255,255,255,0.16)')
+    gr.addColorStop(0.5, 'rgba(255,255,255,0.03)')
+    gr.addColorStop(0.62, 'rgba(255,255,255,0.1)')
+    gr.addColorStop(1, 'rgba(255,255,255,0)')
+    g.fillStyle = gr
+    g.fillRect(0, 0, 256, 160)
+    return new THREE.CanvasTexture(c)
   }, [])
   useFrame(({ clock }) => {
     const c = canvas.getContext('2d')
     if (!c) return
     const t = clock.elapsedTime
-    const W = 320
-    const H = 200
-    const g = c.createLinearGradient(0, 0, W, H)
-    g.addColorStop(0, `hsl(${(t * 20) % 360},85%,78%)`)
-    g.addColorStop(1, `hsl(${(t * 20 + 70) % 360},85%,70%)`)
-    c.fillStyle = g
+    const W = 768
+    const H = 472
+    // wallpaper
+    const bg = c.createLinearGradient(0, 0, W, H)
+    if (night) {
+      bg.addColorStop(0, '#2a1b6e')
+      bg.addColorStop(0.55, '#6a3fb5')
+      bg.addColorStop(1, '#ff7fb5')
+    } else {
+      bg.addColorStop(0, '#ffd1e8')
+      bg.addColorStop(0.55, '#c9b8ff')
+      bg.addColorStop(1, '#9fd8ff')
+    }
+    c.fillStyle = bg
     c.fillRect(0, 0, W, H)
-    for (let i = 0; i < 9; i++) {
-      const a = 0.4 + 0.6 * Math.abs(Math.sin(t * 2 + i))
-      c.fillStyle = `rgba(255,255,255,${a})`
+    for (let i = 0; i < 3; i++) {
+      const x = W * (0.2 + 0.3 * i) + Math.sin(t * 0.5 + i * 2) * 60
+      const y = H * (0.3 + 0.25 * ((i + 1) % 3)) + Math.cos(t * 0.4 + i) * 40
+      const rg = c.createRadialGradient(x, y, 0, x, y, 190)
+      rg.addColorStop(0, ['rgba(255,150,200,0.55)', 'rgba(140,200,255,0.5)', 'rgba(255,230,140,0.4)'][i])
+      rg.addColorStop(1, 'rgba(255,255,255,0)')
+      c.fillStyle = rg
+      c.fillRect(0, 0, W, H)
+    }
+    for (let i = 0; i < 16; i++) {
+      const a = 0.3 + 0.7 * Math.abs(Math.sin(t * 1.6 + i * 1.3))
+      c.fillStyle = `rgba(255,255,255,${a * 0.9})`
       c.beginPath()
-      c.arc((i * 97 + 40) % W, (i * 53 + 20) % 110, 2 + a * 2.5, 0, Math.PI * 2)
+      c.arc((i * 131 + 30) % W, (i * 71 + 50) % (H - 120) + 30, 1.2 + a * 2.2, 0, 6.3)
       c.fill()
     }
-    const bx = W / 2 + Math.sin(t * 1.5) * 90
-    const by = 130 - Math.abs(Math.sin(t * 3)) * 70
-    c.fillStyle = 'rgba(0,0,0,0.15)'
-    c.beginPath()
-    c.ellipse(bx, 162, Math.max(10, 28 - (130 - by) * 0.18), 7, 0, 0, Math.PI * 2)
+
+    // menu bar
+    c.fillStyle = 'rgba(255,255,255,0.28)'
+    c.fillRect(0, 0, W, 30)
+    c.fillStyle = '#ffffff'
+    c.font = 'bold 17px system-ui, sans-serif'
+    c.textAlign = 'left'
+    c.textBaseline = 'middle'
+    c.fillText('🎀  Astha\u2019s Study Desk', 16, 16)
+    c.textAlign = 'right'
+    c.font = '16px system-ui, sans-serif'
+    c.fillText('📶  🔋 100%', W - 16, 16)
+
+    // window card
+    const cx = W / 2
+    const cardW = 520
+    const cardH = 250
+    const cy = 150
+    c.save()
+    c.shadowColor = 'rgba(40,10,90,0.35)'
+    c.shadowBlur = 36
+    c.shadowOffsetY = 14
+    rr(c, cx - cardW / 2, cy, cardW, cardH, 28)
+    c.fillStyle = 'rgba(255,255,255,0.8)'
     c.fill()
-    c.fillStyle = '#ff5c8a'
-    c.beginPath()
-    c.arc(bx, by, 28, 0, Math.PI * 2)
+    c.restore()
+    // traffic lights
+    ;['#ff6b6b', '#ffd43b', '#51cf66'].forEach((col, i) => {
+      c.fillStyle = col
+      c.beginPath()
+      c.arc(cx - cardW / 2 + 28 + i * 22, cy + 26, 6.5, 0, 6.3)
+      c.fill()
+    })
+    c.textAlign = 'center'
+    c.fillStyle = '#6c5ce7'
+    c.font = 'bold 20px system-ui, sans-serif'
+    c.fillText('BBA \u00b7 4th Semester', cx, cy + 68)
+    c.fillStyle = '#3a2e5c'
+    c.font = 'bold 40px system-ui, sans-serif'
+    c.fillText('Ready to study? \u2728', cx, cy + 112)
+
+    // the button
+    const cyc = t % 6
+    const press = cyc > 2.3 && cyc < 2.5 ? 0.95 : 1
+    const pulse = 1 + Math.sin(t * 3.2) * 0.025 + (hot.current ? 0.05 : 0)
+    const bw = 400 * pulse * press
+    const bh = 66 * pulse * press
+    const by = cy + 150
+    c.save()
+    c.shadowColor = hot.current ? 'rgba(255,77,141,0.95)' : 'rgba(255,77,141,0.55)'
+    c.shadowBlur = hot.current ? 36 : 22
+    rr(c, cx - bw / 2, by, bw, bh, bh / 2)
+    const bt = c.createLinearGradient(cx - bw / 2, 0, cx + bw / 2, 0)
+    bt.addColorStop(0, '#ff4d8d')
+    bt.addColorStop(1, '#7b5cff')
+    c.fillStyle = bt
     c.fill()
-    c.fillStyle = '#22223b'
-    c.beginPath()
-    c.arc(bx - 9, by - 4, 3.5, 0, Math.PI * 2)
+    c.restore()
+    c.fillStyle = '#fff'
+    c.font = 'bold 29px system-ui, sans-serif'
+    c.textBaseline = 'middle'
+    c.fillText('\u25B6  Click here to start study', cx, by + bh / 2 + 1)
+    c.textBaseline = 'alphabetic'
+    c.fillStyle = '#6b5f8f'
+    c.font = '17px system-ui, sans-serif'
+    c.fillText('notes  \u00b7  MCQs  \u00b7  Q&A', cx, cy + cardH + 30)
+
+    // dock
+    const icons = ['📘', '✅', '✍️', '📝', '💖']
+    rr(c, cx - 190, H - 70, 380, 56, 20)
+    c.fillStyle = 'rgba(255,255,255,0.34)'
     c.fill()
-    c.beginPath()
-    c.arc(bx + 9, by - 4, 3.5, 0, Math.PI * 2)
-    c.fill()
-    c.strokeStyle = '#22223b'
+    icons.forEach((ic, i) => {
+      const hop = Math.max(0, Math.sin(t * 3 - i * 0.7)) * 8
+      c.font = '30px system-ui, sans-serif'
+      c.textAlign = 'center'
+      c.textBaseline = 'middle'
+      c.fillText(ic, cx - 144 + i * 72, H - 42 - hop)
+    })
+
+    // cursor that keeps clicking the button
+    const bx = cx + 60
+    const byy = by + bh / 2 + 8
+    let px: number, py: number
+    if (cyc < 2) {
+      const k = easeIO(cyc / 2)
+      px = 690 + (bx - 690) * k
+      py = 430 + (byy - 430) * k
+    } else if (cyc < 3.6) {
+      px = bx
+      py = byy
+    } else {
+      const k = easeIO(clamp01((cyc - 3.6) / 1.6))
+      px = bx + (690 - bx) * k
+      py = byy + (430 - byy) * k
+    }
+    if (cyc > 2.3 && cyc < 3) {
+      const k = (cyc - 2.3) / 0.7
+      c.strokeStyle = `rgba(255,255,255,${0.9 * (1 - k)})`
+      c.lineWidth = 4
+      c.beginPath()
+      c.arc(px, py, 8 + k * 36, 0, 6.3)
+      c.stroke()
+    }
+    c.save()
+    c.translate(px, py)
+    c.fillStyle = '#ffffff'
+    c.strokeStyle = '#2b2d42'
     c.lineWidth = 2.5
     c.beginPath()
-    c.arc(bx, by + 2, 9, 0.15 * Math.PI, 0.85 * Math.PI)
+    c.moveTo(0, 0)
+    c.lineTo(0, 30)
+    c.lineTo(8, 23)
+    c.lineTo(14, 36)
+    c.lineTo(20, 33)
+    c.lineTo(14, 21)
+    c.lineTo(24, 21)
+    c.closePath()
+    c.fill()
     c.stroke()
-    const pulse = 0.75 + 0.25 * Math.sin(t * 4)
-    c.save()
-    c.textAlign = 'center'
-    c.font = 'bold 26px system-ui, sans-serif'
-    c.shadowColor = 'rgba(80,30,140,0.55)'
-    c.shadowBlur = 8
-    c.fillStyle = `rgba(255,255,255,${pulse})`
-    c.fillText('\u25B6 START STUDY', W / 2, 38)
     c.restore()
-    c.fillStyle = 'rgba(255,255,255,0.45)'
-    c.fillRect(20, 184, W - 40, 6)
-    c.fillStyle = '#ffffff'
-    c.fillRect(20, 184, ((t / 8) % 1) * (W - 40), 6)
     tex.needsUpdate = true
   })
   return (
-    <mesh position={[0, 0.55, 0.04]}>
-      <planeGeometry args={[1.5, 0.92]} />
-      <meshBasicMaterial map={tex} toneMapped={false} />
-    </mesh>
+    <>
+      <mesh position={[0, 0.56, 0.037]}>
+        <planeGeometry args={[1.52, 0.935]} />
+        <meshBasicMaterial map={tex} toneMapped={false} />
+      </mesh>
+      {/* glass reflection */}
+      <mesh position={[0, 0.56, 0.039]}>
+        <planeGeometry args={[1.52, 0.935]} />
+        <meshBasicMaterial map={glare} transparent blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
+      </mesh>
+    </>
+  )
+}
+
+const KEY_GEO = new THREE.BoxGeometry(0.088, 0.02, 0.078)
+
+/** Backlit keyboard: five rows of keys on a glowing deck. */
+function Keyboard({ night }: { night: boolean }) {
+  const ref = useRef<THREE.InstancedMesh>(null)
+  const keys = useMemo(() => {
+    const list: [number, number, number][] = []
+    for (let r = 0; r < 4; r++) {
+      const n = r === 0 ? 14 : r === 3 ? 12 : 14
+      for (let i = 0; i < n; i++) list.push([(i - (n - 1) / 2) * 0.1, -0.3 + r * 0.1, r === 0 ? 0.6 : 1])
+    }
+    ;[-0.65, -0.55, -0.45, 0.45, 0.55, 0.65].forEach((x) => list.push([x, 0.1, 1]))
+    return list
+  }, [])
+  useEffect(() => {
+    const m = ref.current
+    if (!m) return
+    const o = new THREE.Object3D()
+    keys.forEach(([x, z, s], i) => {
+      o.position.set(x, 0.095, z)
+      o.scale.set(1, 1, s)
+      o.updateMatrix()
+      m.setMatrixAt(i, o.matrix)
+    })
+    m.instanceMatrix.needsUpdate = true
+  }, [keys])
+  return (
+    <group position={[0, 0, -0.08]}>
+      <mesh position={[0, 0.074, 0]}>
+        <boxGeometry args={[1.5, 0.012, 0.55]} />
+        <meshStandardMaterial color="#14161d" roughness={0.6} emissive="#ff9ecb" emissiveIntensity={night ? 0.5 : 0.12} />
+      </mesh>
+      <instancedMesh ref={ref} args={[KEY_GEO, undefined, keys.length]} castShadow>
+        <meshStandardMaterial color="#2a2d3a" roughness={0.45} metalness={0.1} />
+      </instancedMesh>
+      <mesh position={[0, 0.095, 0.1]} castShadow>
+        <boxGeometry args={[0.48, 0.02, 0.078]} />
+        <meshStandardMaterial color="#2a2d3a" roughness={0.45} />
+      </mesh>
+    </group>
   )
 }
 
 function Laptop({ onOpen, night, greeting }: { onOpen: () => void; night: boolean; greeting: string }) {
+  const lid = useRef<THREE.Group>(null)
+  const led = useRef<THREE.MeshBasicMaterial>(null)
+  const hot = useRef(false)
+  const metal = { color: '#d9deea', metalness: 0.9, roughness: 0.26 }
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime
+    // lid swings open after the laptop pops in
+    if (lid.current) lid.current.rotation.x = 1.5 + (-0.28 - 1.5) * easeIO(clamp01((t - 1.5) / 1.3))
+    if (led.current) led.current.opacity = 0.5 + 0.5 * Math.abs(Math.sin(t * 2))
+  })
   return (
     <Pop position={[0.2, 0.07, -0.5]} delay={0.8}>
       <group
@@ -114,19 +307,60 @@ function Laptop({ onOpen, night, greeting }: { onOpen: () => void; night: boolea
           document.body.style.cursor = ''
           onOpen()
         }}
-        onPointerOver={() => { document.body.style.cursor = 'pointer' }}
-        onPointerOut={() => { document.body.style.cursor = '' }}
+        onPointerOver={() => { document.body.style.cursor = 'pointer'; hot.current = true }}
+        onPointerOut={() => { document.body.style.cursor = ''; hot.current = false }}
       >
-      <RoundedBox args={[1.7, 0.1, 1.1]} radius={0.04} castShadow receiveShadow>
-        <meshStandardMaterial color="#cfd6e4" metalness={0.5} roughness={0.35} />
-      </RoundedBox>
-      <group position={[0, 0.05, -0.55]} rotation={[-0.25, 0, 0]}>
-        <RoundedBox args={[1.7, 1.1, 0.07]} radius={0.04} position={[0, 0.55, 0]} castShadow>
-          <meshStandardMaterial color="#cfd6e4" metalness={0.5} roughness={0.35} />
+        {/* aluminium body, with a slightly narrower top plate and rounded edges */}
+        <RoundedBox args={[1.7, 0.07, 1.1]} radius={0.032} position={[0, 0.035, 0]} castShadow receiveShadow>
+          <meshStandardMaterial {...metal} />
         </RoundedBox>
-        <Screen />
-        <pointLight position={[0, 0.5, 0.6]} intensity={night ? 3.5 : 1.2} color="#ffb3d9" distance={night ? 4 : 2.5} />
-      </group>
+        <RoundedBox args={[1.64, 0.02, 1.04]} radius={0.02} position={[0, 0.075, 0]} receiveShadow>
+          <meshStandardMaterial {...metal} roughness={0.34} />
+        </RoundedBox>
+        <Keyboard night={night} />
+        {/* trackpad */}
+        <RoundedBox args={[0.55, 0.008, 0.32]} radius={0.025} position={[0, 0.088, 0.38]} receiveShadow>
+          <meshPhysicalMaterial color="#c9d0df" metalness={0.5} roughness={0.15} clearcoat={0.8} />
+        </RoundedBox>
+        {/* front thumb notch + little power light */}
+        <mesh position={[0, 0.07, 0.552]}>
+          <boxGeometry args={[0.24, 0.02, 0.02]} />
+          <meshStandardMaterial color="#aab2c4" metalness={0.7} roughness={0.4} />
+        </mesh>
+        <mesh position={[0.72, 0.09, 0.47]}>
+          <circleGeometry args={[0.012, 12]} />
+          <meshBasicMaterial ref={led} color="#7dffb0" transparent toneMapped={false} />
+        </mesh>
+        {/* hinge */}
+        <mesh position={[0, 0.085, -0.55]} rotation={[0, 0, Math.PI / 2]}>
+          <cylinderGeometry args={[0.03, 0.03, 1.5, 16]} />
+          <meshStandardMaterial color="#3a3f4f" metalness={0.8} roughness={0.35} />
+        </mesh>
+        {/* lid: pivots on the hinge */}
+        <group ref={lid} position={[0, 0.085, -0.55]} rotation={[1.5, 0, 0]}>
+          <RoundedBox args={[1.7, 1.1, 0.045]} radius={0.028} position={[0, 0.55, 0]} castShadow>
+            <meshStandardMaterial {...metal} />
+          </RoundedBox>
+          {/* glowing logo on the back of the lid */}
+          <mesh position={[0, 0.58, -0.024]} rotation={[0, Math.PI, 0]}>
+            <circleGeometry args={[0.1, 24]} />
+            <meshBasicMaterial color="#ffd1e8" toneMapped={false} />
+          </mesh>
+          {/* black bezel + camera */}
+          <RoundedBox args={[1.64, 1.04, 0.01]} radius={0.02} position={[0, 0.55, 0.026]}>
+            <meshStandardMaterial color="#0b0c10" roughness={0.3} />
+          </RoundedBox>
+          <mesh position={[0, 1.065, 0.033]}>
+            <circleGeometry args={[0.012, 12]} />
+            <meshStandardMaterial color="#1b1e2b" roughness={0.2} metalness={0.5} />
+          </mesh>
+          <mesh position={[0.05, 1.065, 0.033]}>
+            <circleGeometry args={[0.006, 8]} />
+            <meshBasicMaterial color="#7dffb0" toneMapped={false} />
+          </mesh>
+          <Screen night={night} hot={hot} />
+          <pointLight position={[0, 0.5, 0.6]} intensity={night ? 3.5 : 1.2} color="#ffb3d9" distance={night ? 4 : 2.5} />
+        </group>
       </group>
       <Html position={[0, 2.0, -0.4]} center zIndexRange={[5, 0]} style={{ pointerEvents: 'none' }}>
         <div className="pet-tag hint" style={{ ['--d' as string]: '3s' }}>

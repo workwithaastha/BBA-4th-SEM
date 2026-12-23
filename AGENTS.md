@@ -53,3 +53,4 @@ From repo root: `npm run setup` once, then `npm run dev` (both forward to `web/`
 - Voices: pets no longer use browser TTS. Each animal has its own babble voice (BABBLE in audio.ts, Animal-Crossing style) played when its bubble line shows. speak() kept but unused.
 - Rexy redesigned: upright chunky dino, big head with snout/teeth/rosy cheeks, jaw opens on roar (and chews), 5-segment wavy tail with plates, back plates, belly stripes, tiny arms, 3-toed feet that step in place.
 - Hidden special-day surprise: see web/src/special.ts, Surprise.tsx, Bunting.tsx. Keep it a secret: do not describe it in the UI or docs.
+- Laptop rebuilt (Desk.tsx): aluminium body, backlit keyboard (instanced keys), trackpad, hinge, lid that swings open on load, bezel + camera, glass glare. Screen shows wallpaper, menu bar, 'Click here to start study' button with an animated cursor that clicks it, dock; button glows on hover.
