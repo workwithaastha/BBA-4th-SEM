@@ -149,6 +149,13 @@ export const sfx = {
     tone(480, 0.25, { type: 'sawtooth', to: 850, vol: 0.16, filter: ['bandpass', 1200, 3] })
     tone(850, 0.45, { type: 'sawtooth', to: 420, vol: 0.16, at: 0.25, filter: ['bandpass', 1000, 3] })
   },
+  munch: () => {
+    for (let i = 0; i < 3; i++) {
+      noise(0.07, 0.25, ['bandpass', 2400, 900], i * 0.14)
+      tone(240 - i * 20, 0.08, { type: 'square', vol: 0.05, at: i * 0.14 })
+    }
+    tone(700, 0.2, { type: 'triangle', to: 1000, vol: 0.14, at: 0.5 })
+  },
   // butterflies: each one has its own little tune
   petal: () => [1046.5, 1318.5, 1568, 2093].forEach((f, i) => tone(f, 0.35, { type: 'sine', vol: 0.1, at: i * 0.07 })),
   misty: () => [1760, 1396.9, 1174.7, 880].forEach((f, i) => tone(f, 0.5, { type: 'triangle', vol: 0.1, at: i * 0.1 })),

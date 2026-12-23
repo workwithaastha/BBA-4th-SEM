@@ -1,7 +1,9 @@
 import { Html } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
+import type { ThreeEvent } from '@react-three/fiber'
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
+import { Plane, Raycaster, Vector2, Vector3 } from 'three'
 import type { Group, Mesh } from 'three'
 import { popCurve } from './anim'
 import { sfx, speak } from './audio'
@@ -93,6 +95,7 @@ const VOICES: Record<string, Voice> = {
   Honey: { pitch: 0.95, rate: 0.85, lines: ['Come here, big hug? 🧸💗', 'Did you drink water today, love?', 'Tell Honey one good thing from your day 🥺', 'Honey is so proud of you 💖'] },
   Pebble: { pitch: 1.5, rate: 1.25, lines: ['Waddle waddle! How are you feeling? 🐧', 'Did anyone make you smile today?', 'One more unit? Pwease? 🥺', 'Pebble slid all day just for you! 💙'] },
   Rexy: { pitch: 0.55, rate: 0.8, lines: ['Rawr! That means I love you 🦖💚', 'Rexy has tiny arms but a huge heart. How was your day?', 'Did you rest your eyes today?', 'Exams? Rexy will roar them away!'] },
+  Bao: { pitch: 1.25, rate: 0.9, lines: ['Bao loves bamboo... and you! 🐼', 'Did you take a nap today? Pandas nap a lot 😴', 'Come cuddle, how was your day?', 'I rolled all day just to see you smile 💕'] },
   Biscuit: { pitch: 1.7, rate: 1.0, lines: ['Meow~ did you miss me? 😽', 'Purr... tell Biscuit about your day', 'Treat time? Break time? Cuddle time?', 'You are the best human, meow 💕'] },
   Petal: { pitch: 2, rate: 1.35, lines: ['Flutter flutter! Did you smile today? 🦋', 'You make my wings so happy 💕', 'How was your day, sweetie?'] },
   Misty: { pitch: 1.75, rate: 0.95, lines: ['How was class today, Astha? 🌸', 'Go slow, you have got this 💙', 'Did you eat something yummy today?'] },
@@ -124,36 +127,102 @@ function Bubble({ text, y }: { text: string | null; y: number }) {
   )
 }
 
-/** Each pet runs its own looping routine (pose) and its own trick when tapped. */
+/** Where a pet may be dragged to: the visible part of the desk top. */
+const BOUNDS = { x: 3.5, zMin: -1.7, zMax: 2.0 }
+const clamp = (v: number, a: number, b: number) => Math.min(Math.max(v, a), b)
+const _plane = new Plane(new Vector3(0, 1, 0), 0)
+const _ray = new Raycaster()
+const _ndc = new Vector2()
+const _hit = new Vector3()
+
+/** Each pet runs its own looping routine (pose), its own trick when tapped, and can be dragged around the desk. */
 function Pet({ children, position, pose, intro, name, tagY, emoji, sound }: { children: ReactNode; position: V3; pose: PoseFn; intro: number; name: string; tagY: number; emoji: string; sound: () => void }) {
   const g = useRef<Group>(null)
   const tapAt = useRef(-99)
+  const dropAt = useRef(-99)
+  const off = useRef({ x: 0, z: 0 })
+  const lift = useRef(0)
+  const dragging = useRef(false)
   const clock = useThree((s) => s.clock)
+  const camera = useThree((s) => s.camera)
+  const gl = useThree((s) => s.gl)
   const [line, say] = useTalk(name)
+
   useFrame(({ clock: c }) => {
     if (!g.current) return
     const T = c.elapsedTime
     const s = Math.max(popCurve(T, intro), 0.0001)
     const p = pose(T, T - tapAt.current)
-    g.current.position.set(position[0] + (p.x ?? 0), position[1] + (p.y ?? 0), position[2] + (p.z ?? 0))
-    g.current.rotation.set(p.rx ?? 0, p.ry ?? 0, p.rz ?? 0, 'YXZ')
-    g.current.scale.set(s * (p.sx ?? 1), s * (p.sy ?? 1), s * (p.sz ?? 1))
+    lift.current += ((dragging.current ? 0.5 : 0) - lift.current) * 0.25
+    const drop = T - dropAt.current
+    const squish = drop < 0.5 ? Math.sin(drop * Math.PI * 6) * 0.18 * (1 - drop * 2) : 0
+    const wiggle = dragging.current ? Math.sin(T * 12) * 0.14 : 0
+    g.current.position.set(position[0] + off.current.x + (p.x ?? 0), position[1] + lift.current + (p.y ?? 0), position[2] + off.current.z + (p.z ?? 0))
+    g.current.rotation.set(p.rx ?? 0, p.ry ?? 0, (p.rz ?? 0) + wiggle, 'YXZ')
+    g.current.scale.set(s * (p.sx ?? 1) * (1 + squish), s * (p.sy ?? 1) * (1 - squish), s * (p.sz ?? 1) * (1 + squish))
   })
+
+  /** Point on the desk-top plane under the pointer. */
+  const deskPoint = (cx: number, cy: number) => {
+    const r = gl.domElement.getBoundingClientRect()
+    _ndc.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1)
+    _ray.setFromCamera(_ndc, camera)
+    _plane.constant = -position[1]
+    return _ray.ray.intersectPlane(_plane, _hit) ? _hit : null
+  }
+
+  const onDown = (e: ThreeEvent<PointerEvent>) => {
+    e.stopPropagation()
+    const start = deskPoint(e.nativeEvent.clientX, e.nativeEvent.clientY)
+    if (!start) return
+    const grab = { x: start.x - position[0] - off.current.x, z: start.z - position[2] - off.current.z }
+    const sx = e.nativeEvent.clientX
+    const sy = e.nativeEvent.clientY
+    let moved = false
+    const move = (ev: PointerEvent) => {
+      if (!moved && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 6) {
+        moved = true
+        dragging.current = true
+        sfx.tick()
+        document.body.style.cursor = 'grabbing'
+      }
+      if (!moved) return
+      const h = deskPoint(ev.clientX, ev.clientY)
+      if (!h) return
+      off.current.x = clamp(h.x - grab.x - position[0], -BOUNDS.x - position[0], BOUNDS.x - position[0])
+      off.current.z = clamp(h.z - grab.z - position[2], BOUNDS.zMin - position[2], BOUNDS.zMax - position[2])
+    }
+    const up = () => {
+      window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointerup', up)
+      window.removeEventListener('pointercancel', up)
+      document.body.style.cursor = ''
+      if (moved) {
+        dragging.current = false
+        dropAt.current = clock.elapsedTime
+        sfx.pop()
+        burst([position[0] + off.current.x, position[1] + 0.2, position[2] + off.current.z])
+      } else {
+        tapAt.current = clock.elapsedTime
+        sound()
+        say()
+        burst([position[0] + off.current.x, position[1] + 0.9, position[2] + off.current.z])
+      }
+    }
+    window.addEventListener('pointermove', move)
+    window.addEventListener('pointerup', up)
+    window.addEventListener('pointercancel', up)
+  }
+
   return (
     <TapCtx.Provider value={tapAt}>
       <group
         ref={g}
         position={position}
         scale={0.0001}
-        onClick={(e) => {
-          e.stopPropagation()
-          tapAt.current = clock.elapsedTime
-          sound()
-          say()
-          burst([position[0], position[1] + 0.9, position[2]])
-        }}
-        onPointerOver={() => { document.body.style.cursor = 'pointer' }}
-        onPointerOut={() => { document.body.style.cursor = '' }}
+        onPointerDown={onDown}
+        onPointerOver={() => { if (!dragging.current) document.body.style.cursor = 'grab' }}
+        onPointerOut={() => { if (!dragging.current) document.body.style.cursor = '' }}
       >
         {children}
         <NameTag name={name} y={tagY} delay={intro + 0.6} emoji={emoji} />
@@ -462,6 +531,63 @@ function Cat() {
   )
 }
 
+// ---------- Bao the panda: munches bamboo, sways, tumbles. Tap: happy spin-hop.
+const baoPose: PoseFn = (T, tp) => {
+  const p: Pose = {}
+  let a = sg(T, 13, 0, 4)
+  if (a >= 0) {
+    p.rx = 0.12 + Math.sin(a * Math.PI * 12) * 0.05
+    p.y = Math.abs(Math.sin(a * Math.PI * 12)) * 0.015
+  }
+  a = sg(T, 13, 4, 7)
+  if (a >= 0) p.rz = Math.sin(a * Math.PI * 4) * 0.2
+  a = sg(T, 13, 8, 10.5)
+  if (a >= 0) {
+    p.rz = a * Math.PI * 2
+    p.y = bump(a) * 0.18
+    p.x = Math.sin(a * Math.PI) * 0.0
+  }
+  a = sg(T, 13, 11, 12.5)
+  if (a >= 0) p.sy = 1 + Math.sin(a * Math.PI * 6) * 0.05
+  if (tp < 1.3) {
+    const k = tp / 1.3
+    p.ry = k * Math.PI * 4
+    p.y = (p.y ?? 0) + Math.abs(Math.sin(k * Math.PI * 2)) * 0.45
+    p.sy = 1 + Math.sin(k * Math.PI * 8) * 0.08 * (1 - k)
+  }
+  return p
+}
+
+function Panda() {
+  const black = '#2b2d42'
+  return (
+    <Pet position={[3.5, 0.07, 0.45]} pose={baoPose} intro={2.7} name="Bao" tagY={1.05} emoji="🐼" sound={sfx.munch}>
+      <Ball p={[-0.15, 0.08, 0.12]} r={0.1} c={black} s={[1, 0.8, 1.3]} />
+      <Ball p={[0.15, 0.08, 0.12]} r={0.1} c={black} s={[1, 0.8, 1.3]} />
+      <Ball p={[0, 0.27, 0]} r={0.29} c="#ffffff" s={[1, 1, 0.92]} />
+      <Ball p={[0, 0.25, 0.2]} r={0.2} c="#f7f7fb" s={[1.2, 1, 0.5]} />
+      <Ball p={[0, 0.74, 0]} r={0.26} c="#ffffff" s={[1.12, 0.95, 1]} />
+      <Ball p={[-0.22, 0.97, 0]} r={0.1} c={black} />
+      <Ball p={[0.22, 0.97, 0]} r={0.1} c={black} />
+      <Ball p={[-0.11, 0.76, 0.2]} r={0.075} c={black} s={[0.9, 1.3, 0.5]} />
+      <Ball p={[0.11, 0.76, 0.2]} r={0.075} c={black} s={[0.9, 1.3, 0.5]} />
+      <Eyes y={0.77} z={0.235} x={0.11} r={0.03} off={0.7} />
+      <Ball p={[0, 0.68, 0.23]} r={0.1} c="#ffffff" s={[1.1, 0.8, 0.7]} />
+      <Ball glossy p={[0, 0.7, 0.3]} r={0.035} c={black} s={[1.3, 0.8, 0.8]} />
+      <Ball p={[-0.17, 0.66, 0.2]} r={0.045} c="#ffb3c6" s={[1.4, 0.8, 0.4]} />
+      <Ball p={[0.17, 0.66, 0.2]} r={0.045} c="#ffb3c6" s={[1.4, 0.8, 0.4]} />
+      <Arm p={[-0.29, 0.42, 0.06]} side={-1} c={black} r={0.075} len={1.7} />
+      <Arm p={[0.29, 0.42, 0.06]} side={1} c={black} r={0.075} len={1.7} mode="wave" off={1} />
+      {/* bamboo snack */}
+      <mesh position={[0.34, 0.2, 0.28]} rotation={[0, 0, 0.12]} castShadow>
+        <cylinderGeometry args={[0.025, 0.025, 0.55, 8]} />
+        <meshStandardMaterial color="#7bc96f" roughness={0.5} />
+      </mesh>
+      <Ball p={[0.37, 0.5, 0.28]} r={0.05} c="#5fb35a" s={[1.8, 0.4, 0.9]} />
+    </Pet>
+  )
+}
+
 // ---------- Butterflies: each flies its own loop. Tap: loop-the-loop with a spin.
 function Butterfly({ color, radius, speed, offset, y, name }: { color: string; radius: number; speed: number; offset: number; y: number; name: string }) {
   const g = useRef<Group>(null)
@@ -532,6 +658,7 @@ export default function Critters() {
       <Penguin />
       <Dino />
       <Cat />
+      <Panda />
       <Butterfly color="#ff7aa2" radius={2.6} speed={0.7} offset={0} y={1.6} name="Petal" />
       <Butterfly color="#7aa2ff" radius={2.2} speed={0.9} offset={2} y={1.9} name="Misty" />
       <Butterfly color="#ffd166" radius={3} speed={0.6} offset={4} y={1.3} name="Sunny" />

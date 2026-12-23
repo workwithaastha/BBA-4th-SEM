@@ -127,7 +127,7 @@ function Laptop({ onOpen, night, greeting }: { onOpen: () => void; night: boolea
       </group>
       <Html position={[0, 2.0, -0.4]} center zIndexRange={[5, 0]} style={{ pointerEvents: 'none' }}>
         <div className="pet-tag hint" style={{ ['--d' as string]: '3s' }}>
-          <span>💻</span> {greeting}! Click the laptop to start studying
+          <span>💻</span> {greeting}! Click the laptop to study · drag the cuties!
         </div>
       </Html>
     </Pop>
