@@ -1,6 +1,6 @@
 import { Sparkles } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
-import { useMemo, useRef } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { Moon, Sun } from './Extras'
 import { skyTexture, streakTexture } from './textures'
@@ -203,9 +203,36 @@ function Streaks() {
   )
 }
 
-export default function Window({ night }: { night: boolean }) {
+function Portal({ onOpen }: { onOpen: () => void }) {
+  const [hot, setHot] = useState(false)
+  return (
+    <group position={[CX, CY, WALL_Z + 0.32]}>
+      <mesh
+        onClick={(e) => {
+          e.stopPropagation()
+          document.body.style.cursor = ''
+          onOpen()
+        }}
+        onPointerOver={() => {
+          setHot(true)
+          document.body.style.cursor = 'pointer'
+        }}
+        onPointerOut={() => {
+          setHot(false)
+          document.body.style.cursor = ''
+        }}
+      >
+        <planeGeometry args={[OW, OH]} />
+        <meshBasicMaterial color="#ffffff" transparent opacity={hot ? 0.1 : 0} depthWrite={false} blending={THREE.AdditiveBlending} />
+      </mesh>
+    </group>
+  )
+}
+
+export default function Window({ night, onOpen }: { night: boolean; onOpen: () => void }) {
   return (
     <group>
+      <Portal onOpen={onOpen} />
       <Outside night={night} />
       <Streaks />
       <Wall night={night} />

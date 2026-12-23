@@ -66,3 +66,4 @@ From repo root: `npm run setup` once, then `npm run dev` (both forward to `web/`
 - Exam-style MCQ UI: Practice/Exam modes, one question at a time, question palette (answered / not answered / not visited / bookmarked), optional timer, submit confirm, review screen, redo missed; bookmarks (localStorage 'bm:<slug>') with a Bookmarks page per subject. Keys: A-D, arrows, M.
 - Consumer Behaviour MCQs done (114: 20/20/25/25/24 by unit). Next: CB Q&A.
 - Theme: dark-only black/white/gray, coloured headings per section, accents per card; day/night toggle removed; page transition now blackish-gray cloud wipe.
+- Window click zooms into a 3D moonlit garden (tulips, sunflowers, tree, moon, pond, fence, fireflies, butterflies); tap flowers/tree/moon; Esc or button returns.

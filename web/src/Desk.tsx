@@ -366,7 +366,7 @@ function Laptop({ onOpen, night, greeting }: { onOpen: () => void; night: boolea
       </group>
       <Html position={[0, 2.0, -0.4]} center zIndexRange={[5, 0]} style={{ pointerEvents: 'none' }}>
         <div className="pet-tag hint" style={{ ['--d' as string]: '3s' }}>
-          <span>💻</span> {greeting}! Click the laptop to study · drag the cuties!
+          <span>💻</span> {greeting}! Click the laptop to study · tap the window 🌙 · drag the cuties!
         </div>
       </Html>
     </Pop>
@@ -539,7 +539,7 @@ function DeskTop() {
   )
 }
 
-export default function Desk({ onOpen, night, greeting, party = false }: { onOpen: () => void; night: boolean; greeting: string; party?: boolean }) {
+export default function Desk({ onOpen, onGarden, night, greeting, party = false }: { onOpen: () => void; onGarden: () => void; night: boolean; greeting: string; party?: boolean }) {
   useEffect(() => {
     if (!party) return
     const id = setInterval(() => burst([(Math.random() - 0.5) * 6, 1.4 + Math.random() * 1.4, (Math.random() - 0.5) * 2.5]), 2600)
@@ -572,7 +572,7 @@ export default function Desk({ onOpen, night, greeting, party = false }: { onOpe
       />
       <Sky night={night} />
       <Stars />
-      <Window night={night} />
+      <Window night={night} onOpen={onGarden} />
       {party && <Bunting />}
       {party && <Party3D night={night} />}
       {!night && (
