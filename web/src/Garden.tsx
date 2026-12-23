@@ -6,6 +6,7 @@ import { sfx } from './audio'
 import { setLite, useLite } from './perf'
 import { gust } from './Window'
 import GardenExtras from './GardenExtras'
+import GardenChristmas, { XMAS } from './GardenChristmas'
 
 /** Tiny seeded random so the garden always looks the same. */
 function rng(seed: number) {
@@ -570,6 +571,7 @@ function World() {
       <Flowers />
       <Petals />
       <GardenExtras />
+      {XMAS && <GardenChristmas />}
       <Butterfly c="#fff3b0" r={4} s={0.5} o={0} y={1.5} />
       <Butterfly c="#ffd1e8" r={3} s={0.7} o={2} y={1.2} />
       <Butterfly c="#ffffff" r={5} s={0.4} o={4} y={2.0} />
@@ -614,7 +616,7 @@ export default function Garden({ onBack }: { onBack: () => void }) {
         </button>
         <div className="garden-title">
           <b>Astha&apos;s Moonlit Garden</b>
-          <small>Drag to look around · tap the flowers, the tree and the moon</small>
+          <small>{XMAS ? 'Merry Christmas! Drag to look around · tap the gifts, the flowers, the tree and the moon' : 'Drag to look around · tap the flowers, the tree and the moon'}</small>
         </div>
       </div>
     </main>
