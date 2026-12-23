@@ -1,6 +1,6 @@
 import { RoundedBox } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { Pop } from './anim'
 import { sfx } from './audio'
@@ -19,7 +19,6 @@ function Cake() {
     const a = (i / 5) * Math.PI * 2
     return [Math.cos(a) * 0.13, Math.sin(a) * 0.13] as const
   })
-  const colors = ['#74c0fc', '#ffd43b', '#ff8787', '#69db7c', '#da77f2']
 
   useEffect(() => {
     if (lit) return
@@ -70,52 +69,131 @@ function Cake() {
         onPointerOver={() => { document.body.style.cursor = 'pointer' }}
         onPointerOut={() => { document.body.style.cursor = '' }}
       >
-        <mesh position={[0, 0.015, 0]} receiveShadow>
-          <cylinderGeometry args={[0.44, 0.44, 0.03, 40]} />
-          <meshPhysicalMaterial color="#ffffff" roughness={0.2} clearcoat={1} />
+        {/* gold cake board + white plate */}
+        <mesh position={[0, 0.012, 0]} receiveShadow>
+          <cylinderGeometry args={[0.46, 0.46, 0.024, 48]} />
+          <meshPhysicalMaterial color="#f4d58d" roughness={0.25} metalness={0.8} />
         </mesh>
+        {/* bottom tier: chocolate sponge with a caramel-cream filling band */}
         <mesh position={[0, 0.115, 0]} castShadow>
-          <cylinderGeometry args={[0.34, 0.34, 0.17, 40]} />
-          <meshPhysicalMaterial color="#ff9ecb" roughness={0.6} sheen={1} sheenColor="#ffffff" />
+          <cylinderGeometry args={[0.35, 0.35, 0.17, 48]} />
+          <meshPhysicalMaterial color="#3a1d10" roughness={0.38} clearcoat={0.8} clearcoatRoughness={0.25} />
         </mesh>
-        <mesh position={[0, 0.2, 0]} rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[0.34, 0.035, 10, 40]} />
-          <meshPhysicalMaterial color="#fff6fb" roughness={0.45} />
+        <mesh position={[0, 0.115, 0]}>
+          <cylinderGeometry args={[0.353, 0.353, 0.03, 48]} />
+          <meshStandardMaterial color="#e6c79a" roughness={0.6} />
         </mesh>
+        {/* top tier */}
+        <mesh position={[0, 0.3, 0]} castShadow>
+          <cylinderGeometry args={[0.24, 0.24, 0.14, 48]} />
+          <meshPhysicalMaterial color="#4a2514" roughness={0.38} clearcoat={0.8} clearcoatRoughness={0.25} />
+        </mesh>
+        <mesh position={[0, 0.3, 0]}>
+          <cylinderGeometry args={[0.243, 0.243, 0.025, 48]} />
+          <meshStandardMaterial color="#e6c79a" roughness={0.6} />
+        </mesh>
+        {/* glossy ganache on top of each tier */}
+        <mesh position={[0, 0.205, 0]}>
+          <cylinderGeometry args={[0.356, 0.356, 0.014, 48]} />
+          <meshPhysicalMaterial color="#1f0e06" roughness={0.12} clearcoat={1} clearcoatRoughness={0.05} />
+        </mesh>
+        <mesh position={[0, 0.374, 0]}>
+          <cylinderGeometry args={[0.246, 0.246, 0.014, 48]} />
+          <meshPhysicalMaterial color="#1f0e06" roughness={0.12} clearcoat={1} clearcoatRoughness={0.05} />
+        </mesh>
+        {/* ganache drips running down both tiers */}
+        {Array.from({ length: 14 }, (_, i) => {
+          const a = (i / 14) * Math.PI * 2
+          const len = 0.05 + ((i * 37) % 7) * 0.012
+          return (
+            <group key={`d1${i}`} position={[Math.cos(a) * 0.352, 0.2 - len / 2, Math.sin(a) * 0.352]}>
+              <mesh scale={[1, 1, 1]}>
+                <cylinderGeometry args={[0.014, 0.014, len, 8]} />
+                <meshPhysicalMaterial color="#1f0e06" roughness={0.12} clearcoat={1} />
+              </mesh>
+              <mesh position={[0, -len / 2, 0]}>
+                <sphereGeometry args={[0.018, 10, 10]} />
+                <meshPhysicalMaterial color="#1f0e06" roughness={0.12} clearcoat={1} />
+              </mesh>
+            </group>
+          )
+        })}
+        {Array.from({ length: 10 }, (_, i) => {
+          const a = (i / 10) * Math.PI * 2 + 0.2
+          const len = 0.04 + ((i * 29) % 5) * 0.012
+          return (
+            <group key={`d2${i}`} position={[Math.cos(a) * 0.242, 0.37 - len / 2, Math.sin(a) * 0.242]}>
+              <mesh>
+                <cylinderGeometry args={[0.012, 0.012, len, 8]} />
+                <meshPhysicalMaterial color="#1f0e06" roughness={0.12} clearcoat={1} />
+              </mesh>
+              <mesh position={[0, -len / 2, 0]}>
+                <sphereGeometry args={[0.016, 10, 10]} />
+                <meshPhysicalMaterial color="#1f0e06" roughness={0.12} clearcoat={1} />
+              </mesh>
+            </group>
+          )
+        })}
+        {/* chocolate truffles around the base */}
         {Array.from({ length: 12 }, (_, i) => {
           const a = (i / 12) * Math.PI * 2
           return (
-            <mesh key={i} position={[Math.cos(a) * 0.34, 0.17, Math.sin(a) * 0.34]} scale={[1, 1.5 + (i % 3) * 0.5, 1]}>
-              <sphereGeometry args={[0.03, 10, 10]} />
-              <meshPhysicalMaterial color="#fff6fb" roughness={0.45} />
+            <mesh key={`t${i}`} position={[Math.cos(a) * 0.4, 0.05, Math.sin(a) * 0.4]} castShadow>
+              <sphereGeometry args={[0.035, 14, 14]} />
+              <meshPhysicalMaterial color={i % 2 ? '#2a1409' : '#5a3320'} roughness={0.55} sheen={1} sheenColor="#c9a27a" />
             </mesh>
           )
         })}
-        <mesh position={[0, 0.3, 0]} castShadow>
-          <cylinderGeometry args={[0.23, 0.23, 0.14, 36]} />
-          <meshPhysicalMaterial color="#fff0f7" roughness={0.55} sheen={1} sheenColor="#ffd1e6" />
-        </mesh>
-        <mesh position={[0, 0.375, 0]} rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[0.23, 0.03, 10, 36]} />
-          <meshPhysicalMaterial color="#ff9ecb" roughness={0.45} />
-        </mesh>
-        {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-          <mesh key={`s${i}`} position={[Math.cos(i * 0.785) * 0.34, 0.05, Math.sin(i * 0.785) * 0.34]}>
-            <sphereGeometry args={[0.022, 8, 8]} />
-            <meshStandardMaterial color={colors[i % 5]} roughness={0.4} />
-          </mesh>
-        ))}
-        {/* cherry */}
-        <mesh position={[0, 0.42, 0]} castShadow>
-          <sphereGeometry args={[0.045, 16, 16]} />
-          <meshPhysicalMaterial color="#e03131" roughness={0.15} clearcoat={1} />
-        </mesh>
+        {/* chocolate curls around the top tier edge */}
+        {Array.from({ length: 12 }, (_, i) => {
+          const a = (i / 12) * Math.PI * 2 + 0.1
+          return (
+            <mesh key={`c${i}`} position={[Math.cos(a) * 0.2, 0.395, Math.sin(a) * 0.2]} rotation={[Math.PI / 2 + 0.3, a, i]} castShadow>
+              <torusGeometry args={[0.025, 0.007, 6, 10, Math.PI * 1.5]} />
+              <meshPhysicalMaterial color="#6b3a1f" roughness={0.3} clearcoat={0.6} />
+            </mesh>
+          )
+        })}
+        {/* strawberries + golden sprinkles */}
+        {[0, 1, 2].map((i) => {
+          const a = (i / 3) * Math.PI * 2 + 0.5
+          return (
+            <group key={`s${i}`} position={[Math.cos(a) * 0.07, 0.4, Math.sin(a) * 0.07]}>
+              <mesh castShadow>
+                <sphereGeometry args={[0.04, 14, 14]} />
+                <meshPhysicalMaterial color="#e03131" roughness={0.2} clearcoat={1} />
+              </mesh>
+              <mesh position={[0, 0.038, 0]} rotation={[0, 0, 0]}>
+                <coneGeometry args={[0.025, 0.02, 5]} />
+                <meshStandardMaterial color="#37b24d" roughness={0.6} />
+              </mesh>
+            </group>
+          )
+        })}
+        {Array.from({ length: 26 }, (_, i) => {
+          const a = i * 2.399
+          const r = 0.05 + ((i * 17) % 10) * 0.016
+          return (
+            <mesh key={`g${i}`} position={[Math.cos(a) * r, 0.383, Math.sin(a) * r]} rotation={[0, a, 0]}>
+              <boxGeometry args={[0.02, 0.004, 0.005]} />
+              <meshStandardMaterial color="#ffd43b" metalness={0.9} roughness={0.25} />
+            </mesh>
+          )
+        })}
+        {/* white-chocolate plaque on the front */}
+        <PlaqueFront />
         {candles.map(([x, z], i) => (
           <group key={i} position={[x, 0.37, z]}>
             <mesh position={[0, 0.06, 0]} castShadow>
-              <cylinderGeometry args={[0.011, 0.011, 0.12, 8]} />
-              <meshStandardMaterial color={colors[i]} roughness={0.5} />
+              <cylinderGeometry args={[0.013, 0.013, 0.12, 12]} />
+              <meshPhysicalMaterial color="#5b2e17" roughness={0.3} clearcoat={0.8} />
             </mesh>
+            {[0.03, 0.065, 0.1].map((y) => (
+              <mesh key={y} position={[0, y, 0]}>
+                <cylinderGeometry args={[0.0142, 0.0142, 0.01, 12]} />
+                <meshStandardMaterial color={i % 2 ? '#f4d58d' : '#fff3df'} roughness={0.4} metalness={i % 2 ? 0.6 : 0} />
+              </mesh>
+            ))}
             <group ref={(el) => { flames.current[i] = el }} position={[0, 0.15, 0]}>
               <mesh>
                 <coneGeometry args={[0.02, 0.07, 8]} />
@@ -137,6 +215,35 @@ function Cake() {
         <pointLight ref={light} position={[0, 0.65, 0]} color="#ffb870" distance={2.4} intensity={1.6} />
       </group>
     </Pop>
+  )
+}
+
+/** Small white-chocolate plaque with piped writing, facing the camera. */
+function PlaqueFront() {
+  const tex = useMemo(() => {
+    const c = document.createElement('canvas')
+    c.width = 512
+    c.height = 160
+    const g = c.getContext('2d')!
+    g.fillStyle = '#fff4e0'
+    g.fillRect(0, 0, 512, 160)
+    g.fillStyle = '#5b2e17'
+    g.textAlign = 'center'
+    g.textBaseline = 'middle'
+    g.font = 'italic bold 64px Georgia, serif'
+    g.fillText('Happy Birthday', 256, 56)
+    g.font = 'italic bold 56px Georgia, serif'
+    g.fillText('Astha \u2665', 256, 118)
+    const t = new THREE.CanvasTexture(c)
+    t.colorSpace = THREE.SRGBColorSpace
+    t.anisotropy = 8
+    return t
+  }, [])
+  return (
+    <mesh position={[0, 0.11, 0.356]} rotation={[-0.05, 0, 0]}>
+      <planeGeometry args={[0.3, 0.094]} />
+      <meshStandardMaterial map={tex} roughness={0.35} />
+    </mesh>
   )
 }
 

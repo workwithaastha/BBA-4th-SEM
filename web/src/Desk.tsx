@@ -1,8 +1,9 @@
 import { ContactShadows, Environment, Html, Lightformer, RoundedBox } from '@react-three/drei'
-import { useFrame } from '@react-three/fiber'
-import { useEffect, useMemo, useRef } from 'react'
+import { useFrame, useThree } from '@react-three/fiber'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { Pop } from './anim'
+import { babble, sfx } from './audio'
 import Critters from './Critters'
 import { Balloons, burst, Confetti, Hearts, Rainbow, Sky, Stars } from './Extras'
 import { glowTexture, weaveTextures, woodTextures } from './textures'
@@ -372,12 +373,37 @@ function Laptop({ onOpen, night, greeting }: { onOpen: () => void; night: boolea
   )
 }
 
+const CHAI_LINES = ['Chai ek nasha hai... piiilooo! ☕💕', 'Ek cup chai, phir padhai! 📚☕', 'Chai pi lo, thoda relax kar lo 🥰', 'Chai is a nasha... pilo pilo piiilooo ☕']
+
+/** The chai cup: tap it and it sings that chai is a nasha. */
 function Mug() {
   const puffs = useRef<(THREE.Mesh | null)[]>([])
+  const cup = useRef<THREE.Group>(null)
+  const clock = useThree((s) => s.clock)
+  const tapAt = useRef(-99)
+  const [line, setLine] = useState<string | null>(null)
+  const n = useRef(0)
+  const timer = useRef(0)
+  useEffect(() => () => window.clearTimeout(timer.current), [])
+  const tap = (e: { stopPropagation: () => void }) => {
+    e.stopPropagation()
+    tapAt.current = clock.elapsedTime
+    const text = CHAI_LINES[n.current++ % CHAI_LINES.length]
+    setLine(text)
+    sfx.slurp()
+    window.setTimeout(() => babble('Chai', text), 350)
+    window.clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => setLine(null), 4800)
+  }
   useFrame(({ clock }) => {
+    const k = clock.elapsedTime - tapAt.current
+    if (cup.current) {
+      cup.current.rotation.z = k < 1.2 ? Math.sin(k * 16) * 0.18 * (1 - k / 1.2) : 0
+      cup.current.position.y = k < 0.6 ? Math.sin((k / 0.6) * Math.PI) * 0.12 : 0
+    }
     puffs.current.forEach((m, i) => {
       if (!m) return
-      const p = (clock.elapsedTime * 0.35 + i / 3) % 1
+      const p = (clock.elapsedTime * (k < 2 ? 0.9 : 0.35) + i / 3) % 1
       m.position.set(Math.sin(p * 7 + i * 2) * 0.06, 0.5 + p * 0.6, 0)
       m.scale.setScalar(0.04 + p * 0.1)
       ;(m.material as THREE.MeshBasicMaterial).opacity = 0.5 * (1 - p)
@@ -385,13 +411,19 @@ function Mug() {
   })
   return (
     <Pop position={[1.9, 0.07, 0.6]} delay={1.0}>
+      <group
+        ref={cup}
+        onClick={tap}
+        onPointerOver={() => { document.body.style.cursor = 'pointer' }}
+        onPointerOut={() => { document.body.style.cursor = '' }}
+      >
       <mesh position={[0, 0.2, 0]} castShadow>
         <cylinderGeometry args={[0.2, 0.18, 0.4, 32]} />
         <meshPhysicalMaterial color="#ffffff" roughness={0.2} clearcoat={1} />
       </mesh>
       <mesh position={[0, 0.38, 0]}>
         <cylinderGeometry args={[0.17, 0.17, 0.02, 32]} />
-        <meshStandardMaterial color="#6f4e37" roughness={0.3} />
+        <meshStandardMaterial color="#b9803f" roughness={0.3} />
       </mesh>
       <mesh position={[0.23, 0.2, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow>
         <torusGeometry args={[0.1, 0.03, 10, 20]} />
@@ -403,6 +435,12 @@ function Mug() {
           <meshBasicMaterial color="#ffffff" transparent opacity={0.5} />
         </mesh>
       ))}
+      </group>
+      {line && (
+        <Html position={[0, 1.15, 0]} center zIndexRange={[20, 10]} style={{ pointerEvents: 'none' }}>
+          <div className="pet-say" key={line}>{line}</div>
+        </Html>
+      )}
     </Pop>
   )
 }

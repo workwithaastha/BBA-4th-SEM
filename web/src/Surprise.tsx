@@ -132,21 +132,23 @@ function Cake({ blown }: { blown: boolean }) {
   return (
     <svg viewBox="0 0 300 250" className={`bd-cake ${blown ? 'blown' : ''}`} role="img" aria-label="Birthday cake">
       <defs>
-        <linearGradient id="bdA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffb3d1" /><stop offset="1" stopColor="#ff7fb0" /></linearGradient>
-        <linearGradient id="bdB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff0f7" /><stop offset="1" stopColor="#ffd1e6" /></linearGradient>
+        <linearGradient id="bdA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6b3a22" /><stop offset="1" stopColor="#3a1d10" /></linearGradient>
+        <linearGradient id="bdB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7b452a" /><stop offset="1" stopColor="#4a2514" /></linearGradient>
         <radialGradient id="bdF" cx="50%" cy="70%" r="60%"><stop offset="0" stopColor="#fff7c2" /><stop offset="0.5" stopColor="#ffc53d" /><stop offset="1" stopColor="#ff7a1a" /></radialGradient>
       </defs>
       <ellipse cx="150" cy="232" rx="125" ry="14" fill="#000" opacity="0.18" />
-      <ellipse cx="150" cy="222" rx="118" ry="14" fill="#fff" opacity="0.95" />
+      <ellipse cx="150" cy="222" rx="118" ry="14" fill="#f4d58d" opacity="0.95" />
+      <rect x="40" y="184" width="220" height="8" fill="#e6c79a" />
+      <rect x="72" y="136" width="156" height="6" fill="#e6c79a" />
       <rect x="40" y="150" width="220" height="72" rx="16" fill="url(#bdA)" />
-      <path d="M40 166 q14 22 28 0 q14 26 28 0 q14 22 28 0 q14 26 28 0 q14 22 28 0 q14 26 28 0 q14 22 28 0 q14 22 28 0 V150 H40Z" fill="#fff0f7" />
+      <path d="M40 166 q14 22 28 0 q14 26 28 0 q14 22 28 0 q14 26 28 0 q14 22 28 0 q14 26 28 0 q14 22 28 0 q14 22 28 0 V150 H40Z" fill="#1f0e06" />
       <rect x="72" y="104" width="156" height="52" rx="14" fill="url(#bdB)" />
-      <path d="M72 118 q13 20 26 0 q13 24 26 0 q13 20 26 0 q13 24 26 0 q13 20 26 0 q13 24 26 0 V104 H72Z" fill="#ff9ecb" />
+      <path d="M72 118 q13 20 26 0 q13 24 26 0 q13 20 26 0 q13 24 26 0 q13 20 26 0 q13 24 26 0 V104 H72Z" fill="#1f0e06" />
       {[60, 100, 140, 180, 220].map((x, i) => <circle key={x} cx={x} cy={196 + (i % 2) * 8} r="5" fill={colors[i]} />)}
       {candles.map((x, i) => (
         <g key={x}>
-          <rect x={x - 5} y="68" width="10" height="38" rx="3" fill={colors[i]} />
-          <rect x={x - 5} y="78" width="10" height="5" fill="#fff" opacity="0.6" />
+          <rect x={x - 5} y="68" width="10" height="38" rx="3" fill="#5b2e17" />
+          {[74, 86, 98].map((yy) => <rect key={yy} x={x - 5} y={yy} width="10" height="4" fill={i % 2 ? '#f4d58d' : '#fff3df'} />)}
           <g transform={`translate(${x} 62)`}>
             <g className="bd-flame" style={{ animationDelay: `${i * 0.17}s` }}>
               <ellipse cx="0" cy="-8" rx="9" ry="16" fill="#ffc53d" opacity="0.25" />

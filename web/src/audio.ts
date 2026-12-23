@@ -167,6 +167,11 @@ export const sfx = {
     }
     ;[523.25, 659.25, 783.99, 1046.5].forEach((f) => tone(f, 1.4, { type: 'triangle', vol: 0.1, at: t + 0.1 }))
   },
+  slurp: () => {
+    tone(500, 0.5, { type: 'sine', to: 1100, vol: 0.12, vib: 22 })
+    tone(900, 0.25, { type: 'triangle', to: 500, vol: 0.1, at: 0.5 })
+    tone(1250, 0.2, { type: 'sine', vol: 0.08, at: 0.75 })
+  },
   inflate: () => {
     tone(260, 1.1, { type: 'sawtooth', to: 880, vol: 0.07, vib: 16, filter: ['lowpass', 1300] })
     noise(1.1, 0.12, ['bandpass', 700, 1800])
@@ -203,6 +208,7 @@ const BABBLE: Record<string, Babble> = {
   Biscuit: { type: 'sawtooth', base: 520, semis: [0, 2, 5, 7, 9], dur: 0.17, gap: 0.19, glide: 1.45, vol: 0.09, filter: ['bandpass', 1500, 2.5] },
   Petal: { type: 'sine', base: 2000, semis: [0, 2, 4, 7, 9, 12], dur: 0.045, gap: 0.055, glide: 1.1, vol: 0.09 },
   Misty: { type: 'sine', base: 1250, semis: [0, 2, 5, 7, 9], dur: 0.11, gap: 0.12, glide: 0.97, vol: 0.11, vib: 4 },
+  Chai: { type: 'sine', base: 392, semis: [0, 2, 4, 7, 9], dur: 0.14, gap: 0.15, glide: 0.9, vol: 0.2, vib: 5 },
   Sunny: { type: 'square', base: 1050, semis: [0, 4, 7, 12, 7, 4], dur: 0.065, gap: 0.085, glide: 1.0, vol: 0.045 },
 }
 
