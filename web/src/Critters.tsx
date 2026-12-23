@@ -1,11 +1,29 @@
 import { Html } from '@react-three/drei'
-import { useFrame } from '@react-three/fiber'
-import { useRef } from 'react'
+import { useFrame, useThree } from '@react-three/fiber'
+import { createContext, useContext, useRef } from 'react'
 import type { ReactNode } from 'react'
 import type { Group, Mesh } from 'three'
 import { popCurve } from './anim'
 import type { V3 } from './anim'
 import { burst } from './Extras'
+
+// ---------- helpers
+type Pose = { x?: number; y?: number; z?: number; rx?: number; ry?: number; rz?: number; sx?: number; sy?: number; sz?: number }
+type PoseFn = (T: number, tp: number) => Pose
+
+/** Progress 0..1 while T is inside [a,b) of a repeating cycle, else -1. Used to build looping "clips". */
+const sg = (T: number, cycle: number, a: number, b: number) => {
+  const m = T % cycle
+  return m >= a && m < b ? (m - a) / (b - a) : -1
+}
+const bump = (k: number) => Math.sin(Math.min(Math.max(k, 0), 1) * Math.PI)
+const smooth = (a: number, b: number, x: number) => {
+  const t = Math.min(Math.max((x - a) / (b - a), 0), 1)
+  return t * t * (3 - 2 * t)
+}
+
+/** Seconds-timestamp of the last tap, shared with a pet's arms/head so they can cheer. */
+const TapCtx = createContext<{ current: number }>({ current: -99 })
 
 function Ball({ p, r, c, s = [1, 1, 1], glossy = false }: { p: V3; r: number; c: string; s?: V3; glossy?: boolean }) {
   return (
@@ -37,15 +55,17 @@ function Eyes({ y, z, x = 0.1, r = 0.04, off = 0 }: { y: number; z: number; x?: 
   )
 }
 
-/** Arm pivoting at the shoulder. mode: rest | wave | flap */
+/** Arm pivoting at the shoulder. Waves/flaps on its own, and both arms cheer when the pet is tapped. */
 function Arm({ p, side, c, r = 0.08, len = 1.7, mode = 'rest', off = 0 }: { p: V3; side: 1 | -1; c: string; r?: number; len?: number; mode?: 'rest' | 'wave' | 'flap'; off?: number }) {
   const g = useRef<Group>(null)
+  const tap = useContext(TapCtx)
   useFrame(({ clock }) => {
     if (!g.current) return
     const t = clock.elapsedTime
     let a = 0.28 + Math.sin(t * 2 + off) * 0.05
     if (mode === 'wave' && (t + off) % 7 < 2.2) a = 2.3 + Math.sin(t * 9) * 0.35
     if (mode === 'flap') a = 0.35 + (Math.sin(t * 7 + off) * 0.5 + 0.5) * 0.7
+    if (t - tap.current < 1.4) a = 2.5 + Math.sin(t * 14) * 0.3
     g.current.rotation.z = side * a
   })
   return (
@@ -55,7 +75,6 @@ function Arm({ p, side, c, r = 0.08, len = 1.7, mode = 'rest', off = 0 }: { p: V
   )
 }
 
-/** Floating name tag (DOM label, no font download). Fades in after the pet pops in. */
 function NameTag({ name, y, delay, emoji = '♥' }: { name: string; y: number; delay: number; emoji?: string }) {
   return (
     <Html position={[0, y, 0]} center zIndexRange={[5, 0]} style={{ pointerEvents: 'none' }}>
@@ -66,42 +85,62 @@ function NameTag({ name, y, delay, emoji = '♥' }: { name: string; y: number; d
   )
 }
 
-/** Pop-in, hop, wobble; tap for a spin-jump and confetti. */
-function Hop({ children, position, speed = 2, delay = 0, height = 0.12, intro = 1.2, name, tagY = 1.1, emoji }: { children: ReactNode; position: V3; speed?: number; delay?: number; height?: number; intro?: number; name: string; tagY?: number; emoji?: string }) {
+/** Each pet runs its own looping routine (pose) and its own trick when tapped. */
+function Pet({ children, position, pose, intro, name, tagY, emoji }: { children: ReactNode; position: V3; pose: PoseFn; intro: number; name: string; tagY: number; emoji: string }) {
   const g = useRef<Group>(null)
-  const jump = useRef(0)
-  useFrame(({ clock }) => {
+  const tapAt = useRef(-99)
+  const clock = useThree((s) => s.clock)
+  useFrame(({ clock: c }) => {
     if (!g.current) return
-    const T = clock.elapsedTime
-    g.current.scale.setScalar(Math.max(popCurve(T, intro), 0.0001))
-    const t = T * speed + delay
-    jump.current *= 0.95
-    g.current.position.y = position[1] + Math.abs(Math.sin(t)) * height + Math.sin(jump.current * 3) * jump.current * 0.9
-    g.current.rotation.z = Math.sin(t) * 0.06
-    g.current.rotation.y = jump.current * 6
+    const T = c.elapsedTime
+    const s = Math.max(popCurve(T, intro), 0.0001)
+    const p = pose(T, T - tapAt.current)
+    g.current.position.set(position[0] + (p.x ?? 0), position[1] + (p.y ?? 0), position[2] + (p.z ?? 0))
+    g.current.rotation.set(p.rx ?? 0, p.ry ?? 0, p.rz ?? 0, 'YXZ')
+    g.current.scale.set(s * (p.sx ?? 1), s * (p.sy ?? 1), s * (p.sz ?? 1))
   })
   return (
-    <group
-      ref={g}
-      position={position}
-      scale={0.0001}
-      onClick={(e) => {
-        e.stopPropagation()
-        jump.current = 1
-        burst([position[0], position[1] + 0.9, position[2]])
-      }}
-      onPointerOver={() => { document.body.style.cursor = 'pointer' }}
-      onPointerOut={() => { document.body.style.cursor = '' }}
-    >
-      {children}
-      <NameTag name={name} y={tagY} delay={intro + 0.6} emoji={emoji} />
-    </group>
+    <TapCtx.Provider value={tapAt}>
+      <group
+        ref={g}
+        position={position}
+        scale={0.0001}
+        onClick={(e) => {
+          e.stopPropagation()
+          tapAt.current = clock.elapsedTime
+          burst([position[0], position[1] + 0.9, position[2]])
+        }}
+        onPointerOver={() => { document.body.style.cursor = 'pointer' }}
+        onPointerOut={() => { document.body.style.cursor = '' }}
+      >
+        {children}
+        <NameTag name={name} y={tagY} delay={intro + 0.6} emoji={emoji} />
+      </group>
+    </TapCtx.Provider>
   )
+}
+
+// ---------- Mochi the bunny: hop, look around, wiggle, nibble. Tap: backflip.
+const bunnyPose: PoseFn = (T, tp) => {
+  const p: Pose = {}
+  let a = sg(T, 10, 0, 3.2)
+  if (a >= 0) p.y = Math.abs(Math.sin(a * Math.PI * 4)) * 0.16
+  a = sg(T, 10, 3.2, 5.2)
+  if (a >= 0) p.ry = Math.sin(a * Math.PI * 2) * 0.7
+  a = sg(T, 10, 5.2, 7.2)
+  if (a >= 0) p.rz = Math.sin(a * Math.PI * 10) * 0.12
+  a = sg(T, 10, 7.2, 9)
+  if (a >= 0) p.rx = Math.abs(Math.sin(a * Math.PI * 6)) * 0.35
+  if (tp < 1) {
+    p.y = (p.y ?? 0) + bump(tp) * 1.0 + 0.1 * bump(tp)
+    p.rx = -tp * Math.PI * 2
+  }
+  return p
 }
 
 function Bunny() {
   return (
-    <Hop position={[-2.4, 0.07, 0.8]} speed={2.5} delay={0} intro={1.2} name="Mochi" tagY={1.25} emoji="🐰">
+    <Pet position={[-2.4, 0.07, 0.8]} pose={bunnyPose} intro={1.2} name="Mochi" tagY={1.25} emoji="🐰">
       <Ball p={[0, 0.22, 0]} r={0.22} c="#ffffff" s={[1, 0.95, 1]} />
       <Ball p={[0, 0.58, 0.02]} r={0.18} c="#ffffff" />
       <Ball p={[-0.08, 0.88, 0]} r={0.06} c="#ffffff" s={[0.7, 3, 0.5]} />
@@ -115,14 +154,44 @@ function Bunny() {
       <Ball p={[0, 0.2, -0.22]} r={0.07} c="#ffe5ec" />
       <Arm p={[-0.2, 0.32, 0.1]} side={-1} c="#ffffff" r={0.055} len={1.8} />
       <Arm p={[0.2, 0.32, 0.1]} side={1} c="#ffffff" r={0.055} len={1.8} mode="wave" />
-    </Hop>
+    </Pet>
   )
+}
+
+// ---------- Honey the teddy: sway dance, twirl, bow, wiggle. Tap: happy squish-bounce hug.
+const teddyPose: PoseFn = (T, tp) => {
+  const p: Pose = {}
+  let a = sg(T, 12, 0, 4)
+  if (a >= 0) {
+    p.rz = Math.sin(a * Math.PI * 8) * 0.18
+    p.y = Math.abs(Math.sin(a * Math.PI * 8)) * 0.05
+    p.ry = Math.sin(a * Math.PI * 4) * 0.4
+  }
+  a = sg(T, 12, 4, 6)
+  if (a >= 0) {
+    p.ry = a * Math.PI * 2
+    p.y = bump(a) * 0.2
+  }
+  a = sg(T, 12, 6, 8)
+  if (a >= 0) p.rx = bump(a) * 0.5
+  a = sg(T, 12, 8, 10)
+  if (a >= 0) p.sy = 1 + Math.sin(a * Math.PI * 8) * 0.05
+  if (tp < 1.4) {
+    const k = tp / 1.4
+    const env = 1 - k
+    p.sy = 1 + Math.sin(k * Math.PI * 6) * 0.22 * env
+    p.sx = 1 - Math.sin(k * Math.PI * 6) * 0.12 * env
+    p.sz = p.sx
+    p.y = Math.abs(Math.sin(k * Math.PI * 3)) * 0.3 * env
+    p.ry = k * Math.PI * 2
+  }
+  return p
 }
 
 function Teddy() {
   const brown = '#c68b59'
   return (
-    <Hop position={[-1.2, 0.07, 1.0]} speed={1.6} delay={1} height={0.06} intro={1.5} name="Honey" tagY={1.1} emoji="🧸">
+    <Pet position={[-1.2, 0.07, 1.0]} pose={teddyPose} intro={1.5} name="Honey" tagY={1.1} emoji="🧸">
       <Ball p={[0, 0.25, 0]} r={0.25} c={brown} s={[1, 1.05, 0.9]} />
       <Ball p={[0, 0.25, 0.18]} r={0.14} c="#f1d3b3" s={[1, 1.1, 0.5]} />
       <Ball p={[0, 0.66, 0]} r={0.21} c={brown} />
@@ -141,13 +210,39 @@ function Teddy() {
         <coneGeometry args={[0.06, 0.1, 3]} />
         <meshStandardMaterial color="#ff4d6d" roughness={0.4} />
       </mesh>
-    </Hop>
+    </Pet>
   )
+}
+
+// ---------- Pebble the penguin: waddle walk, flap-hop, spin, rest. Tap: belly slide.
+const penguinPose: PoseFn = (T, tp) => {
+  const p: Pose = {}
+  let a = sg(T, 11, 0, 5)
+  if (a >= 0) {
+    p.x = Math.sin(a * Math.PI * 2) * 0.5
+    p.ry = Math.cos(a * Math.PI * 2) * 1.1
+    p.rz = Math.sin(a * Math.PI * 10) * 0.2
+    p.y = Math.abs(Math.sin(a * Math.PI * 10)) * 0.04
+  }
+  a = sg(T, 11, 5, 7)
+  if (a >= 0) p.y = Math.abs(Math.sin(a * Math.PI * 4)) * 0.12
+  a = sg(T, 11, 7, 9)
+  if (a >= 0) p.ry = a * Math.PI * 4
+  if (tp < 1.8) {
+    const k = tp / 1.8
+    const lie = smooth(0, 0.15, k) * (1 - smooth(0.8, 1, k))
+    p.x = -Math.sin(k * Math.PI) * 0.8
+    p.rx = lie * (Math.PI / 2)
+    p.ry = (p.ry ?? 0) * (1 - lie) + -Math.PI / 2 * lie
+    p.rz = 0
+    p.y = lie * 0.32
+  }
+  return p
 }
 
 function Penguin() {
   return (
-    <Hop position={[0.3, 0.07, 1.15]} speed={2} delay={2} height={0.08} intro={1.8} name="Pebble" tagY={1.0} emoji="🐧">
+    <Pet position={[0.3, 0.07, 1.15]} pose={penguinPose} intro={1.8} name="Pebble" tagY={1.0} emoji="🐧">
       <Ball p={[0, 0.28, 0]} r={0.28} c="#2b2d42" s={[1, 1.15, 0.9]} />
       <Ball p={[0, 0.25, 0.1]} r={0.2} c="#ffffff" s={[1, 1.1, 0.7]} />
       <Ball p={[0, 0.66, 0]} r={0.18} c="#2b2d42" />
@@ -161,55 +256,126 @@ function Penguin() {
       <Arm p={[0.26, 0.44, 0]} side={1} c="#2b2d42" r={0.07} len={2} mode="flap" off={1} />
       <Ball p={[-0.1, 0.02, 0.12]} r={0.07} c="#ff9f1c" s={[1.3, 0.5, 1.5]} />
       <Ball p={[0.1, 0.02, 0.12]} r={0.07} c="#ff9f1c" s={[1.3, 0.5, 1.5]} />
-    </Hop>
+    </Pet>
+  )
+}
+
+// ---------- Rexy the dino: stomp, roar, tail-spin turn, double jump. Tap: BIG roar + stomp shake.
+const dinoPose: PoseFn = (T, tp) => {
+  const p: Pose = {}
+  let a = sg(T, 12, 0, 3)
+  if (a >= 0) {
+    p.rz = Math.sin(a * Math.PI * 6) * 0.12
+    p.y = Math.abs(Math.sin(a * Math.PI * 6)) * 0.05
+  }
+  a = sg(T, 12, 3, 4.5)
+  if (a >= 0) {
+    p.rx = -0.15 * bump(a)
+    p.sy = 1 + 0.08 * bump(a)
+  }
+  a = sg(T, 12, 4.5, 7)
+  if (a >= 0) p.ry = a * Math.PI * 2
+  a = sg(T, 12, 7, 8.5)
+  if (a >= 0) p.y = Math.abs(Math.sin(a * Math.PI * 2)) * 0.3
+  if (tp < 1.6) {
+    const k = tp / 1.6
+    const s = 1 + 0.3 * bump(Math.min(k * 1.5, 1))
+    p.sx = s
+    p.sy = s
+    p.sz = s
+    p.rz = Math.sin(k * 60) * 0.08 * (1 - k)
+  }
+  return p
+}
+
+function DinoHead() {
+  const head = useRef<Group>(null)
+  const tap = useContext(TapCtx)
+  useFrame(({ clock }) => {
+    if (!head.current) return
+    const t = clock.elapsedTime
+    const a = sg(t, 12, 3, 4.5)
+    let rx = (a >= 0 ? -0.5 * bump(a) : 0) + Math.sin(t * 2) * 0.05
+    if (t - tap.current < 1.6) rx = -0.7 * bump((t - tap.current) / 1.6)
+    head.current.rotation.x = rx
+  })
+  return (
+    <group ref={head} position={[0, 0.5, 0.2]}>
+      <Ball p={[0, 0.15, 0]} r={0.22} c="#6ee7b7" />
+      <Ball p={[0, 0.1, 0.18]} r={0.12} c="#6ee7b7" s={[1.1, 0.8, 1]} />
+      <Eyes y={0.22} z={0.18} x={0.1} r={0.045} off={3} />
+      <Ball p={[-0.14, 0.05, 0.25]} r={0.035} c="#ffb3c6" s={[1.4, 0.8, 0.5]} />
+      <Ball p={[0.14, 0.05, 0.25]} r={0.035} c="#ffb3c6" s={[1.4, 0.8, 0.5]} />
+      <mesh position={[0, 0.38, 0]} castShadow>
+        <coneGeometry args={[0.06, 0.14, 4]} />
+        <meshStandardMaterial color="#ff9f6b" roughness={0.5} />
+      </mesh>
+    </group>
+  )
+}
+
+function DinoTail() {
+  const tail = useRef<Group>(null)
+  const tap = useContext(TapCtx)
+  useFrame(({ clock }) => {
+    if (!tail.current) return
+    const t = clock.elapsedTime
+    const fast = t - tap.current < 1.6 || sg(t, 12, 4.5, 7) >= 0
+    tail.current.rotation.y = Math.sin(t * (fast ? 12 : 4)) * 0.4
+  })
+  return (
+    <group ref={tail} position={[0, 0.2, -0.3]}>
+      <mesh position={[0, 0, -0.2]} rotation={[-Math.PI / 2, 0, 0]} castShadow>
+        <coneGeometry args={[0.15, 0.5, 12]} />
+        <meshPhysicalMaterial color="#6ee7b7" roughness={0.8} sheen={1} sheenColor="#ffffff" />
+      </mesh>
+    </group>
   )
 }
 
 function Dino() {
   const green = '#6ee7b7'
-  const tail = useRef<Group>(null)
-  const head = useRef<Group>(null)
-  useFrame(({ clock }) => {
-    const t = clock.elapsedTime
-    if (tail.current) tail.current.rotation.y = Math.sin(t * 4) * 0.4
-    if (head.current) head.current.rotation.x = (t % 5 < 0.7 ? -0.35 : 0) + Math.sin(t * 2) * 0.05
-  })
   return (
-    <Hop position={[1.3, 0.07, 1.1]} speed={2.2} delay={3} height={0.1} intro={2.1} name="Rexy" tagY={1.3} emoji="🦖">
+    <Pet position={[1.3, 0.07, 1.1]} pose={dinoPose} intro={2.1} name="Rexy" tagY={1.3} emoji="🦖">
       <Ball p={[0, 0.28, 0]} r={0.28} c={green} s={[1, 0.95, 1.2]} />
       <Ball p={[0, 0.2, 0.1]} r={0.2} c="#d8f9e8" s={[0.9, 0.9, 1]} />
-      <group ref={head} position={[0, 0.5, 0.2]}>
-        <Ball p={[0, 0.15, 0]} r={0.22} c={green} />
-        <Ball p={[0, 0.1, 0.18]} r={0.12} c={green} s={[1.1, 0.8, 1]} />
-        <Eyes y={0.22} z={0.18} x={0.1} r={0.045} off={3} />
-        <Ball p={[-0.14, 0.05, 0.25]} r={0.035} c="#ffb3c6" s={[1.4, 0.8, 0.5]} />
-        <Ball p={[0.14, 0.05, 0.25]} r={0.035} c="#ffb3c6" s={[1.4, 0.8, 0.5]} />
-        <mesh position={[0, 0.38, 0]} castShadow>
-          <coneGeometry args={[0.06, 0.14, 4]} />
-          <meshStandardMaterial color="#ff9f6b" roughness={0.5} />
-        </mesh>
-      </group>
+      <DinoHead />
       {[0.1, 0, -0.1].map((z, i) => (
         <mesh key={i} position={[0, 0.58 - i * 0.05, z - 0.05]} castShadow>
           <coneGeometry args={[0.06, 0.14, 4]} />
           <meshStandardMaterial color="#ff9f6b" roughness={0.5} />
         </mesh>
       ))}
-      <group ref={tail} position={[0, 0.2, -0.3]}>
-        <mesh position={[0, 0, -0.2]} rotation={[-Math.PI / 2, 0, 0]} castShadow>
-          <coneGeometry args={[0.15, 0.5, 12]} />
-          <meshPhysicalMaterial color={green} roughness={0.8} sheen={1} sheenColor="#ffffff" />
-        </mesh>
-      </group>
+      <DinoTail />
       <Arm p={[-0.22, 0.32, 0.22]} side={-1} c={green} r={0.05} len={1.3} />
       <Arm p={[0.22, 0.32, 0.22]} side={1} c={green} r={0.05} len={1.3} />
       <Ball p={[-0.14, 0.03, 0.05]} r={0.09} c={green} s={[1, 0.6, 1.4]} />
       <Ball p={[0.14, 0.03, 0.05]} r={0.09} c={green} s={[1, 0.6, 1.4]} />
-    </Hop>
+    </Pet>
   )
 }
 
-/** Sleeping cat that breathes, with dream bubbles. */
+// ---------- Biscuit the cat: sleeps and breathes, stretches, lazily turns. Tap: startled arch-jump.
+const catPose: PoseFn = (T, tp) => {
+  const p: Pose = {}
+  let a = sg(T, 14, 8, 11)
+  if (a >= 0) {
+    p.sx = 1 + bump(a) * 0.3
+    p.sy = 1 - bump(a) * 0.12
+  }
+  a = sg(T, 14, 11, 14)
+  if (a >= 0) p.ry = bump(a) * 0.5
+  if (tp < 1.5) {
+    const k = tp / 1.5
+    const env = 1 - k
+    p.y = Math.abs(Math.sin(k * Math.PI * 2)) * 0.35 * env
+    p.sy = 1 + 0.4 * bump(Math.min(k * 2, 1)) * env
+    p.sx = 1 - 0.2 * bump(Math.min(k * 2, 1)) * env
+    p.rz = Math.sin(k * 50) * 0.1 * env
+  }
+  return p
+}
+
 function Cat() {
   const body = useRef<Group>(null)
   const bubbles = useRef<(Mesh | null)[]>([])
@@ -228,7 +394,7 @@ function Cat() {
     })
   })
   return (
-    <Hop position={[2.55, 0.07, 1.0]} speed={0.001} delay={0} height={0} intro={2.4} name="Biscuit" tagY={0.62} emoji="🐱">
+    <Pet position={[2.55, 0.07, 1.0]} pose={catPose} intro={2.4} name="Biscuit" tagY={0.62} emoji="🐱">
       <group ref={body}>
         <Ball p={[0, 0.2, 0]} r={0.32} c={fur} s={[1.3, 0.75, 1]} />
         <Ball p={[0, 0.22, 0.38]} r={0.19} c={fur} />
@@ -249,27 +415,54 @@ function Cat() {
           <meshBasicMaterial color="#cfe8ff" transparent opacity={0.6} />
         </mesh>
       ))}
-    </Hop>
+    </Pet>
   )
 }
 
+// ---------- Butterflies: each flies its own loop. Tap: loop-the-loop with a spin.
 function Butterfly({ color, radius, speed, offset, y, name }: { color: string; radius: number; speed: number; offset: number; y: number; name: string }) {
   const g = useRef<Group>(null)
   const l = useRef<Group>(null)
   const r = useRef<Group>(null)
-  useFrame(({ clock }) => {
-    const t = clock.elapsedTime * speed + offset
+  const tapAt = useRef(-99)
+  const clock = useThree((s) => s.clock)
+  useFrame(({ clock: c }) => {
+    const T = c.elapsedTime
+    const t = T * speed + offset
+    const tp = T - tapAt.current
     if (g.current) {
-      g.current.position.set(Math.cos(t) * radius, y + Math.sin(t * 2) * 0.3, Math.sin(t) * radius * 0.6 + 0.3)
-      g.current.rotation.y = -t + Math.PI
-      g.current.scale.setScalar(Math.max(popCurve(clock.elapsedTime, 2.6 + offset * 0.1), 0.0001))
+      let yy = y + Math.sin(t * 2) * 0.3
+      let rad = radius
+      let spin = 0
+      if (tp < 1.4) {
+        const k = tp / 1.4
+        yy += Math.sin(k * Math.PI * 2) * 0.55
+        rad += Math.sin(k * Math.PI) * 0.5
+        spin = k * Math.PI * 4
+      }
+      g.current.position.set(Math.cos(t) * rad, yy, Math.sin(t) * rad * 0.6 + 0.3)
+      g.current.rotation.set(0, -t + Math.PI, spin)
+      g.current.scale.setScalar(Math.max(popCurve(T, 2.6 + offset * 0.1), 0.0001))
     }
-    const flap = Math.sin(clock.elapsedTime * 14 + offset) * 0.9
+    const flap = Math.sin(T * (tp < 1.4 ? 24 : 14) + offset) * 0.9
     if (l.current) l.current.rotation.z = flap
     if (r.current) r.current.rotation.z = -flap
   })
   return (
-    <group ref={g}>
+    <group
+      ref={g}
+      onClick={(e) => {
+        e.stopPropagation()
+        tapAt.current = clock.elapsedTime
+        if (g.current) burst([g.current.position.x, g.current.position.y, g.current.position.z])
+      }}
+      onPointerOver={() => { document.body.style.cursor = 'pointer' }}
+      onPointerOut={() => { document.body.style.cursor = '' }}
+    >
+      <mesh>
+        <sphereGeometry args={[0.28, 8, 8]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+      </mesh>
       <group ref={l}>
         <Ball glossy p={[-0.1, 0.02, 0]} r={0.1} c={color} s={[1, 0.15, 1.1]} />
         <Ball glossy p={[-0.08, 0.02, 0.09]} r={0.06} c="#ffffff" s={[1, 0.15, 1]} />

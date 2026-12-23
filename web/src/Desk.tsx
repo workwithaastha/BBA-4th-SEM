@@ -1,4 +1,4 @@
-import { ContactShadows, Environment, Float, Lightformer, RoundedBox } from '@react-three/drei'
+import { ContactShadows, Environment, Html, Lightformer, RoundedBox } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
@@ -78,6 +78,15 @@ function Screen() {
     c.beginPath()
     c.arc(bx, by + 2, 9, 0.15 * Math.PI, 0.85 * Math.PI)
     c.stroke()
+    const pulse = 0.75 + 0.25 * Math.sin(t * 4)
+    c.save()
+    c.textAlign = 'center'
+    c.font = 'bold 26px system-ui, sans-serif'
+    c.shadowColor = 'rgba(80,30,140,0.55)'
+    c.shadowBlur = 8
+    c.fillStyle = `rgba(255,255,255,${pulse})`
+    c.fillText('\u25B6 START STUDY', W / 2, 38)
+    c.restore()
     c.fillStyle = 'rgba(255,255,255,0.45)'
     c.fillRect(20, 184, W - 40, 6)
     c.fillStyle = '#ffffff'
@@ -92,9 +101,19 @@ function Screen() {
   )
 }
 
-function Laptop() {
+function Laptop({ onOpen }: { onOpen: () => void }) {
   return (
-    <Pop position={[0.4, 0.07, -0.1]} rotation={[0, -0.25, 0]} delay={0.8}>
+    <Pop position={[0.2, 0.07, -0.5]} delay={0.8}>
+      <group
+        scale={1.35}
+        onClick={(e) => {
+          e.stopPropagation()
+          document.body.style.cursor = ''
+          onOpen()
+        }}
+        onPointerOver={() => { document.body.style.cursor = 'pointer' }}
+        onPointerOut={() => { document.body.style.cursor = '' }}
+      >
       <RoundedBox args={[1.7, 0.1, 1.1]} radius={0.04} castShadow receiveShadow>
         <meshStandardMaterial color="#cfd6e4" metalness={0.5} roughness={0.35} />
       </RoundedBox>
@@ -105,6 +124,12 @@ function Laptop() {
         <Screen />
         <pointLight position={[0, 0.5, 0.6]} intensity={1.2} color="#ffb3d9" distance={2.5} />
       </group>
+      </group>
+      <Html position={[0, 2.0, -0.4]} center zIndexRange={[5, 0]} style={{ pointerEvents: 'none' }}>
+        <div className="pet-tag hint" style={{ ['--d' as string]: '3s' }}>
+          <span>💻</span> Click the laptop to start studying
+        </div>
+      </Html>
     </Pop>
   )
 }
@@ -194,10 +219,10 @@ function Lamp() {
 function DeskTop() {
   return (
     <Pop delay={0.1}>
-      <RoundedBox args={[6, 0.14, 3]} radius={0.06} receiveShadow castShadow>
+      <RoundedBox args={[11, 0.16, 4.6]} radius={0.07} receiveShadow castShadow>
         <meshPhysicalMaterial color="#e8b894" roughness={0.55} clearcoat={0.25} />
       </RoundedBox>
-      {[[-2.7, -1.25], [2.7, -1.25], [-2.7, 1.25], [2.7, 1.25]].map(([x, z]) => (
+      {[[-5, -2], [5, -2], [-5, 2], [5, 2]].map(([x, z]) => (
         <mesh key={`${x}${z}`} position={[x, -0.75, z]} castShadow>
           <cylinderGeometry args={[0.1, 0.07, 1.4, 12]} />
           <meshStandardMaterial color="#c99a73" roughness={0.6} />
@@ -211,14 +236,7 @@ function DeskTop() {
   )
 }
 
-export default function Desk({ mouse }: { mouse: React.MutableRefObject<[number, number]> }) {
-  const group = useRef<THREE.Group>(null)
-  useFrame(() => {
-    if (!group.current) return
-    const [mx, my] = mouse.current
-    group.current.rotation.y += (-0.5 + mx * 0.4 - group.current.rotation.y) * 0.05
-    group.current.rotation.x += (my * 0.15 - group.current.rotation.x) * 0.05
-  })
+export default function Desk({ onOpen }: { onOpen: () => void }) {
   return (
     <>
       <Environment resolution={256} frames={1}>
@@ -232,10 +250,10 @@ export default function Desk({ mouse }: { mouse: React.MutableRefObject<[number,
         intensity={1.8}
         castShadow
         shadow-mapSize={[2048, 2048]}
-        shadow-camera-left={-5}
-        shadow-camera-right={5}
-        shadow-camera-top={5}
-        shadow-camera-bottom={-5}
+        shadow-camera-left={-7}
+        shadow-camera-right={7}
+        shadow-camera-top={6}
+        shadow-camera-bottom={-6}
         shadow-camera-near={0.5}
         shadow-camera-far={20}
         shadow-bias={-0.0005}
@@ -246,11 +264,11 @@ export default function Desk({ mouse }: { mouse: React.MutableRefObject<[number,
         <Rainbow />
       </Pop>
       <Sun />
-      <group ref={group}>
-        <Float speed={1.5} rotationIntensity={0.1} floatIntensity={0.4}>
+      <group>
+        <group>
           <DeskTop />
           <Books />
-          <Laptop />
+          <Laptop onOpen={onOpen} />
           <Mug />
           <Plant />
           <Lamp />
@@ -258,9 +276,9 @@ export default function Desk({ mouse }: { mouse: React.MutableRefObject<[number,
           <Hearts />
           <Confetti />
           <Balloons />
-        </Float>
+        </group>
       </group>
-      <ContactShadows position={[0, -1.4, 0]} opacity={0.35} scale={10} blur={2.5} />
+      <ContactShadows position={[0, -1.4, 0]} opacity={0.35} scale={16} blur={2.5} />
     </>
   )
 }

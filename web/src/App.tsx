@@ -4,88 +4,64 @@ import Desk from './Desk'
 import { CameraFit } from './Extras'
 import { GooDefs, GooWipe } from './Goo'
 import Splash from './Splash'
+import Subjects from './Subjects'
 import './index.css'
 
-const subjects = [
-  { code: 'BBA N 401', name: 'Consumer Behaviour', emoji: '🛍️', ready: false },
-  { code: 'BBA N 402', name: 'Financial Management', emoji: '💰', ready: false },
-  { code: 'BBA N 403', name: 'Production Management', emoji: '🏭', ready: true },
-  { code: 'BBA N 404', name: 'Sales Management', emoji: '🤝', ready: false },
-]
-
-type Phase = 'splash' | 'in' | 'out' | 'done'
+type Page = 'splash' | 'home' | 'subjects'
 
 export default function App() {
-  const mouse = useRef<[number, number]>([0, 0])
-  const [phase, setPhase] = useState<Phase>('splash')
-  const entered = phase === 'out' || phase === 'done'
+  const [page, setPage] = useState<Page>('splash')
+  const [wipe, setWipe] = useState<'in' | 'out' | null>(null)
+  const target = useRef<Page>('home')
+
+  // The home (desk) screen never scrolls; the subjects page may.
+  useEffect(() => {
+    document.body.classList.toggle('no-scroll', page !== 'subjects')
+    window.scrollTo(0, 0)
+  }, [page])
 
   useEffect(() => {
-    if (phase === 'in') {
+    if (wipe === 'in') {
       const id = setTimeout(() => {
-        window.scrollTo(0, 0)
-        setPhase('out')
+        setPage(target.current)
+        setWipe('out')
       }, 1300)
       return () => clearTimeout(id)
     }
-    if (phase === 'out') {
-      const id = setTimeout(() => setPhase('done'), 1300)
+    if (wipe === 'out') {
+      const id = setTimeout(() => setWipe(null), 1300)
       return () => clearTimeout(id)
     }
-  }, [phase])
+  }, [wipe])
 
-  const start = () => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPhase('done')
-    else setPhase('in')
+  /** Goo wipe to another page (or instant if the user prefers reduced motion). */
+  const go = (to: Page) => {
+    if (wipe) return
+    target.current = to
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPage(to)
+    else setWipe('in')
   }
 
   return (
     <>
       <GooDefs />
-      {!entered && <Splash onStart={start} disabled={phase !== 'splash'} />}
-      {entered && (
-        <>
-          <main
-            className="hero"
-            onPointerMove={(e) => {
-              mouse.current = [
-                (e.clientX / window.innerWidth) * 2 - 1,
-                (e.clientY / window.innerHeight) * 2 - 1,
-              ]
-            }}
-          >
-            <div className="blob b1" />
-            <div className="blob b2" />
-            <div className="blob b3" />
-            <div className="stage">
-              <Canvas shadows camera={{ fov: 40, position: [0, 3, 8] }} dpr={[1, 2]} style={{ touchAction: 'pan-y' }}>
-                <CameraFit />
-                <Desk mouse={mouse} />
-              </Canvas>
-            </div>
-            <div className="vignette" aria-hidden />
-            <a className="down" href="#subjects" aria-label="Scroll to subjects">
-              ↓
-            </a>
-          </main>
-          <section id="subjects" className="subjects">
-            <div className="wrap col">
-              <h2>Semester 4 subjects</h2>
-              <div className="cards">
-                {subjects.map((s) => (
-                  <article key={s.code} className="card">
-                    <span className="emoji">{s.emoji}</span>
-                    <small>{s.code}</small>
-                    <h3>{s.name}</h3>
-                    <span className={s.ready ? 'badge ok' : 'badge'}>{s.ready ? 'Notes ready' : 'Coming soon'}</span>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </section>
-        </>
+      {page === 'splash' && <Splash onStart={() => go('home')} disabled={wipe !== null} />}
+      {page === 'home' && (
+        <main className="hero">
+          <div className="blob b1" />
+          <div className="blob b2" />
+          <div className="blob b3" />
+          <div className="stage">
+            <Canvas shadows camera={{ fov: 55, position: [0, 3, 8] }} dpr={[1, 2]}>
+              <CameraFit />
+              <Desk onOpen={() => go('subjects')} />
+            </Canvas>
+          </div>
+          <div className="vignette" aria-hidden />
+        </main>
       )}
-      {(phase === 'in' || phase === 'out') && <GooWipe phase={phase} />}
+      {page === 'subjects' && <Subjects onBack={() => go('home')} />}
+      {wipe && <GooWipe phase={wipe} />}
     </>
   )
 }

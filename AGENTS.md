@@ -24,7 +24,8 @@ From repo root: `npm run setup` once, then `npm run dev` (both forward to `web/`
 - `content/` shared syllabus, notes, MCQs, Q&A (later).
 
 ## Decisions
-- Flow: goo splash (3D distorted blob + orbiters, gooey "Click to start" button) -> goo wipe transition -> full-page 3D desk scene -> 4 subject cards (1450px max-width container).
+- Flow: goo splash ("Click to start") -> goo wipe -> home = single-screen 3D desk (NO scrolling, desk stable and front-facing, close-up VR-style camera, fov 55, auto-fit to viewport) -> click the LAPTOP -> goo wipe -> subjects page (4 subject cards, Back button). Pages are React state in App.tsx (no router).
+- Pet animations: each pet has its own looping routine (Pet + pose fn in Critters.tsx) and own tap trick: Mochi backflip, Honey squish-hug, Pebble belly slide, Rexy big roar, Biscuit startled jump, butterflies loop-the-loop.
 - Pet names: bunny Mochi, teddy Honey, penguin Pebble, dino Rexy, cat Biscuit; butterflies Petal, Misty, Sunny (DOM name tags via drei Html).
 - Desk scene: cinematic dolly-in intro, staggered pop-in, soft shadows, in-scene Environment lighting, plush sheen materials, animated video loop on the laptop screen, waving/flapping/blinking critters, sleeping cat, balloons, rainbow, smiling sun and clouds, confetti on tap.
 - @react-three/postprocessing NOT used: its peer range stops at three 0.187 but project uses three 0.188.

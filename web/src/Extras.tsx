@@ -267,7 +267,10 @@ export function Confetti() {
   )
 }
 
-/** Cinematic dolly-in intro, then a slow drift. Fits any viewport (phones to 27in Macs). */
+/**
+ * Close-up "sitting at the desk" camera. Distance is computed from the viewport so every item
+ * (x within +-3.9, up to the balloons) fits, from phones to big Mac displays. Dolly-in intro, then fixed.
+ */
 export function CameraFit() {
   const { camera, size } = useThree()
   const dist = useRef(8)
@@ -275,14 +278,14 @@ export function CameraFit() {
     const cam = camera as THREE.PerspectiveCamera
     const aspect = size.width / size.height
     const t = Math.tan((cam.fov * Math.PI) / 360)
-    dist.current = Math.max(4.6 / (t * aspect), 2.6 / t)
+    dist.current = Math.max(3.9 / (t * aspect), 2.3 / t)
   }, [camera, size])
   useFrame(({ clock }) => {
-    const t = clock.elapsedTime
-    const k = easeOutCubic(Math.min(t / 3.4, 1))
-    const d = dist.current * (1 + (1 - k) * 0.9)
-    camera.position.set(Math.sin(t * 0.35) * 0.5 * k - (1 - k) * 2.5, d * (0.38 + (1 - k) * 0.5), d)
-    camera.lookAt(0, 0.7, 0)
+    const k = easeOutCubic(Math.min(clock.elapsedTime / 3.4, 1))
+    const d = dist.current * (1 + (1 - k) * 0.8)
+    const el = (20 + (1 - k) * 25) * (Math.PI / 180)
+    camera.position.set(-(1 - k) * 2.5, 0.7 + Math.sin(el) * d, 0.2 + Math.cos(el) * d)
+    camera.lookAt(0, 0.7, 0.2)
   })
   return null
 }
