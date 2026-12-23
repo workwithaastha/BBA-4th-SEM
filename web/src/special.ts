@@ -17,7 +17,7 @@ export function isSpecial(now = new Date()): boolean {
   const { m, d, h, min } = parts(now)
   if (m === MONTH && d === DAY) return true
   const eve = new Date(Date.UTC(2001, MONTH - 1, DAY - 1)) // the evening before
-  return m === eve.getUTCMonth() + 1 && d === eve.getUTCDate() && h === 23 && min >= 59
+  return m === eve.getUTCMonth() + 1 && d === eve.getUTCDate() && h === 23 && min >= 55
 }
 
 /** Re-checks every few seconds, so the surprise can appear even while the page is already open. */
