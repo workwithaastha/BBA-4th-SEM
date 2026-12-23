@@ -17,7 +17,9 @@ export default function SubjectPage({ slug, onBack }: { slug: string; onBack: ()
   const s = getSubject(slug)
   const [view, setView] = useState<View>({ k: 'home' })
   const [, bump] = useState(0)
-  useEffect(() => window.scrollTo({ top: 0 }), [view])
+  useEffect(() => {
+    window.scrollTo({ top: 0 })
+  }, [view])
   if (!s) return null
 
   const done = getDone(slug)

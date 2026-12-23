@@ -425,3 +425,4 @@ button.card:disabled:hover { transform: none; }
 .crash { min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center; padding: 24px; background: var(--bg); color: var(--fg, inherit); }
 .crash h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.4rem); }
 .crash p { margin: 0 0 8px; opacity: 0.75; }
+.crash-msg { max-width: 640px; opacity: 0.45; font-size: 0.7rem; white-space: pre-wrap; word-break: break-all; }
