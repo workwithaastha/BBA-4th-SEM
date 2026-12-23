@@ -82,3 +82,4 @@ From repo root: `npm run setup` once, then `npm run dev` (both forward to `web/`
 - Garden Christmas mode (1 Dec to 5 Jan, or add ?xmas): snowfall, snow cover, pines, decorated trees with twinkling lights, tappable gifts, snowman, garlands and bokeh. Practice sets and 300+ more MCQs added.
 - Christmas room decor (RoomXmas.tsx, Dec 1 - Jan 5): twinkling bulb strings on curtains, window frame and wall, tabletop and sill trees, tappable gifts.
 - Room Christmas point lights turn off in lite mode.
+- Garden fill (GardenFill.tsx): instanced tulips, roses, sunflowers and grass out to every edge the camera can orbit to; Christmas season adds decorated trees, snowmen, gifts, lamp posts, snow drifts and light strings.

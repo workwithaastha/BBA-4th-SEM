@@ -74,7 +74,7 @@ function Fireflies() {
 }
 
 /* ---------- lamp posts along the path ---------- */
-function LampPost({ x, z, light = false }: { x: number; z: number; light?: boolean }) {
+export function LampPost({ x, z, light = false }: { x: number; z: number; light?: boolean }) {
   const tex = useMemo(glow, [])
   const halo = useRef<THREE.Sprite>(null)
   useFrame(({ clock }) => {
@@ -190,7 +190,7 @@ function Bench({ x, z, ry = 0 }: { x: number; z: number; ry?: number }) {
 }
 
 /* ---------- glowing mushrooms ---------- */
-function Mushrooms({ x, z }: { x: number; z: number }) {
+export function Mushrooms({ x, z }: { x: number; z: number }) {
   const tex = useMemo(glow, [])
   const items = useMemo(() => {
     const r = rng(77)
