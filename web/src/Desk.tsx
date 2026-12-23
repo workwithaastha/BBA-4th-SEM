@@ -2,6 +2,7 @@ import { Float, RoundedBox, ContactShadows } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { useRef } from 'react'
 import type { Group } from 'three'
+import Critters from './Critters'
 
 const bookColors = ['#ff7aa2', '#7aa2ff', '#ffd166', '#6ee7b7']
 
@@ -141,6 +142,7 @@ export default function Desk({ mouse }: { mouse: React.MutableRefObject<[number,
           <Mug />
           <Plant />
           <Lamp />
+          <Critters />
         </Float>
       </group>
       <ContactShadows position={[0, -1.4, 0]} opacity={0.3} scale={10} blur={2.5} />
