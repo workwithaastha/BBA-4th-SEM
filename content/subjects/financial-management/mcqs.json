@@ -1613,6 +1613,422 @@
    ],
    "answer": 0,
    "explanation": "Walter compares return on investment with cost of capital."
+  },
+  {
+   "id": 125,
+   "unit": 1,
+   "question": "The main weakness of profit maximisation is that it",
+   "options": [
+    "ignores time value of money and risk",
+    "considers cash flows",
+    "maximises market value",
+    "is a long-term goal"
+   ],
+   "answer": 0,
+   "explanation": "Profit is an accounting figure and does not consider when it is earned or how risky it is."
+  },
+  {
+   "id": 126,
+   "unit": 1,
+   "question": "Wealth maximisation means maximising the",
+   "options": [
+    "accounting profit",
+    "sales volume",
+    "number of employees",
+    "market value of shareholders' equity"
+   ],
+   "answer": 3,
+   "explanation": "Wealth = number of shares x market price per share."
+  },
+  {
+   "id": 127,
+   "unit": 1,
+   "question": "Two projects give the same total profit, but one earns it earlier. Wealth maximisation prefers the early one because of",
+   "options": [
+    "higher tax",
+    "lower sales",
+    "time value of money",
+    "brand image"
+   ],
+   "answer": 2,
+   "explanation": "Money received earlier can be reinvested, so it is worth more."
+  },
+  {
+   "id": 128,
+   "unit": 1,
+   "question": "Under the wealth maximisation goal a project is accepted if its",
+   "options": [
+    "profit is positive in year 1",
+    "NPV is positive",
+    "payback is 10 years",
+    "cost is lowest"
+   ],
+   "answer": 1,
+   "explanation": "A positive NPV adds to shareholders' wealth."
+  },
+  {
+   "id": 129,
+   "unit": 1,
+   "question": "The conflict between managers' goals and owners' wealth is the",
+   "options": [
+    "agency problem",
+    "liquidity problem",
+    "tax problem",
+    "inflation problem"
+   ],
+   "answer": 0,
+   "explanation": "Managers (agents) may follow their own interests instead of the owners'."
+  },
+  {
+   "id": 130,
+   "unit": 1,
+   "question": "Which is a way to reduce the agency problem?",
+   "options": [
+    "Ignoring audit",
+    "Hiding accounts",
+    "Raising prices",
+    "Performance-linked pay or ESOPs"
+   ],
+   "answer": 3,
+   "explanation": "Linking pay to share value aligns managers with owners."
+  },
+  {
+   "id": 131,
+   "unit": 1,
+   "question": "Economic Value Added (EVA) is used as a measure of",
+   "options": [
+    "inventory level",
+    "plant capacity",
+    "shareholder wealth creation",
+    "sales volume"
+   ],
+   "answer": 2,
+   "explanation": "EVA shows the profit left after charging the cost of all capital."
+  },
+  {
+   "id": 132,
+   "unit": 2,
+   "question": "Capitalisation means the total of",
+   "options": [
+    "short-term funds only",
+    "long-term funds in the business",
+    "only equity capital",
+    "only debentures"
+   ],
+   "answer": 1,
+   "explanation": "Capitalisation = share capital + preference + reserves + long-term debt."
+  },
+  {
+   "id": 133,
+   "unit": 2,
+   "question": "The proportion of debt, preference and equity in capitalisation is the",
+   "options": [
+    "capital structure",
+    "capitalisation",
+    "working capital",
+    "financial leverage ratio only"
+   ],
+   "answer": 0,
+   "explanation": "Capitalisation is the amount; capital structure is the mix."
+  },
+  {
+   "id": 134,
+   "unit": 2,
+   "question": "Proper capitalisation under the earnings theory equals",
+   "options": [
+    "fixed assets + working capital",
+    "sales / profit",
+    "total debt / equity",
+    "expected annual earnings / normal rate of return"
+   ],
+   "answer": 3,
+   "explanation": "Earnings theory capitalises expected earnings at the normal rate."
+  },
+  {
+   "id": 135,
+   "unit": 2,
+   "question": "A firm earns Rs 4,00,000 a year and the normal return is 10%. Its proper capitalisation is",
+   "options": [
+    "Rs 4,00,000",
+    "Rs 14,00,000",
+    "Rs 40,00,000",
+    "Rs 4,00,00,000"
+   ],
+   "answer": 2,
+   "explanation": "4,00,000 / 0.10 = Rs 40,00,000."
+  },
+  {
+   "id": 136,
+   "unit": 2,
+   "question": "Proper capitalisation is Rs 40 lakh and actual capital is Rs 50 lakh. The firm is",
+   "options": [
+    "under-capitalised by Rs 10 lakh",
+    "over-capitalised by Rs 10 lakh",
+    "fairly capitalised",
+    "over-capitalised by Rs 90 lakh"
+   ],
+   "answer": 1,
+   "explanation": "Over-capitalisation = actual - proper = 50 - 40 = Rs 10 lakh."
+  },
+  {
+   "id": 137,
+   "unit": 2,
+   "question": "Financial structure differs from capital structure because it includes",
+   "options": [
+    "short-term liabilities also",
+    "only equity",
+    "only preference shares",
+    "only reserves"
+   ],
+   "answer": 0,
+   "explanation": "Financial structure is the whole right-hand side of the balance sheet."
+  },
+  {
+   "id": 138,
+   "unit": 2,
+   "question": "Cost theory of capitalisation is more suitable for",
+   "options": [
+    "old going concerns only",
+    "banks only",
+    "government departments only",
+    "new companies"
+   ],
+   "answer": 3,
+   "explanation": "A new company has no earning history, so cost is used."
+  },
+  {
+   "id": 139,
+   "unit": 4,
+   "question": "Working capital required by the operating cycle method equals",
+   "options": [
+    "sales x 20%",
+    "fixed assets x 2",
+    "cash cost per day x length of the cycle",
+    "profit / cycle"
+   ],
+   "answer": 2,
+   "explanation": "Operating cycle method multiplies daily cash cost by cycle days."
+  },
+  {
+   "id": 140,
+   "unit": 4,
+   "question": "In estimating working capital, debtors are normally valued at",
+   "options": [
+    "selling price always",
+    "cost, unless told otherwise",
+    "market value",
+    "face value of shares"
+   ],
+   "answer": 1,
+   "explanation": "The cost-sheet method values debtors at cost of sales."
+  },
+  {
+   "id": 141,
+   "unit": 4,
+   "question": "Depreciation is ignored in working capital estimation because it is",
+   "options": [
+    "a non-cash expense",
+    "a cash expense",
+    "a current liability",
+    "a current asset"
+   ],
+   "answer": 0,
+   "explanation": "Working capital is funded by cash costs only."
+  },
+  {
+   "id": 142,
+   "unit": 4,
+   "question": "Operating cycle: raw material 30 days, WIP 15, finished goods 20, debtors 40, creditors 25. The cycle is",
+   "options": [
+    "130 days",
+    "105 days",
+    "60 days",
+    "80 days"
+   ],
+   "answer": 3,
+   "explanation": "30 + 15 + 20 + 40 - 25 = 80 days."
+  },
+  {
+   "id": 143,
+   "unit": 4,
+   "question": "Net working capital is calculated as",
+   "options": [
+    "fixed assets - current liabilities",
+    "current assets + fixed assets",
+    "current assets - current liabilities",
+    "equity - debt"
+   ],
+   "answer": 2,
+   "explanation": "It is the excess of current assets over current liabilities."
+  },
+  {
+   "id": 144,
+   "unit": 4,
+   "question": "The Baumol model is used to find the",
+   "options": [
+    "EOQ of raw material",
+    "optimum cash balance",
+    "dividend payout",
+    "debtors' period"
+   ],
+   "answer": 1,
+   "explanation": "It balances transaction cost against interest lost on cash."
+  },
+  {
+   "id": 145,
+   "unit": 4,
+   "question": "In the Baumol model, optimum cash C =",
+   "options": [
+    "square root of (2 x U x P / S)",
+    "U x P x S",
+    "2 x U / (P x S)",
+    "(U + P) / S"
+   ],
+   "answer": 0,
+   "explanation": "U = annual cash need, P = cost per transaction, S = interest rate."
+  },
+  {
+   "id": 146,
+   "unit": 4,
+   "question": "With U = Rs 9,00,000, P = Rs 50 and S = 10%, the Baumol optimum cash is",
+   "options": [
+    "Rs 9,000",
+    "Rs 3,000",
+    "Rs 90,000",
+    "Rs 30,000"
+   ],
+   "answer": 3,
+   "explanation": "Root of (2 x 9,00,000 x 50 / 0.10) = root of 90,00,00,000 = Rs 30,000."
+  },
+  {
+   "id": 147,
+   "unit": 4,
+   "question": "ABC analysis of inventory gives tight control to",
+   "options": [
+    "C items only",
+    "all items equally",
+    "A items: high value, few in number",
+    "only free items"
+   ],
+   "answer": 2,
+   "explanation": "A items are costly and few, so they get the closest control."
+  },
+  {
+   "id": 148,
+   "unit": 4,
+   "question": "Terms of '2/10 net 30' mean a 2% discount if paid within 10 days, otherwise the full amount in",
+   "options": [
+    "10 days",
+    "30 days",
+    "20 days",
+    "60 days"
+   ],
+   "answer": 1,
+   "explanation": "Net 30 means the whole bill is due on day 30."
+  },
+  {
+   "id": 149,
+   "unit": 5,
+   "question": "Dividend payout ratio is",
+   "options": [
+    "DPS / EPS x 100",
+    "EPS / DPS x 100",
+    "DPS / market price x 100",
+    "Profit / sales x 100"
+   ],
+   "answer": 0,
+   "explanation": "It shows the share of earnings paid as dividend."
+  },
+  {
+   "id": 150,
+   "unit": 5,
+   "question": "EPS Rs 10 and DPS Rs 4. The retention ratio is",
+   "options": [
+    "40%",
+    "25%",
+    "10%",
+    "60%"
+   ],
+   "answer": 3,
+   "explanation": "Payout = 40%, so retention = 100 - 40 = 60%."
+  },
+  {
+   "id": 151,
+   "unit": 5,
+   "question": "Dividend yield is calculated as",
+   "options": [
+    "EPS / DPS",
+    "DPS / EPS",
+    "DPS / market price x 100",
+    "Retained earnings / profit"
+   ],
+   "answer": 2,
+   "explanation": "It measures dividend as a return on the current share price."
+  },
+  {
+   "id": 152,
+   "unit": 5,
+   "question": "The 'bird in the hand' argument says investors prefer",
+   "options": [
+    "capital gains always",
+    "sure dividends to uncertain future gains",
+    "no dividends at all",
+    "only bonus shares"
+   ],
+   "answer": 1,
+   "explanation": "This is the view of the relevance theorists such as Gordon."
+  },
+  {
+   "id": 153,
+   "unit": 5,
+   "question": "Modigliani and Miller argued that dividend policy is",
+   "options": [
+    "irrelevant in a perfect market",
+    "always relevant",
+    "the only thing that matters",
+    "illegal"
+   ],
+   "answer": 0,
+   "explanation": "Value depends on earning power and investments, not on payout."
+  },
+  {
+   "id": 154,
+   "unit": 5,
+   "question": "A rise in dividend that tells the market about good future profit is called",
+   "options": [
+    "clientele effect",
+    "agency effect",
+    "leverage effect",
+    "signalling effect"
+   ],
+   "answer": 3,
+   "explanation": "Management uses dividend changes to signal its expectations."
+  },
+  {
+   "id": 155,
+   "unit": 5,
+   "question": "Retired investors preferring regular income illustrate the",
+   "options": [
+    "signalling effect",
+    "agency problem",
+    "clientele effect",
+    "bonus effect"
+   ],
+   "answer": 2,
+   "explanation": "Different investor groups prefer different dividend policies."
+  },
+  {
+   "id": 156,
+   "unit": 5,
+   "question": "Dividend is paid out of profit after tax and after",
+   "options": [
+    "equity capital",
+    "preference dividend",
+    "depreciation of share capital",
+    "director's fee only"
+   ],
+   "answer": 1,
+   "explanation": "Preference shareholders are paid before equity."
   }
  ]
 }

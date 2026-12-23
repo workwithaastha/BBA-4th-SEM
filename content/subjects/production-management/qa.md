@@ -37,6 +37,12 @@ Making one or a few units to a customer's special order using general-purpose ma
 **Q6. What is meant by the scope of production management? List any five items.**
 Scope means the areas it covers: plant location, plant layout, product design, production planning and control, materials and inventory control, quality control, maintenance, work study and cost control.
 
+**Q11. Is production management an art or a science? (3 marks)**
+Both. It is an **art** because success needs skill and judgement in handling men, machines and materials. It is a **science** because it uses organised knowledge and methods such as work study, forecasting, statistics and inventory models.
+
+**Q12. Distinguish between production management, operations management and industrial management. (3 marks)**
+*Production management*: managing the manufacturing process. *Operations management*: the same ideas extended to services (banks, hospitals). *Industrial management*: wider, covers all functions of a factory (production, finance, marketing, personnel).
+
 ### Long answers
 
 **Q7. Explain the nature and scope of production management. (10 marks)**
@@ -78,6 +84,24 @@ Together these functions ensure smooth, economical production.
 - Arrange maintenance of plant and safe working conditions.
 - Coordinate with purchase, marketing, finance and personnel departments.
 - Introduce better methods and technology; train and motivate workers.
+
+**Q13. Explain the nature and scope of production management. (8 marks)**
+**Nature**
+- Conversion of inputs into outputs.
+- A managerial process: planning, organising, directing, controlling.
+- Applies to goods and services.
+- Balances cost, quality, quantity and time.
+- System oriented and linked with marketing, finance and HR.
+- Both an art and a science.
+
+**Scope by stage**
+| Stage | Areas |
+|-------|-------|
+| Before production | Demand forecasting, product design, plant location, plant layout, process and equipment selection |
+| During production | PPC (routing, scheduling, dispatching), materials and inventory control, quality control, maintenance, work study |
+| After production | Cost control and reduction, value analysis, waste management, productivity improvement, feedback |
+
+**Modern scope**: services, supply chain management, lean and JIT, TQM, automation and green production.
 
 ---
 

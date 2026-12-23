@@ -1405,6 +1405,110 @@
    ],
    "answer": 0,
    "explanation": "Done before materials enter stores."
+  },
+  {
+   "id": 109,
+   "unit": 1,
+   "question": "Production management is both an art and a science because it needs",
+   "options": [
+    "skill in handling people and machines, and scientific methods",
+    "only luck",
+    "only mathematics",
+    "only legal knowledge"
+   ],
+   "answer": 0,
+   "explanation": "Art = skill and judgement; science = methods such as work study and statistics."
+  },
+  {
+   "id": 110,
+   "unit": 1,
+   "question": "Which area belongs to the stage BEFORE production?",
+   "options": [
+    "Cost reduction after sale",
+    "Scrap disposal",
+    "Feedback on complaints",
+    "Plant location and product design"
+   ],
+   "answer": 3,
+   "explanation": "Design, forecasting, location and layout come before production."
+  },
+  {
+   "id": 111,
+   "unit": 1,
+   "question": "Production planning and control, quality control and maintenance belong to the stage",
+   "options": [
+    "before production",
+    "after sale only",
+    "during production",
+    "before demand forecasting"
+   ],
+   "answer": 2,
+   "explanation": "These are operations in the production stage."
+  },
+  {
+   "id": 112,
+   "unit": 1,
+   "question": "Value analysis and cost reduction are mostly part of the stage",
+   "options": [
+    "before production",
+    "after production (control and improvement)",
+    "plant location",
+    "recruitment"
+   ],
+   "answer": 1,
+   "explanation": "They aim at improving and controlling cost on an ongoing basis."
+  },
+  {
+   "id": 113,
+   "unit": 1,
+   "question": "Operations management is the term used when production management is extended to",
+   "options": [
+    "services as well",
+    "only mining",
+    "only agriculture",
+    "only foreign trade"
+   ],
+   "answer": 0,
+   "explanation": "Banks, hospitals and hotels also transform inputs into outputs."
+  },
+  {
+   "id": 114,
+   "unit": 1,
+   "question": "Which is the wider term covering all factory functions?",
+   "options": [
+    "Quality control",
+    "Work study",
+    "Plant layout",
+    "Industrial management"
+   ],
+   "answer": 3,
+   "explanation": "Industrial management covers all functions of the factory, not just production."
+  },
+  {
+   "id": 115,
+   "unit": 1,
+   "question": "The basic production model is",
+   "options": [
+    "Output -> Input -> Process",
+    "Cost -> Price -> Profit",
+    "Input -> Transformation process -> Output",
+    "Order -> Pay -> Deliver"
+   ],
+   "answer": 2,
+   "explanation": "Feedback from output is used to control the process."
+  },
+  {
+   "id": 116,
+   "unit": 1,
+   "question": "Modern scope of production management includes",
+   "options": [
+    "only hand tools",
+    "supply chain management and lean production",
+    "only retail selling",
+    "only advertising"
+   ],
+   "answer": 1,
+   "explanation": "Modern scope also covers JIT, TQM and green production."
   }
  ]
 }

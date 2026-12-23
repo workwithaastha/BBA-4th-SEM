@@ -1353,6 +1353,162 @@
    ],
    "answer": 1,
    "explanation": "Training effects are checked by tests, supervisors' views and sales performance."
+  },
+  {
+   "id": 105,
+   "unit": 1,
+   "question": "Setting sales policy and approving the budget is the main objective of the",
+   "options": [
+    "chief sales executive",
+    "salesperson",
+    "sales supervisor",
+    "area manager"
+   ],
+   "answer": 0,
+   "explanation": "The top position sets policy and strategy."
+  },
+  {
+   "id": 106,
+   "unit": 1,
+   "question": "Guiding and motivating salespeople in the field is the objective of the",
+   "options": [
+    "chief sales executive",
+    "regional manager",
+    "general manager",
+    "sales supervisor"
+   ],
+   "answer": 3,
+   "explanation": "Supervisors coach, check calls and give on-the-job training."
+  },
+  {
+   "id": 107,
+   "unit": 1,
+   "question": "Dividing targets from the company to the region to the area to the individual is",
+   "options": [
+    "job rotation",
+    "time study",
+    "management by objectives",
+    "sales promotion"
+   ],
+   "answer": 2,
+   "explanation": "MBO breaks down targets so every position knows what is expected."
+  },
+  {
+   "id": 108,
+   "unit": 1,
+   "question": "Reaching the individual quota and finding new customers is the objective of the",
+   "options": [
+    "general sales manager",
+    "salesperson",
+    "chief sales executive",
+    "regional manager"
+   ],
+   "answer": 1,
+   "explanation": "The salesperson turns plans into actual sales."
+  },
+  {
+   "id": 109,
+   "unit": 1,
+   "question": "Allocating territories and quotas and controlling sales and cost is the objective of the",
+   "options": [
+    "general sales manager",
+    "salesperson",
+    "sales supervisor",
+    "dealer"
+   ],
+   "answer": 0,
+   "explanation": "The general sales manager turns policy into plans."
+  },
+  {
+   "id": 110,
+   "unit": 1,
+   "question": "Which objective is common to ALL sales positions?",
+   "options": [
+    "Ignore customers",
+    "Raise selling cost",
+    "Avoid reporting",
+    "Achieve the sales target"
+   ],
+   "answer": 3,
+   "explanation": "All positions work towards the sales target while controlling cost and satisfying customers."
+  },
+  {
+   "id": 111,
+   "unit": 3,
+   "question": "A sales executive needs managerial qualities in addition to the qualities of a salesperson. Which is one?",
+   "options": [
+    "Silence",
+    "Avoiding planning",
+    "Leadership",
+    "Poor communication"
+   ],
+   "answer": 2,
+   "explanation": "Leadership, planning, control and coaching are managerial qualities."
+  },
+  {
+   "id": 112,
+   "unit": 3,
+   "question": "Strong in persuasion and empathy but weaker in planning and control describes the",
+   "options": [
+    "sales executive",
+    "salesperson",
+    "accountant",
+    "auditor"
+   ],
+   "answer": 1,
+   "explanation": "Salespeople focus on the customer and the sale; executives focus on the team and the system."
+  },
+  {
+   "id": 113,
+   "unit": 3,
+   "question": "Mayer and Greenberg identified two core traits of effective selling:",
+   "options": [
+    "empathy and ego drive",
+    "height and weight",
+    "age and income",
+    "speed and luck"
+   ],
+   "answer": 0,
+   "explanation": "Empathy (feeling as the customer feels) and ego drive (need to win the sale)."
+  },
+  {
+   "id": 114,
+   "unit": 3,
+   "question": "Sharing work and checking the results is called",
+   "options": [
+    "prospecting",
+    "pre-approach",
+    "closing",
+    "delegation and control"
+   ],
+   "answer": 3,
+   "explanation": "A good executive delegates tasks and reviews outcomes."
+  },
+  {
+   "id": 115,
+   "unit": 3,
+   "question": "Reading sales figures, costs and competitor data is the ____ ability of an executive.",
+   "options": [
+    "physical",
+    "artistic",
+    "analytical",
+    "musical"
+   ],
+   "answer": 2,
+   "explanation": "Analytical ability supports decisions and control."
+  },
+  {
+   "id": 116,
+   "unit": 3,
+   "question": "Which is NOT a managerial quality of a sales executive?",
+   "options": [
+    "Decision-making",
+    "Avoiding decisions",
+    "Motivating the team",
+    "Integrity"
+   ],
+   "answer": 1,
+   "explanation": "A sales executive must be able to decide quickly and soundly."
   }
  ]
 }

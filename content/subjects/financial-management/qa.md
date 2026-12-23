@@ -30,6 +30,12 @@ Compounding finds the future value of a present sum: FV = PV x (1 + r)^n. Discou
 **Q7. What is an annuity?**
 A series of equal payments or receipts made at regular intervals for a fixed period, such as an instalment, rent or pension.
 
+**Q11. Why is profit maximisation not a suitable objective? (3 marks)**
+It ignores the **time value of money**, ignores **risk**, is vague (gross, net, before or after tax?), may favour short-term gain at the cost of long-term health and ignores the interest of shareholders. Two projects with equal total profit can differ widely in value if one earns it earlier.
+
+**Q12. What is the agency problem? How can it be reduced? (3 marks)**
+It is the conflict between managers (agents) who may follow their own goals (salary, perks) and owners who want wealth maximisation. It is reduced by performance-linked pay, ESOPs, monitoring by the board and auditors, and the threat of takeover.
+
 ### Long answers
 
 **Q8. Explain the functions of financial management. (10 marks)**
@@ -55,6 +61,30 @@ Wealth maximisation is better because it looks at cash flows, risk and timing, a
 
 **Q10. Explain the concept of time value of money and its importance in financial decisions. (8 marks)**
 Money available now can be invested and grown, so it is worth more than the same amount later. Reasons: earning capacity, inflation and risk of non-receipt. It is used in: capital budgeting (NPV, IRR), valuation of bonds and shares, loan instalments, sinking funds and lease versus buy decisions. Formulae: FV = PV(1 + r)^n, PV = FV/(1 + r)^n, PV of annuity = A[1 - (1 + r)^-n]/r.
+
+**Q13. Critically evaluate profit maximisation as the goal of a firm. Why is wealth maximisation preferred? (8 marks)**
+**Profit maximisation**: maximise the firm's profit. It is simple and profit is needed for dividend and growth.
+
+**Defects**
+1. Ignores time value of money (Project A earning Rs 50,000, 30,000, 20,000 is better than B earning 20,000, 30,000, 50,000 though both total Rs 1,00,000).
+2. Ignores risk and quality of earnings.
+3. Ambiguous term.
+4. Short-term bias.
+5. Ignores the interest of owners and society.
+
+**Wealth maximisation**: increase the market value of equity (shares x price).
+- Uses cash flows, not accounting profit.
+- Considers time value and risk (through the discount rate).
+- Long-term and gives a clear rule: accept projects with positive NPV.
+- Measured by share price, NPV, EVA and total shareholder return.
+
+| Basis | Profit maximisation | Wealth maximisation |
+|-------|---------------------|---------------------|
+| Measure | Accounting profit | Market value of equity |
+| Time | Short term | Long term |
+| Risk and time value | Ignored | Considered |
+
+**Conclusion**: profit is a means; wealth maximisation is the accepted objective.
 
 ### Numericals
 
@@ -90,6 +120,16 @@ Capital structure is the proportion of debt, preference and equity in long-term 
 
 **Q6. What is trading on equity?**
 Using fixed-cost funds (debt, preference shares) to increase the earnings available to equity shareholders when the return on assets exceeds the cost of those funds.
+
+**Q12. Distinguish between capital, capitalisation and capital structure. (4 marks)**
+| Term | Meaning |
+|------|---------|
+| Capital | All funds used, long and short term |
+| Capitalisation | Total long-term funds: shares, reserves, debentures, long-term loans (how much) |
+| Capital structure | The proportion of equity, preference and debt in capitalisation (what mix) |
+
+**Q13. How do you find over-capitalisation and under-capitalisation? (3 marks)**
+Proper capitalisation = expected earnings / normal rate of return. **Over-capitalisation = actual - proper** (actual is more). **Under-capitalisation = proper - actual** (actual is less).
 
 ### Long answers
 
@@ -138,6 +178,14 @@ Using fixed-cost funds (debt, preference shares) to increase the earnings availa
 Fair capitalization = 4,50,000 / 0.10 = Rs 45,00,000.
 Actual capital Rs 50,00,000 is more than Rs 45,00,000, so the company is **over-capitalised by Rs 5,00,000**.
 Actual rate of return = 4,50,000 / 50,00,000 = 9%, below the normal 10%.
+
+**N5. A company earns Rs 6,00,000 a year. The normal rate of return in the industry is 12%. Actual capital employed is Rs 60,00,000. Find the position.**
+Proper capitalisation = 6,00,000 / 12% = Rs 50,00,000.
+Actual Rs 60,00,000 is more, so the firm is **over-capitalised by Rs 10,00,000**.
+
+**N6. A firm earns Rs 2,40,000 a year, the normal return is 8% and its actual capital is Rs 25,00,000. Is it over or under-capitalised?**
+Proper capitalisation = 2,40,000 / 8% = Rs 30,00,000.
+Actual Rs 25,00,000 is less, so the firm is **under-capitalised by Rs 5,00,000**.
 
 ---
 
@@ -259,6 +307,18 @@ Transaction (daily payments), precautionary (emergencies) and speculative (profi
 **Q6. What is an ageing schedule?**
 A statement that classifies receivables by the period for which they have been outstanding, used to monitor collection.
 
+**Q11. Name the methods of estimating working capital requirements. (3 marks)**
+Operating cycle method; estimation of current assets and current liabilities (cost-sheet method); percentage of sales method; percentage of fixed investment or regression on past data.
+
+**Q12. What is the Baumol model? (3 marks)**
+A model for the optimum cash balance. **C = square root of (2UP / S)**, where U = annual cash need, P = cost per transaction of selling securities and S = annual interest rate on securities. It balances transaction cost against the interest lost on idle cash.
+
+**Q13. What is ABC analysis of inventory? (3 marks)**
+Items are grouped by value: **A** (high value, few items, tight control), **B** (medium) and **C** (low value, many items, simple control). Effort and funds are concentrated where they matter most.
+
+**Q14. Mention the credit policy variables in receivables management. (3 marks)**
+Credit standards (who gets credit), credit period, cash discount and collection effort. Credit is extended when the extra contribution is more than the extra cost of funds, bad debts and collection.
+
 ### Long answers
 
 **Q7. Explain the factors affecting working capital requirements. (10 marks)**
@@ -283,6 +343,24 @@ Nature and size of business (trading firms need more than service firms); length
 **Q10. Explain the importance of working capital. (6 marks)**
 Ensures smooth and continuous production and sales; helps pay wages, creditors and expenses on time; builds goodwill and credit standing; allows cash discount and bulk purchases; gives the ability to face emergencies; improves return on investment through better use of funds.
 
+**Q15. Explain the methods of determining working capital requirement with a numerical example. (8 marks)**
+**Methods**
+1. *Operating cycle method*: working capital = cash cost per day x operating cycle days.
+2. *Current assets less current liabilities* (cost-sheet method): estimate stock of raw material, WIP, finished goods, debtors and cash, less creditors and outstanding expenses; add a contingency margin.
+3. *Percentage of sales* and 4. *regression* methods.
+
+**Steps for method 2**: output and cost per unit; each current asset (WIP by degree of completion, debtors at cost); each current liability; net working capital; add contingency. Ignore depreciation.
+
+**Example**: monthly costs RM Rs 1,00,000, labour Rs 50,000, overheads Rs 50,000. Current assets: RM 1,00,000 + WIP 75,000 + FG 2,00,000 + debtors 4,00,000 + cash 20,000 = Rs 7,95,000. Current liabilities: creditors 1,00,000 + wages 25,000 + overheads 50,000 = Rs 1,75,000. Net = Rs 6,20,000; with 10% contingency, **Rs 6,82,000**.
+
+**Q16. Explain how the components of working capital (cash, receivables, inventory and payables) are managed. (8 marks)**
+- **Cash**: motives (transaction, precautionary, speculative); cash budget, faster collection, controlled payment, investing surplus; Baumol model for optimum balance.
+- **Receivables**: credit standards, period, discount and collection; 5 Cs of credit analysis; ageing schedule; extend credit if extra contribution is more than extra carrying cost and bad debts.
+- **Inventory**: EOQ, reorder level, safety stock, ABC and VED analysis, JIT.
+- **Payables**: use trade credit, pay on time; take a cash discount when its effective cost is higher than the cost of borrowing (2/10 net 30 is about 36.7% a year).
+
+The aim is a balance between liquidity (no shortage) and profitability (no idle funds).
+
 ### Numericals
 
 **N10. Find the operating cycle and the working capital required: raw material stored 30 days, work-in-process 15 days, finished goods 20 days, debtors collected in 40 days, creditors paid in 25 days. Annual cash cost of operations is Rs 7,20,000 (360 days).**
@@ -302,6 +380,20 @@ Daily cost = 7,20,000 / 360 = Rs 2,000. **Working capital = 2,000 x 80 = Rs 1,60
 | Net working capital | | 6,25,000 |
 | Add 10% contingency | | 62,500 |
 | **Working capital required** | | **Rs 6,87,500** |
+
+**N12. Raw material stays 20 days, work-in-progress 10 days, finished goods 15 days, debtors 45 days and creditors give 30 days. Annual cash cost of operations is Rs 18,00,000 (360 days). Find the working capital.**
+Operating cycle = 20 + 10 + 15 + 45 - 30 = **60 days**.
+Cash cost per day = 18,00,000 / 360 = Rs 5,000.
+Working capital = 5,000 x 60 = **Rs 3,00,000**.
+
+**N13. A firm needs Rs 9,00,000 of cash a year. Each sale of securities costs Rs 50 and securities earn 10%. Find the optimum cash balance by the Baumol model.**
+C = root of (2 x 9,00,000 x 50 / 0.10) = root of 90,00,00,000 = **Rs 30,000**.
+Number of transactions = 9,00,000 / 30,000 = 30 a year.
+Check: ordering cost = 30 x 50 = Rs 1,500; holding cost = 30,000 / 2 x 10% = Rs 1,500 (equal at the optimum).
+
+**N14. Find the effective annual cost of not taking the cash discount if the terms are 2/10 net 30.**
+Cost = discount / (100 - discount) x 360 / (credit period - discount period) = 2/98 x 360/20 = **36.7% a year** (approx).
+This is higher than a normal bank rate, so the discount should be taken.
 
 ---
 
@@ -326,6 +418,15 @@ In a perfect market, the value of a firm depends only on its earning power and i
 
 **Q6. What are bonus shares?**
 Shares given free to existing shareholders by capitalising reserves. They increase the number of shares but do not bring in or take out cash.
+
+**Q13. Define dividend payout ratio and retention ratio. (3 marks)**
+Payout ratio = DPS / EPS x 100. Retention ratio = 1 - payout ratio. If EPS is Rs 10 and DPS is Rs 4, payout is 40% and retention is 60%.
+
+**Q14. What is the signalling effect of dividends? (3 marks)**
+A rise in dividend tells the market that management expects higher future profit, so the share price tends to rise; a cut signals trouble. Dividends therefore carry information beyond the money paid.
+
+**Q15. What is the clientele effect? (2 marks)**
+Different investor groups prefer different dividend policies: retired people want regular income, high-income investors prefer capital gains. Firms attract the clientele that suits their policy.
 
 ### Long answers
 
@@ -363,6 +464,17 @@ Stability of earnings; liquidity and cash position; growth and expansion needs (
 *Forms*: cash dividend, stock dividend (bonus shares), property dividend, scrip dividend, interim and final dividend.
 *Policies*: stable dividend (steady rupee amount), constant payout ratio (fixed percentage of profit), stable plus extra dividend, residual policy (pay what remains after profitable investment), no dividend (retention in start-up).
 
+**Q16. Explain the concept of dividend decision and discuss whether dividend policy is relevant. (8 marks)**
+**Concept**: dividend decision is how much of net profit (after tax and preference dividend) to pay to equity shareholders and how much to retain. Payout ratio = DPS/EPS; retention ratio = 1 - payout. Retained profit is a cheap source of growth funds, so dividend and retention compete.
+
+**Relevance theories** (dividend affects value): Walter and Gordon; 'bird in the hand', investors prefer sure dividends to uncertain future gains.
+
+**Irrelevance theory** (Modigliani and Miller): in a perfect market value depends on earning power and investment policy, and shareholders can create their own dividend by selling shares.
+
+**Practical reasons dividends matter**: signalling, clientele effect, stability and confidence, taxes and legal limits.
+
+**Conclusion**: a balanced policy meeting shareholders' income needs and the firm's growth needs.
+
 ### Numericals
 
 **N12. (Walter) EPS Rs 8, dividend Rs 3 per share, r = 12%, Ke = 10%. Find the price per share. Also find it if D = 0 and if D = Rs 8. What do you conclude?**
@@ -377,6 +489,16 @@ P = 4 / (0.10 - 0.06) = **Rs 100**.
 
 **N14. (MM) Dividend expected at the end of the year Rs 3, expected market price at the end of the year Rs 52, cost of equity 10%. Find the current price.**
 P0 = (D1 + P1) / (1 + Ke) = (3 + 52) / 1.10 = 55 / 1.10 = **Rs 50**.
+
+**N15. Net profit after tax is Rs 5,00,000, preference dividend Rs 50,000, equity shares 50,000, dividend paid Rs 1,80,000. Find EPS, DPS, payout ratio and retention ratio.**
+Earnings for equity = 5,00,000 - 50,000 = Rs 4,50,000.
+EPS = 4,50,000 / 50,000 = **Rs 9**.
+DPS = 1,80,000 / 50,000 = **Rs 3.60**.
+Payout = 3.60 / 9 = **40%**; retention = **60%**.
+
+**N16. EPS is Rs 12, DPS is Rs 3 and the market price is Rs 150. Find the payout ratio, retention ratio and dividend yield.**
+Payout = 3 / 12 = **25%**; retention = **75%**.
+Dividend yield = 3 / 150 = **2%**.
 
 ---
 

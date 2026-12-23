@@ -138,6 +138,15 @@ Cognitive (belief: "this phone has a good camera"), affective (feeling: "I love 
 **Q23. Name any four techniques of attitude measurement. (3 marks)**
 Likert scale, semantic differential scale, rank order or paired comparison, Thurstone scale and projective techniques.
 
+**Q47. Define personality. Who gave the definitions? (2 marks)**
+Personality is the distinctive pattern of thinking, feeling and behaving that makes a person different from others and stays fairly steady across situations. *Allport*: the dynamic organisation within the individual of psychophysical systems that determine his unique adjustment to the environment. *Kotler*: the distinguishing psychological characteristics that lead to relatively consistent and lasting responses to the environment.
+
+**Q48. State any four features of personality. (3 marks)**
+Unique to each person; consistent and enduring (so behaviour can be predicted); can change slowly with major life events; psychophysical (mind and body together); goal directed; shown through behaviour; an organised whole.
+
+**Q49. What are the determinants of personality? (3 marks)**
+**Heredity** (genetic make-up, temperament), **environment** (family, culture, school, peers) and **situation** (present circumstances may bring out a trait, e.g. a calm shopper turning impulsive at a sale).
+
 ### Long answers
 
 **Q24. Explain the perceptual process and its marketing implications. (10 marks)**
@@ -163,6 +172,24 @@ Personality is the inner psychological characteristics that decide how a person 
 
 **Q27. Explain the concept of self-concept and its types. (8 marks)**
 Self-concept is the image a person has of himself or herself. Types: actual self, ideal self, social self, ideal social self and extended self (possessions). People buy products that match or improve their self-image, so ads promise a step towards the ideal self.
+
+**Q50. Explain the meaning and nature of personality. Why should marketers study it? (8 marks)**
+**Meaning**: the distinctive pattern of thinking, feeling and behaving of a person (Latin *persona*, the actor's mask). Definitions by Allport and Kotler.
+
+**Nature**
+1. Unique to each person.
+2. Consistent and enduring, so behaviour is predictable.
+3. Can change slowly (age, marriage, job, life events).
+4. Psychophysical: mind and body.
+5. Goal directed and shown through behaviour.
+
+**Determinants**: heredity, environment, situation.
+
+**Use for marketers**
+- *Segmentation*: adventurous, cautious, status-seeking buyers.
+- *Brand personality*: giving the brand human traits that match the target buyer.
+- *Advertising appeals*: fun for extroverts, facts for analytical buyers.
+- *Predicting innovation adoption* and brand choice.
 
 ---
 
@@ -234,6 +261,15 @@ Derived demand, fewer and larger buyers, professional buying by committees, tech
 **Q42. List the characteristics of services. (3 marks)**
 Intangibility, inseparability, variability (heterogeneity) and perishability.
 
+**Q51. What is derived demand? Give an example. (2 marks)**
+Demand for an industrial product that comes from the demand for consumer products. Example: demand for steel depends on demand for cars, appliances and buildings.
+
+**Q52. What is the accelerator effect? (3 marks)**
+A small change in consumer demand causes a much larger change in industrial demand. For example, a 10% fall in car sales may make carmakers cut orders for machines by much more, so industrial demand fluctuates more than consumer demand.
+
+**Q53. What is reciprocity in industrial buying? (2 marks)**
+An arrangement in which firms buy from their own customers: 'you buy from me and I will buy from you'. It is common in business markets with a few large buyers and sellers.
+
 ### Long answers
 
 **Q43. Differentiate between consumer and industrial buying behaviour. (8 marks)**
@@ -266,6 +302,23 @@ Factors influencing it: environmental, organisational, interpersonal and individ
 **Q46. Explain how consumers buy services and how services should be marketed. (10 marks)**
 *Buying*: higher perceived risk, more reliance on word of mouth; search, experience and credence qualities; customer takes part in production; service encounter decides satisfaction.
 *Marketing*: 7Ps (Product, Price, Place, Promotion + People, Process, Physical evidence); manage intangibility with tangible cues, train staff for inseparability and variability, balance demand and capacity for perishability; measure quality using RATER (Reliability, Assurance, Tangibles, Empathy, Responsiveness).
+
+**Q54. Explain the factors influencing industrial markets. (10 marks)**
+Business markets are shaped by six groups of factors.
+
+1. **Demand factors**: derived demand, inelastic demand in the short run, fluctuating demand (accelerator effect), joint demand.
+2. **Market and buyer factors**: few and large buyers, geographical concentration, professional buyers with written specifications and committees, direct dealing, reciprocity and leasing.
+3. **Environmental factors**:
+   - Economic (recession, interest rates)
+   - Technological (new machines, automation)
+   - Political and legal (duties, GST, licences, tenders)
+   - Competitive (number of suppliers)
+   - Social and cultural (ethics, local sourcing)
+4. **Organisational factors**: purchasing policy, procedures, structure and systems.
+5. **Interpersonal factors**: the roles and power of users, influencers, buyers, deciders and gatekeepers.
+6. **Individual factors**: age, education, job position, personality and attitude to risk.
+
+**Marketing implications**: long-term relationships, technical service, understanding the buying centre, timely delivery, competitive quotes, and watching the customer's own industry cycle.
 
 ---
 

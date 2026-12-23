@@ -31,6 +31,12 @@ It is the change in the way firms sell over time: production era, sales era, mar
 **Q6. How is sales management related to the production department? (3 marks)**
 Sales shares forecasts so production matches demand and passes on customer feedback on quality and delivery. Production informs sales about capacity so realistic delivery dates are promised.
 
+**Q45. State the objectives of a salesperson and of a sales supervisor. (3 marks)**
+*Salesperson*: achieve the individual quota, find new customers, serve existing ones, collect payments and report market information. *Sales supervisor*: guide and motivate salespeople in the field, check calls and reports and give on-the-job training.
+
+**Q46. What is management by objectives in sales? (2 marks)**
+Targets are broken down from the top: company to region to area to individual, so every position knows what is expected and its performance can be measured.
+
 ### Long answers
 
 **Q7. Explain the evolution of the sales function. (8 marks)**
@@ -54,6 +60,18 @@ The salesperson has moved from order taker to problem solver and relationship bu
 
 **Q9. Discuss the relationship of sales management with other functional executives. (8 marks)**
 Production (forecasts and delivery), finance (budget, credit, collection), marketing and advertising (promotion and leads), HR (recruitment and pay), purchase and stores (availability), R&D (customer needs for new products) and logistics (delivery). Weak coordination causes problems such as unrealistic promises and stock-outs.
+
+**Q47. Explain the objectives of the different positions in sales management. (8 marks)**
+| Position | Main objectives |
+|----------|-----------------|
+| Chief sales executive / VP (Sales) | Sales policy and strategy, targets and budget, coordination with top management |
+| General sales manager | Plans, territories and quotas, supervise managers, control sales and cost |
+| Regional manager | Reach regional target, expand share, appoint and guide distributors |
+| Area / branch manager | Cover the area fully, recruit and train, review performance, solve dealer problems |
+| Sales supervisor | Guide and motivate salespeople, check calls and reports, coach |
+| Salesperson | Achieve quota, new customers, service, collection, market information |
+
+**Common objectives**: achieve the target, control selling cost, satisfy customers, develop people and give accurate information upward. MBO links the objectives of all positions.
 
 ---
 
@@ -130,6 +148,16 @@ Planning before meeting the prospect: collecting information, setting the call o
 **Q23. What is post-approach? Why is it important? (3 marks)**
 Follow-up after the sale: thanking the customer, checking satisfaction, handling complaints and keeping in touch. It builds goodwill, reduces dissonance and brings repeat sales and referrals.
 
+**Q48. Differentiate between a salesperson and a sales executive. (4 marks)**
+| Basis | Salesperson | Sales executive |
+|-------|-------------|-----------------|
+| Focus | Customer and the sale | Team, targets and system |
+| Key skill | Persuasion, empathy | Leadership, planning, control |
+| Work | Calls, presentation, closing | Hiring, training, supervision, review |
+
+**Q49. What are empathy and ego drive? (2 marks)**
+Mayer and Greenberg described them as the two core traits of effective selling. *Empathy* is the ability to feel as the customer feels; *ego drive* is a strong inner need to win the sale.
+
 ### Long answers
 
 **Q24. Explain the theories of personal selling. (10 marks)**
@@ -155,6 +183,23 @@ Describe each step with one or two points. For objections: listen, do not argue,
 *Display*: attract attention, neat and changed regularly, group related items, show prices and benefits, best sellers at eye level.
 *Showroom*: good location, layout, light, atmosphere, trained staff, demonstration and service.
 *Exhibition*: set objectives, choose event and stall site, design the stall, trained staff, samples and literature, publicity, record leads and follow up.
+
+**Q50. Explain the qualities of a good sales executive. (8 marks)**
+A sales executive needs the qualities of a salesperson plus managerial qualities.
+
+1. **Leadership**: inspires and builds team spirit.
+2. **Planning and organising ability**: forecasts, targets, territories.
+3. **Decision-making** with limited information.
+4. **Communication**: clear goals, listening, good reports.
+5. **Motivating and coaching** skill.
+6. **Analytical ability**: sales, cost and competitor data.
+7. **Integrity and fairness**.
+8. **Knowledge**: product, market, company policy and law.
+9. **Adaptability and creativity**.
+10. **Delegation and control**.
+11. **Relationship skills** with dealers, key accounts and other departments.
+
+Salespeople focus on the customer; executives focus on the team and the system.
 
 ---
 

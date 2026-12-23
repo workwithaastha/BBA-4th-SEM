@@ -1496,6 +1496,214 @@
    ],
    "answer": 1,
    "explanation": "Search qualities can be checked before buying, experience qualities after use, credence qualities even after use are difficult to judge."
+  },
+  {
+   "id": 116,
+   "unit": 3,
+   "question": "The word 'personality' comes from the Latin word 'persona', meaning",
+   "options": [
+    "a human body",
+    "the mask worn by an actor",
+    "a social class",
+    "an inner voice"
+   ],
+   "answer": 1,
+   "explanation": "Persona was the mask worn by actors in ancient theatre."
+  },
+  {
+   "id": 117,
+   "unit": 3,
+   "question": "Which feature of personality helps marketers predict behaviour?",
+   "options": [
+    "It is consistent and enduring",
+    "It never changes at all",
+    "It is the same for everyone",
+    "It is only physical"
+   ],
+   "answer": 0,
+   "explanation": "Because personality gives similar reactions again and again, buyer behaviour can be predicted."
+  },
+  {
+   "id": 118,
+   "unit": 3,
+   "question": "Personality is described as 'psychophysical' because it combines",
+   "options": [
+    "family and friends",
+    "income and price",
+    "brand and logo",
+    "mind and body"
+   ],
+   "answer": 3,
+   "explanation": "Attitudes and motives (mind) work together with appearance and health (body)."
+  },
+  {
+   "id": 119,
+   "unit": 3,
+   "question": "Which of these is a determinant of personality?",
+   "options": [
+    "Brand name",
+    "Retail price",
+    "Heredity",
+    "Advertising budget"
+   ],
+   "answer": 2,
+   "explanation": "Heredity, environment and situation shape personality."
+  },
+  {
+   "id": 120,
+   "unit": 3,
+   "question": "A calm shopper turning impulsive at a big sale shows the effect of",
+   "options": [
+    "heredity",
+    "situation",
+    "caste",
+    "brand loyalty"
+   ],
+   "answer": 1,
+   "explanation": "Present circumstances can bring out a trait that is normally hidden."
+  },
+  {
+   "id": 121,
+   "unit": 3,
+   "question": "Which statement about personality is TRUE?",
+   "options": [
+    "It is unique to each person but can change slowly",
+    "It is identical in all people",
+    "It can never change",
+    "It has no link with buying"
+   ],
+   "answer": 0,
+   "explanation": "Personality is unique and fairly stable, yet changes gradually with major life events."
+  },
+  {
+   "id": 122,
+   "unit": 3,
+   "question": "Marketers study personality mainly to",
+   "options": [
+    "fix product prices by law",
+    "audit accounts",
+    "decide plant layout",
+    "segment markets and design brand personality"
+   ],
+   "answer": 3,
+   "explanation": "Personality helps in segmentation, brand personality and choosing advertising appeals."
+  },
+  {
+   "id": 123,
+   "unit": 3,
+   "question": "'The distinguishing psychological characteristics that lead to relatively consistent and lasting responses to the environment' is the definition given by",
+   "options": [
+    "Marshall",
+    "Veblen",
+    "Kotler",
+    "Nicosia"
+   ],
+   "answer": 2,
+   "explanation": "This is Kotler's definition of personality."
+  },
+  {
+   "id": 124,
+   "unit": 5,
+   "question": "Demand for steel depends on the demand for cars and buildings. This is called",
+   "options": [
+    "joint demand",
+    "derived demand",
+    "elastic demand",
+    "speculative demand"
+   ],
+   "answer": 1,
+   "explanation": "Industrial demand is derived from final consumer demand."
+  },
+  {
+   "id": 125,
+   "unit": 5,
+   "question": "A small change in consumer demand causing a large change in business demand is the",
+   "options": [
+    "accelerator effect",
+    "bandwagon effect",
+    "halo effect",
+    "snob effect"
+   ],
+   "answer": 0,
+   "explanation": "Industrial demand fluctuates more than consumer demand because of the accelerator effect."
+  },
+  {
+   "id": 126,
+   "unit": 5,
+   "question": "Items that are used together, such as tyres and rims, show",
+   "options": [
+    "derived demand only",
+    "elastic demand",
+    "impulse demand",
+    "joint demand"
+   ],
+   "answer": 3,
+   "explanation": "Joint demand arises when products are needed in combination."
+  },
+  {
+   "id": 127,
+   "unit": 5,
+   "question": "Which is a characteristic of industrial markets?",
+   "options": [
+    "Millions of small buyers",
+    "Buying only by impulse",
+    "Few and large buyers",
+    "No professional buyers"
+   ],
+   "answer": 2,
+   "explanation": "Industrial buyers are few, large and often geographically concentrated."
+  },
+  {
+   "id": 128,
+   "unit": 5,
+   "question": "'You buy from me and I will buy from you' is called",
+   "options": [
+    "leasing",
+    "reciprocity",
+    "tendering",
+    "dumping"
+   ],
+   "answer": 1,
+   "explanation": "Reciprocity is a common practice in business buying."
+  },
+  {
+   "id": 129,
+   "unit": 5,
+   "question": "Import duties, GST and licensing rules are ____ factors in industrial markets.",
+   "options": [
+    "political and legal",
+    "social",
+    "technological",
+    "individual"
+   ],
+   "answer": 0,
+   "explanation": "Government rules and taxes are part of the political and legal environment."
+  },
+  {
+   "id": 130,
+   "unit": 5,
+   "question": "The roles of users, influencers, deciders and gatekeepers form part of",
+   "options": [
+    "economic factors",
+    "technological factors",
+    "cultural factors",
+    "interpersonal factors"
+   ],
+   "answer": 3,
+   "explanation": "The buying centre's roles and their power are interpersonal factors."
+  },
+  {
+   "id": 131,
+   "unit": 5,
+   "question": "Industrial demand is generally said to be ____ in the short run.",
+   "options": [
+    "highly elastic",
+    "perfectly elastic",
+    "inelastic",
+    "zero"
+   ],
+   "answer": 2,
+   "explanation": "A price change in a component changes total demand little in the short term."
   }
  ]
 }
