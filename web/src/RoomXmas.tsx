@@ -1,0 +1,82 @@
+import { useMemo } from 'react'
+import { bulbGeo, getBulbMats, GiftTap, Twinkle, XmasTree } from './GardenChristmas'
+
+/** Christmas inside the desk room: twinkling string lights round the window and curtains, a tabletop tree, two tiny trees on
+ *  the sill, a strip of lights over the wall, and gift spots on the desk. Shown only in the Christmas season. */
+const WALL_Z = -3.1
+const OPEN = { x0: -1.0, x1: 3.4, y0: 0.7, y1: 3.1 }
+
+type P = [number, number, number]
+
+/** A string of bulbs along a curve of points (linear interpolation between waypoints, with an optional sag per segment). */
+function Strand({ pts, n, sag = 0, offset = 0, scale = 1.25 }: { pts: P[]; n: number; sag?: number; offset?: number; scale?: number }) {
+  const mats = getBulbMats()
+  const bulbs = useMemo(() => {
+    const out: { p: P; c: number }[] = []
+    const segs = pts.length - 1
+    for (let i = 0; i <= n; i++) {
+      const u = (i / n) * segs
+      const k = Math.min(segs - 1, Math.floor(u))
+      const f = u - k
+      const a = pts[k]
+      const b = pts[k + 1]
+      out.push({ p: [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f - Math.sin(f * Math.PI) * sag, a[2] + (b[2] - a[2]) * f], c: (i + offset) % mats.length })
+    }
+    return out
+  }, [pts, n, sag, offset, mats.length])
+  return (
+    <group>
+      {bulbs.map((b, i) => (
+        <mesh key={i} position={b.p} geometry={bulbGeo} material={mats[b.c]} scale={scale} />
+      ))}
+    </group>
+  )
+}
+
+export default function RoomXmas() {
+  const zL = WALL_Z + 0.62 // just in front of the curtains
+  // along the curtain rod, in swags
+  const rod: P[] = [[-3.4, 3.15, zL], [-2.3, 3.15, zL], [-1.1, 3.15, zL], [0.1, 3.15, zL], [1.2, 3.15, zL], [2.3, 3.15, zL], [3.5, 3.15, zL], [4.6, 3.15, zL]]
+  // down the inner edge of each curtain
+  const left: P[] = [[-1.5, 3.15, zL], [-1.35, 2.4, zL], [-1.55, 1.6, zL], [-1.4, 0.95, zL]]
+  const right: P[] = [[3.8, 3.15, zL], [3.95, 2.4, zL], [3.75, 1.6, zL], [3.9, 0.95, zL]]
+  // swags over the bare wall on both sides
+  const wallL: P[] = [[-5.2, 2.6, WALL_Z + 0.2], [-4.0, 3.5, WALL_Z + 0.2], [-2.8, 2.9, WALL_Z + 0.2], [-1.9, 3.6, WALL_Z + 0.2]]
+  const wallR: P[] = [[4.3, 3.6, WALL_Z + 0.2], [5.2, 2.9, WALL_Z + 0.2], [6.2, 3.5, WALL_Z + 0.2], [7.2, 2.6, WALL_Z + 0.2]]
+  // around the window frame itself
+  const frame: P[] = [[OPEN.x0 - 0.1, OPEN.y0 - 0.1, WALL_Z + 0.3], [OPEN.x0 - 0.1, OPEN.y1 + 0.1, WALL_Z + 0.3], [OPEN.x1 + 0.1, OPEN.y1 + 0.1, WALL_Z + 0.3], [OPEN.x1 + 0.1, OPEN.y0 - 0.1, WALL_Z + 0.3]]
+  return (
+    <group>
+      <Twinkle />
+      <Strand pts={rod} n={46} sag={0.28} />
+      <Strand pts={left} n={18} sag={0.06} offset={2} />
+      <Strand pts={right} n={18} sag={0.06} offset={4} />
+      <Strand pts={wallL} n={30} sag={0.35} offset={1} />
+      <Strand pts={wallR} n={30} sag={0.35} offset={3} />
+      <Strand pts={frame} n={40} offset={5} scale={1.0} />
+      {/* tabletop trees */}
+      <XmasTree x={3.95} z={-1.7} y={0.07} s={0.4} glow />
+      <XmasTree x={-3.55} z={-1.9} y={0.07} s={0.3} />
+      {/* tiny trees on the window sill */}
+      <XmasTree x={-0.3} z={-2.72} y={0.63} s={0.17} />
+      <XmasTree x={3.0} z={-2.72} y={0.63} s={0.17} />
+      {/* gift spots: a pile by the big tree, one at the front of the desk, one on the left */}
+      {[
+        { x: 3.5, z: -1.2, w: 0.34, h: 0.28, d: 0.34, c: '#d62839', rib: '#ffd23f', ry: 0.3 },
+        { x: 4.4, z: -1.15, w: 0.26, h: 0.22, d: 0.26, c: '#2a9d8f', rib: '#f4f1ea', ry: -0.3 },
+        { x: 4.0, z: -1.0, w: 0.22, h: 0.2, d: 0.22, c: '#ffd23f', rib: '#d62839', ry: 0.7 },
+        { x: -3.0, z: 1.9, w: 0.42, h: 0.34, d: 0.42, c: '#7b2cbf', rib: '#ffd23f', ry: 0.2 },
+        { x: -2.45, z: 2.05, w: 0.3, h: 0.26, d: 0.3, c: '#4aa3ff', rib: '#ffffff', ry: -0.4 },
+        { x: -2.8, z: 2.35, w: 0.24, h: 0.2, d: 0.24, c: '#ff7ad9', rib: '#f4f1ea', ry: 0.8 },
+        { x: 2.4, z: 2.1, w: 0.36, h: 0.3, d: 0.36, c: '#d62839', rib: '#f4f1ea', ry: 0.1 },
+        { x: 3.0, z: 2.2, w: 0.26, h: 0.22, d: 0.26, c: '#2a9d8f', rib: '#ffd23f', ry: -0.5 },
+      ].map((g, i) => (
+        <group key={i} position={[0, 0.07, 0]}>
+          <GiftTap {...g} />
+        </group>
+      ))}
+      {/* a soft warm glow from the window lights */}
+      <pointLight position={[1.2, 2.9, zL + 0.3]} color="#ffc98a" intensity={3} distance={6} decay={2} />
+    </group>
+  )
+}

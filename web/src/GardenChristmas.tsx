@@ -62,11 +62,11 @@ function snowTex() {
 /* ---------- shared twinkling bulb colours ---------- */
 const BULBS = ['#ff3b3b', '#ffd23f', '#3ddc84', '#4aa3ff', '#ff7ad9', '#ffffff']
 let bulbMats: THREE.MeshBasicMaterial[] | null = null
-const getBulbMats = () => (bulbMats ??= BULBS.map((c) => new THREE.MeshBasicMaterial({ color: c, toneMapped: false })))
-const bulbGeo = new THREE.SphereGeometry(0.045, 8, 6)
+export const getBulbMats = () => (bulbMats ??= BULBS.map((c) => new THREE.MeshBasicMaterial({ color: c, toneMapped: false })))
+export const bulbGeo = new THREE.SphereGeometry(0.045, 8, 6)
 
 /** One shared animation: each colour pulses at its own pace, so strings of lights seem to chase each other. */
-function Twinkle() {
+export function Twinkle() {
   useFrame(({ clock }) => {
     const t = clock.elapsedTime
     getBulbMats().forEach((m, i) => {
@@ -229,7 +229,8 @@ function Forest() {
 }
 
 /* ---------- decorated Christmas trees ---------- */
-function XmasTree({ x, z, s = 1, big = false }: { x: number; z: number; s?: number; big?: boolean }) {
+export function XmasTree({ x, z, s = 1, big = false, y = 0, glow = false }: { x: number; z: number; s?: number; big?: boolean; y?: number; glow?: boolean }) {
+  const bs = Math.max(s, 0.6) // keep bulbs visible on small trees
   const mats = getBulbMats()
   const star = useRef<THREE.Mesh>(null)
   const dot = useMemo(dotTex, [])
@@ -253,7 +254,7 @@ function XmasTree({ x, z, s = 1, big = false }: { x: number; z: number; s?: numb
   })
   const top = (lay[lay.length - 1].y + lay[lay.length - 1].h) * s
   return (
-    <group position={[x, 0, z]}>
+    <group position={[x, y, z]}>
       <mesh position={[0, 0.25 * s, 0]}>
         <cylinderGeometry args={[0.12 * s, 0.18 * s, 0.6 * s, 8]} />
         <meshStandardMaterial color="#4a3426" roughness={1} />
@@ -261,12 +262,12 @@ function XmasTree({ x, z, s = 1, big = false }: { x: number; z: number; s?: numb
       <Cones s={s} lay={lay} green="#1d6a3d" />
       {decor.map((d, i) =>
         d.ball ? (
-          <mesh key={i} position={d.p} scale={s * 1.7}>
+          <mesh key={i} position={d.p} scale={bs * 1.7}>
             <sphereGeometry args={[0.05, 10, 8]} />
             <meshStandardMaterial color={BULBS[d.c]} metalness={0.7} roughness={0.2} emissive={BULBS[d.c]} emissiveIntensity={0.25} />
           </mesh>
         ) : (
-          <mesh key={i} position={d.p} geometry={bulbGeo} material={mats[d.c]} scale={s} />
+          <mesh key={i} position={d.p} geometry={bulbGeo} material={mats[d.c]} scale={bs} />
         ),
       )}
       {/* garland of tiny lights spiralling round the tree */}
@@ -274,7 +275,7 @@ function XmasTree({ x, z, s = 1, big = false }: { x: number; z: number; s?: numb
         const u = k / (big ? 40 : 22)
         const a = u * Math.PI * 7
         const rad = (1.0 * (1 - u) + 0.05) * s * 0.92
-        return <mesh key={k} position={[Math.cos(a) * rad, (0.7 + u * 2.2) * s, Math.sin(a) * rad]} geometry={bulbGeo} material={mats[(k + 3) % mats.length]} scale={s * 0.8} />
+        return <mesh key={k} position={[Math.cos(a) * rad, (0.7 + u * 2.2) * s, Math.sin(a) * rad]} geometry={bulbGeo} material={mats[(k + 3) % mats.length]} scale={bs * 0.8} />
       })}
       <mesh ref={star} position={[0, top + 0.12 * s, 0]} scale={s}>
         <octahedronGeometry args={[0.16, 0]} />
@@ -284,6 +285,7 @@ function XmasTree({ x, z, s = 1, big = false }: { x: number; z: number; s?: numb
         <spriteMaterial map={dot} color="#ffd36b" transparent opacity={0.75} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
       </sprite>
       {big && <pointLight position={[0, 2.2 * s, 1.2]} color="#ffb870" intensity={7} distance={7} decay={2} />}
+      {glow && <pointLight position={[0, 1.6 * s, 0.5]} color="#ffb870" intensity={2.2} distance={3.5} decay={2} />}
     </group>
   )
 }
@@ -315,7 +317,7 @@ function Gifts() {
   )
 }
 
-function GiftTap(props: { x: number; z: number; w: number; h: number; d: number; c: string; rib: string; ry: number }) {
+export function GiftTap(props: { x: number; z: number; w: number; h: number; d: number; c: string; rib: string; ry: number }) {
   const g = useRef<THREE.Group>(null)
   const tap = useRef(-9)
   const clockRef = useRef<THREE.Clock | null>(null)

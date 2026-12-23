@@ -10,6 +10,8 @@ import { glowTexture, weaveTextures, woodTextures } from './textures'
 import Bunting from './Bunting'
 import Party3D from './Party3D'
 import Window from './Window'
+import RoomXmas from './RoomXmas'
+import { XMAS } from './GardenChristmas'
 import { useLite } from './perf'
 
 const bookColors = ['#ff7aa2', '#7aa2ff', '#ffd166', '#6ee7b7']
@@ -748,6 +750,7 @@ export default function Desk({ onOpen, onGarden, night, greeting, party = false 
       <Sky night={night} />
       {!lite && <Stars />}
       <Window night={night} onOpen={onGarden} />
+      {XMAS && <RoomXmas />}
       {party && <Bunting />}
       {party && <Party3D night={night} />}
       {!night && (
