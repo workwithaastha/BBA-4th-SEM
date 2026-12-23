@@ -1,5 +1,6 @@
 // Study content lives in /content at the repo root and is shared with the future mobile app.
 // Notes and Q&A markdown files are split into units by their "## Unit N: Title" headings.
+import cbMcqs from '../../content/subjects/consumer-behaviour/mcqs.json'
 import cbNotes from '../../content/subjects/consumer-behaviour/notes.md?raw'
 import fmMcqs from '../../content/subjects/financial-management/mcqs.json'
 import fmQa from '../../content/subjects/financial-management/qa.md?raw'
@@ -75,7 +76,7 @@ function build(base: Omit<SubjectInfo, 'units' | 'extras' | 'intro' | 'mcqs'>, n
 
 const empty = { units: [], extras: [], mcqs: [] as Mcq[] }
 export const subjects: SubjectInfo[] = [
-  build({ slug: 'consumer-behaviour', code: 'BBA N 401', name: 'Consumer Behaviour', emoji: '🛍️' }, cbNotes, undefined, []),
+  build({ slug: 'consumer-behaviour', code: 'BBA N 401', name: 'Consumer Behaviour', emoji: '🛍️' }, cbNotes, undefined, cbMcqs.mcqs),
   build({ slug: 'financial-management', code: 'BBA N 402', name: 'Financial Management', emoji: '💰' }, fmNotes, fmQa, fmMcqs.mcqs),
   build({ slug: 'production-management', code: 'BBA N 403', name: 'Production Management', emoji: '🏭' }, pmNotes, pmQa, pmMcqs.mcqs),
   { slug: 'sales-management', code: 'BBA N 404', name: 'Sales Management', emoji: '🤝', ...empty },

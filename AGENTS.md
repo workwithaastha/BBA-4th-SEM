@@ -64,3 +64,4 @@ From repo root: `npm run setup` once, then `npm run dev` (both forward to `web/`
 - Continue where you left off: last unit + tab saved in localStorage ('last'); resume banner on subjects page and subject overview.
 - Consumer Behaviour notes done (5 units + quick revision sheet), shown on site. Next: CB MCQs, Q&A.
 - Exam-style MCQ UI: Practice/Exam modes, one question at a time, question palette (answered / not answered / not visited / bookmarked), optional timer, submit confirm, review screen, redo missed; bookmarks (localStorage 'bm:<slug>') with a Bookmarks page per subject. Keys: A-D, arrows, M.
+- Consumer Behaviour MCQs done (114: 20/20/25/25/24 by unit). Next: CB Q&A.

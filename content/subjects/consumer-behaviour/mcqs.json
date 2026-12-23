@@ -1,0 +1,1501 @@
+{
+ "subject": "Consumer Behaviour",
+ "code": "BBA N 401",
+ "mcqs": [
+  {
+   "id": 1,
+   "unit": 1,
+   "question": "Consumer behaviour is best defined as the study of",
+   "options": [
+    "only how firms advertise their products",
+    "only the price paid for goods",
+    "how factories produce goods",
+    "how individuals and groups select, buy, use and dispose of products to satisfy needs"
+   ],
+   "answer": 3,
+   "explanation": "CB studies the whole process by which people search for, buy, use, evaluate and dispose of products, services and ideas to satisfy their needs."
+  },
+  {
+   "id": 2,
+   "unit": 1,
+   "question": "A mother buys chocolate for her child, who eats it. The child is the",
+   "options": [
+    "customer",
+    "retailer",
+    "consumer",
+    "wholesaler"
+   ],
+   "answer": 2,
+   "explanation": "The consumer uses the product; the customer is the one who buys it. Here the mother is the customer and the child is the consumer."
+  },
+  {
+   "id": 3,
+   "unit": 1,
+   "question": "Which of the following is NOT a characteristic of consumer behaviour?",
+   "options": [
+    "It is complex",
+    "It never changes over time",
+    "It is dynamic",
+    "It differs from person to person"
+   ],
+   "answer": 1,
+   "explanation": "Consumer behaviour changes with time, income, fashion and technology, so it is dynamic, not fixed."
+  },
+  {
+   "id": 4,
+   "unit": 1,
+   "question": "Consumer behaviour covers which stages?",
+   "options": [
+    "Before, during and after purchase",
+    "Only the moment of payment",
+    "Only after-sales service",
+    "Only exposure to advertising"
+   ],
+   "answer": 0,
+   "explanation": "It includes pre-purchase (need, search, evaluation), purchase and post-purchase (use, satisfaction, disposal)."
+  },
+  {
+   "id": 5,
+   "unit": 1,
+   "question": "In Schiffman and Kanuk's definition, consumer behaviour includes searching, purchasing, using, evaluating and",
+   "options": [
+    "manufacturing products",
+    "pricing products",
+    "transporting products",
+    "disposing of products"
+   ],
+   "answer": 3,
+   "explanation": "Their definition: searching for, purchasing, using, evaluating and disposing of products, services and ideas expected to satisfy needs."
+  },
+  {
+   "id": 6,
+   "unit": 1,
+   "question": "In the 5Ws and 1H of consumer behaviour, the question 'Why?' deals with",
+   "options": [
+    "shops and websites used",
+    "timing of purchase",
+    "motives, needs and attitudes",
+    "who influences the purchase"
+   ],
+   "answer": 2,
+   "explanation": "'Why' covers the reasons: motives, needs and attitudes behind buying."
+  },
+  {
+   "id": 7,
+   "unit": 1,
+   "question": "Studying 'when' consumers buy (festivals, salary day, season) helps a firm to",
+   "options": [
+    "fix the plant location",
+    "plan promotions and stock at the right time",
+    "choose a legal structure",
+    "reduce raw material cost"
+   ],
+   "answer": 1,
+   "explanation": "Timing patterns guide launch dates, offers and inventory."
+  },
+  {
+   "id": 8,
+   "unit": 1,
+   "question": "Dividing the market into groups of buyers who behave alike is called",
+   "options": [
+    "market segmentation",
+    "market skimming",
+    "market penetration",
+    "vertical integration"
+   ],
+   "answer": 0,
+   "explanation": "Understanding consumer behaviour makes segmentation possible, since people in a segment respond in similar ways."
+  },
+  {
+   "id": 9,
+   "unit": 1,
+   "question": "The marketing concept says a firm should be",
+   "options": [
+    "production-oriented",
+    "product-oriented only",
+    "sales-quota oriented only",
+    "customer-oriented"
+   ],
+   "answer": 3,
+   "explanation": "The marketing concept puts customer needs first, so firms must study consumer behaviour."
+  },
+  {
+   "id": 10,
+   "unit": 1,
+   "question": "What is the first step in the consumer research process?",
+   "options": [
+    "Analyse the data",
+    "Prepare the final report",
+    "Define the problem and objectives",
+    "Select the sample"
+   ],
+   "answer": 2,
+   "explanation": "You must first decide exactly what you want to find out before designing the research."
+  },
+  {
+   "id": 11,
+   "unit": 1,
+   "question": "Exploratory research is mainly used to",
+   "options": [
+    "prove cause and effect",
+    "generate ideas and understand a problem",
+    "measure exact market share",
+    "report sales figures"
+   ],
+   "answer": 1,
+   "explanation": "Exploratory research is flexible and used early, when the problem is unclear."
+  },
+  {
+   "id": 12,
+   "unit": 1,
+   "question": "Research that describes who buys, what, when and how often is",
+   "options": [
+    "descriptive research",
+    "exploratory research",
+    "causal research",
+    "basic physics research"
+   ],
+   "answer": 0,
+   "explanation": "Descriptive research describes the characteristics of buyers and their behaviour."
+  },
+  {
+   "id": 13,
+   "unit": 1,
+   "question": "Which research design is used to find cause-and-effect relationships?",
+   "options": [
+    "Exploratory research",
+    "Descriptive research",
+    "Secondary research",
+    "Causal research (experiment)"
+   ],
+   "answer": 3,
+   "explanation": "Experiments test the effect of changing one variable (such as price) on another (sales)."
+  },
+  {
+   "id": 14,
+   "unit": 1,
+   "question": "Data that already exists and was collected earlier for another purpose is called",
+   "options": [
+    "primary data",
+    "raw sample data",
+    "secondary data",
+    "fresh data"
+   ],
+   "answer": 2,
+   "explanation": "Secondary data (reports, records, government data) is quicker and cheaper than collecting primary data."
+  },
+  {
+   "id": 15,
+   "unit": 1,
+   "question": "A focus group usually consists of about",
+   "options": [
+    "1 person",
+    "6 to 10 people",
+    "50 to 100 people",
+    "1000 people"
+   ],
+   "answer": 1,
+   "explanation": "A moderator guides a small group of 6-10 people in a discussion to get opinions in depth."
+  },
+  {
+   "id": 16,
+   "unit": 1,
+   "question": "Word association and sentence completion are examples of",
+   "options": [
+    "projective techniques",
+    "secondary data sources",
+    "sampling methods",
+    "experimental designs"
+   ],
+   "answer": 0,
+   "explanation": "Projective techniques reveal feelings people cannot or will not state directly."
+  },
+  {
+   "id": 17,
+   "unit": 1,
+   "question": "Qualitative research mainly tells us",
+   "options": [
+    "exactly how many people bought",
+    "the market size in rupees",
+    "the average price in the market",
+    "why consumers behave as they do"
+   ],
+   "answer": 3,
+   "explanation": "Qualitative research gives understanding (the why); quantitative research gives numbers (how many)."
+  },
+  {
+   "id": 18,
+   "unit": 1,
+   "question": "Watching how shoppers actually behave in a store is the method of",
+   "options": [
+    "survey",
+    "experiment",
+    "observation",
+    "focus group"
+   ],
+   "answer": 2,
+   "explanation": "Observation records real behaviour rather than what people say they do."
+  },
+  {
+   "id": 19,
+   "unit": 1,
+   "question": "Testing two different pack designs in two cities and comparing sales is an example of",
+   "options": [
+    "observation",
+    "experimental method",
+    "depth interview",
+    "secondary research"
+   ],
+   "answer": 1,
+   "explanation": "An experiment changes one factor and measures its effect."
+  },
+  {
+   "id": 20,
+   "unit": 1,
+   "question": "The final step of the consumer research process is to",
+   "options": [
+    "report the findings and act on them",
+    "define the problem",
+    "choose the research design",
+    "decide the sample size"
+   ],
+   "answer": 0,
+   "explanation": "After analysis, results are reported and used for decisions, then followed up."
+  },
+  {
+   "id": 21,
+   "unit": 2,
+   "question": "The economic model of consumer behaviour assumes the consumer is",
+   "options": [
+    "driven only by hidden desires",
+    "always influenced by family only",
+    "unaware of prices",
+    "rational and seeks maximum utility"
+   ],
+   "answer": 3,
+   "explanation": "It treats the buyer as a rational person maximising satisfaction from limited income."
+  },
+  {
+   "id": 22,
+   "unit": 2,
+   "question": "The economic model is also known as the",
+   "options": [
+    "Freudian model",
+    "Veblenian model",
+    "Marshallian model",
+    "Nicosia model"
+   ],
+   "answer": 2,
+   "explanation": "Alfred Marshall's ideas of utility and demand form the economic model."
+  },
+  {
+   "id": 23,
+   "unit": 2,
+   "question": "The psychoanalytic model of consumer behaviour is based on the ideas of",
+   "options": [
+    "Alfred Marshall",
+    "Sigmund Freud",
+    "Thorstein Veblen",
+    "Ivan Pavlov"
+   ],
+   "answer": 1,
+   "explanation": "Freud's theory says unconscious motives drive much of human behaviour, including buying."
+  },
+  {
+   "id": 24,
+   "unit": 2,
+   "question": "In Freud's theory, the 'Id' represents",
+   "options": [
+    "instinctive desires",
+    "conscience and social rules",
+    "practical reality",
+    "rational calculation"
+   ],
+   "answer": 0,
+   "explanation": "The id seeks immediate satisfaction of instincts. The superego is conscience; the ego balances them with reality."
+  },
+  {
+   "id": 25,
+   "unit": 2,
+   "question": "In Freud's theory, the 'Superego' represents",
+   "options": [
+    "raw instincts",
+    "price consciousness",
+    "brand loyalty",
+    "conscience and social rules"
+   ],
+   "answer": 3,
+   "explanation": "The superego holds moral values and social norms."
+  },
+  {
+   "id": 26,
+   "unit": 2,
+   "question": "In Freud's theory, the part that deals with practical reality is the",
+   "options": [
+    "Id",
+    "Superego",
+    "Ego",
+    "Libido only"
+   ],
+   "answer": 2,
+   "explanation": "The ego balances the urges of the id with the demands of the superego and the real world."
+  },
+  {
+   "id": 27,
+   "unit": 2,
+   "question": "Motivational research and symbolic advertising are applications of the",
+   "options": [
+    "economic model",
+    "psychoanalytic model",
+    "sociological model",
+    "Nicosia model"
+   ],
+   "answer": 1,
+   "explanation": "Because motives are hidden, marketers use indirect research and symbols."
+  },
+  {
+   "id": 28,
+   "unit": 2,
+   "question": "The sociological model of consumer behaviour stresses the role of",
+   "options": [
+    "groups, family, social class and culture",
+    "price and income only",
+    "unconscious drives only",
+    "technology only"
+   ],
+   "answer": 0,
+   "explanation": "People buy to fit in with or impress the groups they belong to."
+  },
+  {
+   "id": 29,
+   "unit": 2,
+   "question": "'Conspicuous consumption', buying to show status, is associated with",
+   "options": [
+    "Freud",
+    "Marshall",
+    "Howard",
+    "Veblen"
+   ],
+   "answer": 3,
+   "explanation": "Thorstein Veblen explained how people buy to display wealth and social position."
+  },
+  {
+   "id": 30,
+   "unit": 2,
+   "question": "A major limitation of the economic model is that it",
+   "options": [
+    "ignores price completely",
+    "cannot be applied to any purchase",
+    "ignores emotions and social influences",
+    "is based on random behaviour"
+   ],
+   "answer": 2,
+   "explanation": "Real buyers are not always rational; habit, mood, brand image and peers matter too."
+  },
+  {
+   "id": 31,
+   "unit": 2,
+   "question": "The Howard-Sheth model is mainly concerned with",
+   "options": [
+    "industrial buying only",
+    "repeat buying and brand choice",
+    "only impulse buying",
+    "pricing by retailers"
+   ],
+   "answer": 1,
+   "explanation": "It explains how buyers learn about brands and develop brand loyalty over repeated purchases."
+  },
+  {
+   "id": 32,
+   "unit": 2,
+   "question": "In the Howard-Sheth model, advertising and brand image are which type of input?",
+   "options": [
+    "Symbolic",
+    "Significative",
+    "Social",
+    "Exogenous"
+   ],
+   "answer": 0,
+   "explanation": "Symbolic stimuli are the firm's communication about the brand; significative stimuli are actual product facts such as price and quality."
+  },
+  {
+   "id": 33,
+   "unit": 2,
+   "question": "Price, quality and service of the actual product are which type of input in the Howard-Sheth model?",
+   "options": [
+    "Symbolic",
+    "Social",
+    "Output",
+    "Significative"
+   ],
+   "answer": 3,
+   "explanation": "Significative stimuli are the physical or real brand characteristics."
+  },
+  {
+   "id": 34,
+   "unit": 2,
+   "question": "Which is an exogenous (outside) variable in the Howard-Sheth model?",
+   "options": [
+    "Brand comprehension",
+    "Attitude",
+    "Time pressure",
+    "Purchase"
+   ],
+   "answer": 2,
+   "explanation": "Exogenous variables include importance of purchase, personality, social class, culture, finances and time pressure. The others are internal constructs or outputs."
+  },
+  {
+   "id": 35,
+   "unit": 2,
+   "question": "The output of the Howard-Sheth model ends with",
+   "options": [
+    "need recognition",
+    "purchase",
+    "advertising",
+    "exposure"
+   ],
+   "answer": 1,
+   "explanation": "Attention, brand comprehension, attitude and intention lead finally to purchase."
+  },
+  {
+   "id": 36,
+   "unit": 2,
+   "question": "How many fields does the Nicosia model have?",
+   "options": [
+    "Four",
+    "Two",
+    "Three",
+    "Six"
+   ],
+   "answer": 0,
+   "explanation": "Field 1: message and attitude; Field 2: search and evaluation; Field 3: purchase; Field 4: feedback."
+  },
+  {
+   "id": 37,
+   "unit": 2,
+   "question": "The Nicosia model mainly focuses on",
+   "options": [
+    "the manufacturing process",
+    "government regulation",
+    "wholesale pricing",
+    "communication between the firm and the consumer"
+   ],
+   "answer": 3,
+   "explanation": "It shows the firm's message reaching the consumer, forming attitudes, leading to action and feedback."
+  },
+  {
+   "id": 38,
+   "unit": 2,
+   "question": "Field 4 of the Nicosia model is",
+   "options": [
+    "firm's advertising message",
+    "search and evaluation",
+    "feedback from use and experience",
+    "act of purchase"
+   ],
+   "answer": 2,
+   "explanation": "After purchase, the experience is fed back to the firm and shapes future behaviour."
+  },
+  {
+   "id": 39,
+   "unit": 2,
+   "question": "The Engel-Kollat-Blackwell model starts its decision process with",
+   "options": [
+    "purchase",
+    "need (problem) recognition",
+    "post-purchase evaluation",
+    "retention"
+   ],
+   "answer": 1,
+   "explanation": "EKB stages: need recognition, information search, evaluation of alternatives, purchase, outcomes."
+  },
+  {
+   "id": 40,
+   "unit": 2,
+   "question": "Which order of information processing is used in the EKB model?",
+   "options": [
+    "Exposure, attention, comprehension, acceptance, retention",
+    "Retention, acceptance, attention, exposure, comprehension",
+    "Attention, exposure, retention, acceptance, comprehension",
+    "Comprehension, exposure, attention, retention, acceptance"
+   ],
+   "answer": 0,
+   "explanation": "Information must first reach the person, be noticed, be understood, be accepted and finally be stored in memory."
+  },
+  {
+   "id": 41,
+   "unit": 3,
+   "question": "Perception is the process of",
+   "options": [
+    "only seeing with the eyes",
+    "only buying products",
+    "only storing money",
+    "selecting, organising and interpreting stimuli"
+   ],
+   "answer": 3,
+   "explanation": "Perception turns raw sensory stimuli into a meaningful picture of the world."
+  },
+  {
+   "id": 42,
+   "unit": 3,
+   "question": "What is the first stage of the perceptual process?",
+   "options": [
+    "Retention",
+    "Interpretation",
+    "Exposure",
+    "Purchase"
+   ],
+   "answer": 2,
+   "explanation": "A stimulus must first reach the senses before it can be noticed, interpreted and remembered."
+  },
+  {
+   "id": 43,
+   "unit": 3,
+   "question": "Noticing only a few of the many ads seen in a day is called",
+   "options": [
+    "selective retention",
+    "selective attention",
+    "selective distortion",
+    "subliminal perception"
+   ],
+   "answer": 1,
+   "explanation": "People filter out most stimuli and attend only to those relevant or interesting to them."
+  },
+  {
+   "id": 44,
+   "unit": 3,
+   "question": "A loyal user who doubts a negative news report about his favourite brand shows",
+   "options": [
+    "selective distortion",
+    "selective exposure",
+    "selective retention",
+    "just noticeable difference"
+   ],
+   "answer": 0,
+   "explanation": "Selective distortion means twisting information to fit existing beliefs."
+  },
+  {
+   "id": 45,
+   "unit": 3,
+   "question": "Remembering only the good points of a brand you like is",
+   "options": [
+    "selective attention",
+    "selective exposure",
+    "closure",
+    "selective retention"
+   ],
+   "answer": 3,
+   "explanation": "People remember information that supports their attitudes and forget the rest."
+  },
+  {
+   "id": 46,
+   "unit": 3,
+   "question": "The Gestalt principle of 'closure' means that people",
+   "options": [
+    "only see the background",
+    "ignore similar objects",
+    "mentally fill in missing parts to see a complete picture",
+    "remember only colours"
+   ],
+   "answer": 2,
+   "explanation": "A logo with a gap is still seen as complete because the mind completes it."
+  },
+  {
+   "id": 47,
+   "unit": 3,
+   "question": "The 'just noticeable difference' (JND) is",
+   "options": [
+    "the largest price difference allowed",
+    "the minimum change in a stimulus that people can detect",
+    "a type of attitude scale",
+    "a method of sampling"
+   ],
+   "answer": 1,
+   "explanation": "Based on Weber's law. Firms cut pack size or raise price in small steps below the JND, and make improvements big enough to be noticed."
+  },
+  {
+   "id": 48,
+   "unit": 3,
+   "question": "Subliminal perception refers to stimuli that are",
+   "options": [
+    "below the level of conscious awareness",
+    "very loud and clear",
+    "shown on TV for a long time",
+    "written in large letters"
+   ],
+   "answer": 0,
+   "explanation": "Research shows little proof that subliminal messages influence buying."
+  },
+  {
+   "id": 49,
+   "unit": 3,
+   "question": "Perceived risk of a purchase can be reduced by",
+   "options": [
+    "raising the price sharply",
+    "removing the brand name",
+    "hiding product details",
+    "warranties, free trials and reviews"
+   ],
+   "answer": 3,
+   "explanation": "Guarantees, trials and trusted brands lower the buyer's fear of a wrong choice."
+  },
+  {
+   "id": 50,
+   "unit": 3,
+   "question": "Consumer learning is defined as a change in behaviour resulting from",
+   "options": [
+    "inheritance",
+    "age alone",
+    "experience and information",
+    "physical growth only"
+   ],
+   "answer": 2,
+   "explanation": "Learning is not instinct; it comes from experience, observation and information."
+  },
+  {
+   "id": 51,
+   "unit": 3,
+   "question": "Learning by association of a neutral stimulus with a natural one is",
+   "options": [
+    "operant conditioning",
+    "classical conditioning",
+    "cognitive learning",
+    "observational learning"
+   ],
+   "answer": 1,
+   "explanation": "Pavlov's dogs learned to salivate at a bell; ads link a brand with pleasant music or celebrities in the same way."
+  },
+  {
+   "id": 52,
+   "unit": 3,
+   "question": "Loyalty points and discounts that encourage repeat buying use the principle of",
+   "options": [
+    "operant conditioning",
+    "classical conditioning",
+    "selective distortion",
+    "self-concept"
+   ],
+   "answer": 0,
+   "explanation": "Skinner's operant conditioning: behaviour followed by a reward is repeated."
+  },
+  {
+   "id": 53,
+   "unit": 3,
+   "question": "Learning by watching others and the rewards they receive is called",
+   "options": [
+    "classical conditioning",
+    "operant conditioning",
+    "subliminal learning",
+    "observational (social) learning"
+   ],
+   "answer": 3,
+   "explanation": "Bandura's theory; influencers and role models teach buying behaviour this way."
+  },
+  {
+   "id": 54,
+   "unit": 3,
+   "question": "Launching a new product under a well-known brand name relies on",
+   "options": [
+    "stimulus discrimination",
+    "selective distortion",
+    "stimulus generalisation",
+    "perceptual closure"
+   ],
+   "answer": 2,
+   "explanation": "Consumers transfer their feelings about the known brand to the new, similar product."
+  },
+  {
+   "id": 55,
+   "unit": 3,
+   "question": "An attitude is a learned tendency to respond",
+   "options": [
+    "randomly each time",
+    "consistently in a favourable or unfavourable way",
+    "only to people",
+    "only to price"
+   ],
+   "answer": 1,
+   "explanation": "Attitudes are learned, relatively lasting, and direct behaviour towards objects such as brands."
+  },
+  {
+   "id": 56,
+   "unit": 3,
+   "question": "The three components of attitude are",
+   "options": [
+    "cognitive, affective and conative",
+    "cognitive, financial and cultural",
+    "social, personal and cultural",
+    "perception, learning and memory"
+   ],
+   "answer": 0,
+   "explanation": "Cognitive = beliefs; affective = feelings; conative = intention to act."
+  },
+  {
+   "id": 57,
+   "unit": 3,
+   "question": "'This phone has a great camera' is an example of the ____ component of attitude.",
+   "options": [
+    "affective",
+    "conative",
+    "physical",
+    "cognitive"
+   ],
+   "answer": 3,
+   "explanation": "It is a belief or piece of knowledge about the product."
+  },
+  {
+   "id": 58,
+   "unit": 3,
+   "question": "'I love this brand' reflects the ____ component of attitude.",
+   "options": [
+    "cognitive",
+    "conative",
+    "affective",
+    "perceptual"
+   ],
+   "answer": 2,
+   "explanation": "The affective component is about feelings and emotions."
+  },
+  {
+   "id": 59,
+   "unit": 3,
+   "question": "A scale in which respondents rate statements from 'strongly agree' to 'strongly disagree' is the",
+   "options": [
+    "Semantic differential",
+    "Likert scale",
+    "Thurstone scale",
+    "Guttman scale"
+   ],
+   "answer": 1,
+   "explanation": "The Likert scale is the most widely used attitude measure."
+  },
+  {
+   "id": 60,
+   "unit": 3,
+   "question": "Rating a brand between pairs of opposite adjectives like cheap-expensive uses the",
+   "options": [
+    "semantic differential scale",
+    "Likert scale",
+    "rank order scale",
+    "paired comparison"
+   ],
+   "answer": 0,
+   "explanation": "Semantic differential uses bipolar adjectives with a rating line between them."
+  },
+  {
+   "id": 61,
+   "unit": 3,
+   "question": "The Fishbein multi-attribute model says attitude is the sum of",
+   "options": [
+    "price x quantity",
+    "income x tastes",
+    "age x gender",
+    "belief x evaluation for each attribute"
+   ],
+   "answer": 3,
+   "explanation": "Attitude = total of (strength of belief that the brand has an attribute x how good that attribute is)."
+  },
+  {
+   "id": 62,
+   "unit": 3,
+   "question": "Personality is best described as",
+   "options": [
+    "physical appearance only",
+    "income level",
+    "inner psychological characteristics that shape how a person responds to the environment",
+    "place of residence"
+   ],
+   "answer": 2,
+   "explanation": "Personality is unique, consistent and enduring, though it can change slowly."
+  },
+  {
+   "id": 63,
+   "unit": 3,
+   "question": "In Horney's theory, the 'compliant' personality",
+   "options": [
+    "moves against others",
+    "moves towards others and prefers well-known brands",
+    "moves away from others",
+    "has no preferences"
+   ],
+   "answer": 1,
+   "explanation": "Horney's three types: compliant (towards), aggressive (against) and detached (away from others)."
+  },
+  {
+   "id": 64,
+   "unit": 3,
+   "question": "Innovativeness, dogmatism and materialism are examples of",
+   "options": [
+    "personality traits",
+    "family roles",
+    "types of media",
+    "sampling methods"
+   ],
+   "answer": 0,
+   "explanation": "Trait theory describes personality by measurable traits that relate to buying behaviour."
+  },
+  {
+   "id": 65,
+   "unit": 3,
+   "question": "The 'ideal self' in self-concept is",
+   "options": [
+    "how a person really is",
+    "how others actually see the person",
+    "a person's possessions",
+    "how a person would like to be"
+   ],
+   "answer": 3,
+   "explanation": "The actual self is what I am; the ideal self is what I want to be. Ads often promise a step towards the ideal self."
+  },
+  {
+   "id": 66,
+   "unit": 3,
+   "question": "Describing brands as 'sincere', 'exciting' or 'rugged' refers to",
+   "options": [
+    "family life cycle",
+    "reference group",
+    "brand personality",
+    "selective perception"
+   ],
+   "answer": 2,
+   "explanation": "Aaker's brand personality dimensions: sincerity, excitement, competence, sophistication and ruggedness."
+  },
+  {
+   "id": 67,
+   "unit": 4,
+   "question": "In the family buying roles, the person who first suggests the idea of buying is the",
+   "options": [
+    "gatekeeper",
+    "initiator",
+    "maintainer",
+    "disposer"
+   ],
+   "answer": 1,
+   "explanation": "The initiator starts the process; others may influence, decide, buy and use."
+  },
+  {
+   "id": 68,
+   "unit": 4,
+   "question": "The family member who controls the flow of information is the",
+   "options": [
+    "gatekeeper",
+    "initiator",
+    "decider",
+    "user"
+   ],
+   "answer": 0,
+   "explanation": "A gatekeeper decides what information reaches the others."
+  },
+  {
+   "id": 69,
+   "unit": 4,
+   "question": "When husband and wife decide together, it is called a ____ decision.",
+   "options": [
+    "autonomic",
+    "husband-dominant",
+    "wife-dominant",
+    "syncratic"
+   ],
+   "answer": 3,
+   "explanation": "Syncratic means joint decision making (house, holidays)."
+  },
+  {
+   "id": 70,
+   "unit": 4,
+   "question": "A decision that either spouse can take independently is",
+   "options": [
+    "syncratic",
+    "joint",
+    "autonomic",
+    "impossible"
+   ],
+   "answer": 2,
+   "explanation": "In autonomic decisions each partner decides separately (e.g. personal items)."
+  },
+  {
+   "id": 71,
+   "unit": 4,
+   "question": "Which product is typically a wife-dominant decision?",
+   "options": [
+    "Life insurance",
+    "Groceries and kitchen items",
+    "Cars",
+    "Stock market investments"
+   ],
+   "answer": 1,
+   "explanation": "Groceries and kitchenware are usually decided mainly by the wife; insurance and cars tend to be husband-dominant."
+  },
+  {
+   "id": 72,
+   "unit": 4,
+   "question": "In the family life cycle, the stage right after 'newly married (no children)' is",
+   "options": [
+    "full nest I",
+    "empty nest",
+    "solitary survivor",
+    "bachelor"
+   ],
+   "answer": 0,
+   "explanation": "Order: Bachelor, Newly married, Full nest I, II, III, Empty nest, Solitary survivor."
+  },
+  {
+   "id": 73,
+   "unit": 4,
+   "question": "The last stage of the family life cycle is",
+   "options": [
+    "bachelor",
+    "newly married",
+    "full nest I",
+    "solitary survivor"
+   ],
+   "answer": 3,
+   "explanation": "This is when one surviving spouse lives alone."
+  },
+  {
+   "id": 74,
+   "unit": 4,
+   "question": "A reference group is",
+   "options": [
+    "a group of shareholders",
+    "a group of accountants only",
+    "a group used as a point of comparison for one's beliefs and behaviour",
+    "a government department"
+   ],
+   "answer": 2,
+   "explanation": "People compare themselves with reference groups and adopt their standards."
+  },
+  {
+   "id": 75,
+   "unit": 4,
+   "question": "A group a person wants to join, such as film stars or cricketers, is a(n)",
+   "options": [
+    "membership group",
+    "aspirational group",
+    "dissociative group",
+    "primary group"
+   ],
+   "answer": 1,
+   "explanation": "Aspirational groups influence even people who do not belong to them."
+  },
+  {
+   "id": 76,
+   "unit": 4,
+   "question": "A group whose values a person rejects and avoids is a(n)",
+   "options": [
+    "dissociative group",
+    "aspirational group",
+    "membership group",
+    "formal group"
+   ],
+   "answer": 0,
+   "explanation": "People avoid products linked to dissociative groups."
+  },
+  {
+   "id": 77,
+   "unit": 4,
+   "question": "Accepting a friend's advice as reliable facts about a product is ____ influence.",
+   "options": [
+    "utilitarian",
+    "value-expressive",
+    "dissociative",
+    "informational"
+   ],
+   "answer": 3,
+   "explanation": "Informational influence: the group is trusted as a source of information."
+  },
+  {
+   "id": 78,
+   "unit": 4,
+   "question": "Buying a brand because you identify with the values of a group shows ____ influence.",
+   "options": [
+    "informational",
+    "utilitarian",
+    "value-expressive",
+    "none of these types"
+   ],
+   "answer": 2,
+   "explanation": "Value-expressive influence arises from the wish to relate to and be like the group."
+  },
+  {
+   "id": 79,
+   "unit": 4,
+   "question": "Reference group influence is strongest for",
+   "options": [
+    "salt and sugar",
+    "visible, status products like cars and phones",
+    "private everyday necessities",
+    "unbranded commodities"
+   ],
+   "answer": 1,
+   "explanation": "When others can see what you use, group opinion matters more."
+  },
+  {
+   "id": 80,
+   "unit": 4,
+   "question": "Social class is mainly based on",
+   "options": [
+    "income, occupation and education",
+    "age and height",
+    "religion only",
+    "country of birth only"
+   ],
+   "answer": 0,
+   "explanation": "Societies are divided into upper, middle and lower classes with different buying habits."
+  },
+  {
+   "id": 81,
+   "unit": 4,
+   "question": "Culture can be described as",
+   "options": [
+    "only a country's laws",
+    "only art and music",
+    "only food habits",
+    "values, beliefs, customs and norms learned in a society"
+   ],
+   "answer": 3,
+   "explanation": "Culture is the deepest influence on behaviour and changes slowly."
+  },
+  {
+   "id": 82,
+   "unit": 4,
+   "question": "Religion, region and language groups within a culture are called",
+   "options": [
+    "social classes",
+    "reference groups",
+    "sub-cultures",
+    "opinion leaders"
+   ],
+   "answer": 2,
+   "explanation": "India has many sub-cultures, so marketers adapt products to festivals, food and dress."
+  },
+  {
+   "id": 83,
+   "unit": 4,
+   "question": "Buying milk or toothpaste with little thought is",
+   "options": [
+    "extensive problem solving",
+    "routine (habitual) decision making",
+    "limited problem solving",
+    "cognitive dissonance"
+   ],
+   "answer": 1,
+   "explanation": "Low-involvement, frequently bought items need little search."
+  },
+  {
+   "id": 84,
+   "unit": 4,
+   "question": "Buying a house or a car usually involves",
+   "options": [
+    "extensive problem solving",
+    "routine decision making",
+    "impulse buying only",
+    "no information search"
+   ],
+   "answer": 0,
+   "explanation": "High involvement and high risk lead to a long search and comparison."
+  },
+  {
+   "id": 85,
+   "unit": 4,
+   "question": "The first stage of the consumer decision-making process is",
+   "options": [
+    "information search",
+    "purchase",
+    "post-purchase evaluation",
+    "problem (need) recognition"
+   ],
+   "answer": 3,
+   "explanation": "The process begins when the consumer feels a gap between the actual and desired state."
+  },
+  {
+   "id": 86,
+   "unit": 4,
+   "question": "The stage that immediately follows information search is",
+   "options": [
+    "need recognition",
+    "post-purchase behaviour",
+    "evaluation of alternatives",
+    "disposal"
+   ],
+   "answer": 2,
+   "explanation": "After collecting information, the buyer compares brands on chosen criteria."
+  },
+  {
+   "id": 87,
+   "unit": 4,
+   "question": "Doubt or anxiety felt after a purchase is called",
+   "options": [
+    "selective perception",
+    "cognitive dissonance",
+    "brand loyalty",
+    "stimulus discrimination"
+   ],
+   "answer": 1,
+   "explanation": "Festinger's dissonance; reduced by assurance, warranty and follow-up from the seller."
+  },
+  {
+   "id": 88,
+   "unit": 4,
+   "question": "In the communication process, converting an idea into a message is",
+   "options": [
+    "encoding",
+    "decoding",
+    "feedback",
+    "noise"
+   ],
+   "answer": 0,
+   "explanation": "The sender encodes the idea; the receiver decodes it."
+  },
+  {
+   "id": 89,
+   "unit": 4,
+   "question": "Anything that disturbs or distorts a message in communication is called",
+   "options": [
+    "feedback",
+    "medium",
+    "encoding",
+    "noise"
+   ],
+   "answer": 3,
+   "explanation": "Noise includes distractions, clutter, language problems and lack of trust."
+  },
+  {
+   "id": 90,
+   "unit": 4,
+   "question": "In the AIDA model, 'D' stands for",
+   "options": [
+    "Decision",
+    "Demand",
+    "Desire",
+    "Delivery"
+   ],
+   "answer": 2,
+   "explanation": "AIDA: Attention, Interest, Desire, Action."
+  },
+  {
+   "id": 91,
+   "unit": 4,
+   "question": "When product performance exceeds expectations, the consumer is",
+   "options": [
+    "dissatisfied",
+    "delighted",
+    "neutral and angry",
+    "unaware"
+   ],
+   "answer": 1,
+   "explanation": "Satisfaction compares perceived performance with expectations: below = dissatisfied, equal = satisfied, above = delighted."
+  },
+  {
+   "id": 92,
+   "unit": 4,
+   "question": "Consumer rights in India are protected by the Consumer Protection Act of",
+   "options": [
+    "2019",
+    "1860",
+    "1950",
+    "1872"
+   ],
+   "answer": 0,
+   "explanation": "The Consumer Protection Act, 2019 replaced the 1986 Act and covers rights such as safety, information, choice and redressal."
+  },
+  {
+   "id": 93,
+   "unit": 5,
+   "question": "Industrial buyers purchase goods mainly to",
+   "options": [
+    "satisfy purely personal wants",
+    "gift to relatives",
+    "use in their homes only",
+    "use in making other goods, to resell or to run the organisation"
+   ],
+   "answer": 3,
+   "explanation": "Organisational buying is for business use, not personal consumption."
+  },
+  {
+   "id": 94,
+   "unit": 5,
+   "question": "All the people who take part in an organisational purchase form the",
+   "options": [
+    "selling centre",
+    "distribution channel",
+    "buying centre",
+    "focus group"
+   ],
+   "answer": 2,
+   "explanation": "The buying centre (Webster and Wind) includes initiators, users, influencers, deciders, buyers and gatekeepers."
+  },
+  {
+   "id": 95,
+   "unit": 5,
+   "question": "In the buying centre, the person with authority to choose the supplier is the",
+   "options": [
+    "gatekeeper",
+    "decider",
+    "initiator",
+    "user"
+   ],
+   "answer": 1,
+   "explanation": "The decider has the power to select the supplier; the buyer arranges the formal terms."
+  },
+  {
+   "id": 96,
+   "unit": 5,
+   "question": "Secretaries and purchase staff who control the flow of information are",
+   "options": [
+    "gatekeepers",
+    "users",
+    "deciders",
+    "influencers"
+   ],
+   "answer": 0,
+   "explanation": "Gatekeepers control which information and which salespeople reach the others."
+  },
+  {
+   "id": 97,
+   "unit": 5,
+   "question": "Technical staff and consultants who set specifications act as",
+   "options": [
+    "gatekeepers",
+    "users only",
+    "retail customers",
+    "influencers"
+   ],
+   "answer": 3,
+   "explanation": "Influencers affect the decision by defining what is needed."
+  },
+  {
+   "id": 98,
+   "unit": 5,
+   "question": "The demand for steel depends on the demand for cars. This is",
+   "options": [
+    "direct demand",
+    "elastic demand",
+    "derived demand",
+    "seasonal demand only"
+   ],
+   "answer": 2,
+   "explanation": "Industrial demand is derived from demand for consumer goods."
+  },
+  {
+   "id": 99,
+   "unit": 5,
+   "question": "Compared with consumer markets, industrial markets have",
+   "options": [
+    "millions of small buyers",
+    "fewer and larger buyers",
+    "no negotiation",
+    "only impulse buying"
+   ],
+   "answer": 1,
+   "explanation": "Industrial buyers are few, large and often geographically concentrated."
+  },
+  {
+   "id": 100,
+   "unit": 5,
+   "question": "'You buy from me and I will buy from you' describes",
+   "options": [
+    "reciprocity",
+    "leasing",
+    "derived demand",
+    "modified rebuy"
+   ],
+   "answer": 0,
+   "explanation": "Reciprocal buying is common in industrial markets."
+  },
+  {
+   "id": 101,
+   "unit": 5,
+   "question": "A routine reorder from the same supplier is a",
+   "options": [
+    "new task",
+    "modified rebuy",
+    "tender",
+    "straight rebuy"
+   ],
+   "answer": 3,
+   "explanation": "Straight rebuy involves little deliberation and few people."
+  },
+  {
+   "id": 102,
+   "unit": 5,
+   "question": "Changing specifications, price or supplier for a repeat purchase is a",
+   "options": [
+    "straight rebuy",
+    "new task",
+    "modified rebuy",
+    "reciprocity"
+   ],
+   "answer": 2,
+   "explanation": "A modified rebuy involves some search and more people than a straight rebuy."
+  },
+  {
+   "id": 103,
+   "unit": 5,
+   "question": "The buying situation needing the most information and the most people is the",
+   "options": [
+    "straight rebuy",
+    "new task",
+    "modified rebuy",
+    "routine reorder"
+   ],
+   "answer": 1,
+   "explanation": "A first-time purchase carries the highest risk and uncertainty."
+  },
+  {
+   "id": 104,
+   "unit": 5,
+   "question": "Economic conditions, technology and competition are ____ factors in industrial buying.",
+   "options": [
+    "environmental",
+    "organisational",
+    "interpersonal",
+    "individual"
+   ],
+   "answer": 0,
+   "explanation": "Environmental factors lie outside the organisation."
+  },
+  {
+   "id": 105,
+   "unit": 5,
+   "question": "Company policies, procedures and structure are ____ factors.",
+   "options": [
+    "environmental",
+    "interpersonal",
+    "individual",
+    "organisational"
+   ],
+   "answer": 3,
+   "explanation": "Organisational factors are the buying company's own objectives, policies, procedures and systems."
+  },
+  {
+   "id": 106,
+   "unit": 5,
+   "question": "Authority, status and empathy among members of the buying centre are ____ factors.",
+   "options": [
+    "environmental",
+    "organisational",
+    "interpersonal",
+    "individual"
+   ],
+   "answer": 2,
+   "explanation": "Interpersonal factors are the relationships inside the buying centre."
+  },
+  {
+   "id": 107,
+   "unit": 5,
+   "question": "The first stage in the industrial buying process is",
+   "options": [
+    "supplier search",
+    "problem (need) recognition",
+    "performance review",
+    "order-routine specification"
+   ],
+   "answer": 1,
+   "explanation": "The process starts when someone sees a need that a purchase can meet."
+  },
+  {
+   "id": 108,
+   "unit": 5,
+   "question": "In the industrial buying process, supplier search comes right after",
+   "options": [
+    "product specification",
+    "performance review",
+    "problem recognition",
+    "supplier selection"
+   ],
+   "answer": 0,
+   "explanation": "Order: need recognition, general need description, product specification, supplier search, proposal solicitation, supplier selection, order-routine specification, performance review."
+  },
+  {
+   "id": 109,
+   "unit": 5,
+   "question": "The last stage in the industrial buying process is",
+   "options": [
+    "supplier search",
+    "product specification",
+    "proposal solicitation",
+    "performance review"
+   ],
+   "answer": 3,
+   "explanation": "The buyer evaluates the supplier's performance and gives feedback."
+  },
+  {
+   "id": 110,
+   "unit": 5,
+   "question": "Which service characteristic means a service cannot be seen or touched before purchase?",
+   "options": [
+    "Inseparability",
+    "Variability",
+    "Intangibility",
+    "Perishability"
+   ],
+   "answer": 2,
+   "explanation": "Services are intangible, so buyers look for tangible cues, reviews and the brand."
+  },
+  {
+   "id": 111,
+   "unit": 5,
+   "question": "Services are produced and consumed at the same time. This is",
+   "options": [
+    "intangibility",
+    "inseparability",
+    "perishability",
+    "variability"
+   ],
+   "answer": 1,
+   "explanation": "The customer is present during production, so staff quality matters greatly."
+  },
+  {
+   "id": 112,
+   "unit": 5,
+   "question": "An unsold airline seat or hotel room cannot be stored for later. This is",
+   "options": [
+    "perishability",
+    "intangibility",
+    "inseparability",
+    "variability"
+   ],
+   "answer": 0,
+   "explanation": "Services cannot be inventoried, so demand and capacity must be balanced."
+  },
+  {
+   "id": 113,
+   "unit": 5,
+   "question": "Which is an additional P in the services marketing mix (beyond the original 4Ps)?",
+   "options": [
+    "Price",
+    "Product",
+    "Promotion",
+    "Physical evidence"
+   ],
+   "answer": 3,
+   "explanation": "The 7Ps add People, Process and Physical evidence to Product, Price, Place and Promotion."
+  },
+  {
+   "id": 114,
+   "unit": 5,
+   "question": "In the SERVQUAL (RATER) dimensions of service quality, 'R' in the first position stands for",
+   "options": [
+    "Reputation",
+    "Revenue",
+    "Reliability",
+    "Retention"
+   ],
+   "answer": 2,
+   "explanation": "RATER: Reliability, Assurance, Tangibles, Empathy, Responsiveness."
+  },
+  {
+   "id": 115,
+   "unit": 5,
+   "question": "Qualities that are hard to judge even after use, such as medical or legal advice, are",
+   "options": [
+    "search qualities",
+    "credence qualities",
+    "experience qualities",
+    "tangible qualities"
+   ],
+   "answer": 1,
+   "explanation": "Search qualities can be checked before buying, experience qualities after use, credence qualities even after use are difficult to judge."
+  }
+ ]
+}
