@@ -1509,6 +1509,747 @@
    ],
    "answer": 1,
    "explanation": "Modern scope also covers JIT, TQM and green production."
+  },
+  {
+   "id": 117,
+   "unit": 1,
+   "question": "Which of these is NOT one of the 5 Ms of production inputs?",
+   "options": [
+    "Men",
+    "Marketing",
+    "Machines",
+    "Methods"
+   ],
+   "answer": 1,
+   "explanation": "The 5 Ms are men, materials, machines, money and methods."
+  },
+  {
+   "id": 118,
+   "unit": 1,
+   "question": "Feedback in a production system is used to",
+   "options": [
+    "control and improve the next round of output",
+    "remove the need for planning",
+    "increase the product price",
+    "reduce all inputs to zero"
+   ],
+   "answer": 0,
+   "explanation": "Results are compared with plans so the next cycle improves."
+  },
+  {
+   "id": 119,
+   "unit": 1,
+   "question": "In service firms, production management is usually called",
+   "options": [
+    "personnel management",
+    "sales management",
+    "financial management",
+    "operations management"
+   ],
+   "answer": 3,
+   "explanation": "Operations management applies the same ideas to goods and services."
+  },
+  {
+   "id": 120,
+   "unit": 1,
+   "question": "A shipyard building one ship to a customer's order uses",
+   "options": [
+    "mass production",
+    "process production",
+    "job production",
+    "batch production"
+   ],
+   "answer": 2,
+   "explanation": "Job production makes one or a few units to order."
+  },
+  {
+   "id": 121,
+   "unit": 1,
+   "question": "An oil refinery, where material flows continuously through stages, uses",
+   "options": [
+    "job production",
+    "process production",
+    "batch production",
+    "handicraft production"
+   ],
+   "answer": 1,
+   "explanation": "Process production is continuous and changes the form of material."
+  },
+  {
+   "id": 122,
+   "unit": 1,
+   "question": "Which production system generally has the lowest cost per unit?",
+   "options": [
+    "Process (continuous) production",
+    "Job production",
+    "Batch production",
+    "Handicraft production"
+   ],
+   "answer": 0,
+   "explanation": "High volume and special plant make unit cost lowest."
+  },
+  {
+   "id": 123,
+   "unit": 1,
+   "question": "Between two batches in batch production, the machines are",
+   "options": [
+    "run non-stop",
+    "scrapped",
+    "left idle for a year",
+    "re-set for the next product"
+   ],
+   "answer": 3,
+   "explanation": "Re-setting for each lot separates batch from mass production."
+  },
+  {
+   "id": 124,
+   "unit": 1,
+   "question": "Henry Ford's moving assembly line for the Model T (1913) is linked with the growth of",
+   "options": [
+    "job production",
+    "retail selling",
+    "mass production",
+    "service marketing"
+   ],
+   "answer": 2,
+   "explanation": "The moving line made large-volume standard production possible."
+  },
+  {
+   "id": 125,
+   "unit": 1,
+   "question": "Balancing cost, quality, quantity and time is a feature of the ____ of production management.",
+   "options": [
+    "history",
+    "nature",
+    "taxation",
+    "audit"
+   ],
+   "answer": 1,
+   "explanation": "It is one of the points listed under the nature of production management."
+  },
+  {
+   "id": 126,
+   "unit": 1,
+   "question": "Which area of scope comes AFTER production?",
+   "options": [
+    "Cost control and value analysis",
+    "Plant location",
+    "Product design",
+    "Demand forecasting"
+   ],
+   "answer": 0,
+   "explanation": "Cost control, value analysis and feedback follow production."
+  },
+  {
+   "id": 127,
+   "unit": 1,
+   "question": "Industrial management differs from production management because it",
+   "options": [
+    "ignores marketing and finance",
+    "applies only to services",
+    "deals only with quality",
+    "covers all functions of the factory, not only production"
+   ],
+   "answer": 3,
+   "explanation": "Industrial management includes production, finance, marketing and HR."
+  },
+  {
+   "id": 128,
+   "unit": 1,
+   "question": "Which duty belongs to a production manager?",
+   "options": [
+    "Fixing the share price",
+    "Auditing the accounts",
+    "Controlling production cost and quality",
+    "Appointing the directors"
+   ],
+   "answer": 2,
+   "explanation": "Cost, quality, schedules and safety are production responsibilities."
+  },
+  {
+   "id": 129,
+   "unit": 2,
+   "question": "Deciding the sequence of operations and the machines to be used is",
+   "options": [
+    "scheduling",
+    "routing",
+    "dispatching",
+    "expediting"
+   ],
+   "answer": 1,
+   "explanation": "Routing fixes the path of the work."
+  },
+  {
+   "id": 130,
+   "unit": 2,
+   "question": "Fixing the start and finish time of each operation is",
+   "options": [
+    "scheduling",
+    "routing",
+    "inspection",
+    "planning of layout"
+   ],
+   "answer": 0,
+   "explanation": "Scheduling gives the time table for each operation."
+  },
+  {
+   "id": 131,
+   "unit": 2,
+   "question": "A common tool for scheduling is the",
+   "options": [
+    "Pareto chart",
+    "balance sheet",
+    "fishbone diagram",
+    "Gantt chart"
+   ],
+   "answer": 3,
+   "explanation": "A Gantt chart shows jobs against time."
+  },
+  {
+   "id": 132,
+   "unit": 2,
+   "question": "Issuing orders, materials and tools to start work is called",
+   "options": [
+    "routing",
+    "inspection",
+    "dispatching",
+    "forecasting"
+   ],
+   "answer": 2,
+   "explanation": "Dispatching is the 'go' signal of PPC."
+  },
+  {
+   "id": 133,
+   "unit": 2,
+   "question": "Chasing delayed jobs and removing delays is",
+   "options": [
+    "routing",
+    "follow-up (expediting)",
+    "dispatching",
+    "scheduling"
+   ],
+   "answer": 1,
+   "explanation": "Follow-up checks progress against the schedule."
+  },
+  {
+   "id": 134,
+   "unit": 2,
+   "question": "A workshop making made-to-order wardrobes uses a(n) ____ system.",
+   "options": [
+    "intermittent",
+    "continuous",
+    "process",
+    "mass"
+   ],
+   "answer": 0,
+   "explanation": "Varied, low-volume work is intermittent."
+  },
+  {
+   "id": 135,
+   "unit": 2,
+   "question": "Mass and process production together form the ____ system.",
+   "options": [
+    "intermittent",
+    "job",
+    "batch",
+    "continuous"
+   ],
+   "answer": 3,
+   "explanation": "Job and batch are intermittent; mass and process are continuous."
+  },
+  {
+   "id": 136,
+   "unit": 2,
+   "question": "Which is a disadvantage of a continuous system?",
+   "options": [
+    "High unit cost",
+    "Low output",
+    "A breakdown at one point can stop the whole line",
+    "Need for very skilled labour everywhere"
+   ],
+   "answer": 2,
+   "explanation": "The line is linked, so a stoppage spreads."
+  },
+  {
+   "id": 137,
+   "unit": 2,
+   "question": "In product development, the stage right after idea screening is",
+   "options": [
+    "test marketing",
+    "concept testing",
+    "commercial production",
+    "prototype building"
+   ],
+   "answer": 1,
+   "explanation": "The order is idea, screening, concept testing, business analysis, prototype, test market, launch."
+  },
+  {
+   "id": 138,
+   "unit": 2,
+   "question": "Selling a new product in a small area first to see the reaction is",
+   "options": [
+    "test marketing",
+    "screening",
+    "standardisation",
+    "simplification"
+   ],
+   "answer": 0,
+   "explanation": "Test marketing is a trial before the full launch."
+  },
+  {
+   "id": 139,
+   "unit": 2,
+   "question": "Reducing the variety of products or parts is",
+   "options": [
+    "standardisation",
+    "specialisation",
+    "automation",
+    "simplification"
+   ],
+   "answer": 3,
+   "explanation": "Simplification cuts variety; standardisation fixes uniform specifications."
+  },
+  {
+   "id": 140,
+   "unit": 2,
+   "question": "Fixing uniform size, quality and material so that parts are interchangeable is",
+   "options": [
+    "simplification",
+    "dispatching",
+    "standardisation",
+    "routing"
+   ],
+   "answer": 2,
+   "explanation": "Standardisation makes parts interchangeable."
+  },
+  {
+   "id": 141,
+   "unit": 3,
+   "question": "Which industry is usually located near its raw material because the material loses weight in processing?",
+   "options": [
+    "Bakery",
+    "Sugar mill",
+    "Ice-cream maker",
+    "Glassware maker"
+   ],
+   "answer": 1,
+   "explanation": "Cane loses much weight, so mills are near the fields."
+  },
+  {
+   "id": 142,
+   "unit": 3,
+   "question": "Perishable and fragile goods are best made near the",
+   "options": [
+    "market",
+    "raw material source",
+    "port",
+    "power station"
+   ],
+   "answer": 0,
+   "explanation": "Short transit protects freshness and avoids breakage."
+  },
+  {
+   "id": 143,
+   "unit": 3,
+   "question": "Plant location is a long-term decision mainly because it",
+   "options": [
+    "changes every month",
+    "has no effect on cost",
+    "is made by the customer",
+    "is costly and hard to change later"
+   ],
+   "answer": 3,
+   "explanation": "A wrong site hurts cost and competitiveness for years."
+  },
+  {
+   "id": 144,
+   "unit": 3,
+   "question": "The Tiruppur knitwear hub shows the pull of",
+   "options": [
+    "cheap fuel",
+    "ocean ports only",
+    "skilled labour and supplier clusters",
+    "hill climate"
+   ],
+   "answer": 2,
+   "explanation": "Industries cluster where skills and suppliers already exist."
+  },
+  {
+   "id": 145,
+   "unit": 3,
+   "question": "Machines arranged in the order of operations form a",
+   "options": [
+    "process layout",
+    "product layout",
+    "fixed position layout",
+    "cellular layout"
+   ],
+   "answer": 1,
+   "explanation": "Product (line) layout suits mass production."
+  },
+  {
+   "id": 146,
+   "unit": 3,
+   "question": "Grouping similar machines together (all lathes in one section) is a",
+   "options": [
+    "process layout",
+    "product layout",
+    "fixed position layout",
+    "line layout"
+   ],
+   "answer": 0,
+   "explanation": "Process layout suits job and batch work."
+  },
+  {
+   "id": 147,
+   "unit": 3,
+   "question": "Ships and bridges are best built with a",
+   "options": [
+    "product layout",
+    "process layout",
+    "cellular layout",
+    "fixed position layout"
+   ],
+   "answer": 3,
+   "explanation": "The product is too big to move, so workers and machines come to it."
+  },
+  {
+   "id": 148,
+   "unit": 3,
+   "question": "Group technology leads to a",
+   "options": [
+    "fixed position layout",
+    "line layout",
+    "cellular layout",
+    "random layout"
+   ],
+   "answer": 2,
+   "explanation": "Machines are grouped into cells that make a family of similar parts."
+  },
+  {
+   "id": 149,
+   "unit": 3,
+   "question": "Which is an advantage of product layout?",
+   "options": [
+    "High flexibility to product change",
+    "Less material handling and less work-in-process",
+    "A breakdown never matters",
+    "Low investment"
+   ],
+   "answer": 1,
+   "explanation": "Straight-line flow cuts handling and stock in process."
+  },
+  {
+   "id": 150,
+   "unit": 3,
+   "question": "A hospital with separate X-ray and pathology departments follows a",
+   "options": [
+    "process layout",
+    "product layout",
+    "fixed position layout",
+    "line layout"
+   ],
+   "answer": 0,
+   "explanation": "Similar activities are grouped together."
+  },
+  {
+   "id": 151,
+   "unit": 3,
+   "question": "The main aim of a good plant layout is to",
+   "options": [
+    "increase the distance material travels",
+    "make supervision difficult",
+    "use more floor space",
+    "reduce the movement of material and men"
+   ],
+   "answer": 3,
+   "explanation": "Moving material adds cost but no value."
+  },
+  {
+   "id": 152,
+   "unit": 3,
+   "question": "Location is the site of the plant; layout is the",
+   "options": [
+    "choice of the city",
+    "price of the product",
+    "arrangement of machines inside the plant",
+    "number of shifts"
+   ],
+   "answer": 2,
+   "explanation": "Do not confuse the two."
+  },
+  {
+   "id": 153,
+   "unit": 4,
+   "question": "At the EOQ, the annual ordering cost is",
+   "options": [
+    "double the carrying cost",
+    "equal to the annual carrying cost",
+    "zero",
+    "half the carrying cost"
+   ],
+   "answer": 1,
+   "explanation": "Total cost is lowest where the two costs are equal."
+  },
+  {
+   "id": 154,
+   "unit": 4,
+   "question": "A = 3,600 units, O = Rs 25, C = Rs 2. The EOQ is",
+   "options": [
+    "300 units",
+    "600 units",
+    "150 units",
+    "900 units"
+   ],
+   "answer": 0,
+   "explanation": "Root of (2 x 3,600 x 25 / 2) = root of 90,000 = 300."
+  },
+  {
+   "id": 155,
+   "unit": 4,
+   "question": "With EOQ of 300 and annual use of 3,600 units, the number of orders a year is",
+   "options": [
+    "6",
+    "24",
+    "36",
+    "12"
+   ],
+   "answer": 3,
+   "explanation": "3,600 / 300 = 12."
+  },
+  {
+   "id": 156,
+   "unit": 4,
+   "question": "In the EOQ model, carrying cost is worked out on",
+   "options": [
+    "the full EOQ",
+    "annual consumption",
+    "average stock (EOQ / 2)",
+    "maximum stock plus safety stock"
+   ],
+   "answer": 2,
+   "explanation": "Stock falls from EOQ to zero, so the average is half."
+  },
+  {
+   "id": 157,
+   "unit": 4,
+   "question": "Maximum usage 40 units a day and maximum lead time 20 days give a reorder level of",
+   "options": [
+    "60 units",
+    "800 units",
+    "400 units",
+    "20 units"
+   ],
+   "answer": 1,
+   "explanation": "ROL = 40 x 20 = 800."
+  },
+  {
+   "id": 158,
+   "unit": 4,
+   "question": "Extra stock kept to cover uncertainty is called",
+   "options": [
+    "safety (buffer) stock",
+    "dead stock",
+    "obsolete stock",
+    "work-in-process"
+   ],
+   "answer": 0,
+   "explanation": "Safety stock protects against late supply or higher usage."
+  },
+  {
+   "id": 159,
+   "unit": 4,
+   "question": "Classifying items as Fast, Slow and Non-moving is",
+   "options": [
+    "ABC analysis",
+    "VED analysis",
+    "HML analysis",
+    "FSN analysis"
+   ],
+   "answer": 3,
+   "explanation": "FSN is based on the speed of use."
+  },
+  {
+   "id": 160,
+   "unit": 4,
+   "question": "VED analysis classifies spares as",
+   "options": [
+    "Valuable, Expensive, Dear",
+    "Variable, Fixed, Direct",
+    "Vital, Essential and Desirable",
+    "Visible, Eligible, Durable"
+   ],
+   "answer": 2,
+   "explanation": "VED is based on importance to production."
+  },
+  {
+   "id": 161,
+   "unit": 4,
+   "question": "In ABC analysis, C items are",
+   "options": [
+    "few in number and large in value",
+    "many in number but small in value",
+    "the most expensive items",
+    "items never used"
+   ],
+   "answer": 1,
+   "explanation": "C items are about 70% of items and 10% of value."
+  },
+  {
+   "id": 162,
+   "unit": 4,
+   "question": "FIFO is preferred for",
+   "options": [
+    "perishable items such as medicines",
+    "items whose price never changes",
+    "machines",
+    "scrap"
+   ],
+   "answer": 0,
+   "explanation": "Old stock is used first so it does not expire."
+  },
+  {
+   "id": 163,
+   "unit": 4,
+   "question": "Lead time is the time between",
+   "options": [
+    "receiving goods and selling them",
+    "making and selling a product",
+    "two successive sales",
+    "placing an order and receiving the goods"
+   ],
+   "answer": 3,
+   "explanation": "It includes order preparation, supply and inspection."
+  },
+  {
+   "id": 164,
+   "unit": 5,
+   "question": "Checking materials received from suppliers is",
+   "options": [
+    "final inspection",
+    "in-process inspection",
+    "incoming inspection",
+    "market survey"
+   ],
+   "answer": 2,
+   "explanation": "Inspection happens at incoming, in-process and final stages."
+  },
+  {
+   "id": 165,
+   "unit": 5,
+   "question": "Quality assurance focuses mainly on",
+   "options": [
+    "finding defects after dispatch",
+    "preventing defects through the process",
+    "advertising",
+    "pricing"
+   ],
+   "answer": 1,
+   "explanation": "QA prevents; QC detects."
+  },
+  {
+   "id": 166,
+   "unit": 5,
+   "question": "A quality circle usually has about",
+   "options": [
+    "6 to 12 voluntary members",
+    "100 workers",
+    "only managers",
+    "2 inspectors"
+   ],
+   "answer": 0,
+   "explanation": "It is a small voluntary group from the same work area."
+  },
+  {
+   "id": 167,
+   "unit": 5,
+   "question": "PDCA stands for",
+   "options": [
+    "Produce, Deliver, Control, Audit",
+    "Plan, Design, Create, Advertise",
+    "Pack, Dispatch, Count, Approve",
+    "Plan, Do, Check, Act"
+   ],
+   "answer": 3,
+   "explanation": "PDCA is the loop that drives continuous improvement."
+  },
+  {
+   "id": 168,
+   "unit": 5,
+   "question": "A Pareto chart helps to find",
+   "options": [
+    "the average of a sample",
+    "the best plant location",
+    "the vital few causes of most problems",
+    "the reorder level"
+   ],
+   "answer": 2,
+   "explanation": "It ranks causes so effort goes to the biggest ones."
+  },
+  {
+   "id": 169,
+   "unit": 5,
+   "question": "In JIT, a pull system is controlled with",
+   "options": [
+    "Gantt charts",
+    "Kanban cards",
+    "bin cards only",
+    "purchase orders only"
+   ],
+   "answer": 1,
+   "explanation": "A process makes more only when the next process signals a need."
+  },
+  {
+   "id": 170,
+   "unit": 5,
+   "question": "JIT and Kanban were developed at",
+   "options": [
+    "Toyota",
+    "Ford",
+    "General Electric",
+    "Motorola"
+   ],
+   "answer": 0,
+   "explanation": "Taiichi Ohno developed them at Toyota."
+  },
+  {
+   "id": 171,
+   "unit": 5,
+   "question": "An X-bar chart is used to monitor",
+   "options": [
+    "the proportion of defectives",
+    "the number of defects per unit",
+    "supplier prices",
+    "the average of a measurable quantity"
+   ],
+   "answer": 3,
+   "explanation": "X-bar works on measured variables such as length."
+  },
+  {
+   "id": 172,
+   "unit": 5,
+   "question": "A p chart is used for",
+   "options": [
+    "the average length",
+    "the range of samples",
+    "the proportion of defective items",
+    "lead time"
+   ],
+   "answer": 2,
+   "explanation": "p charts work on attributes (good or bad)."
+  },
+  {
+   "id": 173,
+   "unit": 5,
+   "question": "Six Sigma aims at roughly 3.4 defects per",
+   "options": [
+    "hundred units",
+    "million opportunities",
+    "thousand units",
+    "billion units"
+   ],
+   "answer": 1,
+   "explanation": "It was developed at Motorola in the 1980s."
   }
  ]
 }

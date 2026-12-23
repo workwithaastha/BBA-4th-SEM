@@ -1704,6 +1704,890 @@
    ],
    "answer": 2,
    "explanation": "A price change in a component changes total demand little in the short term."
+  },
+  {
+   "id": 132,
+   "unit": 1,
+   "question": "The person who pays for a product is the",
+   "options": [
+    "consumer",
+    "influencer",
+    "customer",
+    "gatekeeper"
+   ],
+   "answer": 2,
+   "explanation": "The consumer uses; the customer buys. They can be different people."
+  },
+  {
+   "id": 133,
+   "unit": 1,
+   "question": "Which of the 5Ws and 1H covers motives and attitudes?",
+   "options": [
+    "When",
+    "Why",
+    "Where",
+    "Who"
+   ],
+   "answer": 1,
+   "explanation": "Why = the reasons behind a purchase."
+  },
+  {
+   "id": 134,
+   "unit": 1,
+   "question": "The post-purchase stage includes",
+   "options": [
+    "use, satisfaction and disposal",
+    "need recognition only",
+    "information search only",
+    "payment only"
+   ],
+   "answer": 0,
+   "explanation": "Consumer behaviour continues after the purchase."
+  },
+  {
+   "id": 135,
+   "unit": 1,
+   "question": "A focus group usually has about",
+   "options": [
+    "100 people",
+    "2 people",
+    "1,000 people",
+    "6 to 10 people"
+   ],
+   "answer": 3,
+   "explanation": "A moderator guides the discussion."
+  },
+  {
+   "id": 136,
+   "unit": 1,
+   "question": "Research done to find ideas and understand a problem is",
+   "options": [
+    "causal research",
+    "descriptive research",
+    "exploratory research",
+    "experimental research"
+   ],
+   "answer": 2,
+   "explanation": "Descriptive describes; causal finds cause and effect."
+  },
+  {
+   "id": 137,
+   "unit": 1,
+   "question": "Data collected earlier for another purpose is",
+   "options": [
+    "primary data",
+    "secondary data",
+    "projective data",
+    "field data"
+   ],
+   "answer": 1,
+   "explanation": "It is fast and cheap to collect."
+  },
+  {
+   "id": 138,
+   "unit": 1,
+   "question": "A questionnaire survey is a method of collecting",
+   "options": [
+    "primary data",
+    "secondary data only",
+    "government data",
+    "company records"
+   ],
+   "answer": 0,
+   "explanation": "Fresh data are collected directly from consumers."
+  },
+  {
+   "id": 139,
+   "unit": 1,
+   "question": "Word association and sentence completion are",
+   "options": [
+    "experiments",
+    "observation methods",
+    "secondary sources",
+    "projective techniques"
+   ],
+   "answer": 3,
+   "explanation": "They reveal feelings people cannot or will not state."
+  },
+  {
+   "id": 140,
+   "unit": 1,
+   "question": "Consumer behaviour is called dynamic because it",
+   "options": [
+    "never changes",
+    "is the same for all",
+    "changes with time, fashion, income and technology",
+    "is decided by law"
+   ],
+   "answer": 2,
+   "explanation": "Tastes and habits keep changing."
+  },
+  {
+   "id": 141,
+   "unit": 1,
+   "question": "Studying consumer behaviour helps in segmentation because",
+   "options": [
+    "all buyers are identical",
+    "groups of buyers behave alike",
+    "price is fixed",
+    "there are no competitors"
+   ],
+   "answer": 1,
+   "explanation": "Age, income and lifestyle form segments."
+  },
+  {
+   "id": 142,
+   "unit": 1,
+   "question": "The first step in the consumer research process is to",
+   "options": [
+    "define the problem and objectives",
+    "analyse the data",
+    "collect the data",
+    "write the report"
+   ],
+   "answer": 0,
+   "explanation": "You must know what you want to find out."
+  },
+  {
+   "id": 143,
+   "unit": 2,
+   "question": "The economic model assumes the consumer is",
+   "options": [
+    "driven by hidden motives only",
+    "controlled by groups",
+    "always loyal to a brand",
+    "rational and seeks maximum utility"
+   ],
+   "answer": 3,
+   "explanation": "It is based on classical economics."
+  },
+  {
+   "id": 144,
+   "unit": 2,
+   "question": "In Freud's theory the 'id' represents",
+   "options": [
+    "conscience",
+    "practical reality",
+    "instinctive desires",
+    "social class"
+   ],
+   "answer": 2,
+   "explanation": "Ego is reality; superego is conscience."
+  },
+  {
+   "id": 145,
+   "unit": 2,
+   "question": "In Freud's theory the 'superego' represents",
+   "options": [
+    "instinctive desires",
+    "conscience and social rules",
+    "income",
+    "brand image"
+   ],
+   "answer": 1,
+   "explanation": "It tells us what is right."
+  },
+  {
+   "id": 146,
+   "unit": 2,
+   "question": "'Conspicuous consumption' is associated with",
+   "options": [
+    "Veblen",
+    "Freud",
+    "Nicosia",
+    "Marshall"
+   ],
+   "answer": 0,
+   "explanation": "Buying to display status."
+  },
+  {
+   "id": 147,
+   "unit": 2,
+   "question": "In the Howard-Sheth model, advertisements and brand image are",
+   "options": [
+    "significative inputs",
+    "social inputs",
+    "exogenous variables",
+    "symbolic inputs"
+   ],
+   "answer": 3,
+   "explanation": "Significative = product facts; symbolic = brand image and ads; social = family and friends."
+  },
+  {
+   "id": 148,
+   "unit": 2,
+   "question": "In the Howard-Sheth model, family and friends form the",
+   "options": [
+    "symbolic input",
+    "significative input",
+    "social input",
+    "output"
+   ],
+   "answer": 2,
+   "explanation": "They are social sources of information."
+  },
+  {
+   "id": 149,
+   "unit": 2,
+   "question": "The Nicosia model has",
+   "options": [
+    "two fields",
+    "four fields",
+    "six fields",
+    "eight fields"
+   ],
+   "answer": 1,
+   "explanation": "Attitude, search and evaluation, purchase, feedback."
+  },
+  {
+   "id": 150,
+   "unit": 2,
+   "question": "In the Nicosia model, Field 4 is",
+   "options": [
+    "feedback",
+    "attitude formation",
+    "search and evaluation",
+    "the act of purchase"
+   ],
+   "answer": 0,
+   "explanation": "Feedback goes to the firm and shapes future behaviour."
+  },
+  {
+   "id": 151,
+   "unit": 2,
+   "question": "The EKB decision process starts with",
+   "options": [
+    "purchase",
+    "evaluation",
+    "post-purchase",
+    "need recognition"
+   ],
+   "answer": 3,
+   "explanation": "Need, search, evaluation, purchase, outcomes."
+  },
+  {
+   "id": 152,
+   "unit": 2,
+   "question": "Motivational research is linked with the ____ model.",
+   "options": [
+    "economic",
+    "sociological",
+    "psychoanalytic",
+    "EKB"
+   ],
+   "answer": 2,
+   "explanation": "It looks for hidden motives."
+  },
+  {
+   "id": 153,
+   "unit": 2,
+   "question": "A main limit of the economic model is that it",
+   "options": [
+    "ignores price",
+    "ignores emotions, habits and brand image",
+    "ignores income",
+    "ignores demand"
+   ],
+   "answer": 1,
+   "explanation": "People are not always rational."
+  },
+  {
+   "id": 154,
+   "unit": 2,
+   "question": "Exogenous variables in the Howard-Sheth model include",
+   "options": [
+    "culture, social class and financial status",
+    "only advertising",
+    "only price",
+    "only brand name"
+   ],
+   "answer": 0,
+   "explanation": "They are outside variables that affect the decision."
+  },
+  {
+   "id": 155,
+   "unit": 3,
+   "question": "Twisting information to fit our existing beliefs is",
+   "options": [
+    "selective exposure",
+    "selective attention",
+    "selective retention",
+    "selective distortion"
+   ],
+   "answer": 3,
+   "explanation": "Loyal users doubt bad news about their brand."
+  },
+  {
+   "id": 156,
+   "unit": 3,
+   "question": "Weber's law is the basis of the concept of",
+   "options": [
+    "brand loyalty",
+    "social class",
+    "just noticeable difference (JND)",
+    "family life cycle"
+   ],
+   "answer": 2,
+   "explanation": "People notice only changes above a minimum size."
+  },
+  {
+   "id": 157,
+   "unit": 3,
+   "question": "In Gestalt psychology, 'closure' means",
+   "options": [
+    "we ignore the whole picture",
+    "we fill in the gaps to see a complete picture",
+    "we only notice colour",
+    "we forget quickly"
+   ],
+   "answer": 1,
+   "explanation": "The mind completes incomplete shapes."
+  },
+  {
+   "id": 158,
+   "unit": 3,
+   "question": "Perceived risk is reduced by",
+   "options": [
+    "warranties, free trials and reviews",
+    "hidden charges",
+    "no return policy",
+    "unknown brands"
+   ],
+   "answer": 0,
+   "explanation": "They reassure the buyer."
+  },
+  {
+   "id": 159,
+   "unit": 3,
+   "question": "Learning by association, as in Pavlov's experiment, is",
+   "options": [
+    "operant conditioning",
+    "cognitive learning",
+    "observational learning",
+    "classical conditioning"
+   ],
+   "answer": 3,
+   "explanation": "A neutral stimulus is paired with a natural one."
+  },
+  {
+   "id": 160,
+   "unit": 3,
+   "question": "Skinner is associated with",
+   "options": [
+    "classical conditioning",
+    "observational learning",
+    "operant conditioning",
+    "projective tests"
+   ],
+   "answer": 2,
+   "explanation": "Learning by reward and punishment."
+  },
+  {
+   "id": 161,
+   "unit": 3,
+   "question": "Bandura's theory says people learn by",
+   "options": [
+    "only direct experience",
+    "watching others and their rewards",
+    "forgetting",
+    "being punished"
+   ],
+   "answer": 1,
+   "explanation": "Influencers and role models work this way."
+  },
+  {
+   "id": 162,
+   "unit": 3,
+   "question": "Loyalty points and free samples work through",
+   "options": [
+    "reinforcement (operant conditioning)",
+    "classical conditioning",
+    "selective exposure",
+    "subliminal perception"
+   ],
+   "answer": 0,
+   "explanation": "Reward makes the behaviour repeat."
+  },
+  {
+   "id": 163,
+   "unit": 3,
+   "question": "In the tri-component model, the cognitive part of an attitude is",
+   "options": [
+    "feelings",
+    "intention to act",
+    "income",
+    "beliefs and knowledge"
+   ],
+   "answer": 3,
+   "explanation": "Affective = feeling; conative = intention."
+  },
+  {
+   "id": 164,
+   "unit": 3,
+   "question": "The conative component of attitude is the",
+   "options": [
+    "belief",
+    "feeling",
+    "intention to act",
+    "perception"
+   ],
+   "answer": 2,
+   "explanation": "'I will buy it next month.'"
+  },
+  {
+   "id": 165,
+   "unit": 3,
+   "question": "A scale on which respondents rate statements from strongly agree to strongly disagree is the",
+   "options": [
+    "Thurstone scale",
+    "Likert scale",
+    "semantic differential",
+    "rank order"
+   ],
+   "answer": 1,
+   "explanation": "The Likert scale is the most common attitude scale."
+  },
+  {
+   "id": 166,
+   "unit": 3,
+   "question": "Rating a brand between 'cheap' and 'expensive' uses the",
+   "options": [
+    "semantic differential",
+    "Likert scale",
+    "paired comparison",
+    "Thurstone scale"
+   ],
+   "answer": 0,
+   "explanation": "It uses opposite adjectives."
+  },
+  {
+   "id": 167,
+   "unit": 3,
+   "question": "In Horney's theory, the 'aggressive' type moves",
+   "options": [
+    "towards others",
+    "away from others",
+    "with the group",
+    "against others"
+   ],
+   "answer": 3,
+   "explanation": "Compliant moves towards; detached moves away."
+  },
+  {
+   "id": 168,
+   "unit": 3,
+   "question": "Aaker's brand personality framework has",
+   "options": [
+    "three dimensions",
+    "seven dimensions",
+    "five dimensions",
+    "ten dimensions"
+   ],
+   "answer": 2,
+   "explanation": "Sincerity, excitement, competence, sophistication, ruggedness."
+  },
+  {
+   "id": 169,
+   "unit": 3,
+   "question": "The 'ideal self' is",
+   "options": [
+    "how I really am",
+    "how I would like to be",
+    "how others see me",
+    "what I own"
+   ],
+   "answer": 1,
+   "explanation": "Actual self is how I really see myself."
+  },
+  {
+   "id": 170,
+   "unit": 3,
+   "question": "Belk's 'extended self' refers to",
+   "options": [
+    "possessions seen as part of who I am",
+    "my family tree",
+    "my social class",
+    "my income"
+   ],
+   "answer": 0,
+   "explanation": "Things we own become part of our identity."
+  },
+  {
+   "id": 171,
+   "unit": 4,
+   "question": "In family buying, the 'gatekeeper' is the person who",
+   "options": [
+    "pays the bill",
+    "uses the product",
+    "disposes of the product",
+    "controls the flow of information"
+   ],
+   "answer": 3,
+   "explanation": "Roles include initiator, influencer, gatekeeper, decider, buyer, user."
+  },
+  {
+   "id": 172,
+   "unit": 4,
+   "question": "When husband and wife decide together, the decision is",
+   "options": [
+    "autonomic",
+    "husband-dominant",
+    "syncratic (joint)",
+    "wife-dominant"
+   ],
+   "answer": 2,
+   "explanation": "Autonomic means either decides alone."
+  },
+  {
+   "id": 173,
+   "unit": 4,
+   "question": "In the family life cycle, 'full nest' means",
+   "options": [
+    "a couple with no children",
+    "a family with young children",
+    "children have left home",
+    "a single elderly person"
+   ],
+   "answer": 1,
+   "explanation": "Needs shift towards education and a bigger home."
+  },
+  {
+   "id": 174,
+   "unit": 4,
+   "question": "A group a person wishes to join is an",
+   "options": [
+    "aspirational group",
+    "dissociative group",
+    "membership group",
+    "secondary group"
+   ],
+   "answer": 0,
+   "explanation": "Film stars and cricketers are common aspirational groups."
+  },
+  {
+   "id": 175,
+   "unit": 4,
+   "question": "A group whose behaviour a person wants to avoid is a",
+   "options": [
+    "aspirational group",
+    "primary group",
+    "formal group",
+    "dissociative group"
+   ],
+   "answer": 3,
+   "explanation": "People distance themselves from it."
+  },
+  {
+   "id": 176,
+   "unit": 4,
+   "question": "Reference-group influence is strongest for",
+   "options": [
+    "private, ordinary products",
+    "salt and matches",
+    "visible, status products such as cars and phones",
+    "items nobody sees"
+   ],
+   "answer": 2,
+   "explanation": "Others can see the purchase."
+  },
+  {
+   "id": 177,
+   "unit": 4,
+   "question": "The deepest influence on consumer behaviour is that of",
+   "options": [
+    "advertising",
+    "culture",
+    "price",
+    "packaging"
+   ],
+   "answer": 1,
+   "explanation": "Culture is learned and changes slowly."
+  },
+  {
+   "id": 178,
+   "unit": 4,
+   "question": "Religion, region and language form",
+   "options": [
+    "sub-cultures",
+    "social classes",
+    "primary groups",
+    "reference families"
+   ],
+   "answer": 0,
+   "explanation": "India has many sub-cultures."
+  },
+  {
+   "id": 179,
+   "unit": 4,
+   "question": "Buying milk or toothpaste is usually a",
+   "options": [
+    "extensive problem solving",
+    "limited problem solving",
+    "luxury decision",
+    "routine decision"
+   ],
+   "answer": 3,
+   "explanation": "Low involvement, little thought."
+  },
+  {
+   "id": 180,
+   "unit": 4,
+   "question": "Buying a house or car usually involves",
+   "options": [
+    "routine decision",
+    "no search",
+    "extensive problem solving",
+    "impulse only"
+   ],
+   "answer": 2,
+   "explanation": "High involvement and lots of search."
+  },
+  {
+   "id": 181,
+   "unit": 4,
+   "question": "Cognitive dissonance is the doubt felt",
+   "options": [
+    "before feeling a need",
+    "after making a purchase",
+    "during information search",
+    "when the price is low"
+   ],
+   "answer": 1,
+   "explanation": "It is reduced by assurance, warranty and follow-up."
+  },
+  {
+   "id": 182,
+   "unit": 4,
+   "question": "In the communication process, noise is",
+   "options": [
+    "any barrier that disturbs the message",
+    "the receiver's feedback",
+    "the medium",
+    "the sender's goal"
+   ],
+   "answer": 0,
+   "explanation": "Noise can disturb any step."
+  },
+  {
+   "id": 183,
+   "unit": 4,
+   "question": "Under the two-step flow, messages travel from media to",
+   "options": [
+    "followers directly only",
+    "the government",
+    "competitors",
+    "opinion leaders and then to followers"
+   ],
+   "answer": 3,
+   "explanation": "Opinion leaders interpret and pass on the message."
+  },
+  {
+   "id": 184,
+   "unit": 4,
+   "question": "When performance is greater than expectation, the consumer is",
+   "options": [
+    "dissatisfied",
+    "neutral",
+    "delighted",
+    "confused"
+   ],
+   "answer": 2,
+   "explanation": "Satisfaction depends on performance versus expectation."
+  },
+  {
+   "id": 185,
+   "unit": 4,
+   "question": "The Consumer Protection Act in force in India was passed in",
+   "options": [
+    "1986 only",
+    "2019",
+    "2005",
+    "2012"
+   ],
+   "answer": 1,
+   "explanation": "The Consumer Protection Act, 2019 replaced the 1986 Act."
+  },
+  {
+   "id": 186,
+   "unit": 5,
+   "question": "The term 'buying centre' was introduced by",
+   "options": [
+    "Webster and Wind",
+    "Howard and Sheth",
+    "Engel and Blackwell",
+    "Schiffman and Kanuk"
+   ],
+   "answer": 0,
+   "explanation": "It is the group of people who take part in an organisational purchase."
+  },
+  {
+   "id": 187,
+   "unit": 5,
+   "question": "In a buying centre, the people who control information flow are the",
+   "options": [
+    "users",
+    "deciders",
+    "initiators",
+    "gatekeepers"
+   ],
+   "answer": 3,
+   "explanation": "Secretaries and purchase staff often act as gatekeepers."
+  },
+  {
+   "id": 188,
+   "unit": 5,
+   "question": "Routine reorder from the same supplier is a",
+   "options": [
+    "modified rebuy",
+    "new task",
+    "straight rebuy",
+    "spot buying"
+   ],
+   "answer": 2,
+   "explanation": "Little information is needed."
+  },
+  {
+   "id": 189,
+   "unit": 5,
+   "question": "A first-time purchase needing the most information and people is a",
+   "options": [
+    "straight rebuy",
+    "new task",
+    "modified rebuy",
+    "reorder"
+   ],
+   "answer": 1,
+   "explanation": "New tasks are the most complex buying situation."
+  },
+  {
+   "id": 190,
+   "unit": 5,
+   "question": "Demand for tyres depends on demand for cars. This is",
+   "options": [
+    "derived demand",
+    "joint demand",
+    "elastic demand",
+    "speculative demand"
+   ],
+   "answer": 0,
+   "explanation": "Industrial demand is derived from consumer demand."
+  },
+  {
+   "id": 191,
+   "unit": 5,
+   "question": "The buygrid model has",
+   "options": [
+    "five stages",
+    "three stages",
+    "ten stages",
+    "eight stages"
+   ],
+   "answer": 3,
+   "explanation": "From problem recognition to performance review."
+  },
+  {
+   "id": 192,
+   "unit": 5,
+   "question": "Quantity, delivery time and terms are fixed in the",
+   "options": [
+    "problem recognition stage",
+    "supplier search stage",
+    "order-routine specification stage",
+    "proposal solicitation stage"
+   ],
+   "answer": 2,
+   "explanation": "Stage 7 of the buygrid."
+  },
+  {
+   "id": 193,
+   "unit": 5,
+   "question": "The four special characteristics of services are",
+   "options": [
+    "price, place, product, promotion",
+    "intangibility, inseparability, variability and perishability",
+    "people, process, proof, plan",
+    "cost, quality, time, volume"
+   ],
+   "answer": 1,
+   "explanation": "These make services different from goods."
+  },
+  {
+   "id": 194,
+   "unit": 5,
+   "question": "An empty airline seat cannot be sold tomorrow. This is",
+   "options": [
+    "perishability",
+    "intangibility",
+    "variability",
+    "inseparability"
+   ],
+   "answer": 0,
+   "explanation": "Services cannot be stored."
+  },
+  {
+   "id": 195,
+   "unit": 5,
+   "question": "Medical or legal advice is hard to judge even after use. These are ____ qualities.",
+   "options": [
+    "search",
+    "experience",
+    "tangible",
+    "credence"
+   ],
+   "answer": 3,
+   "explanation": "Search qualities are checked before buying; experience qualities after use."
+  },
+  {
+   "id": 196,
+   "unit": 5,
+   "question": "The extra three Ps of the services marketing mix are",
+   "options": [
+    "price, place and promotion",
+    "plan, profit and policy",
+    "people, process and physical evidence",
+    "pack, post and pay"
+   ],
+   "answer": 2,
+   "explanation": "7 Ps = 4 Ps + people, process, physical evidence."
+  },
+  {
+   "id": 197,
+   "unit": 5,
+   "question": "In the RATER model, the T stands for",
+   "options": [
+    "time",
+    "tangibles",
+    "trust",
+    "tax"
+   ],
+   "answer": 1,
+   "explanation": "Reliability, Assurance, Tangibles, Empathy, Responsiveness."
+  },
+  {
+   "id": 198,
+   "unit": 5,
+   "question": "SERVQUAL measures service quality as the gap between",
+   "options": [
+    "expectation and perception",
+    "price and cost",
+    "profit and loss",
+    "supply and demand"
+   ],
+   "answer": 0,
+   "explanation": "A negative gap means poor quality."
+  },
+  {
+   "id": 199,
+   "unit": 5,
+   "question": "In services the customer often acts as a",
+   "options": [
+    "competitor",
+    "supplier",
+    "regulator",
+    "co-producer"
+   ],
+   "answer": 3,
+   "explanation": "The patient, student or diner takes part in the service."
   }
  ]
 }
