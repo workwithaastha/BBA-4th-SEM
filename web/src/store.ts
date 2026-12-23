@@ -1,0 +1,29 @@
+/** Tiny localStorage helpers: study progress and best quiz scores (silently ignored if storage is blocked). */
+const get = <T,>(k: string, d: T): T => {
+  try {
+    const v = localStorage.getItem(k)
+    return v ? (JSON.parse(v) as T) : d
+  } catch {
+    return d
+  }
+}
+const set = (k: string, v: unknown) => {
+  try {
+    localStorage.setItem(k, JSON.stringify(v))
+  } catch {
+    /* ignore */
+  }
+}
+
+export const getDone = (slug: string) => get<number[]>(`done:${slug}`, [])
+export const toggleDone = (slug: string, unit: number) => {
+  const d = getDone(slug)
+  set(`done:${slug}`, d.includes(unit) ? d.filter((x) => x !== unit) : [...d, unit])
+}
+
+export type Best = { score: number; total: number }
+export const getBest = (slug: string, unit: number | 'all') => get<Best | null>(`best:${slug}:${unit}`, null)
+export const saveBest = (slug: string, unit: number | 'all', score: number, total: number) => {
+  const b = getBest(slug, unit)
+  if (!b || score / total > b.score / b.total) set(`best:${slug}:${unit}`, { score, total })
+}

@@ -197,8 +197,7 @@ Methods: shorter payback period (preference for quick recovery); risk-adjusted d
 
 ### Numericals
 
-**N5. A company is considering two projects, each costing Rs 1,00,000. Cash inflows (end of year 1 to 4):**
-**Project X: 50,000; 40,000; 30,000; 20,000. Project Y: 20,000; 30,000; 40,000; 60,000. Cost of capital 10%. Find the payback period, NPV and recommend.**
+**N5. A company is considering two projects, each costing Rs 1,00,000. Cash inflows (end of year 1 to 4): Project X: 50,000; 40,000; 30,000; 20,000. Project Y: 20,000; 30,000; 40,000; 60,000. Cost of capital 10%. Find the payback period, NPV and recommend.**
 
 *Payback*
 - X: 50,000 + 40,000 = 90,000 in 2 years; balance 10,000 / 30,000 = 0.33. **Payback = 2.33 years.**

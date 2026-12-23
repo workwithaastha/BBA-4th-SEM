@@ -13,23 +13,26 @@ const shuffle = <T,>(a: T[]) => {
 
 type Run = { list: Mcq[]; i: number; picked: number | null; score: number; done: boolean }
 
-export default function Quiz({ mcqs }: { mcqs: Mcq[] }) {
+export default function Quiz({ mcqs, locked = false, onDone }: { mcqs: Mcq[]; locked?: boolean; onDone?: (unit: number, score: number, total: number) => void }) {
   const units = [...new Set(mcqs.map((m) => m.unit))].sort()
   const [unit, setUnit] = useState(0) // 0 = all units
   const [order, setOrder] = useState(false)
   const [run, setRun] = useState<Run | null>(null)
 
   const start = () => {
-    const base = unit ? mcqs.filter((m) => m.unit === unit) : mcqs
+    const base = unit && !locked ? mcqs.filter((m) => m.unit === unit) : mcqs
     setRun({ list: order ? shuffle(base) : base, i: 0, picked: null, score: 0, done: false })
   }
 
   if (!run) {
-    const count = unit ? mcqs.filter((m) => m.unit === unit).length : mcqs.length
+    const count = unit && !locked ? mcqs.filter((m) => m.unit === unit).length : mcqs.length
     return (
       <div className="quiz-setup">
-        <h2>Practice MCQs</h2>
-        <p className="muted">Choose a unit, then answer one question at a time. You get the explanation after each answer.</p>
+        <h2>{locked ? `${count} practice questions` : 'Practice MCQs'}</h2>
+        <p className="muted">
+          {locked ? 'Answer one question at a time.' : 'Choose a unit, then answer one question at a time.'} You get the explanation after each answer.
+        </p>
+        {!locked && (
         <div className="chips">
           <button className={unit === 0 ? 'chip on' : 'chip'} onClick={() => setUnit(0)}>
             All units
@@ -40,6 +43,7 @@ export default function Quiz({ mcqs }: { mcqs: Mcq[] }) {
             </button>
           ))}
         </div>
+        )}
         <label className="check">
           <input type="checkbox" checked={order} onChange={(e) => setOrder(e.target.checked)} /> Shuffle questions
         </label>
@@ -79,7 +83,10 @@ export default function Quiz({ mcqs }: { mcqs: Mcq[] }) {
     setRun({ ...run, picked: n, score: run.score + (n === q.answer ? 1 : 0) })
   }
   const next = () => {
-    if (run.i + 1 >= run.list.length) setRun({ ...run, done: true })
+    if (run.i + 1 >= run.list.length) {
+      onDone?.(locked || !unit ? (locked ? run.list[0].unit : 0) : unit, run.score, run.list.length)
+      setRun({ ...run, done: true })
+    }
     else setRun({ ...run, i: run.i + 1, picked: null })
   }
 

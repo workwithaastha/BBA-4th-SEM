@@ -1,0 +1,88 @@
+import { useMemo, useRef, useState } from 'react'
+import Markdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
+
+type Item = { id: string; q: string; a: string[] }
+type Group = { title: string; items: Item[] }
+
+const itemRe = /^\*\*([QN]\d+)\.\s*(.+?)\*\*\s*$/
+
+function parse(body: string): Group[] {
+  const groups: Group[] = []
+  let group: Group | null = null
+  let item: Item | null = null
+  for (const line of body.split('\n')) {
+    if (line.startsWith('### ')) {
+      group = { title: line.slice(4).trim(), items: [] }
+      groups.push(group)
+      item = null
+      continue
+    }
+    const m = line.match(itemRe)
+    if (m) {
+      if (!group) {
+        group = { title: 'Questions', items: [] }
+        groups.push(group)
+      }
+      item = { id: m[1], q: m[2], a: [] }
+      group.items.push(item)
+      continue
+    }
+    if (item) item.a.push(line)
+  }
+  return groups.filter((g) => g.items.length)
+}
+
+/** Q&A as tap-to-open answers, filterable by Short / Long / Numericals. */
+export default function QaList({ body }: { body: string }) {
+  const groups = useMemo(() => parse(body), [body])
+  const [filter, setFilter] = useState('all')
+  const box = useRef<HTMLDivElement>(null)
+  const setAll = (open: boolean) => box.current?.querySelectorAll('details').forEach((d) => (d.open = open))
+  const shown = filter === 'all' ? groups : groups.filter((g) => g.title === filter)
+  const total = groups.reduce((n, g) => n + g.items.length, 0)
+  return (
+    <div ref={box}>
+      <div className="qa-bar">
+        <div className="chips">
+          <button className={filter === 'all' ? 'chip on' : 'chip'} onClick={() => setFilter('all')}>
+            All ({total})
+          </button>
+          {groups.map((g) => (
+            <button key={g.title} className={filter === g.title ? 'chip on' : 'chip'} onClick={() => setFilter(g.title)}>
+              {g.title} ({g.items.length})
+            </button>
+          ))}
+        </div>
+        <div className="row tight">
+          <button className="ghost small" onClick={() => setAll(true)}>
+            Open all
+          </button>
+          <button className="ghost small" onClick={() => setAll(false)}>
+            Close all
+          </button>
+        </div>
+      </div>
+      {shown.map((g) => (
+        <section key={g.title} className="qa-group">
+          <h3>{g.title}</h3>
+          {g.items.map((it) => {
+            const marks = it.q.match(/\((\d+)\s*marks?\)/i)?.[1]
+            return (
+              <details key={it.id} className="qa-item">
+                <summary>
+                  <span className="qid">{it.id}</span>
+                  <span className="qtext">{it.q.replace(/\s*\(\d+\s*marks?\)/i, '')}</span>
+                  {marks && <span className="marks">{marks} marks</span>}
+                </summary>
+                <div className="md qa-ans">
+                  <Markdown remarkPlugins={[remarkGfm]}>{it.a.join('\n').trim()}</Markdown>
+                </div>
+              </details>
+            )
+          })}
+        </section>
+      ))}
+    </div>
+  )
+}

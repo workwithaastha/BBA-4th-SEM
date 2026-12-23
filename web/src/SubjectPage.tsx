@@ -1,71 +1,234 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import { getSubject } from './content'
+import { getSubject, roman } from './content'
+import type { Unit } from './content'
+import Doc from './Doc'
+import QaList from './QaList'
 import Quiz from './Quiz'
+import { getBest, getDone, saveBest, toggleDone } from './store'
 
 type Tab = 'notes' | 'quiz' | 'qa'
+type View = { k: 'home' } | { k: 'unit'; no: number; tab: Tab } | { k: 'extra'; id: string } | { k: 'mock' }
 
-const idOf = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-
-function Doc({ text }: { text: string }) {
-  const heads = text
-    .split('\n')
-    .filter((l) => l.startsWith('## '))
-    .map((l) => l.slice(3).trim())
-  return (
-    <>
-      <div className="chips jump">
-        {heads.map((h) => (
-          <a key={h} className="chip" href={`#${idOf(h)}`} onClick={(e) => {
-            e.preventDefault()
-            document.getElementById(idOf(h))?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-          }}>
-            {h.replace(/^UNIT\s+/i, 'Unit ').replace(/:.*/, '')}
-          </a>
-        ))}
-      </div>
-      <article className="md">
-        <Markdown remarkPlugins={[remarkGfm]} components={{ h2: ({ children }) => <h2 id={idOf(String(children))}>{children}</h2> }}>
-          {text}
-        </Markdown>
-      </article>
-    </>
-  )
-}
+const short = (t: string) => t.replace(/\s*\(.*\)$/, '')
 
 export default function SubjectPage({ slug, onBack }: { slug: string; onBack: () => void }) {
   const s = getSubject(slug)
-  const tabs: { id: Tab; label: string }[] = []
-  if (s?.notes) tabs.push({ id: 'notes', label: '📖 Notes' })
-  if (s?.mcqs) tabs.push({ id: 'quiz', label: '✅ MCQ Quiz' })
-  if (s?.qa) tabs.push({ id: 'qa', label: '✍️ Q&A' })
-  const [tab, setTab] = useState<Tab>(tabs[0]?.id ?? 'notes')
+  const [view, setView] = useState<View>({ k: 'home' })
+  const [, bump] = useState(0)
+  useEffect(() => window.scrollTo({ top: 0 }), [view])
   if (!s) return null
+
+  const done = getDone(slug)
+  const pct = s.units.length ? Math.round((done.length / s.units.length) * 100) : 0
+  const unit = view.k === 'unit' ? s.units.find((u) => u.no === view.no) : undefined
+  const idx = unit ? s.units.indexOf(unit) : -1
+
+  const open = (no: number, tab: Tab = 'notes') => setView({ k: 'unit', no, tab })
+  const navClass = (on: boolean) => (on ? 'side-item on' : 'side-item')
+
+  const tabsFor = (u: Unit) => {
+    const t: { id: Tab; label: string }[] = []
+    if (u.notes) t.push({ id: 'notes', label: '📖 Notes' })
+    if (u.mcqs.length) t.push({ id: 'quiz', label: `✅ MCQs (${u.mcqs.length})` })
+    if (u.qa) t.push({ id: 'qa', label: '✍️ Q&A' })
+    return t
+  }
+
   return (
     <main className="subjects-page subject-page">
       <div className="blob b1" />
       <div className="blob b2" />
       <div className="wrap col">
-        <button className="back" onClick={onBack}>
-          ← All subjects
-        </button>
-        <h1>
-          {s.emoji} {s.name}
-        </h1>
-        <p className="lead">{s.code} · Semester 4 · BBA · CSJMU</p>
-        <div className="tabs" role="tablist">
-          {tabs.map((t) => (
-            <button key={t.id} role="tab" aria-selected={tab === t.id} className={tab === t.id ? 'tab on' : 'tab'} onClick={() => setTab(t.id)}>
-              {t.label}
-            </button>
-          ))}
+        <div className="crumbs">
+          <button className="back" onClick={onBack}>
+            ← All subjects
+          </button>
+          <span className="crumb">
+            {s.emoji} {s.name}
+            {unit && <> › Unit {roman(unit.no)}</>}
+          </span>
         </div>
-        <section className="panel">
-          {tab === 'notes' && s.notes && <Doc text={s.notes} />}
-          {tab === 'quiz' && s.mcqs && <Quiz mcqs={s.mcqs} />}
-          {tab === 'qa' && s.qa && <Doc text={s.qa} />}
-        </section>
+
+        <div className="sp-layout">
+          <aside className="sp-side" aria-label="Units">
+            <button className={navClass(view.k === 'home')} onClick={() => setView({ k: 'home' })}>
+              <b>🏠 Overview</b>
+            </button>
+            {s.units.map((u) => (
+              <button key={u.no} className={navClass(view.k === 'unit' && view.no === u.no)} onClick={() => open(u.no)}>
+                <b>Unit {roman(u.no)}</b>
+                <small className="lbl">{short(u.title)}</small>
+                {done.includes(u.no) && <i className="tick">✓</i>}
+              </button>
+            ))}
+            {s.extras.map((x) => (
+              <button key={x.id} className={navClass(view.k === 'extra' && view.id === x.id)} onClick={() => setView({ k: 'extra', id: x.id })}>
+                <b>
+                  {x.emoji} {x.title}
+                </b>
+              </button>
+            ))}
+            {s.mcqs.length > 0 && (
+              <button className={navClass(view.k === 'mock')} onClick={() => setView({ k: 'mock' })}>
+                <b>⚡ Mock test</b>
+              </button>
+            )}
+          </aside>
+
+          <section className="sp-main">
+            {view.k === 'home' && (
+              <>
+                <div className="hero-card">
+                  <span className="big-emoji">{s.emoji}</span>
+                  <div>
+                    <h1>{s.name}</h1>
+                    <p className="lead">{s.code} · Semester 4 · BBA · CSJMU</p>
+                    <div className="progress" aria-label={`${pct}% of units completed`}>
+                      <span style={{ width: `${pct}%` }} />
+                    </div>
+                    <p className="muted">
+                      {done.length} of {s.units.length} units completed · {s.mcqs.length} MCQs · {s.units.filter((u) => u.qa).length} units with Q&A
+                    </p>
+                  </div>
+                </div>
+                {s.intro && (
+                  <details className="about">
+                    <summary>About these notes</summary>
+                    <div className="md">
+                      <Markdown remarkPlugins={[remarkGfm]}>{s.intro}</Markdown>
+                    </div>
+                  </details>
+                )}
+                <h2 className="sec">Units</h2>
+                <div className="unit-grid">
+                  {s.units.map((u) => {
+                    const best = getBest(slug, u.no)
+                    return (
+                      <button key={u.no} className="unit-card" onClick={() => open(u.no)}>
+                        <span className="unit-no">{roman(u.no)}</span>
+                        <h3>{short(u.title)}</h3>
+                        <div className="tags">
+                          {u.notes && <span>📖 Notes</span>}
+                          {u.mcqs.length > 0 && <span>✅ {u.mcqs.length} MCQs</span>}
+                          {u.qa && <span>✍️ Q&A</span>}
+                        </div>
+                        <div className="unit-foot">
+                          {done.includes(u.no) ? <b className="okc">✓ Completed</b> : <span>Start →</span>}
+                          {best && (
+                            <span>
+                              Best {best.score}/{best.total}
+                            </span>
+                          )}
+                        </div>
+                      </button>
+                    )
+                  })}
+                </div>
+                {(s.extras.length > 0 || s.mcqs.length > 0) && <h2 className="sec">Revision tools</h2>}
+                <div className="unit-grid">
+                  {s.extras.map((x) => (
+                    <button key={x.id} className="unit-card tool" onClick={() => setView({ k: 'extra', id: x.id })}>
+                      <span className="unit-no">{x.emoji}</span>
+                      <h3>{x.title}</h3>
+                    </button>
+                  ))}
+                  {s.mcqs.length > 0 && (
+                    <button className="unit-card tool" onClick={() => setView({ k: 'mock' })}>
+                      <span className="unit-no">⚡</span>
+                      <h3>Mock test</h3>
+                      <div className="tags">
+                        <span>{s.mcqs.length} questions, all units</span>
+                      </div>
+                      {getBest(slug, 0) && (
+                        <div className="unit-foot">
+                          <span>
+                            Best {getBest(slug, 0)!.score}/{getBest(slug, 0)!.total}
+                          </span>
+                        </div>
+                      )}
+                    </button>
+                  )}
+                </div>
+              </>
+            )}
+
+            {view.k === 'unit' && unit && (
+              <>
+                <div className="unit-head">
+                  <small>
+                    UNIT {roman(unit.no)} OF {roman(s.units.length)}
+                  </small>
+                  <h1>{unit.title}</h1>
+                  <div className="tabs" role="tablist">
+                    {tabsFor(unit).map((t) => (
+                      <button key={t.id} role="tab" aria-selected={view.tab === t.id} className={view.tab === t.id ? 'tab on' : 'tab'} onClick={() => setView({ ...view, tab: t.id })}>
+                        {t.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="panel">
+                  {view.tab === 'notes' && unit.notes && <Doc text={unit.notes} toc />}
+                  {view.tab === 'quiz' && (
+                    <Quiz
+                      key={unit.no}
+                      mcqs={unit.mcqs}
+                      locked
+                      onDone={(u, score, total) => {
+                        saveBest(slug, u, score, total)
+                        bump((n) => n + 1)
+                      }}
+                    />
+                  )}
+                  {view.tab === 'qa' && unit.qa && <QaList body={unit.qa} />}
+                </div>
+                <div className="unit-nav">
+                  <button className="ghost" disabled={idx <= 0} onClick={() => open(s.units[idx - 1].no)}>
+                    ← {idx > 0 ? `Unit ${roman(s.units[idx - 1].no)}` : 'Previous'}
+                  </button>
+                  <button
+                    className={done.includes(unit.no) ? 'primary done' : 'primary'}
+                    onClick={() => {
+                      toggleDone(slug, unit.no)
+                      bump((n) => n + 1)
+                    }}
+                  >
+                    {done.includes(unit.no) ? '✓ Completed (tap to undo)' : 'Mark unit as completed'}
+                  </button>
+                  <button className="ghost" disabled={idx >= s.units.length - 1} onClick={() => open(s.units[idx + 1].no)}>
+                    {idx < s.units.length - 1 ? `Unit ${roman(s.units[idx + 1].no)}` : 'Next'} →
+                  </button>
+                </div>
+              </>
+            )}
+
+            {view.k === 'extra' && (
+              <div className="panel">
+                <Doc text={`## ${s.extras.find((x) => x.id === view.id)?.title}\n\n${s.extras.find((x) => x.id === view.id)?.body ?? ''}`} />
+              </div>
+            )}
+
+            {view.k === 'mock' && (
+              <>
+                <div className="unit-head">
+                  <small>ALL UNITS</small>
+                  <h1>⚡ Mock test</h1>
+                </div>
+                <div className="panel">
+                  <Quiz
+                    mcqs={s.mcqs}
+                    onDone={(u, score, total) => {
+                      saveBest(slug, u === 0 ? 0 : u, score, total)
+                      bump((n) => n + 1)
+                    }}
+                  />
+                </div>
+              </>
+            )}
+          </section>
+        </div>
       </div>
     </main>
   )
