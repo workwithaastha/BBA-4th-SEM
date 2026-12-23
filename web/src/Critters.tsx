@@ -219,6 +219,13 @@ const _ray = new Raycaster()
 const _ndc = new Vector2()
 const _hit = new Vector3()
 
+/** Pets keep their personal space: whoever is moving (running, hopping about, being dragged) nudges the others aside. */
+type Body = { bx: number; bz: number; px: number; pz: number; speed: number; last: number; pushX: number; pushZ: number; init: boolean }
+const BODIES = new Set<Body>()
+const PERSONAL = 0.88
+const isMoving = (b: Body) => b.speed > 0.25
+const beats = (a: Body, b: Body) => (isMoving(a) !== isMoving(b) ? isMoving(a) : isMoving(a) ? a.speed > b.speed : a.last > b.last)
+
 /** Each pet runs its own looping routine (pose), its own trick when tapped, and can be dragged around the desk. */
 function Pet({ children, position, pose, intro, name, tagY, emoji, sound, hat, look = 0 }: { children: ReactNode; position: V3; pose: PoseFn; intro: number; name: string; tagY: number; emoji: string; sound: () => void; hat?: V3; look?: number }) {
   const party = useContext(PartyCtx)
@@ -234,6 +241,12 @@ function Pet({ children, position, pose, intro, name, tagY, emoji, sound, hat, l
   const camera = useThree((s) => s.camera)
   const gl = useThree((s) => s.gl)
   const [line, say] = useTalk(name)
+  const body = useRef<Body>({ bx: 0, bz: 0, px: 0, pz: 0, speed: 0, last: -99, pushX: 0, pushZ: 0, init: false })
+  useEffect(() => {
+    const b = body.current
+    BODIES.add(b)
+    return () => { BODIES.delete(b) }
+  }, [])
 
   // everyone cheers when the cake is blown out
   useEffect(() => {
@@ -242,16 +255,49 @@ function Pet({ children, position, pose, intro, name, tagY, emoji, sound, hat, l
     return () => partyBus.removeEventListener('cheer', on)
   }, [])
 
-  useFrame(({ clock: c }) => {
+  useFrame(({ clock: c }, rawDt) => {
     if (!g.current) return
     const T = c.elapsedTime
+    const dt = Math.min(rawDt, 0.05)
     const s = Math.max(popCurve(T, intro), 0.0001)
     const p = pose(T, T - tapAt.current)
     lift.current += ((dragging.current ? 0.5 : 0) - lift.current) * 0.25
     const drop = T - dropAt.current
     const squish = drop < 0.5 ? Math.sin(drop * Math.PI * 6) * 0.18 * (1 - drop * 2) : 0
     const wiggle = dragging.current ? Math.sin(T * 12) * 0.14 : 0
-    g.current.position.set(position[0] + off.current.x + (p.x ?? 0), position[1] + lift.current + (p.y ?? 0), position[2] + off.current.z + (p.z ?? 0))
+    // where I want to be, then step aside for anyone moving into my space
+    const b = body.current
+    const bx = position[0] + off.current.x + (p.x ?? 0)
+    const bz = position[2] + off.current.z + (p.z ?? 0)
+    if (!b.init) { b.px = bx; b.pz = bz; b.init = true }
+    if (dt > 0) b.speed += (Math.hypot(bx - b.px, bz - b.pz) / dt - b.speed) * 0.3
+    b.px = bx; b.pz = bz; b.bx = bx; b.bz = bz
+    if (isMoving(b) || dragging.current) b.last = T
+    let tx = 0
+    let tz = 0
+    for (const o of BODIES) {
+      if (o === b) continue
+      const dx = bx - o.bx
+      const dz = bz - o.bz
+      const d = Math.hypot(dx, dz)
+      if (d >= PERSONAL || !beats(o, b)) continue
+      // sidestep mostly in depth (toward the side with room) instead of shoving along the mover's path
+      let sz = dz >= 0 ? 1 : -1
+      if (sz > 0 && bz > BOUNDS.zMax - 0.35) sz = -1
+      else if (sz < 0 && bz < BOUNDS.zMin + 0.35) sz = 1
+      let vx = dx * 0.45
+      let vz = sz * Math.max(Math.abs(dz), 0.6 * Math.max(d, 0.01))
+      const l = Math.hypot(vx, vz) || 1
+      vx /= l
+      vz /= l
+      const amount = PERSONAL - d + 0.08
+      tx += vx * amount
+      tz += vz * amount
+    }
+    const k = Math.min(1, dt * 9)
+    b.pushX += (tx - b.pushX) * k
+    b.pushZ += (tz - b.pushZ) * k
+    g.current.position.set(clamp(bx + b.pushX, -BOUNDS.x, BOUNDS.x), position[1] + lift.current + (p.y ?? 0), clamp(bz + b.pushZ, BOUNDS.zMin, BOUNDS.zMax))
     g.current.rotation.set(p.rx ?? 0, p.ry ?? 0, (p.rz ?? 0) + wiggle, 'YXZ')
     if (blob.current && blobMat.current) {
       const h = Math.max(g.current.position.y - position[1], 0)

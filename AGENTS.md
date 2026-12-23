@@ -57,3 +57,4 @@ From repo root: `npm run setup` once, then `npm run dev` (both forward to `web/`
 - Party mode (special day only) extras: party hats + held balloons on pets, 3D cake (tap = blow candles, everyone cheers, relights after 9s), presents (tap = lid pops), balloon field (party bar: blow a balloon, tap to pop), disco lights, overlay mic-blow option, bottom party bar. Files: Party3D.tsx, Surprise.tsx, Critters.tsx (PartyCtx).
 - Cake is now chocolate (ganache drips, truffles, curls, strawberries, chocolate candles, plaque) in Party3D.tsx + overlay SVG. Chai cup on desk is tappable: bubble 'Chai ek nasha hai... piiilooo' + slurp sound + own babble voice (Desk.tsx Mug).
 - Pebble tap trick changed from belly slide to a fast sprint right, spin, and run back (sfx.run).
+- Pets keep personal space (BODIES registry in Critters.tsx): whoever is moving/dragged pushes others aside (sidestep in depth), they glide back after.
