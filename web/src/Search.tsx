@@ -4,14 +4,17 @@ import { roman, subjects } from './content'
 import { coverage, search, syllabusSubjects, tokens } from './searchIndex'
 import type { Hit, Kind } from './searchIndex'
 import type { Last } from './store'
+import Icon, { Emblem } from './Icon'
+import type { IconName } from './Icon'
 
-const KINDS: { id: Kind; label: string }[] = [
-  { id: 'syllabus', label: '🗂️ Syllabus topics' },
-  { id: 'notes', label: '📖 Notes' },
-  { id: 'qa', label: '✍️ Q&A' },
-  { id: 'mcq', label: '✅ MCQs' },
+const KINDS: { id: Kind; label: string; icon: IconName }[] = [
+  { id: 'syllabus', label: 'Syllabus topics', icon: 'map' },
+  { id: 'notes', label: 'Notes', icon: 'book' },
+  { id: 'qa', label: 'Q&A', icon: 'pen' },
+  { id: 'mcq', label: 'MCQs', icon: 'check' },
 ]
 const TAB: Record<Kind, Last['tab']> = { syllabus: 'notes', notes: 'notes', qa: 'qa', mcq: 'quiz' }
+const I = ({ k }: { k: Kind }) => <Icon name={KINDS.find((x) => x.id === k)!.icon} size={14} />
 const short = (t: string) => t.replace(/\s*\(.*\)$/, '')
 
 function mark(text: string, toks: string[]): ReactNode {
@@ -65,8 +68,8 @@ export default function Search({ onBack, onOpen }: { onBack: () => void; onOpen:
       <li className="sr">
         <button className="sr-main" onClick={() => go(h.kind === 'syllabus' && cov[0] ? { ...cov[0], kind: 'notes' } : h)}>
           <span className="sr-meta">
-            <span className={`sr-kind k-${h.kind}`}>{KINDS.find((k) => k.id === h.kind)!.label}</span>
-            {sub?.emoji} {sub?.name} · Unit {roman(h.unit)}
+            <span className={`sr-kind k-${h.kind}`}><I k={h.kind} />{KINDS.find((k) => k.id === h.kind)!.label}</span>
+            {sub && <Emblem slug={sub.slug} size={18} />} {sub?.name} · Unit {roman(h.unit)}
           </span>
           <b className="sr-title">{mark(h.title, toks)}</b>
           <span className="sr-snip">{mark(h.snippet, toks)}</span>
@@ -99,7 +102,7 @@ export default function Search({ onBack, onOpen }: { onBack: () => void; onOpen:
         <button className="back" onClick={onBack}>
           ← All subjects
         </button>
-        <h1>🔎 Search</h1>
+        <h1>Search</h1>
         <p className="lead">Find a topic across the syllabus, notes, Q&amp;A and MCQs of all four subjects.</p>
 
         <div className="search-bar">
@@ -124,14 +127,14 @@ export default function Search({ onBack, onOpen }: { onBack: () => void; onOpen:
           </button>
           {subjects.map((s) => (
             <button key={s.slug} className={slug === s.slug ? 'chip on' : 'chip'} onClick={() => setSlug(s.slug)}>
-              {s.emoji} {s.name}
+              <Emblem slug={s.slug} size={18} /> {s.name}
             </button>
           ))}
         </div>
         <div className="chips" role="group" aria-label="What to search">
           {KINDS.map((k) => (
             <button key={k.id} className={kinds.has(k.id) ? 'chip on' : 'chip'} aria-pressed={kinds.has(k.id)} onClick={() => toggle(k.id)}>
-              {k.label}
+              <Icon name={k.icon} size={15} /> {k.label}
               {toks.length > 0 && ` (${counts[k.id]})`}
             </button>
           ))}
@@ -165,7 +168,7 @@ export default function Search({ onBack, onOpen }: { onBack: () => void; onOpen:
               .map((s) => (
                 <details key={s.slug} className="syl" open={!!slug}>
                   <summary>
-                    {subName(s.slug)?.emoji} <b>{s.name}</b>
+                    <Emblem slug={s.slug} size={22} /> <b>{s.name}</b>
                     <span className="muted">
                       {' '}
                       · {s.units.flatMap((u) => u.topics).filter((x) => x.cov.length).length}/{s.units.flatMap((u) => u.topics).length} topics in notes

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { isMuted, setMuted } from './audio'
+import Icon from './Icon'
 
 /** Top-right tools: full screen and sound on/off (stays in sync when Focus mode mutes). */
 export default function SoundToggle() {
@@ -28,11 +29,11 @@ export default function SoundToggle() {
             else void document.documentElement.requestFullscreen().catch(() => {})
           }}
         >
-          {full ? '🗗' : '⛶'}
+          <Icon name={full ? 'shrink' : 'expand'} size={20} />
         </button>
       )}
       <button className="sound-toggle" aria-label={muted ? 'Turn sound on' : 'Mute sound'} title={muted ? 'Sound off' : 'Sound on'} onClick={() => setMuted(!muted)}>
-        {muted ? '🔇' : '🔊'}
+        <Icon name={muted ? 'mute' : 'volume'} size={20} />
       </button>
     </div>
   )

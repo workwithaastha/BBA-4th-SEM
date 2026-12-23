@@ -104,11 +104,11 @@ function Arm({ p, side, c, r = 0.08, len = 1.7, mode = 'rest', off = 0 }: { p: V
   )
 }
 
-function NameTag({ name, y, delay, emoji = '♥' }: { name: string; y: number; delay: number; emoji?: string }) {
+function NameTag({ name, y, delay }: { name: string; y: number; delay: number }) {
   return (
     <Html position={[0, y, 0]} center zIndexRange={[5, 0]} style={{ pointerEvents: 'none' }}>
       <div className="pet-tag" style={{ ['--d' as string]: `${delay}s` }}>
-        <span>{emoji}</span> {name}
+        <i className="tag-dot" /> {name}
       </div>
     </Html>
   )
@@ -117,15 +117,15 @@ function NameTag({ name, y, delay, emoji = '♥' }: { name: string; y: number; d
 /** Cute things each friend says (in order) when tapped: a speech bubble plus a squeaky voice. */
 type Voice = { lines: string[]; pitch: number; rate: number }
 const VOICES: Record<string, Voice> = {
-  Mochi: { pitch: 1.9, rate: 1.1, lines: ['Hi Astha! How was your day? 🥰', 'Did you eat yet? Mochi is worried! 🥕', 'Binky binky! Come study with me! 🐰', 'You are my favourite human 💕'] },
-  Honey: { pitch: 0.95, rate: 0.85, lines: ['Come here, big hug? 🧸💗', 'Did you drink water today, love?', 'Tell Honey one good thing from your day 🥺', 'Honey is so proud of you 💖'] },
-  Pebble: { pitch: 1.5, rate: 1.25, lines: ['Waddle waddle! How are you feeling? 🐧', 'Did anyone make you smile today?', 'One more unit? Pwease? 🥺', 'Pebble ran all day just for you! 💙'] },
-  Rexy: { pitch: 0.55, rate: 0.8, lines: ['Rawr! That means I love you 🦖💚', 'Rexy has tiny arms but a huge heart. How was your day?', 'Did you rest your eyes today?', 'Exams? Rexy will roar them away!'] },
-  Bao: { pitch: 1.25, rate: 0.9, lines: ['Bao loves bamboo... and you! 🐼', 'Did you take a nap today? Pandas nap a lot 😴', 'Come cuddle, how was your day?', 'I rolled all day just to see you smile 💕'] },
-  Biscuit: { pitch: 1.7, rate: 1.0, lines: ['Meow~ did you miss me? 😽', 'Purr... tell Biscuit about your day', 'Treat time? Break time? Cuddle time?', 'You are the best human, meow 💕'] },
-  Petal: { pitch: 2, rate: 1.35, lines: ['Flutter flutter! Did you smile today? 🦋', 'You make my wings so happy 💕', 'How was your day, sweetie?'] },
-  Misty: { pitch: 1.75, rate: 0.95, lines: ['How was class today, Astha? 🌸', 'Go slow, you have got this 💙', 'Did you eat something yummy today?'] },
-  Sunny: { pitch: 2, rate: 1.15, lines: ['Sunshine day or rainy day? Tell me! ☀️', 'Take a little break, sweetie 🌼', 'I am always here for you 💛'] },
+  Mochi: { pitch: 1.9, rate: 1.1, lines: ['Hi Astha! How was your day?', 'Did you eat yet? Mochi is worried!', 'Binky binky! Come study with me!', 'You are my favourite human'] },
+  Honey: { pitch: 0.95, rate: 0.85, lines: ['Come here, big hug?', 'Did you drink water today, love?', 'Tell Honey one good thing from your day', 'Honey is so proud of you'] },
+  Pebble: { pitch: 1.5, rate: 1.25, lines: ['Waddle waddle! How are you feeling?', 'Did anyone make you smile today?', 'One more unit? Pwease?', 'Pebble ran all day just for you!'] },
+  Rexy: { pitch: 0.55, rate: 0.8, lines: ['Rawr! That means I love you', 'Rexy has tiny arms but a huge heart. How was your day?', 'Did you rest your eyes today?', 'Exams? Rexy will roar them away!'] },
+  Bao: { pitch: 1.25, rate: 0.9, lines: ['Bao loves bamboo... and you!', 'Did you take a nap today? Pandas nap a lot', 'Come cuddle, how was your day?', 'I rolled all day just to see you smile'] },
+  Biscuit: { pitch: 1.7, rate: 1.0, lines: ['Meow~ did you miss me?', 'Purr... tell Biscuit about your day', 'Treat time? Break time? Cuddle time?', 'You are the best human, meow'] },
+  Petal: { pitch: 2, rate: 1.35, lines: ['Flutter flutter! Did you smile today?', 'You make my wings so happy', 'How was your day, sweetie?'] },
+  Misty: { pitch: 1.75, rate: 0.95, lines: ['How was class today, Astha?', 'Go slow, you have got this', 'Did you eat something yummy today?'] },
+  Sunny: { pitch: 2, rate: 1.15, lines: ['Sunshine day or rainy day? Tell me!', 'Take a little break, sweetie', 'I am always here for you'] },
 }
 
 function useTalk(name: string) {
@@ -232,7 +232,7 @@ const isMoving = (b: Body) => b.speed > 0.25
 const beats = (a: Body, b: Body) => (isMoving(a) !== isMoving(b) ? isMoving(a) : isMoving(a) ? a.speed > b.speed : a.last > b.last)
 
 /** Each pet runs its own looping routine (pose), its own trick when tapped, and can be dragged around the desk. */
-function Pet({ children, position, pose, intro, name, tagY, emoji, sound, hat, look = 0 }: { children: ReactNode; position: V3; pose: PoseFn; intro: number; name: string; tagY: number; emoji: string; sound: () => void; hat?: V3; look?: number }) {
+function Pet({ children, position, pose, intro, name, tagY, sound, hat, look = 0 }: { children: ReactNode; position: V3; pose: PoseFn; intro: number; name: string; tagY: number; sound: () => void; hat?: V3; look?: number }) {
   const party = useContext(PartyCtx)
   const g = useRef<Group>(null)
   const tapAt = useRef(-99)
@@ -389,7 +389,7 @@ function Pet({ children, position, pose, intro, name, tagY, emoji, sound, hat, l
         {children}
         {party && hat && <PartyHat p={hat} c={HAT_COLORS[look % HAT_COLORS.length]} />}
         {party && <HeldBalloon color={BALLOON_COLORS[look % BALLOON_COLORS.length]} tap={tapAt} />}
-        <NameTag name={name} y={tagY} delay={intro + 0.6} emoji={emoji} />
+        <NameTag name={name} y={tagY} delay={intro + 0.6} />
         <Bubble text={line} y={tagY + 0.55} />
       </group>
     </TapCtx.Provider>
@@ -416,7 +416,7 @@ const bunnyPose: PoseFn = (T, tp) => {
 
 function Bunny() {
   return (
-    <Pet position={[-2.4, 0.07, 0.8]} pose={bunnyPose} intro={1.2} name="Mochi" tagY={1.45} emoji="🐰" sound={sfx.boing} hat={[0, 0.71, 0.07]} look={0}>
+    <Pet position={[-2.4, 0.07, 0.8]} pose={bunnyPose} intro={1.2} name="Mochi" tagY={1.45} sound={sfx.boing} hat={[0, 0.71, 0.07]} look={0}>
       <Ball p={[0, 0.22, 0]} r={0.22} c="#ffffff" s={[1, 0.95, 1]} />
       <Ball p={[0, 0.58, 0.02]} r={0.18} c="#ffffff" />
       <Ball p={[-0.08, 0.88, 0]} r={0.06} c="#ffffff" s={[0.7, 3, 0.5]} />
@@ -467,7 +467,7 @@ const teddyPose: PoseFn = (T, tp) => {
 function Teddy() {
   const brown = '#c68b59'
   return (
-    <Pet position={[-1.2, 0.07, 1.0]} pose={teddyPose} intro={1.5} name="Honey" tagY={1.3} emoji="🧸" sound={sfx.aww} hat={[0, 0.84, 0.04]} look={1}>
+    <Pet position={[-1.2, 0.07, 1.0]} pose={teddyPose} intro={1.5} name="Honey" tagY={1.3} sound={sfx.aww} hat={[0, 0.84, 0.04]} look={1}>
       <Ball p={[0, 0.25, 0]} r={0.25} c={brown} s={[1, 1.05, 0.9]} />
       <Ball p={[0, 0.25, 0.18]} r={0.14} c="#f1d3b3" s={[1, 1.1, 0.5]} />
       <Ball p={[0, 0.66, 0]} r={0.21} c={brown} />
@@ -521,7 +521,7 @@ const penguinPose: PoseFn = (T, tp) => {
 
 function Penguin() {
   return (
-    <Pet position={[0.3, 0.07, 1.15]} pose={penguinPose} intro={1.8} name="Pebble" tagY={1.15} emoji="🐧" sound={sfx.run} hat={[0, 0.82, 0.02]} look={2}>
+    <Pet position={[0.3, 0.07, 1.15]} pose={penguinPose} intro={1.8} name="Pebble" tagY={1.15} sound={sfx.run} hat={[0, 0.82, 0.02]} look={2}>
       <Ball p={[0, 0.28, 0]} r={0.28} c="#2b2d42" s={[1, 1.15, 0.9]} />
       <Ball p={[0, 0.25, 0.1]} r={0.2} c="#ffffff" s={[1, 1.1, 0.7]} />
       <Ball p={[0, 0.66, 0]} r={0.18} c="#2b2d42" />
@@ -687,7 +687,7 @@ function DinoLegs() {
 function Dino() {
   const g = DINO.green
   return (
-    <Pet position={[1.3, 0.07, 1.1]} pose={dinoPose} intro={2.1} name="Rexy" tagY={1.55} emoji="🦖" sound={sfx.roar} look={3}>
+    <Pet position={[1.3, 0.07, 1.1]} pose={dinoPose} intro={2.1} name="Rexy" tagY={1.55} sound={sfx.roar} look={3}>
       <DinoLegs />
       <Ball p={[0, 0.34, -0.06]} r={0.3} c={g} s={[1.02, 1.1, 1.15]} />
       <Ball p={[0, 0.58, 0.04]} r={0.22} c={g} s={[1, 1.1, 1]} />
@@ -749,7 +749,7 @@ function Cat() {
     })
   })
   return (
-    <Pet position={[2.55, 0.07, 1.0]} pose={catPose} intro={2.4} name="Biscuit" tagY={0.8} emoji="🐱" sound={sfx.meow} hat={[0, 0.41, 0.36]} look={4}>
+    <Pet position={[2.55, 0.07, 1.0]} pose={catPose} intro={2.4} name="Biscuit" tagY={0.8} sound={sfx.meow} hat={[0, 0.41, 0.36]} look={4}>
       <group ref={body}>
         <Ball p={[0, 0.2, 0]} r={0.32} c={fur} s={[1.3, 0.75, 1]} />
         <Ball p={[0, 0.22, 0.38]} r={0.19} c={fur} />
@@ -854,7 +854,7 @@ function PandaArm({ p, side, c, off = 0 }: { p: V3; side: 1 | -1; c: string; off
 function Panda() {
   const black = '#2b2d42'
   return (
-    <Pet position={[3.5, 0.07, 0.45]} pose={baoPose} intro={2.7} name="Bao" tagY={1.25} emoji="🐼" sound={sfx.munch} hat={[0, 0.97, 0.03]} look={5}>
+    <Pet position={[3.5, 0.07, 0.45]} pose={baoPose} intro={2.7} name="Bao" tagY={1.25} sound={sfx.munch} hat={[0, 0.97, 0.03]} look={5}>
       <Ball p={[-0.15, 0.08, 0.12]} r={0.1} c={black} s={[1, 0.8, 1.3]} />
       <Ball p={[0.15, 0.08, 0.12]} r={0.1} c={black} s={[1, 0.8, 1.3]} />
       <Ball p={[0, 0.27, 0]} r={0.29} c="#ffffff" s={[1, 1, 0.92]} />
@@ -937,7 +937,7 @@ function Butterfly({ color, radius, speed, offset, y, name }: { color: string; r
         <Ball glossy p={[0.08, 0.02, 0.09]} r={0.06} c="#ffffff" s={[1, 0.15, 1]} />
       </group>
       <Ball glossy p={[0, 0, 0]} r={0.035} c="#22223b" s={[1, 1, 2.5]} />
-      <NameTag name={name} y={0.32} delay={3.4 + offset * 0.1} emoji="🦋" />
+      <NameTag name={name} y={0.32} delay={3.4 + offset * 0.1} />
       <Bubble text={line} y={0.9} />
     </group>
   )

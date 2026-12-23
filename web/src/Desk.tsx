@@ -49,6 +49,128 @@ function rr(c: CanvasRenderingContext2D, x: number, y: number, w: number, h: num
 }
 
 /** The laptop display: dreamy wallpaper, menu bar, a "Click here to start study" button that a cursor keeps clicking, and a dock. */
+/* ---- tiny canvas drawings for the laptop screen (instead of emoji) ---- */
+/** Crescent and four-point spark for the glowing mark on the laptop lid (built once). */
+const LID_MOON = (() => {
+  const R = 0.11
+  const r = 0.093
+  const dx = 0.055
+  const sh = new THREE.Shape()
+  // intersection of the outer circle (centre 0,0) and the bite circle (centre dx,0)
+  const x = (dx * dx + R * R - r * r) / (2 * dx)
+  const y = Math.sqrt(Math.max(0, R * R - x * x))
+  const a1 = Math.atan2(y, x)
+  const b1 = Math.atan2(y, x - dx)
+  sh.absarc(0, 0, R, a1, Math.PI * 2 - a1, false)
+  sh.absarc(dx, 0, r, Math.PI * 2 - b1, b1, true)
+  return new THREE.ShapeGeometry(sh, 40)
+})()
+const LID_SPARK = (() => {
+  const sh = new THREE.Shape()
+  const cx = 0.115
+  const cy = 0.085
+  const R = 0.05
+  sh.moveTo(cx, cy + R)
+  sh.quadraticCurveTo(cx, cy, cx + R, cy)
+  sh.quadraticCurveTo(cx, cy, cx, cy - R)
+  sh.quadraticCurveTo(cx, cy, cx - R, cy)
+  sh.quadraticCurveTo(cx, cy, cx, cy + R)
+  return new THREE.ShapeGeometry(sh, 12)
+})()
+
+function drawMoon(c: CanvasRenderingContext2D, x: number, y: number, r: number) {
+  c.save()
+  c.fillStyle = '#fde68a'
+  c.beginPath()
+  c.arc(x, y, r, 0, Math.PI * 2)
+  c.fill()
+  c.globalCompositeOperation = 'destination-out'
+  c.beginPath()
+  c.arc(x + r * 0.55, y - r * 0.25, r * 0.85, 0, Math.PI * 2)
+  c.fill()
+  c.restore()
+}
+function drawSpark(c: CanvasRenderingContext2D, x: number, y: number, r: number) {
+  c.beginPath()
+  c.moveTo(x, y - r)
+  c.quadraticCurveTo(x, y, x + r, y)
+  c.quadraticCurveTo(x, y, x, y + r)
+  c.quadraticCurveTo(x, y, x - r, y)
+  c.quadraticCurveTo(x, y, x, y - r)
+  c.fill()
+}
+function drawStatus(c: CanvasRenderingContext2D, right: number, y: number) {
+  c.save()
+  c.strokeStyle = '#ffffff'
+  c.fillStyle = '#ffffff'
+  c.lineWidth = 1.8
+  c.lineCap = 'round'
+  // battery
+  c.strokeRect(right - 58, y - 6, 26, 12)
+  c.fillRect(right - 55, y - 3, 20, 6)
+  c.fillRect(right - 31, y - 2.5, 3, 5)
+  // wifi
+  for (let i = 1; i <= 3; i++) {
+    c.beginPath()
+    c.arc(right - 84, y + 6, i * 4.5, -Math.PI * 0.8, -Math.PI * 0.2)
+    c.stroke()
+  }
+  c.restore()
+}
+function dockGlyph(c: CanvasRenderingContext2D, kind: number, x: number, y: number) {
+  c.save()
+  c.strokeStyle = '#ffffff'
+  c.fillStyle = '#ffffff'
+  c.lineWidth = 2.6
+  c.lineCap = 'round'
+  c.lineJoin = 'round'
+  c.translate(x, y)
+  if (kind === 0) {
+    // open book
+    c.beginPath()
+    c.moveTo(0, -9)
+    c.quadraticCurveTo(-9, -13, -15, -9)
+    c.lineTo(-15, 10)
+    c.quadraticCurveTo(-9, 6, 0, 11)
+    c.quadraticCurveTo(9, 6, 15, 10)
+    c.lineTo(15, -9)
+    c.quadraticCurveTo(9, -13, 0, -9)
+    c.moveTo(0, -9)
+    c.lineTo(0, 11)
+    c.stroke()
+  } else if (kind === 1) {
+    c.beginPath()
+    c.arc(0, 0, 13, 0, Math.PI * 2)
+    c.moveTo(-6, 0)
+    c.lineTo(-2, 5)
+    c.lineTo(7, -5)
+    c.stroke()
+  } else if (kind === 2) {
+    c.beginPath()
+    c.moveTo(-12, 12)
+    c.lineTo(-10, 4)
+    c.lineTo(7, -13)
+    c.lineTo(13, -7)
+    c.lineTo(-4, 10)
+    c.closePath()
+    c.stroke()
+  } else if (kind === 3) {
+    c.beginPath()
+    c.roundRect(-11, -13, 22, 26, 4)
+    c.moveTo(-5, -5)
+    c.lineTo(5, -5)
+    c.moveTo(-5, 1)
+    c.lineTo(5, 1)
+    c.moveTo(-5, 7)
+    c.lineTo(1, 7)
+    c.stroke()
+  } else {
+    drawMoon(c, -2, 0, 12)
+    drawSpark(c, 10, -9, 5)
+  }
+  c.restore()
+}
+
 function Screen({ night, hot }: { night: boolean; hot: { current: boolean } }) {
   const { canvas, tex } = useMemo(() => {
     const canvas = document.createElement('canvas')
@@ -117,10 +239,13 @@ function Screen({ night, hot }: { night: boolean; hot: { current: boolean } }) {
     c.font = 'bold 17px system-ui, sans-serif'
     c.textAlign = 'left'
     c.textBaseline = 'middle'
-    c.fillText('🎀  Astha\u2019s Study Desk', 16, 16)
+    drawMoon(c, 24, 15, 8)
+    c.fillStyle = '#ffffff'
+    c.fillText('Astha\u2019s Study Desk', 42, 16)
     c.textAlign = 'right'
     c.font = '16px system-ui, sans-serif'
-    c.fillText('📶  🔋 100%', W - 16, 16)
+    c.fillText('100%', W - 16, 16)
+    drawStatus(c, W - 16, 15)
 
     // window card
     const cx = W / 2
@@ -177,16 +302,13 @@ function Screen({ night, hot }: { night: boolean; hot: { current: boolean } }) {
     c.fillText('notes  \u00b7  MCQs  \u00b7  Q&A', cx, cy + cardH + 30)
 
     // dock
-    const icons = ['📘', '✅', '✍️', '📝', '💖']
+    const icons = [0, 1, 2, 3, 4]
     rr(c, cx - 190, H - 70, 380, 56, 20)
     c.fillStyle = 'rgba(255,255,255,0.34)'
     c.fill()
     icons.forEach((ic, i) => {
       const hop = Math.max(0, Math.sin(t * 3 - i * 0.7)) * 8
-      c.font = '30px system-ui, sans-serif'
-      c.textAlign = 'center'
-      c.textBaseline = 'middle'
-      c.fillText(ic, cx - 144 + i * 72, H - 42 - hop)
+      dockGlyph(c, ic, cx - 144 + i * 72, H - 42 - hop)
     })
 
     // cursor that keeps clicking the button
@@ -344,10 +466,12 @@ function Laptop({ onOpen, night, greeting }: { onOpen: () => void; night: boolea
           <RoundedBox args={[1.7, 1.1, 0.045]} radius={0.028} position={[0, 0.55, 0]} castShadow>
             <meshStandardMaterial {...metal} />
           </RoundedBox>
-          {/* glowing logo on the back of the lid */}
-          <mesh position={[0, 0.58, -0.024]} rotation={[0, Math.PI, 0]}>
-            <circleGeometry args={[0.1, 24]} />
-            <meshBasicMaterial color="#ffd1e8" toneMapped={false} />
+          {/* glowing brand mark on the back of the lid: a crescent moon and a spark */}
+          <mesh position={[0, 0.58, -0.024]} rotation={[0, Math.PI, 0]} geometry={LID_MOON}>
+            <meshBasicMaterial color="#fde68a" toneMapped={false} side={THREE.DoubleSide} />
+          </mesh>
+          <mesh position={[0, 0.58, -0.024]} rotation={[0, Math.PI, 0]} geometry={LID_SPARK}>
+            <meshBasicMaterial color="#fff6c8" toneMapped={false} side={THREE.DoubleSide} />
           </mesh>
           {/* black bezel + camera */}
           <RoundedBox args={[1.64, 1.04, 0.01]} radius={0.02} position={[0, 0.55, 0.026]}>
@@ -367,14 +491,14 @@ function Laptop({ onOpen, night, greeting }: { onOpen: () => void; night: boolea
       </group>
       <Html position={[0, 2.0, -0.4]} center zIndexRange={[5, 0]} style={{ pointerEvents: 'none' }}>
         <div className="pet-tag hint" style={{ ['--d' as string]: '3s' }}>
-          <span>💻</span> {greeting}! Click the laptop to study · tap the window 🌙 · drag the cuties!
+          {greeting}! Click the laptop to study · tap the window · drag the cuties!
         </div>
       </Html>
     </Pop>
   )
 }
 
-const CHAI_LINES = ['Chai ek nasha hai... piiilooo! ☕💕', 'Ek cup chai, phir padhai! 📚☕', 'Chai pi lo, thoda relax kar lo 🥰', 'Chai is a nasha... pilo pilo piiilooo ☕']
+const CHAI_LINES = ['Chai ek nasha hai... piiilooo!', 'Ek cup chai, phir padhai!', 'Chai pi lo, thoda relax kar lo', 'Chai is a nasha... pilo pilo piiilooo']
 
 /** The chai cup: tap it and it sings that chai is a nasha. */
 function Mug() {

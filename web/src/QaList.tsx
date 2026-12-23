@@ -3,6 +3,7 @@ import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { parseQa } from './content'
 import { getNb, toggleNb } from './store'
+import Icon from './Icon'
 
 /** Q&A as tap-to-open answers, filterable by Short / Long / Numericals. */
 export default function QaList({ body, slug, unit, onSave }: { body: string; slug: string; unit: number; onSave?: () => void }) {
@@ -58,7 +59,7 @@ export default function QaList({ body, slug, unit, onSave }: { body: string; slu
                       onSave?.()
                     }}
                   >
-                    {nb.includes(`q:${unit}:${it.id}`) ? '★' : '☆'}
+                    <Icon name="star" size={18} />
                   </button>
                 </summary>
                 <div className="md qa-ans">

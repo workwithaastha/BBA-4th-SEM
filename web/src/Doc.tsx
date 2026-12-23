@@ -2,6 +2,7 @@ import Markdown from 'react-markdown'
 import { useState } from 'react'
 import remarkGfm from 'remark-gfm'
 import { getNb, toggleNb } from './store'
+import Icon from './Icon'
 
 export const idOf = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
@@ -50,7 +51,7 @@ export default function Doc({ text, toc = false, save }: { text: string; toc?: b
                         save.onChange?.()
                       }}
                     >
-                      {nb.includes(key) ? '★' : '☆'}
+                      <Icon name="star" size={18} />
                     </button>
                   )}
                 </h3>

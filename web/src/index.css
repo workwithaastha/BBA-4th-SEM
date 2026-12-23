@@ -732,3 +732,26 @@ mark { background: #fde68a; color: #1a1500; border-radius: 4px; padding: 0 2px; 
 .qz-switch button { border: 0; cursor: pointer; padding: 6px 14px; border-radius: 999px; background: transparent; color: var(--text); font: inherit; font-weight: 800; font-size: 0.88rem; transition: background 0.2s; }
 .qz-switch button.on { background: var(--acc); color: var(--acc-ink); }
 .qz-switch button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* ===== icons, emblems ===== */
+.ico { flex: none; vertical-align: -0.2em; }
+.ico .d { fill: currentColor; fill-opacity: 0.2; stroke: none; }
+.emblem { flex: none; filter: drop-shadow(0 6px 14px #0007); }
+.i-row { display: inline-flex; align-items: center; gap: 0.45em; }
+
+/* name tag dot (replaces the emoji), balloons for the party screen, emblem tiles */
+.pet-tag .tag-dot { display: inline-block; width: 7px; height: 7px; margin-right: 2px; border-radius: 50%; background: #ffb454; vertical-align: 1px; box-shadow: 0 0 8px #ffb454aa; }
+.bd-float.bln { width: 38px; height: 48px; font-size: 0; border-radius: 50% 50% 46% 46%; box-shadow: inset -6px -8px 0 #0002, inset 5px 6px 0 #fff4; }
+.bd-float.bln::before { content: ''; position: absolute; left: 50%; bottom: -5px; width: 8px; height: 8px; background: inherit; transform: translateX(-50%) rotate(45deg); border-radius: 2px; }
+.bd-float.bln::after { content: ''; position: absolute; left: 50%; top: 100%; width: 1.5px; height: 46px; background: #ffffff77; }
+.bd-float.c0 { background: #f472b6; }
+.bd-float.c1 { background: #fbbf24; }
+.bd-float.c2 { background: #a78bfa; }
+.bd-float.c3 { background: #5eead4; }
+.card .emoji { display: block; line-height: 0; margin-bottom: 6px; }
+.big-emoji { display: block; line-height: 0; }
+.bd-bar button { font-size: 1rem; }
+.star .ico { width: 1.1em; height: 1.1em; }
+.star.on .ico .d { fill-opacity: 0.95; }
+.star.on .ico { color: #fbbf24; }
+.star.big .ico { width: 1.5rem; height: 1.5rem; }

@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
+import type { ReactNode } from 'react'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { getSubject, roman } from './content'
 import type { Mcq, Unit } from './content'
 import Doc from './Doc'
+import Icon, { Emblem } from './Icon'
+import type { IconName } from './Icon'
 import QaList from './QaList'
 import Quiz from './Quiz'
 import { isMuted, setMuted } from './audio'
@@ -16,6 +19,14 @@ import type { Last } from './store'
 
 type Tab = 'notes' | 'quiz' | 'qa'
 type View = { k: 'home' } | { k: 'unit'; no: number; tab: Tab } | { k: 'extra'; id: string } | { k: 'mock' } | { k: 'bm' } | { k: 'flash' }
+
+/** Icon followed by a label. */
+const I = ({ n, s = 17, children }: { n: IconName; s?: number; children: ReactNode }) => (
+  <span className="i-row">
+    <Icon name={n} size={s} />
+    {children}
+  </span>
+)
 
 const short = (t: string) => t.replace(/\s*\(.*\)$/, '')
 
@@ -104,10 +115,10 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
   const navClass = (on: boolean) => (on ? 'side-item on' : 'side-item')
 
   const tabsFor = (u: Unit) => {
-    const t: { id: Tab; label: string }[] = []
-    if (u.notes) t.push({ id: 'notes', label: '📖 Notes' })
-    if (u.mcqs.length) t.push({ id: 'quiz', label: `✅ MCQs (${u.mcqs.length})` })
-    if (u.qa) t.push({ id: 'qa', label: '✍️ Q&A' })
+    const t: { id: Tab; label: ReactNode }[] = []
+    if (u.notes) t.push({ id: 'notes', label: <I n="book">Notes</I> })
+    if (u.mcqs.length) t.push({ id: 'quiz', label: <I n="check">MCQs ({u.mcqs.length})</I> })
+    if (u.qa) t.push({ id: 'qa', label: <I n="pen">Q&A</I> })
     return t
   }
 
@@ -121,18 +132,18 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
             ← All subjects
           </button>
           <span className="crumb">
-            {s.emoji} {s.name}
+            <Emblem slug={s.slug} size={24} /> {s.name}
             {unit && <> › Unit {roman(unit.no)}</>}
           </span>
           <button className={focus ? 'focus-btn on' : 'focus-btn'} onClick={() => setFocus((f) => !f)} title="Hide distractions and pause the music (Esc to exit)">
-            {focus ? `🎯 Focusing ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')} · Exit` : '🎯 Focus mode'}
+            <I n="focus">{focus ? `Focusing ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')} · Exit` : 'Focus mode'}</I>
           </button>
         </div>
 
         <div className="sp-layout">
           <aside className="sp-side" aria-label="Units">
             <button className={navClass(view.k === 'home')} onClick={() => setView({ k: 'home' })}>
-              <b>🏠 Overview</b>
+              <b><I n="home">Overview</I></b>
             </button>
             {s.units.map((u) => (
               <button key={u.no} className={navClass(view.k === 'unit' && view.no === u.no)} onClick={() => open(u.no)}>
@@ -144,22 +155,22 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
             {s.extras.map((x) => (
               <button key={x.id} className={navClass(view.k === 'extra' && view.id === x.id)} onClick={() => setView({ k: 'extra', id: x.id })}>
                 <b>
-                  {x.emoji} {x.title}
+                  <Icon name={x.icon} size={18} /> {x.title}
                 </b>
               </button>
             ))}
             {s.mcqs.length > 0 && (
               <button className={navClass(view.k === 'mock')} onClick={() => setView({ k: 'mock' })}>
-                <b>⚡ Mock test</b>
+                <b><I n="bolt">Mock test</I></b>
               </button>
             )}
             {cards.length > 0 && (
               <button className={navClass(view.k === 'flash')} onClick={() => setView({ k: 'flash' })}>
-                <b>🃏 Flashcards</b>
+                <b><I n="cards">Flashcards</I></b>
               </button>
             )}
             <button className={navClass(view.k === 'bm')} onClick={openBm}>
-              <b>🔖 Saved{savedTotal > 0 && ` (${savedTotal})`}</b>
+              <b><I n="bookmark">Saved{savedTotal > 0 && ` (${savedTotal})`}</I></b>
             </button>
           </aside>
 
@@ -167,7 +178,7 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
             {view.k === 'home' && (
               <>
                 <div className="hero-card">
-                  <span className="big-emoji">{s.emoji}</span>
+                  <span className="big-emoji"><Emblem slug={s.slug} size={84} /></span>
                   <div>
                     <h1>{s.name}</h1>
                     <p className="lead">{s.code} · Semester 4 · BBA · CSJMU</p>
@@ -208,9 +219,9 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
                         <span className="unit-no">{roman(u.no)}</span>
                         <h3>{short(u.title)}</h3>
                         <div className="tags">
-                          {u.notes && <span>📖 Notes</span>}
-                          {u.mcqs.length > 0 && <span>✅ {u.mcqs.length} MCQs</span>}
-                          {u.qa && <span>✍️ Q&A</span>}
+                          {u.notes && <span><I n="book" s={14}>Notes</I></span>}
+                          {u.mcqs.length > 0 && <span><I n="check" s={14}>{u.mcqs.length} MCQs</I></span>}
+                          {u.qa && <span><I n="pen" s={14}>Q&A</I></span>}
                         </div>
                         <div className="unit-foot">
                           {done.includes(u.no) ? <b className="okc">✓ Completed</b> : <span>Start →</span>}
@@ -228,13 +239,13 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
                 <div className="unit-grid">
                   {s.extras.map((x) => (
                     <button key={x.id} className="unit-card tool" onClick={() => setView({ k: 'extra', id: x.id })}>
-                      <span className="unit-no">{x.emoji}</span>
+                      <span className="unit-no"><Icon name={x.icon} size={26} /></span>
                       <h3>{x.title}</h3>
                     </button>
                   ))}
                   {s.mcqs.length > 0 && (
                     <button className="unit-card tool" onClick={() => setView({ k: 'mock' })}>
-                      <span className="unit-no">⚡</span>
+                      <span className="unit-no"><Icon name="bolt" size={26} /></span>
                       <h3>Mock test</h3>
                       <div className="tags">
                         <span>{s.mcqs.length} questions, all units</span>
@@ -250,7 +261,7 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
                   )}
                   {cards.length > 0 && (
                     <button className="unit-card tool" onClick={() => setView({ k: 'flash' })}>
-                      <span className="unit-no">🃏</span>
+                      <span className="unit-no"><Icon name="cards" size={26} /></span>
                       <h3>Flashcards</h3>
                       <div className="tags">
                         <span>{cards.length} cards</span>
@@ -261,7 +272,7 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
                     </button>
                   )}
                   <button className="unit-card tool" onClick={openBm}>
-                    <span className="unit-no">🔖</span>
+                    <span className="unit-no"><Icon name="bookmark" size={26} /></span>
                     <h3>Saved for revision</h3>
                     <div className="tags">
                       <span>{bmCount} MCQs</span>
@@ -339,7 +350,7 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
               <>
                 <div className="unit-head">
                   <small>ALL UNITS</small>
-                  <h1>⚡ Mock test</h1>
+                  <h1>Mock test</h1>
                 </div>
                 <div className="panel">
                   <Quiz
@@ -359,7 +370,7 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
               <>
                 <div className="unit-head">
                   <small>FLIP AND REVISE</small>
-                  <h1>🃏 Flashcards</h1>
+                  <h1>Flashcards</h1>
                 </div>
                 <div className="panel">
                   <Flashcards s={s} onChange={() => bump((n) => n + 1)} />
@@ -370,14 +381,14 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
               <>
                 <div className="unit-head">
                   <small>YOUR SAVED ITEMS</small>
-                  <h1>🔖 Saved for revision</h1>
+                  <h1>Saved for revision</h1>
                 </div>
                 <div className="tabs sticky-tabs" role="tablist">
                   {(
                     [
-                      ['mcq', `✅ MCQs (${bmCount})`],
-                      ['notes', `📖 Notes (${nbNotes})`],
-                      ['qa', `✍️ Q&A (${nbQa})`],
+                      ['mcq', <I n="check">MCQs ({bmCount})</I>],
+                      ['notes', <I n="book">Notes ({nbNotes})</I>],
+                      ['qa', <I n="pen">Q&A ({nbQa})</I>],
                     ] as const
                   ).map(([id, label]) => (
                     <button key={id} role="tab" aria-selected={bmTab === id} className={bmTab === id ? 'tab on' : 'tab'} onClick={() => setBmTab(id)}>

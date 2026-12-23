@@ -2,14 +2,15 @@ import { useEffect, useRef, useState } from 'react'
 import { sfx } from './audio'
 import { burst } from './Extras'
 import { party } from './special'
+import Icon from './Icon'
 
 const WISHES = [
-  'May every page you read turn into marks you are proud of 📚',
-  'May your year be full of love, laughter and little victories 💕',
-  'You make ordinary days feel like celebrations 🌸',
-  'May every exam feel as easy as a Sunday morning ☀️',
-  'The world is brighter with you in it ✨',
-  'Dream big, Astha. You are going to shine so bright 🌟',
+  'May every page you read turn into marks you are proud of',
+  'May your year be full of love, laughter and little victories',
+  'You make ordinary days feel like celebrations',
+  'May every exam feel as easy as a Sunday morning',
+  'The world is brighter with you in it',
+  'Dream big, Astha. You are going to shine so bright',
 ]
 
 type P = { x: number; y: number; vx: number; vy: number; life: number; max: number; hue: number; kind: 'spark' | 'conf'; rot: number; vr: number; w: number }
@@ -227,10 +228,10 @@ export default function Surprise({ active, ready }: { active: boolean; ready: bo
     }
     return (
       <div className="bd-bar" role="toolbar" aria-label="Party">
-        <button onClick={replay} title="Cake and wish">🎂<small>Cake</small></button>
-        <button onClick={() => party.balloon()} title="Blow a balloon">🎈<small>Balloon</small></button>
-        <button onClick={confetti} title="Confetti">🎉<small>Confetti</small></button>
-        <button onClick={() => sfx.birthday()} title="Birthday song">🎵<small>Song</small></button>
+        <button onClick={replay} title="Cake and wish"><Icon name="cake" size={26} /><small>Cake</small></button>
+        <button onClick={() => party.balloon()} title="Blow a balloon"><Icon name="balloon" size={26} /><small>Balloon</small></button>
+        <button onClick={confetti} title="Confetti"><Icon name="confetti" size={26} /><small>Confetti</small></button>
+        <button onClick={() => sfx.birthday()} title="Birthday song"><Icon name="music" size={26} /><small>Song</small></button>
       </div>
     )
   }
@@ -238,25 +239,25 @@ export default function Surprise({ active, ready }: { active: boolean; ready: bo
   return (
     <div className="bd" role="dialog" aria-label="Happy Birthday">
       <Sky boost={boost} />
-      {['🎈', '🎈', '🎈', '🎈', '🎈', '🎈', '🎀', '🎁'].map((e, i) => (
-        <span key={i} className="bd-float" style={{ left: `${6 + i * 12}%`, animationDelay: `${i * 0.9}s`, animationDuration: `${9 + (i % 4) * 2}s` }} aria-hidden>{e}</span>
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+        <span key={i} className={`bd-float bln c${i % 4}`} style={{ left: `${6 + i * 12}%`, animationDelay: `${i * 0.9}s`, animationDuration: `${9 + (i % 4) * 2}s` }} aria-hidden />
       ))}
       <div className="bd-card">
-        <div className="bd-stars" aria-hidden>✨ 🎈 🎉 🎈 ✨</div>
-        <h1 className="bd-title">Happy Birthday,<br />Astha! 🎂</h1>
+        <div className="bd-stars" aria-hidden>✦ · ✧ · ✦</div>
+        <h1 className="bd-title">Happy Birthday,<br />Astha!</h1>
         <Cake blown={blown} />
-        <p className="bd-wish" key={blown ? 'done' : wish}>{blown ? 'Your wish will come true ✨ I will make sure of it 💖' : WISHES[wish]}</p>
+        <p className="bd-wish" key={blown ? 'done' : wish}>{blown ? 'Your wish will come true. I will make sure of it.' : WISHES[wish]}</p>
         {!blown ? (
           <>
-            <button className="bd-btn" onClick={blow}>Make a wish &amp; blow the candles 🕯️</button>
+            <button className="bd-btn" onClick={blow}>Make a wish &amp; blow the candles</button>
             <button className="bd-mic" onClick={useMic} disabled={mic === 'on'}>
-              {mic === 'on' ? '🎤 Listening… blow into your mic!' : mic === 'fail' ? '🎤 Mic not available, just tap the button 😊' : '🎤 Or blow for real into your mic'}
+              {mic === 'on' ? 'Listening… blow into your mic!' : mic === 'fail' ? 'Mic not available, just tap the button' : 'Or blow for real into your mic'}
             </button>
           </>
         ) : (
-          <button className="bd-btn go" onClick={close}>Open your surprise 🎁</button>
+          <button className="bd-btn go" onClick={close}>Open your surprise</button>
         )}
-        <small className="bd-sign">made with love, just for you 💕</small>
+        <small className="bd-sign">made with love, just for you</small>
       </div>
     </div>
   )

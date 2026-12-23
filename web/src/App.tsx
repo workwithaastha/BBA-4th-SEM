@@ -18,6 +18,7 @@ const Search = lazyPage(() => import('./Search'))
 const Surprise = lazyPage(() => import('./Surprise'))
 
 import './index.css'
+import Icon from './Icon'
 
 type Page = 'splash' | 'home' | 'subjects' | 'subject' | 'garden' | 'progress' | 'search'
 
@@ -100,7 +101,7 @@ export default function App() {
       <SoundToggle />
       <Suspense fallback={<div className="loading">Loading…</div>}>
         {page === 'splash' && <Splash onStart={() => go('home')} disabled={wipe !== null} night={night} />}
-        {page === 'home' && <Home onOpen={() => go('subjects')} onGarden={() => go('garden')} night={night} greeting={special ? 'Happy Birthday Astha 🎂' : greeting.text} party={special} zoom={zoom} />}
+        {page === 'home' && <Home onOpen={() => go('subjects')} onGarden={() => go('garden')} night={night} greeting={special ? 'Happy Birthday Astha' : greeting.text} party={special} zoom={zoom} />}
         {page === 'garden' && <Garden onBack={() => go('home')} />}
         {page === 'subjects' && <Subjects onBack={() => go('home')} onProgress={() => go('progress')} onSearch={() => go('search')} onOpen={(sl, from) => go('subject', sl, from)} greeting={greeting} />}
         {page === 'search' && <Search onBack={() => go('subjects')} onOpen={(sl, from) => go('subject', sl, from)} />}
@@ -109,7 +110,7 @@ export default function App() {
         {special && <Surprise active ready={page !== 'splash'} />}
       </Suspense>
       <Toasts />
-      <div className="mode-chip">🕒 {time} IST</div>
+      <div className="mode-chip"><Icon name="clock" size={15} /> {time} IST</div>
       {wipe && <GooWipe phase={wipe} />}
     </>
   )

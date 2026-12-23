@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { sfx } from './audio'
+import Icon from './Icon'
 import type { Mcq } from './content'
 import { getBm, logQuiz, toggleBm } from './store'
 import { praise } from './toast'
@@ -150,7 +151,7 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
     if (pool.length === 0)
       return (
         <div className="quiz-setup">
-          <h2>🔖 Nothing here yet</h2>
+          <h2>Nothing here yet</h2>
           <p className="muted">{empty ?? 'No questions.'}</p>
         </div>
       )
@@ -159,16 +160,16 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
       <div className="quiz-setup qz-setup">
         <h2>{locked ? 'Unit MCQs' : 'Test setup'}</h2>
         <p className="muted">
-          {pool.length} questions available. Bookmark any question with ★ and find it again under <b>Bookmarks</b>.
+          {pool.length} questions available. Bookmark any question with the star and find it again under <b>Saved</b>.
         </p>
 
         <div className="qz-modes">
           <button className={mode === 'practice' ? 'qz-mode on' : 'qz-mode'} onClick={() => setMode('practice')}>
-            <b>📖 Practice</b>
+            <b className="i-row"><Icon name="book" size={18} /> Practice</b>
             <small>See the answer and explanation right after each question.</small>
           </button>
           <button className={mode === 'exam' ? 'qz-mode on' : 'qz-mode'} onClick={() => setMode('exam')}>
-            <b>📝 Exam</b>
+            <b className="i-row"><Icon name="note" size={18} /> Exam</b>
             <small>Answers stay hidden. Change answers, mark for review, submit at the end.</small>
           </button>
         </div>
@@ -238,15 +239,15 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
     return (
       <div className="qz-result">
         <div className="quiz-setup">
-          <h2>{pct >= 80 ? 'Superb! 🎉' : pct >= 50 ? 'Good job! 👍' : 'Keep practising 💪'}</h2>
+          <h2>{pct >= 80 ? 'Superb!' : pct >= 50 ? 'Good job!' : 'Keep practising'}</h2>
           <p className="score">
             {correctN} / {list.length} <span>({pct}%)</span>
           </p>
           <div className="qz-stats">
-            <span className="s ok">✅ {correctN} correct</span>
-            <span className="s bad">❌ {wrongN} wrong</span>
-            <span className="s skip">⏭️ {skipN} not answered</span>
-            <span className="s">⏱️ {mmss(run.used)}</span>
+            <span className="s ok"><Icon name="check" size={16} /> {correctN} correct</span>
+            <span className="s bad"><Icon name="cross" size={16} /> {wrongN} wrong</span>
+            <span className="s skip"><Icon name="skip" size={16} /> {skipN} not answered</span>
+            <span className="s"><Icon name="clock" size={16} /> {mmss(run.used)}</span>
           </div>
           <div className="row">
             <button className="primary" onClick={start}>
@@ -271,7 +272,7 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
               ['wrong', `Wrong (${wrongN})`],
               ['skipped', `Not answered (${skipN})`],
               ['right', `Correct (${correctN})`],
-              ['marked', `★ Bookmarked (${markedN})`],
+              ['marked', `Bookmarked (${markedN})`],
             ] as [Filter, string][]
           ).map(([f, t]) => (
             <button key={f} className={filter === f ? 'chip on' : 'chip'} onClick={() => setFilter(f)}>
@@ -290,7 +291,7 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
                 {ans[k] === q.answer ? 'Correct' : ans[k] === null ? 'Not answered' : 'Wrong'}
               </span>
               <button className={bm.includes(q.id) ? 'star on' : 'star'} onClick={() => mark(q.id)} aria-label="Bookmark question" title="Bookmark">
-                {bm.includes(q.id) ? '★' : '☆'}
+                <Icon name="star" size={18} />
               </button>
             </header>
             <p className="q">{q.question}</p>
@@ -299,7 +300,7 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
                 <div key={n} className={n === q.answer ? 'opt right' : n === ans[k] ? 'opt wrong' : 'opt dim'}>
                   <b>{L(n)}</b> {o}
                   {n === q.answer && <em> ✓ correct</em>}
-                  {n === ans[k] && n !== q.answer && <em> ✗ your answer</em>}
+                  {n === ans[k] && n !== q.answer && <em> your answer</em>}
                 </div>
               ))}
             </div>
@@ -322,20 +323,20 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
       <div className="qz-bar">
         <div className="qz-switch" role="group" aria-label="Quiz mode">
           <button className={m === 'practice' ? 'on' : ''} aria-pressed={m === 'practice'} onClick={() => switchMode('practice')} title="Show the answer right after each question">
-            📖 Practice
+            <Icon name="book" size={16} /> Practice
           </button>
           <button className={m === 'exam' ? 'on' : ''} aria-pressed={m === 'exam'} onClick={() => switchMode('exam')} title="Hide answers until you submit">
-            📝 Exam
+            <Icon name="note" size={16} /> Exam
           </button>
         </div>
         <span className="qz-pill">
           Question {i + 1} / {list.length}
         </span>
         <span className="qz-pill muted-pill">Unit {q.unit}</span>
-        {left !== null && <span className={left < 60 ? 'qz-pill time low' : 'qz-pill time'}>⏱️ {mmss(left)}</span>}
+        {left !== null && <span className={left < 60 ? 'qz-pill time low' : 'qz-pill time'}><Icon name="clock" size={14} /> {mmss(left)}</span>}
         {m === 'practice' && <span className="qz-pill">Score {correctN}</span>}
         <button className="qz-palbtn ghost" onClick={() => setPal((p) => !p)}>
-          ▦ Questions
+          <Icon name="grid" size={16} /> Questions
         </button>
       </div>
 
@@ -347,7 +348,7 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
           <div className="qz-qhead">
             <h3 className="q">{q.question}</h3>
             <button className={bm.includes(q.id) ? 'star big on' : 'star big'} onClick={() => mark(q.id)} aria-label="Bookmark question" title="Bookmark (M)">
-              {bm.includes(q.id) ? '★' : '☆'}
+              <Icon name="star" size={18} />
             </button>
           </div>
           <div className="opts">
@@ -408,7 +409,7 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
               <i className="n new" /> Not visited <b>{list.filter((_, k) => !seen[k]).length}</b>
             </li>
             <li>
-              <i className="n bm" /> ★ Bookmarked <b>{markedN}</b>
+              <i className="n bm" /> Bookmarked <b>{markedN}</b>
             </li>
           </ul>
           <button className="primary wide" onClick={() => (m === 'exam' ? setConfirm(true) : submit())}>

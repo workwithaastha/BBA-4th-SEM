@@ -5,6 +5,7 @@ import Desk from './Desk'
 import { CameraFit } from './Extras'
 import { dance, toggleDance, useDancing } from './dance'
 import { setLite, useLite } from './perf'
+import Icon from './Icon'
 
 /** The 3D desk page. Lives in its own chunk so the rest of the site never pays for three.js. */
 export default function Home(props: { onOpen: () => void; onGarden: () => void; night: boolean; greeting: string; party: boolean; zoom: boolean }) {
@@ -26,7 +27,7 @@ export default function Home(props: { onOpen: () => void; onGarden: () => void; 
         </Canvas>
       </div>
       <button className={dancing ? 'dance-btn on' : 'dance-btn'} onClick={toggleDance} title="Everyone dances together">
-        {dancing ? '⏹ Stop the party' : '💃 Dance party'}
+        <span className="i-row">{dancing ? <><Icon name="stop" size={17} /> Stop the party</> : <><Icon name="music" size={17} /> Dance party</>}</span>
       </button>
       <div className="vignette" aria-hidden />
     </main>

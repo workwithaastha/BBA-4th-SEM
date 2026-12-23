@@ -611,7 +611,7 @@ export default function Garden({ onBack }: { onBack: () => void }) {
           ← Back to the room
         </button>
         <div className="garden-title">
-          <b>🌙 Astha&apos;s Moonlit Garden</b>
+          <b>Astha&apos;s Moonlit Garden</b>
           <small>Drag to look around · tap the flowers, the tree and the moon</small>
         </div>
       </div>

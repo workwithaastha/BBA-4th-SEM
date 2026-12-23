@@ -14,11 +14,11 @@ export const kolkataTime = (d: Date) =>
 /** Morning (day) mode 06:00-17:59 IST, night mode 18:00-05:59 IST. */
 export const themeForHour = (h: number): Theme => (h >= 6 && h < 18 ? 'day' : 'night')
 
-export function greetingForHour(h: number): { text: string; emoji: string } {
-  if (h >= 5 && h < 12) return { text: 'Good morning', emoji: '☀️' }
-  if (h >= 12 && h < 17) return { text: 'Good afternoon', emoji: '🌤️' }
-  if (h >= 17 && h < 21) return { text: 'Good evening', emoji: '🌆' }
-  return { text: 'Hey night owl', emoji: '🌙' }
+export function greetingForHour(h: number): { text: string } {
+  if (h >= 5 && h < 12) return { text: 'Good morning' }
+  if (h >= 12 && h < 17) return { text: 'Good afternoon' }
+  if (h >= 17 && h < 21) return { text: 'Good evening' }
+  return { text: 'Hey night owl' }
 }
 
 /** Astha prefers the moonlit dark theme, so night is the default; the chip lets her switch (saved). */

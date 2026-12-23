@@ -1,6 +1,7 @@
 import { cardsFor, roman, subjects } from './content'
 import type { Last } from './store'
 import { dayKey, getDays, getDone, getFc, getFocusMins, getHist, getStats, streakInfo } from './store'
+import Icon, { Emblem } from './Icon'
 
 const DAY = 86400000
 const pct = (n: number, d: number) => (d ? Math.round((n / d) * 100) : 0)
@@ -69,35 +70,35 @@ export default function Progress({ onBack, onOpen }: { onBack: () => void; onOpe
         <button className="back" onClick={onBack}>
           ← All subjects
         </button>
-        <h1>📊 My progress</h1>
+        <h1>My progress</h1>
         <p className="lead">Everything here is saved on this device only.</p>
 
         {nothing && <p className="empty-note">Nothing to show yet. Open a unit, take a quiz or try some flashcards and your progress will appear here.</p>}
 
         <div className="stat-tiles">
           <div className="tile">
-            <small>🔥 Study streak</small>
+            <small className="i-row"><Icon name="flame" size={16} /> Study streak</small>
             <b>
               {st.cur} day{st.cur === 1 ? '' : 's'}
             </b>
             <span>Best {st.best} · {st.total} days studied</span>
           </div>
           <div className="tile">
-            <small>✅ Units completed</small>
+            <small className="i-row"><Icon name="check" size={16} /> Units completed</small>
             <b>
               {doneUnits}/{totalUnits}
             </b>
             <span>{pct(doneUnits, totalUnits)}% of the syllabus</span>
           </div>
           <div className="tile">
-            <small>🎯 MCQ accuracy</small>
+            <small className="i-row"><Icon name="target" size={16} /> MCQ accuracy</small>
             <b>{right + wrong ? `${pct(right, right + wrong)}%` : '–'}</b>
             <span>
               {right} right · {wrong} wrong · {hist.length} quizzes
             </span>
           </div>
           <div className="tile">
-            <small>🧘 Focus this week</small>
+            <small className="i-row"><Icon name="focus" size={16} /> Focus this week</small>
             <b>{weekFocus} min</b>
             <span>in focus mode</span>
           </div>
@@ -124,7 +125,7 @@ export default function Progress({ onBack, onOpen }: { onBack: () => void; onOpe
               {weak.map((w) => (
                 <button key={w.s.slug + w.u.no} className="weak" onClick={() => onOpen(w.s.slug, { slug: w.s.slug, no: w.u.no, tab: 'quiz' })}>
                   <span>
-                    {w.s.emoji} {w.s.name} · Unit {roman(w.u.no)} · {short(w.u.title)}
+                    <Emblem slug={w.s.slug} size={20} /> {w.s.name} · Unit {roman(w.u.no)} · {short(w.u.title)}
                   </span>
                   <b>{w.acc}%</b>
                   <em>Practise →</em>
@@ -140,7 +141,7 @@ export default function Progress({ onBack, onOpen }: { onBack: () => void; onOpe
             <section key={r.s.slug} className="prog-card">
               <header>
                 <h3>
-                  {r.s.emoji} {r.s.name}
+                  <Emblem slug={r.s.slug} size={28} /> {r.s.name}
                 </h3>
                 <button className="ghost small" onClick={() => onOpen(r.s.slug)}>
                   Open →
@@ -202,7 +203,7 @@ export default function Progress({ onBack, onOpen }: { onBack: () => void; onOpe
                 return (
                   <li key={a.t}>
                     <span>
-                      {sub?.emoji} {sub?.name} · {a.unit ? `Unit ${roman(a.unit)}` : 'Mixed'}
+                      {sub && <Emblem slug={sub.slug} size={20} />} {sub?.name} · {a.unit ? `Unit ${roman(a.unit)}` : 'Mixed'}
                       <small>{new Date(a.t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</small>
                     </span>
                     <Bar value={p} label={`${a.score} of ${a.total}`} />

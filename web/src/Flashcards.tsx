@@ -6,6 +6,7 @@ import { cardsFor, roman } from './content'
 import type { Card, SubjectInfo } from './content'
 import { getFc, setFc, touchDay } from './store'
 import { toast } from './toast'
+import Icon from './Icon'
 
 const shuffle = <T,>(a: T[]) => {
   const b = [...a]
@@ -54,7 +55,7 @@ export default function Flashcards({ s, onChange }: { s: SubjectInfo; onChange?:
     setFlip(false)
     if (i + 1 >= deck.length) {
       setI(deck.length)
-      toast(v ? '🎉 Deck finished! Great recall, Astha!' : '💪 Deck finished! Revisit the ones you are still learning.')
+      toast(v ? 'Deck finished! Great recall, Astha!' : 'Deck finished! Revisit the ones you are still learning.')
     } else setI(i + 1)
   }
 
@@ -78,9 +79,9 @@ export default function Flashcards({ s, onChange }: { s: SubjectInfo; onChange?:
     return (
       <div className="fc-setup">
         <div className="fc-stats">
-          <span>🃏 {inUnit.length} cards</span>
+          <span className="i-row"><Icon name="cards" size={17} /> {inUnit.length} cards</span>
           <span className="okc">✓ {knownN} known</span>
-          <span>🔁 {learnN} still learning</span>
+          <span className="i-row"><Icon name="redo" size={17} /> {learnN} still learning</span>
         </div>
         <p className="muted">Cards come from the key terms in your notes and the short Q&amp;A answers. Tap a card to flip it.</p>
         <label className="field">
@@ -129,10 +130,10 @@ export default function Flashcards({ s, onChange }: { s: SubjectInfo; onChange?:
   if (i >= deck.length) {
     return (
       <div className="fc-setup fc-done">
-        <h2>🎉 Deck finished</h2>
+        <h2>Deck finished</h2>
         <div className="fc-stats">
           <span className="okc">✓ {session.know} knew it</span>
-          <span>🔁 {session.learn} to revise</span>
+          <span className="i-row"><Icon name="redo" size={17} /> {session.learn} to revise</span>
         </div>
         <div className="row">
           {session.learn > 0 && (
@@ -183,10 +184,10 @@ export default function Flashcards({ s, onChange }: { s: SubjectInfo; onChange?:
       </button>
       <div className="fc-actions">
         <button className="fc-btn learn" onClick={() => grade(0)}>
-          🔁 Still learning <kbd>←</kbd>
+          <Icon name="redo" size={17} /> Still learning <kbd>←</kbd>
         </button>
         <button className="fc-btn know" onClick={() => grade(1)}>
-          ✓ I know it <kbd>→</kbd>
+          <Icon name="check" size={17} /> I know it <kbd>→</kbd>
         </button>
       </div>
       <p className="muted center">Space flips the card.</p>

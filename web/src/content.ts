@@ -15,12 +15,11 @@ import pmQa from '../../content/subjects/production-management/qa.md?raw'
 
 export type Mcq = { id: number; unit: number; question: string; options: string[]; answer: number; explanation: string }
 export type Unit = { no: number; title: string; notes?: string; qa?: string; mcqs: Mcq[] }
-export type Extra = { id: string; title: string; emoji: string; body: string }
+export type Extra = { id: string; title: string; icon: 'note' | 'target'; body: string }
 export type SubjectInfo = {
   slug: string
   code: string
   name: string
-  emoji: string
   intro?: string
   units: Unit[]
   extras: Extra[]
@@ -70,7 +69,7 @@ function build(base: Omit<SubjectInfo, 'units' | 'extras' | 'intro' | 'mcqs'>, n
         extras.push({
           id: `${kind}-${s.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
           title: s.title.replace(/:.*/, ''),
-          emoji: /formula/i.test(s.title) ? '📐' : '🎯',
+          icon: /formula/i.test(s.title) ? 'note' : 'target',
           body: s.body,
         })
     }
@@ -79,10 +78,10 @@ function build(base: Omit<SubjectInfo, 'units' | 'extras' | 'intro' | 'mcqs'>, n
 }
 
 export const subjects: SubjectInfo[] = [
-  build({ slug: 'consumer-behaviour', code: 'BBA N 401', name: 'Consumer Behaviour', emoji: '🛍️' }, cbNotes, cbQa, cbMcqs.mcqs),
-  build({ slug: 'financial-management', code: 'BBA N 402', name: 'Financial Management', emoji: '💰' }, fmNotes, fmQa, fmMcqs.mcqs),
-  build({ slug: 'production-management', code: 'BBA N 403', name: 'Production Management', emoji: '🏭' }, pmNotes, pmQa, pmMcqs.mcqs),
-  build({ slug: 'sales-management', code: 'BBA N 404', name: 'Sales Management', emoji: '🤝' }, smNotes, smQa, smMcqs.mcqs),
+  build({ slug: 'consumer-behaviour', code: 'BBA N 401', name: 'Consumer Behaviour' }, cbNotes, cbQa, cbMcqs.mcqs),
+  build({ slug: 'financial-management', code: 'BBA N 402', name: 'Financial Management' }, fmNotes, fmQa, fmMcqs.mcqs),
+  build({ slug: 'production-management', code: 'BBA N 403', name: 'Production Management' }, pmNotes, pmQa, pmMcqs.mcqs),
+  build({ slug: 'sales-management', code: 'BBA N 404', name: 'Sales Management' }, smNotes, smQa, smMcqs.mcqs),
 ]
 
 export const getSubject = (slug: string) => subjects.find((s) => s.slug === slug)

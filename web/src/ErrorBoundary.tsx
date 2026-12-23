@@ -20,10 +20,10 @@ export default class ErrorBoundary extends Component<{ children: ReactNode }, { 
     if (!this.state.failed) return this.props.children
     return (
       <main className="crash">
-        <h1>Oops, something slipped 🙈</h1>
+        <h1>Oops, something slipped</h1>
         <p>The site was probably updated while this tab was open.</p>
         <button className="primary" onClick={() => window.location.reload()}>
-          Reload ✨
+          Reload
         </button>
         <small className="crash-msg">{this.state.msg}</small>
       </main>

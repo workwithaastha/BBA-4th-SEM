@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import Icon from './Icon'
 import { noteSections, parseQa, roman } from './content'
 import type { SubjectInfo } from './content'
 import { getNb, toggleNb } from './store'
@@ -36,7 +37,7 @@ export function SavedNotes({ s, onChange }: Props) {
                 onChange()
               }}
             >
-              ★
+              <Icon name="star" size={18} />
             </button>
           </div>
           <h3>{sec.title}</h3>
@@ -76,7 +77,7 @@ export function SavedQa({ s, onChange }: Props) {
                 onChange()
               }}
             >
-              ★
+              <Icon name="star" size={18} />
             </button>
           </summary>
           <div className="md qa-ans">
