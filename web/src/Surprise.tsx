@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { sfx } from './audio'
 import { burst } from './Extras'
+import { party } from './special'
 
 const WISHES = [
   'May every page you read turn into marks you are proud of 📚',
@@ -94,6 +95,37 @@ function Sky({ boost }: { boost: number }) {
   return <canvas ref={ref} className="bd-sky" aria-hidden />
 }
 
+/** Listens to the microphone and calls onBlow when it hears a steady puff of air. Returns a stop function. */
+async function listenBlow(onBlow: () => void): Promise<() => void> {
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+  const ac = new AudioContext()
+  const an = ac.createAnalyser()
+  an.fftSize = 512
+  ac.createMediaStreamSource(stream).connect(an)
+  const buf = new Uint8Array(an.fftSize)
+  let loud = 0
+  let done = false
+  const stop = () => {
+    if (done) return
+    done = true
+    clearInterval(id)
+    stream.getTracks().forEach((t) => t.stop())
+    void ac.close()
+  }
+  const id = setInterval(() => {
+    an.getByteTimeDomainData(buf)
+    let sum = 0
+    for (const v of buf) sum += ((v - 128) / 128) ** 2
+    const rms = Math.sqrt(sum / buf.length)
+    loud = rms > 0.1 ? loud + 1 : Math.max(0, loud - 1)
+    if (loud >= 6) {
+      stop()
+      onBlow()
+    }
+  }, 50)
+  return stop
+}
+
 function Cake({ blown }: { blown: boolean }) {
   const candles = [92, 121, 150, 179, 208]
   const colors = ['#74c0fc', '#ffd43b', '#ff8787', '#69db7c', '#da77f2']
@@ -133,7 +165,10 @@ export default function Surprise({ active, ready }: { active: boolean; ready: bo
   const [blown, setBlown] = useState(false)
   const [boost, setBoost] = useState(0)
   const [wish, setWish] = useState(0)
+  const [mic, setMic] = useState<'off' | 'on' | 'fail'>('off')
+  const stopMic = useRef<() => void>(() => {})
   const seen = useRef(sessionStorage.getItem('b-seen') === '1')
+  useEffect(() => () => stopMic.current(), [])
 
   useEffect(() => {
     if (active && ready && !seen.current && !open) {
@@ -154,10 +189,21 @@ export default function Surprise({ active, ready }: { active: boolean; ready: bo
 
   const blow = () => {
     if (blown) return
+    stopMic.current()
+    setMic('off')
     sfx.blow()
     sfx.sparkle()
     setBlown(true)
     setBoost((b) => b + 1)
+    party.cheer()
+  }
+  const useMic = async () => {
+    try {
+      setMic('on')
+      stopMic.current = await listenBlow(blow)
+    } catch {
+      setMic('fail')
+    }
   }
   const close = () => {
     seen.current = true
@@ -173,23 +219,38 @@ export default function Surprise({ active, ready }: { active: boolean; ready: bo
   }
 
   if (!open) {
+    const confetti = () => {
+      sfx.sparkle()
+      for (let i = 0; i < 7; i++) setTimeout(() => burst([-3 + Math.random() * 6, 1 + Math.random() * 1.8, Math.random() * 1.5]), i * 120)
+    }
     return (
-      <button className="bd-fab" onClick={replay} aria-label="Open birthday surprise" title="🎂">
-        🎂
-      </button>
+      <div className="bd-bar" role="toolbar" aria-label="Party">
+        <button onClick={replay} title="Cake and wish">🎂<small>Cake</small></button>
+        <button onClick={() => party.balloon()} title="Blow a balloon">🎈<small>Balloon</small></button>
+        <button onClick={confetti} title="Confetti">🎉<small>Confetti</small></button>
+        <button onClick={() => sfx.birthday()} title="Birthday song">🎵<small>Song</small></button>
+      </div>
     )
   }
 
   return (
     <div className="bd" role="dialog" aria-label="Happy Birthday">
       <Sky boost={boost} />
+      {['🎈', '🎈', '🎈', '🎈', '🎈', '🎈', '🎀', '🎁'].map((e, i) => (
+        <span key={i} className="bd-float" style={{ left: `${6 + i * 12}%`, animationDelay: `${i * 0.9}s`, animationDuration: `${9 + (i % 4) * 2}s` }} aria-hidden>{e}</span>
+      ))}
       <div className="bd-card">
         <div className="bd-stars" aria-hidden>✨ 🎈 🎉 🎈 ✨</div>
         <h1 className="bd-title">Happy Birthday,<br />Astha! 🎂</h1>
         <Cake blown={blown} />
         <p className="bd-wish" key={blown ? 'done' : wish}>{blown ? 'Your wish will come true ✨ I will make sure of it 💖' : WISHES[wish]}</p>
         {!blown ? (
-          <button className="bd-btn" onClick={blow}>Make a wish &amp; blow the candles 🕯️</button>
+          <>
+            <button className="bd-btn" onClick={blow}>Make a wish &amp; blow the candles 🕯️</button>
+            <button className="bd-mic" onClick={useMic} disabled={mic === 'on'}>
+              {mic === 'on' ? '🎤 Listening… blow into your mic!' : mic === 'fail' ? '🎤 Mic not available, just tap the button 😊' : '🎤 Or blow for real into your mic'}
+            </button>
+          </>
         ) : (
           <button className="bd-btn go" onClick={close}>Open your surprise 🎁</button>
         )}

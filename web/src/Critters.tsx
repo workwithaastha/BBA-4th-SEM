@@ -10,7 +10,7 @@ import { popCurve } from './anim'
 import { babble, sfx } from './audio'
 import type { V3 } from './anim'
 import { burst } from './Extras'
-import { isSpecial, SPECIAL_LINES } from './special'
+import { isSpecial, partyBus, SPECIAL_LINES } from './special'
 import { blobTexture, fuzzTextures } from './textures'
 
 // ---------- helpers
@@ -128,12 +128,12 @@ function useTalk(name: string) {
   const n = useRef(0)
   const timer = useRef<number>(0)
   useEffect(() => () => window.clearTimeout(timer.current), [])
-  const say = () => {
+  const say = (silent = false) => {
     const v = VOICES[name]
     const pool = isSpecial() ? SPECIAL_LINES[name] ?? v.lines : v.lines
     const text = pool[n.current++ % pool.length]
     setLine(text)
-    babble(name, text)
+    if (!silent) babble(name, text)
     window.clearTimeout(timer.current)
     timer.current = window.setTimeout(() => setLine(null), 4800)
   }
@@ -149,6 +149,68 @@ function Bubble({ text, y }: { text: string | null; y: number }) {
   )
 }
 
+/** True on the special day: pets wear party hats and hold balloons. */
+export const PartyCtx = createContext(false)
+
+const HAT_COLORS = ['#ff7aa2', '#74c0fc', '#ffd43b', '#69db7c', '#da77f2', '#ff9f6b']
+const BALLOON_COLORS = ['#ff5c8a', '#4dabf7', '#ffd43b', '#51cf66', '#cc5de8', '#ff922b']
+
+/** Striped party hat with a bobbing pom-pom. */
+function PartyHat({ p, c, tilt = 0.15 }: { p: V3; c: string; tilt?: number }) {
+  const pom = useRef<Group>(null)
+  useFrame(({ clock }) => {
+    if (pom.current) pom.current.position.y = 0.285 + Math.abs(Math.sin(clock.elapsedTime * 4)) * 0.02
+  })
+  return (
+    <group position={p} rotation={[0.2, 0, tilt]}>
+      <mesh position={[0, 0.13, 0]} castShadow>
+        <coneGeometry args={[0.11, 0.27, 16]} />
+        <meshPhysicalMaterial color={c} roughness={0.4} clearcoat={0.5} />
+      </mesh>
+      {[0.05, 0.12, 0.19].map((y, i) => (
+        <mesh key={y} position={[0, y, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[0.1 - i * 0.03, 0.009, 6, 20]} />
+          <meshStandardMaterial color="#ffffff" roughness={0.4} />
+        </mesh>
+      ))}
+      <mesh position={[0, 0.005, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[0.112, 0.012, 8, 24]} />
+        <meshStandardMaterial color="#ffffff" roughness={0.5} />
+      </mesh>
+      <group ref={pom}>
+        <Ball glossy p={[0, 0, 0]} r={0.04} c="#fff3b0" />
+      </group>
+    </group>
+  )
+}
+
+/** A balloon on a string that the pet holds; it pops (and comes back) when the pet is tapped. */
+function HeldBalloon({ color, tap }: { color: string; tap: { current: number } }) {
+  const g = useRef<Group>(null)
+  useFrame(({ clock }) => {
+    if (!g.current) return
+    const t = clock.elapsedTime
+    g.current.rotation.z = -0.15 + Math.sin(t * 1.4 + color.length) * 0.07
+    g.current.visible = t - tap.current > 3 || tap.current < 0
+  })
+  return (
+    <group ref={g} position={[0.24, 0.42, 0.08]}>
+      <mesh position={[0.05, 0.4, 0]} rotation={[0, 0, -0.12]}>
+        <cylinderGeometry args={[0.004, 0.004, 0.8, 4]} />
+        <meshBasicMaterial color="#ffffff" />
+      </mesh>
+      <mesh position={[0.1, 0.98, 0]} scale={[1, 1.2, 1]} castShadow>
+        <sphereGeometry args={[0.17, 24, 24]} />
+        <meshPhysicalMaterial color={color} roughness={0.12} clearcoat={1} clearcoatRoughness={0.08} />
+      </mesh>
+      <mesh position={[0.1, 0.77, 0]} rotation={[Math.PI, 0, 0]}>
+        <coneGeometry args={[0.03, 0.04, 6]} />
+        <meshPhysicalMaterial color={color} roughness={0.3} />
+      </mesh>
+    </group>
+  )
+}
+
 /** Where a pet may be dragged to: the visible part of the desk top. */
 const BOUNDS = { x: 3.5, zMin: -1.7, zMax: 2.0 }
 const clamp = (v: number, a: number, b: number) => Math.min(Math.max(v, a), b)
@@ -158,7 +220,8 @@ const _ndc = new Vector2()
 const _hit = new Vector3()
 
 /** Each pet runs its own looping routine (pose), its own trick when tapped, and can be dragged around the desk. */
-function Pet({ children, position, pose, intro, name, tagY, emoji, sound }: { children: ReactNode; position: V3; pose: PoseFn; intro: number; name: string; tagY: number; emoji: string; sound: () => void }) {
+function Pet({ children, position, pose, intro, name, tagY, emoji, sound, hat, look = 0 }: { children: ReactNode; position: V3; pose: PoseFn; intro: number; name: string; tagY: number; emoji: string; sound: () => void; hat?: V3; look?: number }) {
+  const party = useContext(PartyCtx)
   const g = useRef<Group>(null)
   const tapAt = useRef(-99)
   const dropAt = useRef(-99)
@@ -171,6 +234,13 @@ function Pet({ children, position, pose, intro, name, tagY, emoji, sound }: { ch
   const camera = useThree((s) => s.camera)
   const gl = useThree((s) => s.gl)
   const [line, say] = useTalk(name)
+
+  // everyone cheers when the cake is blown out
+  useEffect(() => {
+    const on = () => window.setTimeout(() => { tapAt.current = clock.elapsedTime; say(true) }, Math.random() * 500)
+    partyBus.addEventListener('cheer', on)
+    return () => partyBus.removeEventListener('cheer', on)
+  }, [])
 
   useFrame(({ clock: c }) => {
     if (!g.current) return
@@ -261,6 +331,8 @@ function Pet({ children, position, pose, intro, name, tagY, emoji, sound }: { ch
         onPointerOut={() => { if (!dragging.current) document.body.style.cursor = '' }}
       >
         {children}
+        {party && hat && <PartyHat p={hat} c={HAT_COLORS[look % HAT_COLORS.length]} />}
+        {party && <HeldBalloon color={BALLOON_COLORS[look % BALLOON_COLORS.length]} tap={tapAt} />}
         <NameTag name={name} y={tagY} delay={intro + 0.6} emoji={emoji} />
         <Bubble text={line} y={tagY + 0.55} />
       </group>
@@ -288,7 +360,7 @@ const bunnyPose: PoseFn = (T, tp) => {
 
 function Bunny() {
   return (
-    <Pet position={[-2.4, 0.07, 0.8]} pose={bunnyPose} intro={1.2} name="Mochi" tagY={1.25} emoji="🐰" sound={sfx.boing}>
+    <Pet position={[-2.4, 0.07, 0.8]} pose={bunnyPose} intro={1.2} name="Mochi" tagY={1.45} emoji="🐰" sound={sfx.boing} hat={[0, 0.71, 0.07]} look={0}>
       <Ball p={[0, 0.22, 0]} r={0.22} c="#ffffff" s={[1, 0.95, 1]} />
       <Ball p={[0, 0.58, 0.02]} r={0.18} c="#ffffff" />
       <Ball p={[-0.08, 0.88, 0]} r={0.06} c="#ffffff" s={[0.7, 3, 0.5]} />
@@ -339,7 +411,7 @@ const teddyPose: PoseFn = (T, tp) => {
 function Teddy() {
   const brown = '#c68b59'
   return (
-    <Pet position={[-1.2, 0.07, 1.0]} pose={teddyPose} intro={1.5} name="Honey" tagY={1.1} emoji="🧸" sound={sfx.aww}>
+    <Pet position={[-1.2, 0.07, 1.0]} pose={teddyPose} intro={1.5} name="Honey" tagY={1.3} emoji="🧸" sound={sfx.aww} hat={[0, 0.84, 0.04]} look={1}>
       <Ball p={[0, 0.25, 0]} r={0.25} c={brown} s={[1, 1.05, 0.9]} />
       <Ball p={[0, 0.25, 0.18]} r={0.14} c="#f1d3b3" s={[1, 1.1, 0.5]} />
       <Ball p={[0, 0.66, 0]} r={0.21} c={brown} />
@@ -390,7 +462,7 @@ const penguinPose: PoseFn = (T, tp) => {
 
 function Penguin() {
   return (
-    <Pet position={[0.3, 0.07, 1.15]} pose={penguinPose} intro={1.8} name="Pebble" tagY={1.0} emoji="🐧" sound={sfx.slide}>
+    <Pet position={[0.3, 0.07, 1.15]} pose={penguinPose} intro={1.8} name="Pebble" tagY={1.15} emoji="🐧" sound={sfx.slide} hat={[0, 0.82, 0.02]} look={2}>
       <Ball p={[0, 0.28, 0]} r={0.28} c="#2b2d42" s={[1, 1.15, 0.9]} />
       <Ball p={[0, 0.25, 0.1]} r={0.2} c="#ffffff" s={[1, 1.1, 0.7]} />
       <Ball p={[0, 0.66, 0]} r={0.18} c="#2b2d42" />
@@ -449,6 +521,7 @@ function Plate({ p, h, tilt = -0.6 }: { p: V3; h: number; tilt?: number }) {
 
 /** Big friendly head: snout, teeth, jaw that opens for a roar, blinking eyes, rosy cheeks, little crest. */
 function DinoHead() {
+  const party = useContext(PartyCtx)
   const head = useRef<Group>(null)
   const jaw = useRef<Group>(null)
   const tap = useContext(TapCtx)
@@ -493,6 +566,7 @@ function DinoHead() {
       <Ball p={[0.2, -0.04, 0.2]} r={0.045} c="#ffa6c0" s={[1.4, 0.8, 0.4]} />
       <Plate p={[0, 0.3, 0.02]} h={0.14} tilt={-0.25} />
       <Plate p={[0, 0.27, -0.1]} h={0.12} tilt={-0.5} />
+      {party && <PartyHat p={[0, 0.27, 0.1]} c={HAT_COLORS[3]} tilt={0.1} />}
     </group>
   )
 }
@@ -554,7 +628,7 @@ function DinoLegs() {
 function Dino() {
   const g = DINO.green
   return (
-    <Pet position={[1.3, 0.07, 1.1]} pose={dinoPose} intro={2.1} name="Rexy" tagY={1.5} emoji="🦖" sound={sfx.roar}>
+    <Pet position={[1.3, 0.07, 1.1]} pose={dinoPose} intro={2.1} name="Rexy" tagY={1.55} emoji="🦖" sound={sfx.roar} look={3}>
       <DinoLegs />
       <Ball p={[0, 0.34, -0.06]} r={0.3} c={g} s={[1.02, 1.1, 1.15]} />
       <Ball p={[0, 0.58, 0.04]} r={0.22} c={g} s={[1, 1.1, 1]} />
@@ -616,7 +690,7 @@ function Cat() {
     })
   })
   return (
-    <Pet position={[2.55, 0.07, 1.0]} pose={catPose} intro={2.4} name="Biscuit" tagY={0.62} emoji="🐱" sound={sfx.meow}>
+    <Pet position={[2.55, 0.07, 1.0]} pose={catPose} intro={2.4} name="Biscuit" tagY={0.8} emoji="🐱" sound={sfx.meow} hat={[0, 0.41, 0.36]} look={4}>
       <group ref={body}>
         <Ball p={[0, 0.2, 0]} r={0.32} c={fur} s={[1.3, 0.75, 1]} />
         <Ball p={[0, 0.22, 0.38]} r={0.19} c={fur} />
@@ -671,7 +745,7 @@ const baoPose: PoseFn = (T, tp) => {
 function Panda() {
   const black = '#2b2d42'
   return (
-    <Pet position={[3.5, 0.07, 0.45]} pose={baoPose} intro={2.7} name="Bao" tagY={1.05} emoji="🐼" sound={sfx.munch}>
+    <Pet position={[3.5, 0.07, 0.45]} pose={baoPose} intro={2.7} name="Bao" tagY={1.25} emoji="🐼" sound={sfx.munch} hat={[0, 0.97, 0.03]} look={5}>
       <Ball p={[-0.15, 0.08, 0.12]} r={0.1} c={black} s={[1, 0.8, 1.3]} />
       <Ball p={[0.15, 0.08, 0.12]} r={0.1} c={black} s={[1, 0.8, 1.3]} />
       <Ball p={[0, 0.27, 0]} r={0.29} c="#ffffff" s={[1, 1, 0.92]} />
@@ -760,8 +834,9 @@ function Butterfly({ color, radius, speed, offset, y, name }: { color: string; r
   )
 }
 
-export default function Critters() {
+export default function Critters({ party = false }: { party?: boolean }) {
   return (
+    <PartyCtx.Provider value={party}>
     <group>
       <Bunny />
       <Teddy />
@@ -773,5 +848,6 @@ export default function Critters() {
       <Butterfly color="#7aa2ff" radius={2.2} speed={0.9} offset={2} y={1.9} name="Misty" />
       <Butterfly color="#ffd166" radius={3} speed={0.6} offset={4} y={1.3} name="Sunny" />
     </group>
+    </PartyCtx.Provider>
   )
 }

@@ -42,3 +42,10 @@ export const SPECIAL_LINES: Record<string, string[]> = {
   Misty: ['Happy birthday, Astha! 🌸', 'May this year be soft and sparkly 💙'],
   Sunny: ['Happy birthday sunshine! ☀️🎂', 'Today you shine brighter than me! 💛'],
 }
+
+/** Little message bus between the party buttons (DOM) and the 3D scene. */
+export const partyBus = new EventTarget()
+export const party = {
+  balloon: () => partyBus.dispatchEvent(new Event('balloon')),
+  cheer: () => partyBus.dispatchEvent(new Event('cheer')),
+}

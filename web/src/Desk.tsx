@@ -7,6 +7,7 @@ import Critters from './Critters'
 import { Balloons, burst, Confetti, Hearts, Rainbow, Sky, Stars } from './Extras'
 import { glowTexture, weaveTextures, woodTextures } from './textures'
 import Bunting from './Bunting'
+import Party3D from './Party3D'
 import Window from './Window'
 
 const bookColors = ['#ff7aa2', '#7aa2ff', '#ffd166', '#6ee7b7']
@@ -535,6 +536,7 @@ export default function Desk({ onOpen, night, greeting, party = false }: { onOpe
       <Stars />
       <Window night={night} />
       {party && <Bunting />}
+      {party && <Party3D night={night} />}
       {!night && (
         <Pop position={[1.4, -1.2, -7.6]} delay={0.4}>
           <Rainbow />
@@ -548,7 +550,7 @@ export default function Desk({ onOpen, night, greeting, party = false }: { onOpe
           <Mug />
           <Plant />
           <Lamp night={night} />
-          <Critters />
+          <Critters party={party} />
           <Hearts />
           <Confetti />
           <Balloons />

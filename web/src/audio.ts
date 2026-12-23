@@ -167,6 +167,10 @@ export const sfx = {
     }
     ;[523.25, 659.25, 783.99, 1046.5].forEach((f) => tone(f, 1.4, { type: 'triangle', vol: 0.1, at: t + 0.1 }))
   },
+  inflate: () => {
+    tone(260, 1.1, { type: 'sawtooth', to: 880, vol: 0.07, vib: 16, filter: ['lowpass', 1300] })
+    noise(1.1, 0.12, ['bandpass', 700, 1800])
+  },
   blow: () => {
     noise(0.7, 0.3, ['bandpass', 1800, 500])
   },

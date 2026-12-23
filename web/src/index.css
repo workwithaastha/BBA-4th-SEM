@@ -405,5 +405,18 @@ button.card:disabled:hover { transform: none; }
 .bd-btn.go { background: linear-gradient(90deg, #ffb703, #ff4d8d); }
 @keyframes bd-pulse { 50% { box-shadow: 0 10px 38px #ff9ecbcc; } }
 .bd-sign { color: #ffffffb0; }
-.bd-fab { position: fixed; right: 14px; bottom: 14px; z-index: 160; width: 52px; height: 52px; border-radius: 50%; border: 0; cursor: pointer; font-size: 1.6rem; background: var(--pill); box-shadow: 0 6px 18px #ff4d8d66; animation: bd-bob 2s ease-in-out infinite; }
+.bd-fab-old { position: fixed; right: 14px; bottom: 14px; z-index: 160; width: 52px; height: 52px; border-radius: 50%; border: 0; cursor: pointer; font-size: 1.6rem; background: var(--pill); box-shadow: 0 6px 18px #ff4d8d66; animation: bd-bob 2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .bd, .bd-card, .bd-stars, .bd-title, .bd-cake, .bd-flame, .bd-btn, .bd-fab, .bd-wish { animation: none; } }
+
+.bd-mic { border: 1.5px solid #ffffff66; background: #ffffff1f; color: #fff; cursor: pointer; padding: 9px 18px; border-radius: 999px; font: inherit; font-weight: 700; font-size: clamp(0.8rem, 2.2vw, 0.95rem); }
+.bd-mic:disabled { opacity: 0.85; animation: bd-pulse 1s ease-in-out infinite; }
+.bd-float { position: fixed; bottom: -60px; font-size: clamp(1.6rem, 5vw, 2.6rem); pointer-events: none; animation: bd-rise linear infinite; }
+@keyframes bd-rise { to { transform: translateY(-115vh) rotate(18deg); } }
+.bd-bar { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 160; display: flex; gap: 8px; padding: 8px 10px; border-radius: 999px; background: var(--pill); box-shadow: 0 8px 24px #ff4d8d55; animation: bd-bar-in 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+@keyframes bd-bar-in { from { opacity: 0; transform: translate(-50%, 30px); } }
+.bd-bar button { border: 0; cursor: pointer; display: grid; place-items: center; gap: 0; min-width: 54px; padding: 6px 10px; border-radius: 18px; background: transparent; font-size: 1.5rem; line-height: 1.1; color: var(--text); transition: transform 0.2s, background 0.2s; }
+.bd-bar button small { font-size: 0.65rem; font-weight: 800; }
+.bd-bar button:hover { transform: translateY(-4px) scale(1.08); background: #ff4d8d22; }
+.bd-bar button:active { transform: scale(0.92); }
+@media (max-width: 560px) { .bd-bar { bottom: 62px; } }
+@media (prefers-reduced-motion: reduce) { .bd-float, .bd-bar { animation: none; } }
