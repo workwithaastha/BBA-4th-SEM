@@ -1,10 +1,10 @@
 import { Html } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
-import { createContext, useContext, useRef } from 'react'
+import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { Group, Mesh } from 'three'
 import { popCurve } from './anim'
-import { sfx } from './audio'
+import { sfx, speak } from './audio'
 import type { V3 } from './anim'
 import { burst } from './Extras'
 
@@ -86,11 +86,50 @@ function NameTag({ name, y, delay, emoji = '♥' }: { name: string; y: number; d
   )
 }
 
+/** Cute things each friend says (in order) when tapped: a speech bubble plus a squeaky voice. */
+type Voice = { lines: string[]; pitch: number; rate: number }
+const VOICES: Record<string, Voice> = {
+  Mochi: { pitch: 1.9, rate: 1.1, lines: ['Hi Astha! How was your day? 🥰', 'Did you eat yet? Mochi is worried! 🥕', 'Binky binky! Come study with me! 🐰', 'You are my favourite human 💕'] },
+  Honey: { pitch: 0.95, rate: 0.85, lines: ['Come here, big hug? 🧸💗', 'Did you drink water today, love?', 'Tell Honey one good thing from your day 🥺', 'Honey is so proud of you 💖'] },
+  Pebble: { pitch: 1.5, rate: 1.25, lines: ['Waddle waddle! How are you feeling? 🐧', 'Did anyone make you smile today?', 'One more unit? Pwease? 🥺', 'Pebble slid all day just for you! 💙'] },
+  Rexy: { pitch: 0.55, rate: 0.8, lines: ['Rawr! That means I love you 🦖💚', 'Rexy has tiny arms but a huge heart. How was your day?', 'Did you rest your eyes today?', 'Exams? Rexy will roar them away!'] },
+  Biscuit: { pitch: 1.7, rate: 1.0, lines: ['Meow~ did you miss me? 😽', 'Purr... tell Biscuit about your day', 'Treat time? Break time? Cuddle time?', 'You are the best human, meow 💕'] },
+  Petal: { pitch: 2, rate: 1.35, lines: ['Flutter flutter! Did you smile today? 🦋', 'You make my wings so happy 💕', 'How was your day, sweetie?'] },
+  Misty: { pitch: 1.75, rate: 0.95, lines: ['How was class today, Astha? 🌸', 'Go slow, you have got this 💙', 'Did you eat something yummy today?'] },
+  Sunny: { pitch: 2, rate: 1.15, lines: ['Sunshine day or rainy day? Tell me! ☀️', 'Take a little break, sweetie 🌼', 'I am always here for you 💛'] },
+}
+
+function useTalk(name: string) {
+  const [line, setLine] = useState<string | null>(null)
+  const n = useRef(0)
+  const timer = useRef<number>(0)
+  useEffect(() => () => window.clearTimeout(timer.current), [])
+  const say = () => {
+    const v = VOICES[name]
+    const text = v.lines[n.current++ % v.lines.length]
+    setLine(text)
+    speak(text, v.pitch, v.rate)
+    window.clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => setLine(null), 4800)
+  }
+  return [line, say] as const
+}
+
+function Bubble({ text, y }: { text: string | null; y: number }) {
+  if (!text) return null
+  return (
+    <Html position={[0, y, 0]} center zIndexRange={[20, 10]} style={{ pointerEvents: 'none' }}>
+      <div className="pet-say" key={text}>{text}</div>
+    </Html>
+  )
+}
+
 /** Each pet runs its own looping routine (pose) and its own trick when tapped. */
 function Pet({ children, position, pose, intro, name, tagY, emoji, sound }: { children: ReactNode; position: V3; pose: PoseFn; intro: number; name: string; tagY: number; emoji: string; sound: () => void }) {
   const g = useRef<Group>(null)
   const tapAt = useRef(-99)
   const clock = useThree((s) => s.clock)
+  const [line, say] = useTalk(name)
   useFrame(({ clock: c }) => {
     if (!g.current) return
     const T = c.elapsedTime
@@ -110,6 +149,7 @@ function Pet({ children, position, pose, intro, name, tagY, emoji, sound }: { ch
           e.stopPropagation()
           tapAt.current = clock.elapsedTime
           sound()
+          say()
           burst([position[0], position[1] + 0.9, position[2]])
         }}
         onPointerOver={() => { document.body.style.cursor = 'pointer' }}
@@ -117,6 +157,7 @@ function Pet({ children, position, pose, intro, name, tagY, emoji, sound }: { ch
       >
         {children}
         <NameTag name={name} y={tagY} delay={intro + 0.6} emoji={emoji} />
+        <Bubble text={line} y={tagY + 0.55} />
       </group>
     </TapCtx.Provider>
   )
@@ -428,6 +469,7 @@ function Butterfly({ color, radius, speed, offset, y, name }: { color: string; r
   const r = useRef<Group>(null)
   const tapAt = useRef(-99)
   const clock = useThree((s) => s.clock)
+  const [line, say] = useTalk(name)
   useFrame(({ clock: c }) => {
     const T = c.elapsedTime
     const t = T * speed + offset
@@ -456,7 +498,8 @@ function Butterfly({ color, radius, speed, offset, y, name }: { color: string; r
       onClick={(e) => {
         e.stopPropagation()
         tapAt.current = clock.elapsedTime
-        sfx.sparkle()
+        sfx[name.toLowerCase() as 'petal' | 'misty' | 'sunny']()
+        say()
         if (g.current) burst([g.current.position.x, g.current.position.y, g.current.position.z])
       }}
       onPointerOver={() => { document.body.style.cursor = 'pointer' }}
@@ -476,6 +519,7 @@ function Butterfly({ color, radius, speed, offset, y, name }: { color: string; r
       </group>
       <Ball glossy p={[0, 0, 0]} r={0.035} c="#22223b" s={[1, 1, 2.5]} />
       <NameTag name={name} y={0.32} delay={3.4 + offset * 0.1} emoji="🦋" />
+      <Bubble text={line} y={0.9} />
     </group>
   )
 }

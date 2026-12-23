@@ -45,3 +45,5 @@ From repo root: `npm run setup` once, then `npm run dev` (both forward to `web/`
   - Financial Management: [x] notes (content/subjects/financial-management/notes.md), [x] MCQs (124, mcqs.json, built by tools/build_fm_mcqs.py), [x] Q&A (qa.md; 14 numericals incl. WACC, NPV/IRR, working capital, Walter/Gordon/MM)  => Financial Management DONE and live on site
   - Consumer Behaviour, Sales Management: not started
 - [ ] Mobile app (Expo)
+
+- Pets talk: tap a pet/butterfly -> speech bubble with a cute line about Astha's day (VOICES in web/src/Critters.tsx, lines cycle) + squeaky speechSynthesis voice (speak() in audio.ts, honours mute, per-pet pitch). Every friend has its own sound; butterflies Petal/Misty/Sunny each have their own tune.

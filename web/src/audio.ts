@@ -30,6 +30,7 @@ export function setMuted(m: boolean) {
   muted = m
   localStorage.setItem('muted', m ? '1' : '0')
   if (m) {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel()
     master?.gain.setTargetAtTime(0, ctx?.currentTime ?? 0, 0.05)
   } else {
     unlock()
@@ -148,6 +149,31 @@ export const sfx = {
     tone(480, 0.25, { type: 'sawtooth', to: 850, vol: 0.16, filter: ['bandpass', 1200, 3] })
     tone(850, 0.45, { type: 'sawtooth', to: 420, vol: 0.16, at: 0.25, filter: ['bandpass', 1000, 3] })
   },
+  // butterflies: each one has its own little tune
+  petal: () => [1046.5, 1318.5, 1568, 2093].forEach((f, i) => tone(f, 0.35, { type: 'sine', vol: 0.1, at: i * 0.07 })),
+  misty: () => [1760, 1396.9, 1174.7, 880].forEach((f, i) => tone(f, 0.5, { type: 'triangle', vol: 0.1, at: i * 0.1 })),
+  sunny: () => {
+    tone(784, 0.14, { type: 'square', vol: 0.05 })
+    tone(1175, 0.14, { type: 'square', vol: 0.05, at: 0.12 })
+    tone(988, 0.14, { type: 'square', vol: 0.05, at: 0.24 })
+    tone(1568, 0.3, { type: 'square', vol: 0.05, at: 0.36 })
+  },
+}
+
+/** Pets "talk": a squeaky cartoon voice from the browser's speech engine. Honours the mute button. */
+export function speak(text: string, pitch = 1.6, rate = 1.05) {
+  if (muted || typeof window === 'undefined' || !('speechSynthesis' in window)) return
+  const clean = text.replace(/[\p{Extended_Pictographic}\u200d\ufe0f~]/gu, '').replace(/\s+/g, ' ').trim()
+  if (!clean) return
+  const u = new SpeechSynthesisUtterance(clean)
+  const voices = window.speechSynthesis.getVoices()
+  u.voice = voices.find((v) => v.lang === 'en-IN') ?? voices.find((v) => v.lang.startsWith('en')) ?? null
+  u.lang = u.voice?.lang ?? 'en-IN'
+  u.pitch = pitch
+  u.rate = rate
+  u.volume = 0.9
+  window.speechSynthesis.cancel()
+  window.speechSynthesis.speak(u)
 }
 
 /** Soft music-box lullaby (random C-major pentatonic notes), starts after the first click. */

@@ -180,6 +180,41 @@ body {
 @keyframes tag-bob { 50% { transform: translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) { .pet-tag { animation: tag-in 0.01s var(--d, 0s) forwards; } }
 
+/* pet speech bubbles */
+.pet-say {
+  position: relative;
+  width: max-content;
+  max-width: clamp(150px, 22vw, 230px);
+  padding: 8px 13px;
+  border-radius: 18px;
+  background: #fff;
+  color: #3a2e5c;
+  font-weight: 700;
+  font-size: clamp(0.72rem, 1.15vw, 0.98rem);
+  line-height: 1.3;
+  text-align: center;
+  box-shadow: 0 6px 18px #6c5ce744;
+  border: 2px solid #ffc2dd;
+  transform-origin: 50% 100%;
+  animation: say-in 0.45s cubic-bezier(0.3, 1.7, 0.5, 1) both, say-out 0.4s ease 4.3s forwards;
+}
+.pet-say::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border-right: 2px solid #ffc2dd;
+  border-bottom: 2px solid #ffc2dd;
+  transform: translateX(-50%) rotate(45deg);
+}
+@keyframes say-in { from { opacity: 0; transform: translateY(10px) scale(0.5); } to { opacity: 1; transform: none; } }
+@keyframes say-out { to { opacity: 0; transform: translateY(-6px) scale(0.9); } }
+[data-theme='night'] .pet-say { background: #2b2556; color: #ffe9f4; border-color: #ff8fc0; }
+[data-theme='night'] .pet-say::after { background: #2b2556; border-color: #ff8fc0; }
+
 body.no-scroll { overflow: hidden; height: 100svh; }
 .hint { font-size: clamp(0.75rem, 1.2vw, 1rem); background: #6c5ce7; color: #fff; }
 .hint span { color: #fff; }
