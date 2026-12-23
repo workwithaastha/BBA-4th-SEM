@@ -6,26 +6,33 @@ import type { Unit } from './content'
 import Doc from './Doc'
 import QaList from './QaList'
 import Quiz from './Quiz'
-import { getBest, getDone, saveBest, toggleDone } from './store'
+import { getBest, getDone, getLast, saveBest, saveLast, toggleDone } from './store'
+import type { Last } from './store'
 
 type Tab = 'notes' | 'quiz' | 'qa'
 type View = { k: 'home' } | { k: 'unit'; no: number; tab: Tab } | { k: 'extra'; id: string } | { k: 'mock' }
 
 const short = (t: string) => t.replace(/\s*\(.*\)$/, '')
 
-export default function SubjectPage({ slug, onBack }: { slug: string; onBack: () => void }) {
+export default function SubjectPage({ slug, onBack, resume }: { slug: string; onBack: () => void; resume?: Last }) {
   const s = getSubject(slug)
-  const [view, setView] = useState<View>({ k: 'home' })
+  const [view, setView] = useState<View>(() => {
+    const u = resume && resume.slug === slug ? s?.units.find((x) => x.no === resume.no) : undefined
+    return u ? { k: 'unit', no: u.no, tab: resume!.tab } : { k: 'home' }
+  })
   const [, bump] = useState(0)
   useEffect(() => {
     window.scrollTo({ top: 0 })
-  }, [view])
+    if (view.k === 'unit') saveLast({ slug, no: view.no, tab: view.tab })
+  }, [view, slug])
   if (!s) return null
 
   const done = getDone(slug)
   const pct = s.units.length ? Math.round((done.length / s.units.length) * 100) : 0
   const unit = view.k === 'unit' ? s.units.find((u) => u.no === view.no) : undefined
   const idx = unit ? s.units.indexOf(unit) : -1
+  const last = getLast()
+  const lastUnit = last ? s.units.find((u) => u.no === last.no) : undefined
 
   const open = (no: number, tab: Tab = 'notes') => setView({ k: 'unit', no, tab })
   const navClass = (on: boolean) => (on ? 'side-item on' : 'side-item')
@@ -95,6 +102,18 @@ export default function SubjectPage({ slug, onBack }: { slug: string; onBack: ()
                     </p>
                   </div>
                 </div>
+                {last && last.slug === slug && lastUnit && (
+                  <button className="resume" onClick={() => open(lastUnit.no, last.tab)}>
+                    <span className="resume-ic">▶</span>
+                    <span>
+                      <small>Continue where you left off</small>
+                      <b>
+                        Unit {roman(lastUnit.no)} · {short(lastUnit.title)} · {{ notes: 'Notes', quiz: 'MCQs', qa: 'Q&A' }[last.tab]}
+                      </b>
+                    </span>
+                    <span className="resume-go">Resume →</span>
+                  </button>
+                )}
                 {s.intro && (
                   <details className="about">
                     <summary>About these notes</summary>

@@ -61,3 +61,4 @@ From repo root: `npm run setup` once, then `npm run dev` (both forward to `web/`
 - Bao the panda: removed the sideways roll (it sank into the desk). New routine: munch, kung-fu stance with alternating punches, spin kick, bow, big sneeze, wave. Tap = Hi-yah flying spin jump with arms thrust.
 - Fix blank page after opening a subject: SubjectPage no longer lazy-loaded (stale-tab chunk 404 blanked app); ErrorBoundary shows reload screen instead of blank.
 - Fix real crash when opening a unit: useEffect returned window.scrollTo() (a Promise in new Chrome) so React crashed on cleanup; wrapped in braces. Crash screen now shows the error text and retries once on DOM-race errors.
+- Continue where you left off: last unit + tab saved in localStorage ('last'); resume banner on subjects page and subject overview.

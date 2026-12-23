@@ -1,6 +1,13 @@
-import { readyParts, subjects } from './content'
+import { getSubject, readyParts, roman, subjects } from './content'
+import { getLast } from './store'
+import type { Last } from './store'
 
-export default function Subjects({ onBack, onOpen, greeting }: { onBack: () => void; onOpen: (slug: string) => void; greeting: { text: string; emoji: string } }) {
+const TAB = { notes: 'Notes', quiz: 'MCQs', qa: 'Q&A' } as const
+
+export default function Subjects({ onBack, onOpen, greeting }: { onBack: () => void; onOpen: (slug: string, resume?: Last) => void; greeting: { text: string; emoji: string } }) {
+  const last = getLast()
+  const lastSub = last && getSubject(last.slug)
+  const lastUnit = lastSub?.units.find((u) => u.no === last?.no)
   return (
     <main className="subjects-page">
       <div className="blob b1" />
@@ -13,6 +20,18 @@ export default function Subjects({ onBack, onOpen, greeting }: { onBack: () => v
           {greeting.text}, Astha! {greeting.emoji}
         </h1>
         <p className="lead">Let&apos;s study! Pick a subject for Semester 4 · BBA · CSJMU</p>
+        {last && lastSub && lastUnit && (
+          <button className="resume" onClick={() => onOpen(last.slug, last)}>
+            <span className="resume-ic">▶</span>
+            <span>
+              <small>Continue where you left off</small>
+              <b>
+                {lastSub.emoji} {lastSub.name} · Unit {roman(lastUnit.no)} · {TAB[last.tab]}
+              </b>
+            </span>
+            <span className="resume-go">Resume →</span>
+          </button>
+        )}
         <div className="cards">
           {subjects.map((s) => {
             const parts = readyParts(s)

@@ -426,3 +426,13 @@ button.card:disabled:hover { transform: none; }
 .crash h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.4rem); }
 .crash p { margin: 0 0 8px; opacity: 0.75; }
 .crash-msg { max-width: 640px; opacity: 0.45; font-size: 0.7rem; white-space: pre-wrap; word-break: break-all; }
+
+/* continue where you left off */
+.resume { display: flex; align-items: center; gap: 16px; width: 100%; text-align: left; border: 0; cursor: pointer; font: inherit; color: inherit; margin: 0 0 22px; padding: 16px 20px; border-radius: 22px; background: linear-gradient(90deg, #ff4d8d33, #6c5ce744); box-shadow: 0 10px 30px #6c5ce722, inset 0 0 0 1.5px #ff8fb855; transition: transform 0.2s; }
+.resume:hover { transform: translateY(-2px); }
+.resume span:nth-child(2) { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.resume small { opacity: 0.7; font-weight: 700; letter-spacing: 0.04em; }
+.resume b { font-size: clamp(0.95rem, 1.6vw, 1.15rem); overflow-wrap: anywhere; }
+.resume-ic { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #ff4d8d, #6c5ce7); color: #fff; flex: none; }
+.resume-go { font-weight: 800; white-space: nowrap; }
+@media (max-width: 520px) { .resume-go { display: none; } }

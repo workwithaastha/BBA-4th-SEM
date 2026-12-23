@@ -27,3 +27,8 @@ export const saveBest = (slug: string, unit: number | 'all', score: number, tota
   const b = getBest(slug, unit)
   if (!b || score / total > b.score / b.total) set(`best:${slug}:${unit}`, { score, total })
 }
+
+/** Where she stopped: the last unit and tab opened (for "continue where you left off"). */
+export type Last = { slug: string; no: number; tab: 'notes' | 'quiz' | 'qa' }
+export const getLast = () => get<Last | null>('last', null)
+export const saveLast = (l: Last) => set('last', l)

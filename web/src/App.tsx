@@ -11,6 +11,7 @@ import Splash from './Splash'
 import Subjects from './Subjects'
 import SubjectPage from './SubjectPage'
 import { useKolkata } from './theme'
+import type { Last } from './store'
 
 import './index.css'
 
@@ -22,6 +23,8 @@ export default function App() {
   const [slug, setSlug] = useState('')
   const target = useRef<Page>('home')
   const targetSlug = useRef('')
+  const targetResume = useRef<Last | undefined>(undefined)
+  const [resume, setResume] = useState<Last | undefined>()
   const { night, greeting, time, toggle } = useKolkata()
   const special = useSpecial()
 
@@ -40,6 +43,7 @@ export default function App() {
       const id = setTimeout(() => {
         setPage(target.current)
         setSlug(targetSlug.current)
+        setResume(targetResume.current)
         sfx.whoosh(false)
         setWipe('out')
       }, 1300)
@@ -52,10 +56,11 @@ export default function App() {
   }, [wipe])
 
   /** Goo wipe to another page (or instant if the user prefers reduced motion). */
-  const go = (to: Page, subject = '') => {
+  const go = (to: Page, subject = '', from?: Last) => {
     if (wipe) return
     unlock()
     targetSlug.current = subject
+    targetResume.current = from
     if (to === 'subjects' || to === 'subject') sfx.chime()
     else if (page === 'splash') {
       sfx.bloop()
@@ -66,6 +71,7 @@ export default function App() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setPage(to)
       setSlug(subject)
+      setResume(from)
     }
     else setWipe('in')
   }
@@ -89,8 +95,8 @@ export default function App() {
           <div className="vignette" aria-hidden />
         </main>
       )}
-      {page === 'subjects' && <Subjects onBack={() => go('home')} onOpen={(sl) => go('subject', sl)} greeting={greeting} />}
-      {page === 'subject' && <SubjectPage slug={slug} onBack={() => go('subjects')} />}
+      {page === 'subjects' && <Subjects onBack={() => go('home')} onOpen={(sl, from) => go('subject', sl, from)} greeting={greeting} />}
+      {page === 'subject' && <SubjectPage key={slug + (resume ? 'r' : '')} slug={slug} resume={resume} onBack={() => go('subjects')} />}
       <button className="mode-chip" onClick={() => { sfx.tick(); toggle() }} title="Switch day / night">
         {night ? '🌙 Moonlight mode' : '☀️ Morning mode'} · {time} IST
       </button>
