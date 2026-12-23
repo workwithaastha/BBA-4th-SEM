@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useRef, useState } from 'react'
 import { GooDefs, GooWipe } from './Goo'
-import { setNightAudio, sfx, startAmbient, unlock } from './audio'
+import { isMuted, setMuted, setNightAudio, sfx, startAmbient, unlock } from './audio'
 import { useSpecial } from './special'
 import SoundToggle from './SoundToggle'
 import Toasts from './Toasts'
@@ -20,6 +20,8 @@ const Surprise = lazyPage(() => import('./Surprise'))
 import './index.css'
 import Icon from './Icon'
 
+const studying = (p: string) => p === 'subjects' || p === 'subject' || p === 'progress' || p === 'search'
+
 type Page = 'splash' | 'home' | 'subjects' | 'subject' | 'garden' | 'progress' | 'search'
 
 export default function App() {
@@ -29,6 +31,7 @@ export default function App() {
   const target = useRef<Page>('home')
   const targetSlug = useRef('')
   const targetResume = useRef<Last | undefined>(undefined)
+  const prevMute = useRef(false)
   const [resume, setResume] = useState<Last | undefined>()
   const { night, greeting, time } = useKolkata()
   const special = useSpecial()
@@ -66,6 +69,14 @@ export default function App() {
   const go = (to: Page, subject = '', from?: Last) => {
     if (wipe) return
     unlock()
+    // Study mode starts silent. Her saved sound choice is untouched, and the sound comes back when she returns to the desk
+    // unless she switched it herself while studying.
+    if (!studying(page) && studying(to)) {
+      prevMute.current = isMuted()
+      setMuted(true, false)
+    } else if (studying(page) && !studying(to) && isMuted() && localStorage.getItem('muted') !== '1') {
+      setMuted(prevMute.current, false)
+    }
     targetSlug.current = subject
     targetResume.current = from
     if (to === 'garden') {

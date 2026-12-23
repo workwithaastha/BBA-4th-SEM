@@ -26,9 +26,9 @@ export function unlock() {
   if (ctx.state === 'suspended') void ctx.resume()
 }
 
-export function setMuted(m: boolean) {
+export function setMuted(m: boolean, remember = true) {
   muted = m
-  localStorage.setItem('muted', m ? '1' : '0')
+  if (remember) localStorage.setItem('muted', m ? '1' : '0')
   window.dispatchEvent(new Event('mutechange'))
   if (m) {
     if ('speechSynthesis' in window) window.speechSynthesis.cancel()
