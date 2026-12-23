@@ -10,6 +10,7 @@ import { popCurve } from './anim'
 import { babble, sfx } from './audio'
 import type { V3 } from './anim'
 import { burst } from './Extras'
+import { dance, dancePose, mixPose } from './dance'
 import { useLite } from './perf'
 import { isSpecial, partyBus, SPECIAL_LINES } from './special'
 import { blobTexture, fuzzTextures } from './textures'
@@ -245,6 +246,7 @@ function Pet({ children, position, pose, intro, name, tagY, emoji, sound, hat, l
   const camera = useThree((s) => s.camera)
   const gl = useThree((s) => s.gl)
   const [line, say] = useTalk(name)
+  const mix = useRef(0)
   const body = useRef<Body>({ bx: 0, bz: 0, px: 0, pz: 0, speed: 0, last: -99, pushX: 0, pushZ: 0, init: false })
   useEffect(() => {
     const b = body.current
@@ -264,7 +266,10 @@ function Pet({ children, position, pose, intro, name, tagY, emoji, sound, hat, l
     const T = c.elapsedTime
     const dt = Math.min(rawDt, 0.05)
     const s = Math.max(popCurve(T, intro), 0.0001)
-    const p = pose(T, T - tapAt.current)
+    if (dance.on && dance.t0 === null) dance.t0 = T
+    mix.current += ((dance.on ? 1 : 0) - mix.current) * Math.min(1, dt * 5)
+    const p0 = pose(T, T - tapAt.current)
+    const p = mix.current > 0.01 ? mixPose(p0, dancePose(T - (dance.t0 ?? T)), mix.current) : p0
     lift.current += ((dragging.current ? 0.5 : 0) - lift.current) * 0.25
     const drop = T - dropAt.current
     const squish = drop < 0.5 ? Math.sin(drop * Math.PI * 6) * 0.18 * (1 - drop * 2) : 0
@@ -276,6 +281,7 @@ function Pet({ children, position, pose, intro, name, tagY, emoji, sound, hat, l
     if (!b.init) { b.px = bx; b.pz = bz; b.init = true }
     if (dt > 0) b.speed += (Math.hypot(bx - b.px, bz - b.pz) / dt - b.speed) * 0.3
     b.px = bx; b.pz = bz; b.bx = bx; b.bz = bz
+    if (mix.current > 0.01) b.speed = 0 // dancers keep their own spot, nobody gets shoved
     if (isMoving(b) || dragging.current) b.last = T
     let tx = 0
     let tz = 0

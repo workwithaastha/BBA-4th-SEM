@@ -69,3 +69,4 @@ From repo root: `npm run setup` once, then `npm run dev` (both forward to `web/`
 - Window click zooms into a 3D moonlit garden (tulips, sunflowers, tree, moon, pond, fence, fireflies, butterflies); tap flowers/tree/moon; Esc or button returns.
 - Performance: code-split (initial JS 1.72MB -> 237KB), lazy pages (Splash/Home/Garden/Subjects/SubjectPage/Surprise), idle prefetch, Lite mode (auto on weak devices / low fps; no real-time shadows, cheaper fur, fewer sparkles), dpr capped 1.5, shadow maps smaller.
 - Sticky tabs/filters (tabs, jump chips, Q&A filter, quiz bar, review filters), Focus mode (hides sidebar, mutes music, study timer, Esc exits), full-screen button, encouragement toasts (streaks, unit done, quiz scores, focus minutes).
+- Dance party button on the desk: all pets dance the same 16-beat routine to a synthesised tune (BPM 116); stops when leaving the room.

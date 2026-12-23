@@ -1,13 +1,16 @@
 import { Canvas } from '@react-three/fiber'
 import { PerformanceMonitor } from '@react-three/drei'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Desk from './Desk'
 import { CameraFit } from './Extras'
+import { dance, toggleDance, useDancing } from './dance'
 import { setLite, useLite } from './perf'
 
 /** The 3D desk page. Lives in its own chunk so the rest of the site never pays for three.js. */
 export default function Home(props: { onOpen: () => void; onGarden: () => void; night: boolean; greeting: string; party: boolean; zoom: boolean }) {
   const lite = useLite()
+  const dancing = useDancing()
+  useEffect(() => () => { if (dance.on) toggleDance() }, []) // stop the party when leaving the room
   const [dpr, setDpr] = useState(lite ? 1 : 1.5)
   const { zoom, ...desk } = props
   return (
@@ -22,6 +25,9 @@ export default function Home(props: { onOpen: () => void; onGarden: () => void; 
           <Desk {...desk} />
         </Canvas>
       </div>
+      <button className={dancing ? 'dance-btn on' : 'dance-btn'} onClick={toggleDance} title="Everyone dances together">
+        {dancing ? '⏹ Stop the party' : '💃 Dance party'}
+      </button>
       <div className="vignette" aria-hidden />
     </main>
   )

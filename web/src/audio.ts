@@ -320,3 +320,45 @@ export function startAmbient() {
   }
   step()
 }
+
+/** Upbeat synth loop for the dance party: kick, clap, hats, bass and a cheerful pentatonic tune (16 beats). */
+export function startDanceTune(bpm: number): () => void {
+  unlock()
+  if (!ctx) return () => {}
+  const c = ctx
+  const eighth = 60 / bpm / 2
+  const scale = [523.25, 587.33, 659.25, 783.99, 880, 1046.5]
+  const mel = [
+    [0, -1, 2, -1, 3, 2, 0, -1],
+    [4, -1, 3, -1, 2, 0, 2, -1],
+    [0, -1, 2, -1, 3, 5, 4, -1],
+    [3, 2, 0, 2, 0, -1, -1, -1],
+  ].flat()
+  const bass = [130.81, 110, 87.31, 98]
+  let next = c.currentTime + 0.06
+  let step = 0
+  const play = (s: number, at: number) => {
+    const bar = Math.floor(s / 8) % 4
+    if (s % 2 === 0) {
+      tone(150, 0.14, { at, to: 42, type: 'sine', vol: 0.55, attack: 0.004 }) // kick
+      tone(bass[bar], 0.34, { at, type: 'triangle', vol: 0.3 })
+    } else {
+      noise(0.04, 0.06, ['highpass', 7000, 9000], at) // hat
+      tone(bass[bar] * 2, 0.12, { at, type: 'triangle', vol: 0.12 })
+    }
+    if (s % 4 === 2) noise(0.14, 0.2, ['bandpass', 2200, 1500], at) // clap
+    const n = mel[s % 32]
+    if (n >= 0) {
+      tone(scale[n], 0.22, { at, type: 'square', vol: 0.07, filter: ['lowpass', 2600], attack: 0.006 })
+      tone(scale[n] * 2, 0.16, { at, type: 'sine', vol: 0.05 })
+    }
+  }
+  const id = window.setInterval(() => {
+    while (next < c.currentTime + 0.3) {
+      play(step, Math.max(0, next - c.currentTime))
+      next += eighth
+      step = (step + 1) % 32
+    }
+  }, 60)
+  return () => window.clearInterval(id)
+}

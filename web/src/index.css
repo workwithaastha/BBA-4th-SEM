@@ -624,3 +624,9 @@ body.focus-mode { --stick: 0px; }
 .toast { padding: 13px 22px; border-radius: 18px; background: #f4f4f6; color: #09090b; font-weight: 800; text-align: center; box-shadow: 0 14px 40px #000a; animation: toast-in 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both, toast-out 0.5s ease 4.2s forwards; }
 @keyframes toast-in { from { opacity: 0; transform: translateY(24px) scale(0.9); } }
 @keyframes toast-out { to { opacity: 0; transform: translateY(10px); } }
+
+/* dance party button */
+.dance-btn { position: absolute; right: 16px; bottom: 16px; z-index: 5; border: 1px solid #ffffff33; cursor: pointer; padding: 12px 20px; border-radius: 999px; background: var(--acc); color: var(--acc-ink); font: inherit; font-weight: 800; box-shadow: 0 10px 30px #000a; transition: transform 0.2s; }
+.dance-btn:hover { transform: translateY(-3px) scale(1.05); }
+.dance-btn.on { background: #ffb454; animation: dance-pulse 0.52s ease-in-out infinite; }
+@keyframes dance-pulse { 50% { transform: scale(1.07); } }
