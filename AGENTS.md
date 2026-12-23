@@ -28,6 +28,6 @@ Student: Astha. College: Allen House Business School, Kanpur. University: CSJMU.
 - [x] Repo scaffold: Vite React TS in `web/`, three + r3f + drei installed
 - [x] Pages deploy workflow
 - [x] 3D landing page (student desk: books, laptop, mug, plant, lamp, mouse parallax)
-- [ ] CSJMU BBA 4th sem syllabus research
+- [x] CSJMU BBA 4th sem syllabus: 4 subjects (BBA N 401 Consumer Behaviour, 402 Financial Management, 403 Production Management, 404 Sales Management) saved in `content/syllabus.json`
 - [ ] Subject content (notes, MCQs, Q&A) per subject
 - [ ] Mobile app (Expo)

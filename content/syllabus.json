@@ -1,0 +1,61 @@
+{
+  "university": "CSJMU (Chhatrapati Shahu Ji Maharaj University, Kanpur)",
+  "college": "Allen House Business School, Kanpur",
+  "programme": "BBA",
+  "semester": 4,
+  "source": "https://csjmu.ac.in/wp-content/uploads/docs/2022/06/BBA-syllabus-with-COs.pdf",
+  "subjects": [
+    {
+      "code": "BBA N 401",
+      "slug": "consumer-behaviour",
+      "name": "Consumer Behaviour",
+      "units": [
+        { "no": 1, "title": "Introduction to Consumer Behaviour", "topics": ["Importance", "Scope", "Need for studying CB", "Consumer research process"] },
+        { "no": 2, "title": "Consumer Models", "topics": ["Economic model", "Psychoanalytic model", "Sociological model", "Howard & Seth model", "Nicosia model", "Engel-Kollat-Blackwell model"] },
+        { "no": 3, "title": "Individual Determinants", "topics": ["Perceptual process", "Consumer learning process", "Attitude formation", "Attitude measurement", "Personality: meaning and nature", "Self concept"] },
+        { "no": 4, "title": "Influences & Consumer Decision Making", "topics": ["Family", "Reference group", "Personal, social and cultural influence", "Decision making process", "Consumer communication process", "Consumer satisfaction"] },
+        { "no": 5, "title": "Industrial Buying Behaviour", "topics": ["Participants", "Characteristics of industrial markets", "Factors influencing industrial markets", "Stages of industrial buying process", "Customer and marketing of services"] }
+      ],
+      "books": ["Consumer Behaviour in Indian Perspective - Suja R. Nair", "Consumer Behaviour - Schiffman & Kanuk", "Consumer Behaviour - Loudon & Della Bitta", "Consumer Behaviour - Bennet & Kasarjian"]
+    },
+    {
+      "code": "BBA N 402",
+      "slug": "financial-management",
+      "name": "Financial Management",
+      "units": [
+        { "no": 1, "title": "Introductory", "topics": ["Concept of financial management", "Finance functions", "Objectives: profitability vs shareholder wealth maximization", "Time value of money: compounding and discounting"] },
+        { "no": 2, "title": "Capital Structure Planning", "topics": ["Capitalization concept", "Basis of capitalization", "Over and under capitalization: consequences and remedies", "Determinants of capital structure", "Capital structure theories"] },
+        { "no": 3, "title": "Management of Fixed Capital", "topics": ["Cost of capital", "Nature and scope of capital budgeting", "Payback, NPV, IRR, ARR methods", "Risk and uncertainty analysis"] },
+        { "no": 4, "title": "Management of Working Capital", "topics": ["Concepts of working capital", "Approaches to financing current assets", "Determining working capital (numericals)", "Management of components of working capital"] },
+        { "no": 5, "title": "Management of Earnings", "topics": ["Dividend decision: concept and relevance", "Dividend models: Walter, Gordon, MM hypothesis", "Dividend policy determinants"] }
+      ],
+      "books": ["Financial Management - S.N. Maheshwari", "Financial Management - Khan & Jain"]
+    },
+    {
+      "code": "BBA N 403",
+      "slug": "production-management",
+      "name": "Production Management",
+      "units": [
+        { "no": 1, "title": "Introduction", "topics": ["Nature and scope", "Functions of production management", "Production systems", "Responsibilities of production manager"] },
+        { "no": 2, "title": "PPC and Manufacturing Systems", "topics": ["Production Planning & Control (PPC)", "Objectives of PPC", "Intermittent and continuous systems", "Product design and development"] },
+        { "no": 3, "title": "Plant Location & Layout", "topics": ["Plant location", "Plant layout"] },
+        { "no": 4, "title": "Materials Management & Inventory Control", "topics": ["Purchasing", "Economic lot quantity / EOQ", "Lead time", "Reorder level", "ABC analysis", "Stock keeping"] },
+        { "no": 5, "title": "Quality Control", "topics": ["Quality", "Quality assurance", "Quality circles", "TQM", "JIT", "Statistical quality control"] }
+      ],
+      "books": ["Production & Operation Management - B.S. Goel", "Production & Operation Management - Buffa", "Production & Operation Management - S.N. Chary"]
+    },
+    {
+      "code": "BBA N 404",
+      "slug": "sales-management",
+      "name": "Sales Management",
+      "units": [
+        { "no": 1, "title": "Sales Management", "topics": ["Evolution of sales function", "Objectives of sales management positions", "Functions of sales executives", "Relation with other executives"] },
+        { "no": 2, "title": "Sales Organisation and Relationship", "topics": ["Purpose of sales organization", "Types of sales organization structures", "Sales department external relations", "Distributive network relations"] },
+        { "no": 3, "title": "Salesmanship", "topics": ["Theories of personal selling", "Types of sales executives", "Qualities of sales executives", "Prospecting, pre-approach, post-approach", "Organising display, showroom and exhibition"] },
+        { "no": 4, "title": "Distribution Network Management", "topics": ["Types of marketing channels", "Factors affecting channel choice", "Types of middlemen and characteristics", "Physical distribution system"] },
+        { "no": 5, "title": "Sales Force Management", "topics": ["Recruitment and selection", "Sales training", "Sales compensation"] }
+      ],
+      "books": ["Sales Management - Cundiff, Still, Govoni"]
+    }
+  ]
+}
