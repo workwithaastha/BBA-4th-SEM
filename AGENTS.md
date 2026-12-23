@@ -1,0 +1,33 @@
+# AGENTS.md - BBA 4th Sem study site
+
+Student: Astha. College: Allen House Business School, Kanpur. University: CSJMU. Semester: 4th (3rd done).
+
+## Repo and hosting
+- GitHub repo: https://github.com/workwithaastha/BBA-4th-SEM
+- Live site (GitHub Pages): https://workwithaastha.github.io/BBA-4th-SEM/
+- Deploy: `.github/workflows/deploy.yml` builds `web/` on every push to `main`.
+- Pages must be enabled once: repo Settings > Pages > Source = GitHub Actions.
+
+## Rules (from owner Aman)
+1. Every change: commit + push to `main` immediately so it goes live.
+2. Commit author `Aman-0402`. NO Co-Authored-By line, no Claude attribution.
+3. Do not test/verify/run checks unless owner asks.
+4. Ask owner questions one at a time (option popups).
+5. Content order: one subject at a time; notes, then MCQs, then Q&A.
+
+## Structure
+- `web/` React + Vite + TS + Three.js (react-three-fiber). Base path `/BBA-4th-SEM/`.
+- `mobile/` Expo React Native (later).
+- `content/` shared syllabus, notes, MCQs, Q&A (later).
+
+## Decisions
+- Platform: website first, mobile app later, monorepo with shared content.
+- Landing page: cute 3D isometric student desk.
+
+## Progress log
+- [x] Repo scaffold: Vite React TS in `web/`, three + r3f + drei installed
+- [x] Pages deploy workflow
+- [ ] 3D landing page (student desk)
+- [ ] CSJMU BBA 4th sem syllabus research
+- [ ] Subject content (notes, MCQs, Q&A) per subject
+- [ ] Mobile app (Expo)
