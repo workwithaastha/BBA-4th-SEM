@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { useRef } from 'react'
 import type { Group } from 'three'
 import Critters from './Critters'
+import { Hearts, Stars, Sky } from './Extras'
 
 const bookColors = ['#ff7aa2', '#7aa2ff', '#ffd166', '#6ee7b7']
 
@@ -38,13 +39,25 @@ function Laptop() {
           <planeGeometry args={[1.5, 0.92]} />
           <meshBasicMaterial color="#6c5ce7" />
         </mesh>
-        <mesh position={[0, 0.55, 0.045]}>
-          <planeGeometry args={[1.0, 0.1]} />
+        <mesh position={[-0.25, 0.68, 0.05]}>
+          <circleGeometry args={[0.07, 16]} />
           <meshBasicMaterial color="#ffffff" />
         </mesh>
-        <mesh position={[-0.2, 0.35, 0.045]}>
-          <planeGeometry args={[0.6, 0.07]} />
-          <meshBasicMaterial color="#c4b8ff" />
+        <mesh position={[0.25, 0.68, 0.05]}>
+          <circleGeometry args={[0.07, 16]} />
+          <meshBasicMaterial color="#ffffff" />
+        </mesh>
+        <mesh position={[0, 0.5, 0.05]} rotation={[0, 0, Math.PI]}>
+          <torusGeometry args={[0.2, 0.025, 8, 24, Math.PI]} />
+          <meshBasicMaterial color="#ffffff" />
+        </mesh>
+        <mesh position={[-0.42, 0.52, 0.05]}>
+          <circleGeometry args={[0.07, 16]} />
+          <meshBasicMaterial color="#ff9ecb" />
+        </mesh>
+        <mesh position={[0.42, 0.52, 0.05]}>
+          <circleGeometry args={[0.07, 16]} />
+          <meshBasicMaterial color="#ff9ecb" />
         </mesh>
       </group>
     </group>
@@ -132,17 +145,24 @@ export default function Desk({ mouse }: { mouse: React.MutableRefObject<[number,
     <>
       <ambientLight intensity={0.8} />
       <directionalLight position={[4, 6, 3]} intensity={1.6} />
+      <Sky />
+      <Stars />
       <group ref={group}>
         <Float speed={1.5} rotationIntensity={0.1} floatIntensity={0.4}>
           <RoundedBox args={[6, 0.14, 3]} radius={0.06}>
             <meshStandardMaterial color="#e8b894" />
           </RoundedBox>
+          <mesh position={[0.2, 0.075, 1.0]} rotation={[-Math.PI / 2, 0, 0]}>
+            <circleGeometry args={[1.9, 48]} />
+            <meshStandardMaterial color="#ffc2dc" />
+          </mesh>
           <Books />
           <Laptop />
           <Mug />
           <Plant />
           <Lamp />
           <Critters />
+          <Hearts />
         </Float>
       </group>
       <ContactShadows position={[0, -1.4, 0]} opacity={0.3} scale={10} blur={2.5} />

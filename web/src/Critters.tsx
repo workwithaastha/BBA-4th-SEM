@@ -14,24 +14,41 @@ function Ball({ p, r, c, s = [1, 1, 1] }: { p: P; r: number; c: string; s?: P })
 }
 
 function Eyes({ y, z, x = 0.1, r = 0.04 }: { y: number; z: number; x?: number; r?: number }) {
+  const g = useRef<Group>(null)
+  useFrame(({ clock }) => {
+    if (!g.current) return
+    const blink = clock.elapsedTime % 3.6 > 3.45 ? 0.1 : 1
+    g.current.scale.y += (blink - g.current.scale.y) * 0.5
+  })
   return (
-    <>
-      <Ball p={[-x, y, z]} r={r} c="#22223b" />
-      <Ball p={[x, y, z]} r={r} c="#22223b" />
-    </>
+    <group ref={g} position={[0, y, z]}>
+      <Ball p={[-x, 0, 0]} r={r} c="#22223b" />
+      <Ball p={[x, 0, 0]} r={r} c="#22223b" />
+      <Ball p={[-x + r * 0.35, r * 0.4, r * 0.6]} r={r * 0.35} c="#ffffff" />
+      <Ball p={[x + r * 0.35, r * 0.4, r * 0.6]} r={r * 0.35} c="#ffffff" />
+    </group>
   )
 }
 
 function Hop({ children, position, speed = 2, delay = 0, height = 0.12 }: { children: React.ReactNode; position: P; speed?: number; delay?: number; height?: number }) {
   const g = useRef<Group>(null)
+  const jump = useRef(0)
   useFrame(({ clock }) => {
     if (!g.current) return
     const t = clock.elapsedTime * speed + delay
-    g.current.position.y = position[1] + Math.abs(Math.sin(t)) * height
+    jump.current *= 0.95
+    g.current.position.y = position[1] + Math.abs(Math.sin(t)) * height + Math.sin(jump.current * 3) * jump.current * 0.9
     g.current.rotation.z = Math.sin(t) * 0.06
+    g.current.rotation.y = jump.current * 6
   })
   return (
-    <group ref={g} position={position}>
+    <group
+      ref={g}
+      position={position}
+      onClick={(e) => { e.stopPropagation(); jump.current = 1 }}
+      onPointerOver={() => { document.body.style.cursor = 'pointer' }}
+      onPointerOut={() => { document.body.style.cursor = '' }}
+    >
       {children}
     </group>
   )

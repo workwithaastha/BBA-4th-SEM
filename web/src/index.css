@@ -1,39 +1,65 @@
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; }
 body {
-  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   background: #fff4ec;
   color: #2d2250;
   overflow-x: hidden;
 }
+.wrap { width: 100%; max-width: 1450px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 64px); }
 .hero {
   position: relative;
   min-height: 100vh;
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
+  min-height: 100svh;
+  display: flex;
   align-items: center;
-  padding: 0 6vw;
   overflow: hidden;
   background: linear-gradient(135deg, #fff4ec 0%, #ffe3f1 50%, #e5deff 100%);
+}
+.hero .wrap {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(8px, 2vw, 32px);
+  height: clamp(560px, 100svh, 960px);
 }
 .blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.55; animation: drift 14s ease-in-out infinite alternate; }
 .b1 { width: 380px; height: 380px; background: #ffb3d1; top: -80px; left: -60px; }
 .b2 { width: 320px; height: 320px; background: #b8a9ff; bottom: -60px; right: 10%; animation-delay: -5s; }
 .b3 { width: 240px; height: 240px; background: #ffd9a0; top: 20%; right: -40px; animation-delay: -9s; }
 @keyframes drift { to { transform: translate(40px, 30px) scale(1.15); } }
-.scene { position: absolute !important; inset: 0; z-index: 1; }
-.copy { position: relative; z-index: 2; max-width: 520px; animation: rise 1s ease both; pointer-events: none; }
-.copy a { pointer-events: auto; }
+.stage { position: relative; width: 100%; height: min(86%, 820px); min-height: 360px; }
+.stage canvas { display: block; }
+.copy { animation: rise 1s ease both; padding-block: 24px; }
 @keyframes rise { from { opacity: 0; transform: translateY(30px); } }
-.tag { display: inline-block; padding: 6px 14px; border-radius: 999px; background: #fff; font-size: 0.85rem; font-weight: 600; box-shadow: 0 4px 14px #6c5ce722; }
-h1 { font-size: clamp(2.6rem, 6vw, 4.8rem); line-height: 1.05; margin: 18px 0; }
+.tag { display: inline-block; padding: 6px 14px; border-radius: 999px; background: #fff; font-size: clamp(0.72rem, 1.1vw, 0.85rem); font-weight: 600; box-shadow: 0 4px 14px #6c5ce722; }
+h1 { font-size: clamp(2.3rem, 5.4vw, 5rem); line-height: 1.05; margin: 18px 0; }
 h1 span { background: linear-gradient(90deg, #ff4d8d, #6c5ce7); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.sub { font-size: 1.15rem; opacity: 0.8; margin-bottom: 28px; }
+.sub { font-size: clamp(1rem, 1.5vw, 1.25rem); opacity: 0.8; margin-bottom: 28px; max-width: 30em; }
 .cta { display: inline-block; padding: 14px 28px; border-radius: 999px; background: linear-gradient(90deg, #ff4d8d, #6c5ce7); color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 10px 24px #6c5ce755; transition: transform 0.2s; }
 .cta:hover { transform: translateY(-3px) scale(1.04); }
-.soon { grid-column: 1 / -1; position: absolute; bottom: 0; left: 0; right: 0; }
-.soon { display: none; }
-@media (max-width: 800px) {
-  .hero { grid-template-columns: 1fr; align-items: start; padding-top: 12vh; }
-  .scene { top: 30%; }
+.subjects { padding-block: clamp(48px, 8vw, 110px); background: #fff; }
+.subjects h2 { font-size: clamp(1.6rem, 3vw, 2.6rem); margin-bottom: 28px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: clamp(14px, 2vw, 28px); }
+.card { background: linear-gradient(160deg, #fff4ec, #f1ecff); border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 10px 30px #6c5ce71a; transition: transform 0.25s; }
+.card:hover { transform: translateY(-6px) rotate(-0.6deg); }
+.card .emoji { font-size: 2.4rem; }
+.card small { opacity: 0.6; font-weight: 600; }
+.card h3 { font-size: 1.25rem; }
+.badge { align-self: flex-start; margin-top: 6px; padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; background: #ffe9b8; color: #8a5a00; }
+.badge.ok { background: #c8f5de; color: #11643d; }
+@media (max-width: 860px) {
+  .hero .wrap { grid-template-columns: 1fr; height: auto; padding-block: 28px; gap: 0; }
+  .copy { text-align: center; }
+  .sub { margin-inline: auto; }
+  .stage { height: 58svh; min-height: 340px; }
+}
+@media (min-width: 1800px) {
+  .hero .wrap { height: min(100svh, 980px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blob, .copy { animation: none; }
+  html { scroll-behavior: auto; }
 }

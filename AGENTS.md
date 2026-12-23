@@ -24,6 +24,7 @@ From repo root: `npm install` then `npm run dev` (forwards to `web/`).
 - `content/` shared syllabus, notes, MCQs, Q&A (later).
 
 ## Decisions
+- Layout: content max-width 1450px, camera auto-fits viewport (phones to Mac displays), 4 subject cards below hero.
 - Platform: website first, mobile app later, monorepo with shared content.
 - Landing page: cute 3D isometric student desk.
 
