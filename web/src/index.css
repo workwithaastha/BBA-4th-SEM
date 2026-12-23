@@ -726,3 +726,9 @@ mark { background: #fde68a; color: #1a1500; border-radius: 4px; padding: 0 2px; 
 .chip.topic.ok { border-color: #22c55e88; }
 .flash-hit { animation: flash-hit 2.4s ease; }
 @keyframes flash-hit { 0%, 60% { box-shadow: 0 0 0 4px #fde68a, 0 0 30px #fde68a88; } }
+
+/* practice / exam switch inside a running quiz */
+.qz-switch { display: inline-flex; padding: 3px; border-radius: 999px; background: #ffffff1a; border: 1px solid #ffffff2e; }
+.qz-switch button { border: 0; cursor: pointer; padding: 6px 14px; border-radius: 999px; background: transparent; color: var(--text); font: inherit; font-weight: 800; font-size: 0.88rem; transition: background 0.2s; }
+.qz-switch button.on { background: var(--acc); color: var(--acc-ink); }
+.qz-switch button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }

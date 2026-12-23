@@ -109,6 +109,13 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
       else sfx.tick()
       return { ...r, ans }
     })
+  /** Switch mode mid-quiz. Answers already given are kept; practice reveals them, exam hides them again. */
+  const switchMode = (next: Mode) =>
+    setRun((r) => {
+      if (!r || r.submitted || r.mode === next) return r
+      sfx.pop()
+      return { ...r, mode: next, limit: next === 'practice' ? 0 : r.limit }
+    })
   const clear = () =>
     setRun((r) => {
       if (!r || r.mode !== 'exam') return r
@@ -313,6 +320,14 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
   return (
     <div className="qz">
       <div className="qz-bar">
+        <div className="qz-switch" role="group" aria-label="Quiz mode">
+          <button className={m === 'practice' ? 'on' : ''} aria-pressed={m === 'practice'} onClick={() => switchMode('practice')} title="Show the answer right after each question">
+            📖 Practice
+          </button>
+          <button className={m === 'exam' ? 'on' : ''} aria-pressed={m === 'exam'} onClick={() => switchMode('exam')} title="Hide answers until you submit">
+            📝 Exam
+          </button>
+        </div>
         <span className="qz-pill">
           Question {i + 1} / {list.length}
         </span>
