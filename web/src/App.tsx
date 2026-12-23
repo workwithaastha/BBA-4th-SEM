@@ -1,5 +1,5 @@
 import { Canvas } from '@react-three/fiber'
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import Desk from './Desk'
 import { CameraFit } from './Extras'
 import { GooDefs, GooWipe } from './Goo'
@@ -8,14 +8,18 @@ import SoundToggle from './SoundToggle'
 import Splash from './Splash'
 import Subjects from './Subjects'
 import { useKolkata } from './theme'
+
+const SubjectPage = lazy(() => import('./SubjectPage'))
 import './index.css'
 
-type Page = 'splash' | 'home' | 'subjects'
+type Page = 'splash' | 'home' | 'subjects' | 'subject'
 
 export default function App() {
   const [page, setPage] = useState<Page>('splash')
   const [wipe, setWipe] = useState<'in' | 'out' | null>(null)
+  const [slug, setSlug] = useState('')
   const target = useRef<Page>('home')
+  const targetSlug = useRef('')
   const { night, greeting, time } = useKolkata()
 
   useEffect(() => {
@@ -24,7 +28,7 @@ export default function App() {
 
   // The home (desk) screen never scrolls; the subjects page may.
   useEffect(() => {
-    document.body.classList.toggle('no-scroll', page !== 'subjects')
+    document.body.classList.toggle('no-scroll', page === 'splash' || page === 'home')
     window.scrollTo(0, 0)
   }, [page])
 
@@ -32,6 +36,7 @@ export default function App() {
     if (wipe === 'in') {
       const id = setTimeout(() => {
         setPage(target.current)
+        setSlug(targetSlug.current)
         sfx.whoosh(false)
         setWipe('out')
       }, 1300)
@@ -44,17 +49,21 @@ export default function App() {
   }, [wipe])
 
   /** Goo wipe to another page (or instant if the user prefers reduced motion). */
-  const go = (to: Page) => {
+  const go = (to: Page, subject = '') => {
     if (wipe) return
     unlock()
-    if (to === 'subjects') sfx.chime()
+    targetSlug.current = subject
+    if (to === 'subjects' || to === 'subject') sfx.chime()
     else if (page === 'splash') {
       sfx.bloop()
       startAmbient()
     }
     sfx.whoosh(true)
     target.current = to
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPage(to)
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setPage(to)
+      setSlug(subject)
+    }
     else setWipe('in')
   }
 
@@ -77,7 +86,12 @@ export default function App() {
           <div className="vignette" aria-hidden />
         </main>
       )}
-      {page === 'subjects' && <Subjects onBack={() => go('home')} greeting={greeting} />}
+      {page === 'subjects' && <Subjects onBack={() => go('home')} onOpen={(sl) => go('subject', sl)} greeting={greeting} />}
+      {page === 'subject' && (
+        <Suspense fallback={null}>
+          <SubjectPage slug={slug} onBack={() => go('subjects')} />
+        </Suspense>
+      )}
       <div className="mode-chip">
         {night ? '🌙 Night mode' : '☀️ Morning mode'} · {time} IST
       </div>

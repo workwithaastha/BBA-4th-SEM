@@ -122,6 +122,11 @@ export const sfx = {
   sparkle: () => {
     for (let i = 0; i < 5; i++) tone(1400 + Math.random() * 1400, 0.25, { vol: 0.1, at: i * 0.07 })
   },
+  correct: () => {
+    tone(660, 0.18, { type: 'triangle', vol: 0.18 })
+    tone(880, 0.3, { type: 'triangle', vol: 0.18, at: 0.12 })
+  },
+  wrong: () => tone(220, 0.35, { type: 'sine', to: 150, vol: 0.2 }),
   // pets
   boing: () => {
     tone(180, 0.45, { to: 480, vol: 0.28, vib: 25 })

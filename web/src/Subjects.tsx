@@ -1,11 +1,6 @@
-const subjects = [
-  { code: 'BBA N 401', name: 'Consumer Behaviour', emoji: '🛍️', ready: false },
-  { code: 'BBA N 402', name: 'Financial Management', emoji: '💰', ready: false },
-  { code: 'BBA N 403', name: 'Production Management', emoji: '🏭', ready: true },
-  { code: 'BBA N 404', name: 'Sales Management', emoji: '🤝', ready: false },
-]
+import { readyParts, subjects } from './content'
 
-export default function Subjects({ onBack, greeting }: { onBack: () => void; greeting: { text: string; emoji: string } }) {
+export default function Subjects({ onBack, onOpen, greeting }: { onBack: () => void; onOpen: (slug: string) => void; greeting: { text: string; emoji: string } }) {
   return (
     <main className="subjects-page">
       <div className="blob b1" />
@@ -19,14 +14,19 @@ export default function Subjects({ onBack, greeting }: { onBack: () => void; gre
         </h1>
         <p className="lead">Let&apos;s study! Pick a subject for Semester 4 · BBA · CSJMU</p>
         <div className="cards">
-          {subjects.map((s) => (
-            <article key={s.code} className="card">
-              <span className="emoji">{s.emoji}</span>
-              <small>{s.code}</small>
-              <h3>{s.name}</h3>
-              <span className={s.ready ? 'badge ok' : 'badge'}>{s.ready ? 'Notes ready' : 'Coming soon'}</span>
-            </article>
-          ))}
+          {subjects.map((s) => {
+            const parts = readyParts(s)
+            const ready = parts.length > 0
+            return (
+              <button key={s.slug} className="card" disabled={!ready} onClick={() => onOpen(s.slug)}>
+                <span className="emoji">{s.emoji}</span>
+                <small>{s.code}</small>
+                <h3>{s.name}</h3>
+                <span className={ready ? 'badge ok' : 'badge'}>{ready ? parts.join(' · ') : 'Coming soon'}</span>
+                {ready && <span className="open">Open →</span>}
+              </button>
+            )
+          })}
         </div>
       </div>
     </main>

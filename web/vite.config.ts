@@ -5,4 +5,6 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   base: '/BBA-4th-SEM/',
   plugins: [react()],
+  // study content (notes, MCQs, Q&A) lives in ../content and is imported by src/content.ts
+  server: { fs: { allow: ['..'] } },
 })
