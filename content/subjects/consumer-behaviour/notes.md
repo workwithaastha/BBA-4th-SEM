@@ -2,27 +2,51 @@
 
 CSJMU BBA 4th Semester. Books: Suja R. Nair (Indian perspective), Schiffman & Kanuk, Loudon & Della Bitta, Bennet & Kasarjian.
 
+**How to read these notes.** Every topic follows the same pattern, so you can scan fast and write answers easily:
+1. **In one line**: the definition you can write straight into an answer.
+2. **Explained**: the idea in simple words, with the reason behind it.
+3. **Key points**: the list examiners expect, each point explained.
+4. Coloured boxes: **Example** (real company or situation), **Fact**, **Remember** (a memory trick), **Exam answer** (how to write it for the marks), **Mistake** (what students get wrong) and **Why** (the logic behind a rule).
+
 ---
 
 ## Unit I: Introduction to Consumer Behaviour
 
 ### Meaning
-**Consumer behaviour** is the study of how individuals, groups and organisations select, buy, use and dispose of products, services, ideas or experiences to satisfy their needs and wants.
+**In one line:** Consumer behaviour is the study of how individuals, groups and organisations select, buy, use and dispose of products, services, ideas or experiences to satisfy their needs and wants.
+
+**Explained.** It is not only about the moment of payment. It covers everything before (feeling a need, searching), during (choosing, paying) and after (using, being happy or unhappy, throwing away or reselling). Marketers study it so that they can offer what people actually want.
 
 Schiffman & Kanuk: *"the behaviour that consumers display in searching for, purchasing, using, evaluating and disposing of products, services and ideas which they expect will satisfy their needs."*
 
+**Consumer vs customer**
 - **Consumer**: the person who uses or consumes the product (a child eating a chocolate).
 - **Customer**: the person who buys it (the parent who pays). Often they are different people.
 
+> **Example:** A mother buys a packet of Parle-G for her child. The mother is the customer, the child is the consumer. The advertisement must please both: the child (taste) and the mother (trust, price).
+
+> **Remember:** Search, Purchase, Use, Evaluate, Dispose: the five verbs in the definition.
+
+> **Exam answer (3 marks):** one definition (Schiffman & Kanuk) + the consumer vs customer difference + one example.
+
 ### Nature of Consumer Behaviour
-- **Complex**: many internal and external factors act together.
-- **Dynamic**: changes with time, fashion, income and technology.
+**In one line:** Consumer behaviour is complex, dynamic, varies across people, is a process, is both rational and emotional, and can be influenced by marketing.
+
+**Key points**
+- **Complex**: many internal factors (motives, attitudes) and external factors (family, culture) act together.
+- **Dynamic**: changes with time, fashion, income and technology. A student who bought a basic phone now wants a smartphone.
 - **Varies across people**: no two consumers behave exactly alike, so markets are segmented.
-- **Process, not a single act**: starts before buying and continues after it.
+- **A process, not a single act**: it starts before buying and continues after it.
 - **Both rational and emotional**: logic, habit, impulse, status, mood.
 - **Influenced by marketing**: it can be studied, predicted and, to an extent, influenced.
 
+> **Example:** Two friends with the same pocket money buy different phones: one chooses on price and specifications (rational), the other chooses the brand that looks cool (emotional).
+
+> **Remember:** C-D-V-P-R-I = Complex, Dynamic, Varies, Process, Rational and emotional, Influenced.
+
 ### Scope (the 5Ws and 1H)
+**In one line:** The scope of consumer behaviour covers who, what, why, when, where and how people buy, across the pre-purchase, purchase and post-purchase stages.
+
 | Question | What it covers |
 |----------|----------------|
 | Who? | Who buys, who uses, who influences (the buying roles) |
@@ -34,7 +58,14 @@ Schiffman & Kanuk: *"the behaviour that consumers display in searching for, purc
 
 Stages covered: **pre-purchase** (need, search, evaluation), **purchase** (choice, payment) and **post-purchase** (use, satisfaction, disposal, loyalty).
 
+> **Example:** Gold jewellery: Who buys? (the family). Why? (tradition, investment). When? (Dhanteras, weddings). Where? (the family jeweller). How? (cash, gold exchange, loans).
+
+> **Remember:** the answer to "scope" is the 5Ws + 1H. Write each as a row, with one example.
+
 ### Importance (Need for Studying CB)
+**In one line:** Studying consumer behaviour helps marketers segment, design, price, promote and distribute better, and it helps consumers too.
+
+**Key points**
 1. **Marketing concept**: customer needs come first, so you must understand the customer.
 2. **Market segmentation and targeting**: groups of buyers behave alike (age, income, lifestyle).
 3. **Product development**: design products, features, packaging and brand names buyers actually want.
@@ -46,14 +77,18 @@ Stages covered: **pre-purchase** (need, search, evaluation), **purchase** (choic
 9. **Consumer protection and ethics**: avoid misleading ads, support consumer welfare.
 10. **Helps consumers too**: better decisions, less waste.
 
+> **Example:** Understanding that Indian households buy small quantities with limited cash led companies to sell shampoo and biscuits in small, low-priced sachets. That is consumer research turned into a pack decision.
+
+> **Remember:** 4Ps + STP: segmentation, targeting, product, price, promotion, place.
+
 ### Consumer Research Process
-Consumer research gathers facts about buyers so that marketing decisions are not guesswork.
+**In one line:** Consumer research is the systematic gathering and analysis of facts about buyers so that marketing decisions are not guesswork.
 
 **Steps**
 1. **Define the problem and objectives**: what exactly do we want to know?
 2. **Develop the research design**: exploratory (find ideas), descriptive (describe who/what/when) or causal (cause and effect).
 3. **Collect secondary data**: existing reports, government data, company records (fast and cheap).
-4. **Collect primary data** (fresh, from consumers).
+4. **Collect primary data**: fresh, from consumers.
 5. **Design the sample**: who, how many, how chosen.
 6. **Collect the data in the field.**
 7. **Analyse and interpret** the results.
@@ -71,13 +106,23 @@ Consumer research gathers facts about buyers so that marketing decisions are not
 
 **Quantitative research** gives numbers (how many); **qualitative research** gives understanding (why).
 
+> **Example:** A snack company wants to know why sales fell. It first reads its own sales reports (secondary), then runs a focus group of young customers (qualitative), and finally a survey of 500 people (quantitative) to measure what the focus group suggested.
+
+> **Remember:** secondary first (cheap and fast), primary only for what is missing. Qualitative = WHY, quantitative = HOW MANY.
+
 ---
 
 ## Unit II: Consumer Models
 
-A **consumer model** is a simplified picture of how a buyer makes decisions. It helps predict behaviour.
+**In one line:** A consumer model is a simplified picture of how a buyer makes decisions; it helps predict behaviour.
+
+**Explained.** No model is perfect. Each looks at the buyer from one angle: as a calculator (economic), as a person with hidden desires (psychoanalytic), as a member of society (sociological), or as an information processor (Howard-Sheth, Nicosia, EKB).
+
+> **Remember:** the six models in order of syllabus: Economic, Psychoanalytic, Sociological, Howard-Sheth, Nicosia, EKB. Think "E-P-S-H-N-E".
 
 ### 1. Economic Model (Marshallian)
+**In one line:** The economic model assumes the consumer is rational and seeks maximum utility from limited income.
+
 - Based on classical economics: the consumer is **rational** and seeks **maximum utility** from limited income.
 - Buying depends on price of the product, price of substitutes and complements, income and tastes.
 - Lower price -> higher quantity demanded (law of demand).
@@ -85,7 +130,11 @@ A **consumer model** is a simplified picture of how a buyer makes decisions. It 
 **Merits**: simple, useful for pricing decisions.
 **Limits**: people are not always rational; ignores emotions, habits, social pressure and brand image.
 
+> **Example:** If the price of petrol rises, some buyers shift to CNG or electric two-wheelers: a price-based, rational choice. But a buyer who pays more for a particular brand of bike for its looks is not explained by this model.
+
 ### 2. Psychoanalytic Model (Freudian)
+**In one line:** The psychoanalytic model says behaviour is driven by unconscious motives.
+
 - Based on Sigmund Freud: behaviour is driven by **unconscious motives**.
 - Personality has three parts: **Id** (instinctive desires), **Ego** (practical reality), **Superego** (conscience, social rules).
 - Buyers often cannot explain the real reason; a product may symbolise something hidden (a sports car = power, perfume = attraction).
@@ -93,15 +142,23 @@ A **consumer model** is a simplified picture of how a buyer makes decisions. It 
 
 **Limits**: hard to test, interpretations are subjective, based on limited cases.
 
+> **Example:** Why do people buy a costly car when a cheaper one gives the same transport? The conscious reason is comfort; the hidden motive may be status or power.
+
+> **Remember:** Id = "I want it now", Ego = "Can I afford it?", Superego = "Is it right?".
+
 ### 3. Sociological Model (Veblen, Social-Psychological)
-- Man is a **social animal**; buying is shaped by **groups**: family, reference groups, social class, culture.
+**In one line:** The sociological model says buying is shaped by groups: family, reference groups, social class and culture.
+
+- Man is a **social animal**; buying is shaped by **groups**.
 - People buy to fit in, gain status or follow the group (**conspicuous consumption**, Veblen).
 - Marketing use: reference-group advertising, celebrity endorsement, targeting opinion leaders.
 
 **Limits**: understates individual differences and personal needs.
 
+> **Example:** Many students buy a particular brand of sports shoe because their friends and favourite cricketers wear it. The group, not the price, is the main reason.
+
 ### 4. Howard-Sheth Model
-A detailed model of **repeat buying and brand choice**, using stimulus-response thinking.
+**In one line:** The Howard-Sheth model explains repeat buying and brand choice as a stimulus-response process.
 
 | Part | Content |
 |------|---------|
@@ -113,22 +170,33 @@ A detailed model of **repeat buying and brand choice**, using stimulus-response 
 - Good for routine, limited and extensive problem solving.
 - Satisfaction feeds back and strengthens the brand next time.
 
+> **Remember:** I-H-O-E = Inputs, Hypothetical constructs, Outputs, Exogenous variables. Inputs are three kinds: Significative, Symbolic, Social (the 3 S's).
+
+> **Exam answer (8 marks):** draw the four boxes with arrows (inputs to constructs to outputs, exogenous variables on top), then explain each box in two lines.
+
 ### 5. Nicosia Model
-Focuses on the **flow of communication from the firm to the consumer**. Four fields:
-1. **Field 1**: the firm's message and the consumer's predispositions -> forms an **attitude**.
-2. **Field 2**: consumer **searches** and **evaluates** alternatives -> motivation to buy.
+**In one line:** The Nicosia model shows the flow of communication from the firm to the consumer and back in four fields.
+
+1. **Field 1**: the firm's message and the consumer's predispositions form an **attitude**.
+2. **Field 2**: the consumer **searches** and **evaluates** alternatives, leading to motivation to buy.
 3. **Field 3**: the **act of purchase**.
 4. **Field 4**: **feedback** (use, storage, experience) to the firm and to the consumer's future behaviour.
 
 Shows the firm and consumer as an interacting system.
 
+> **Remember:** Attitude -> Search -> Purchase -> Feedback (A-S-P-F). The key word is the loop between the firm and the consumer.
+
 ### 6. Engel-Kollat-Blackwell (EKB) Model
-The most complete decision-process model (also called the Engel-Blackwell-Miniard model).
+**In one line:** The EKB model is the most complete decision-process model, with input, information processing, decision stages and influencing variables.
+
+(Also called the Engel-Blackwell-Miniard model.)
 
 1. **Input**: information from marketers and other sources.
 2. **Information processing**: exposure -> attention -> comprehension -> acceptance -> retention.
 3. **Decision process stages**: need recognition -> search for information -> evaluation of alternatives -> purchase -> outcomes (satisfaction or dissonance).
 4. **Influencing variables**: individual differences (motives, attitudes, personality, lifestyle) and environmental influences (culture, social class, family, situation).
+
+> **Remember:** EKB = Input, Information processing, Decision stages, Influencing variables. The five decision stages are the same as in the decision-making process in Unit IV.
 
 ### Comparison
 | Model | Main idea | Key driver |
@@ -140,12 +208,16 @@ The most complete decision-process model (also called the Engel-Blackwell-Miniar
 | Nicosia | Firm-consumer communication loop | Message and attitude |
 | EKB | Step-by-step decision process | Information processing |
 
+> **Mistake:** writing the models as plain paragraphs. Always draw the diagram: examiners award separate marks for the diagram.
+
 ---
 
 ## Unit III: Individual Determinants of Consumer Behaviour
 
 ### Perception
-**Perception** is the process by which a person **selects, organises and interprets** stimuli into a meaningful picture of the world. Two people can see the same ad and perceive it differently.
+**In one line:** Perception is the process by which a person selects, organises and interprets stimuli into a meaningful picture of the world.
+
+**Explained.** Two people can see the same ad and perceive it differently. We are surrounded by thousands of messages each day, so we select only a few, arrange them into a pattern and give them meaning based on past experience.
 
 **Perceptual process**
 1. **Exposure**: the stimulus reaches the senses.
@@ -154,10 +226,10 @@ The most complete decision-process model (also called the Engel-Blackwell-Miniar
 4. **Retention**: it is stored in memory.
 
 **Selective perception**
-- *Selective exposure*: we seek what suits us and avoid the rest.
-- *Selective attention*: we notice only a few of the thousands of ads seen daily.
-- *Selective distortion*: we twist information to fit our beliefs (loyal users doubt bad news about their brand).
-- *Selective retention*: we remember good points about brands we like.
+- **Selective exposure**: we seek what suits us and avoid the rest.
+- **Selective attention**: we notice only a few of the thousands of ads seen daily.
+- **Selective distortion**: we twist information to fit our beliefs (loyal users doubt bad news about their brand).
+- **Selective retention**: we remember good points about brands we like.
 
 **Perceptual organisation (Gestalt principles)**: figure and ground, grouping (similar things seen together), closure (we fill the gaps).
 
@@ -167,8 +239,20 @@ The most complete decision-process model (also called the Engel-Blackwell-Miniar
 - **Perceived risk**: fear of a wrong purchase (financial, performance, social, physical). Reduced by warranties, free trials, brand names, reviews.
 - **Marketing use**: colour, packaging, logo, price-quality image, store ambience.
 
+> **Example:** A shopper sees two bottles of the same quality; the one with a higher price and a heavier bottle is perceived as premium. The product is the same; the perception is different.
+
+> **Example:** A chocolate maker reduces the bar's weight by a few grams and keeps the price. Customers usually do not notice, because the change is below the JND. That is Weber's law at work.
+
+> **Fact:** the famous 1957 claim that flashing "Eat popcorn" for a split second raised sales is widely regarded as a hoax. Real evidence for subliminal selling is very weak.
+
+> **Remember:** the four steps: Exposure, Attention, Interpretation, Retention. The four selective filters: Exposure, Attention, Distortion, Retention.
+
+> **Exam answer (8 marks):** definition, the four-step process, the four selective filters with an example each, JND, perceived risk and marketing use.
+
 ### Consumer Learning
-**Learning** is a change in behaviour that comes from **experience** and information.
+**In one line:** Learning is a change in behaviour that comes from experience and information.
+
+**Explained.** A consumer is not born knowing brands. Everything from "which toothpaste is good?" to "which shop is reliable?" is learned, through repetition, rewards, thinking and watching others.
 
 **Elements**: motive (drive), cues, response, reinforcement.
 
@@ -176,15 +260,23 @@ The most complete decision-process model (also called the Engel-Blackwell-Miniar
 |--------|---------|------|-------------------|
 | **Classical conditioning** | Pavlov | Learning by **association** of a neutral stimulus with a natural one | A jingle or celebrity linked with a brand creates positive feelings |
 | **Operant (instrumental) conditioning** | Skinner | Learning by **reward or punishment**; behaviour followed by reward is repeated | Loyalty points, discounts, free samples |
-| **Cognitive learning** | Köhler and others | Learning by thinking, problem solving and insight | Comparing product features before buying |
+| **Cognitive learning** | Kohler and others | Learning by thinking, problem solving and insight | Comparing product features before buying |
 | **Observational (social) learning** | Bandura | Learning by **watching others** and their rewards | Influencers and role models |
 
 - **Stimulus generalisation**: similar products are seen as alike (a new product under a known brand name).
 - **Stimulus discrimination**: consumer sees the brand as different (premium brands stress distinctiveness).
 - Repetition improves memory; **brand loyalty** is learning reinforced by satisfaction.
 
+> **Example:** Pavlov's dogs learnt to salivate at a bell after it was repeatedly paired with food. In the same way, a catchy tune repeatedly paired with a brand makes people feel good when they hear it.
+
+> **Example:** A new "Tata" product gets instant trust because buyers generalise their trust in the Tata name to the new item (stimulus generalisation).
+
+> **Remember:** Classical = Association (Pavlov). Operant = Reward (Skinner). Cognitive = Thinking. Observational = Watching (Bandura).
+
 ### Attitude
-**Attitude** is a learned tendency to respond **consistently favourably or unfavourably** towards an object (brand, shop, ad).
+**In one line:** Attitude is a learned tendency to respond consistently favourably or unfavourably towards an object (brand, shop, ad).
+
+**Explained.** Attitudes are the "like or dislike" stored in the mind. They are learned, they last, and they guide what we buy.
 
 **Components (tri-component model)**
 | Component | Meaning | Example |
@@ -193,7 +285,7 @@ The most complete decision-process model (also called the Engel-Blackwell-Miniar
 | **Affective** | Feelings, liking | "I love this brand" |
 | **Conative (behavioural)** | Intention to act | "I will buy it next month" |
 
-**Functions of attitude (Katz)**: utilitarian, ego-defensive, value-expressive, knowledge.
+**Functions of attitude (Katz)**: utilitarian (rewards and punishments), ego-defensive (protects self-image), value-expressive (expresses values), knowledge (organises information).
 
 **Attitude formation**: from personal experience, family, peers, mass media, marketing communication, personality.
 
@@ -201,7 +293,13 @@ The most complete decision-process model (also called the Engel-Blackwell-Miniar
 
 **Changing attitudes**: change beliefs about the brand, change the importance of attributes, add a new attribute, change feelings through emotional ads, use credible or celebrity sources, link to a valued group.
 
+> **Example:** Fishbein: for a phone brand, a buyer rates battery life (importance 5, belief 4) and camera (importance 3, belief 5). Attitude score = (5 x 4) + (3 x 5) = 35. A rival with a higher total is preferred.
+
+> **Remember:** the tri-component model is C-A-C: Cognitive (Know), Affective (Feel), Conative (Do), or Think, Feel, Act.
+
 ### Attitude Measurement
+**In one line:** Attitudes cannot be seen, so they are measured through scales and indirect methods.
+
 | Technique | What it is |
 |-----------|-----------|
 | **Likert scale** | Statements rated from strongly agree to strongly disagree |
@@ -211,24 +309,34 @@ The most complete decision-process model (also called the Engel-Blackwell-Miniar
 | **Projective techniques** | Sentence completion, picture response, to find hidden attitudes |
 | **Observation and depth interviews** | Behaviour and detailed talk |
 
+> **Example:** "Brand X is value for money": 1 (strongly disagree) to 5 (strongly agree) is a Likert item. Rating Brand X on a line between "old-fashioned" and "modern" is a semantic differential.
+
+> **Remember:** Likert = Agree scale. Semantic = Opposite words. Thurstone = Judges set the weights.
+
 ### Personality
-**Personality** is the sum of **inner psychological characteristics** that determine and reflect how a person responds to his or her environment.
+**In one line:** Personality is the sum of inner psychological characteristics that determine and reflect how a person responds to his or her environment.
 
 **Nature**: it is unique to each person, relatively **consistent and enduring**, but it can change gradually with major life events; it shows up in behaviour.
 
 **Theories**
 1. **Freudian theory**: id, ego, superego; unconscious needs (see Unit II).
 2. **Neo-Freudian (Horney)**: people are *compliant* (move towards others, prefer well-known brands), *aggressive* (move against others, prefer strong, masculine products) or *detached* (move away from others, independent).
-3. **Trait theory**: personality described by measurable traits: *innovativeness, dogmatism, social character (inner or other-directed), need for cognition, optimum stimulation level, materialism, ethnocentrism.*
+3. **Trait theory**: personality described by measurable traits: innovativeness, dogmatism, social character (inner or other-directed), need for cognition, optimum stimulation level, materialism, ethnocentrism.
 
 **Brand personality**: human characteristics attached to a brand (Aaker: sincerity, excitement, competence, sophistication, ruggedness). Consumers choose brands matching their own personality.
 
+> **Example:** Brand personalities: a brand of rugged jeans or trucks speaks "ruggedness"; a premium watch brand speaks "sophistication". Buyers pick the one that matches the way they see themselves.
+
+> **Remember:** Horney's three: Compliant (towards), Aggressive (against), Detached (away).
+
 ### Personality: Meaning and Nature
-**Meaning.** Personality is the distinctive pattern of thinking, feeling and behaving that makes one person different from another and stays fairly steady across situations. The word comes from the Latin *persona* (the mask worn by an actor).
+**In one line:** Personality is the distinctive pattern of thinking, feeling and behaving that makes one person different from another and stays fairly steady across situations.
+
+**Explained.** The word comes from the Latin *persona* (the mask worn by an actor).
 
 **Definitions**
-- *Allport*: personality is the dynamic organisation within the individual of those psychophysical systems that determine his unique adjustment to his environment.
-- *Kotler*: the distinguishing psychological characteristics of a person that lead to relatively consistent and lasting responses to his or her own environment.
+- **Allport**: personality is the dynamic organisation within the individual of those psychophysical systems that determine his unique adjustment to his environment.
+- **Kotler**: the distinguishing psychological characteristics of a person that lead to relatively consistent and lasting responses to his or her own environment.
 
 **Nature (characteristics) of personality**
 1. **Unique**: no two people have exactly the same personality.
@@ -246,12 +354,14 @@ The most complete decision-process model (also called the Engel-Blackwell-Miniar
 | Environment | Family, culture, school, peers | Thrifty habits from a middle-class home |
 | Situation | Present circumstances can bring out a trait | Calm shopper becomes impulsive at a sale |
 
-**Why marketers study it**: to *segment* markets (adventurous, cautious, status-seeking buyers), to design *brand personality*, to choose *advertising appeals* (a fun appeal for extroverts, facts for analytical buyers) and to predict *innovation adoption*.
+**Why marketers study it**: to segment markets (adventurous, cautious, status-seeking buyers), to design brand personality, to choose advertising appeals (a fun appeal for extroverts, facts for analytical buyers) and to predict innovation adoption.
 
 **Link with other topics**: personality shapes self-concept, attitude and life style; the same person buys differently when the product matches how he sees himself.
 
+> **Remember:** the three determinants: Heredity, Environment, Situation (H-E-S).
+
 ### Self-Concept
-**Self-concept** is the **image a person has of himself or herself.** People buy products that match or improve this image.
+**In one line:** Self-concept is the image a person has of himself or herself; people buy products that match or improve this image.
 
 | Type | Meaning |
 |------|---------|
@@ -263,18 +373,24 @@ The most complete decision-process model (also called the Engel-Blackwell-Miniar
 
 Marketing use: brands, clothes, cars and gadgets work as symbols; ads promise a better, ideal self; **self-image congruence** raises purchase likelihood.
 
+> **Example:** A student who sees himself as "smart and modern" (actual self) and wants to be seen as "successful" (ideal social self) may buy a premium laptop to carry to college. The laptop signals the image.
+
+> **Remember:** Actual / Ideal / Social / Ideal-social / Extended. Two questions: "Who am I?" and "Who do I want to be, and who do I want others to think I am?"
+
 ---
 
 ## Unit IV: Influences and Consumer Decision Making
 
 ### Family Influence
-The **family** is the most important buying unit and the first source of attitudes and values.
+**In one line:** The family is the most important buying unit and the first source of attitudes and values.
+
+**Explained.** Most purchases are made for the family or are discussed in it. In India, the influence of parents and elders is strong, even for grown-up children.
 
 **Family buying roles**: **initiator** (starts the idea), **influencer**, **gatekeeper** (controls information), **decider**, **buyer**, **preparer**, **user**, **maintainer**, **disposer**.
 
 **Types of family decisions**
-- **Husband-dominant**: e.g. insurance, cars, investments.
-- **Wife-dominant**: e.g. groceries, kitchen items, clothing.
+- **Husband-dominant**: for example insurance, cars, investments.
+- **Wife-dominant**: for example groceries, kitchen items, clothing.
 - **Autonomic**: either decides alone.
 - **Syncratic (joint)**: both decide together (house, holidays).
 - Children strongly influence toys, snacks, cartoons-linked items.
@@ -283,8 +399,14 @@ The **family** is the most important buying unit and the first source of attitud
 
 In India: joint family, extended family and nuclear families all exist, and elders still influence big decisions.
 
+> **Example:** Buying a family car: the child (initiator) asks for a bigger car, the father (decider) fixes the budget, the mother (influencer) checks safety and space, and the father (buyer) pays. Everyone in the family uses the car.
+
+> **Example:** A newly married couple spends on furniture and home items; a "full nest" family spends on education and a bigger home; an "empty nest" couple spends on travel and health.
+
+> **Remember:** Family roles: I-I-G-D-B-P-U-M-D. FLC: Bachelor, Newly married, Full nest 1-2-3, Empty nest, Solitary survivor.
+
 ### Reference Group Influence
-A **reference group** is a person or group that serves as a point of comparison for a person's beliefs, attitudes and behaviour.
+**In one line:** A reference group is a person or group that serves as a point of comparison for a person's beliefs, attitudes and behaviour.
 
 **Types**
 - **Primary** (family, close friends) and **secondary** (clubs, colleagues).
@@ -295,7 +417,13 @@ A **reference group** is a person or group that serves as a point of comparison 
 
 **Opinion leaders and word of mouth**: trusted people whose recommendations spread; marketers use celebrity endorsement, influencers, reviews and referral schemes. Influence is **stronger for visible, status products** (cars, phones, clothes) than for private, ordinary ones.
 
+> **Example:** A young cricket fan buys the same bat and shoes as his favourite player (aspirational group). A company uses the cricketer in ads to take advantage of this.
+
+> **Remember:** Membership (I am in it), Aspirational (I want to be in it), Dissociative (I do not want to be like them).
+
 ### Personal, Social and Cultural Influences
+**In one line:** Personal factors, social factors and cultural factors together shape what a consumer buys, with culture having the deepest influence.
+
 **Personal factors**: age and life stage, occupation, income and economic situation, lifestyle (activities, interests, opinions), personality and self-concept.
 
 **Social factors**
@@ -308,7 +436,13 @@ A **reference group** is a person or group that serves as a point of comparison 
 - **Cross-cultural consumer behaviour**: differences across countries (important for global firms).
 - Culture changes slowly; marketers adapt products (regional flavours, festival offers).
 
+> **Example:** Sales of sweets, gold, clothes and cars rise around Diwali and the wedding season, because culture decides when people buy. A fast-food chain in India offers vegetarian menus and regional flavours for the same reason.
+
+> **Remember:** from inner to outer: Personal -> Social -> Cultural. Culture is the broadest and slowest to change.
+
 ### Consumer Decision-Making Process
+**In one line:** The consumer decision-making process has five stages: problem recognition, information search, evaluation of alternatives, purchase decision and post-purchase behaviour.
+
 **Types of decisions**
 | Type | Features | Example |
 |------|----------|---------|
@@ -325,8 +459,14 @@ A **reference group** is a person or group that serves as a point of comparison 
 
 Factors affecting the process: involvement level, risk, time, situation, mood, marketing efforts.
 
+> **Example:** Buying a laptop. Need: the old one is slow. Search: reviews and friends. Evaluate: price, battery, brand. Purchase: an online sale. Post-purchase: happy with the speed, or doubtful about whether a better model was available.
+
+> **Remember:** N-S-E-P-P = Need, Search, Evaluate, Purchase, Post-purchase.
+
+> **Mistake:** assuming every purchase goes through all five stages in detail. Routine purchases skip most of them; only high-involvement purchases are fully extensive.
+
 ### Consumer Communication Process
-Communication is transferring information and meaning from a **sender** to a **receiver**.
+**In one line:** Communication is transferring information and meaning from a sender to a receiver.
 
 **Elements**: sender (source) -> **encoding** -> message -> medium (channel) -> **decoding** -> receiver -> **feedback**; **noise** (distraction, barrier) can disturb any step.
 
@@ -337,8 +477,12 @@ Communication is transferring information and meaning from a **sender** to a **r
 - **AIDA**: Attention -> Interest -> Desire -> Action.
 - **Barriers**: language, selective perception, noise, clutter, lack of trust.
 
+> **Example:** A toothpaste ad features a dentist (credible source), gives a clear message about cavity protection, runs on TV (medium), and the viewer decodes it. The company later checks sales and surveys for feedback.
+
+> **Remember:** S-M-C-R-F (with Noise): Sender, Message (encoded), Channel, Receiver (decodes), Feedback.
+
 ### Consumer Satisfaction
-**Satisfaction** is the feeling of pleasure or disappointment from comparing **perceived performance with expectations**.
+**In one line:** Satisfaction is the feeling of pleasure or disappointment from comparing perceived performance with expectations.
 
 | Result | Outcome |
 |--------|---------|
@@ -354,15 +498,24 @@ Communication is transferring information and meaning from a **sender** to a **r
 
 **Consumer rights**: safety, information, choice, to be heard, redressal, consumer education (**Consumer Protection Act, 2019** in India).
 
+> **Example:** A food delivery order arrives in 20 minutes when you were told 40: delighted. It arrives in 60 minutes: dissatisfied. The food and price were the same; only the expectation changed.
+
+> **Remember:** Satisfaction = Performance minus Expectation. Beat the expectation and the customer is delighted.
+
 ---
 
 ## Unit V: Industrial Buying Behaviour
 
 ### Industrial (Organisational / B2B) Markets
-Industrial buyers purchase goods and services **to use in making other goods, to resell, or to run the organisation** (manufacturers, resellers, government, institutions), not for personal use.
+**In one line:** Industrial buyers purchase goods and services to use in making other goods, to resell, or to run the organisation, not for personal use.
+
+**Explained.** The buyers are manufacturers, resellers, government and institutions. A steel plant buying coal, a hospital buying equipment and a government department buying computers are all industrial buyers.
+
+> **Example:** A tyre company buys rubber, steel wire and machines. It does not use them itself; it uses them to make tyres for car companies.
 
 ### Participants in Industrial Buying (the Buying Centre)
-Several people take part; together they form the **buying centre** (Webster and Wind):
+**In one line:** Several people take part in an organisational purchase, and together they form the buying centre (Webster and Wind).
+
 - **Initiators**: ask for the purchase.
 - **Users**: those who will use the product.
 - **Influencers**: technical staff, consultants, who define specifications.
@@ -370,9 +523,17 @@ Several people take part; together they form the **buying centre** (Webster and 
 - **Buyers (purchase manager)**: formal authority to arrange terms and place the order.
 - **Gatekeepers**: control the flow of information (secretaries, purchase staff).
 
+> **Example:** A hospital buying an MRI machine: the doctor asks for it (initiator), radiologists use it (users), an engineer sets the specification (influencer), the director decides, the purchase manager places the order (buyer), and the director's secretary decides which sales representatives get an appointment (gatekeeper).
+
+> **Remember:** I-U-I-D-B-G = Initiator, User, Influencer, Decider, Buyer, Gatekeeper.
+
+> **Mistake:** a buying centre is not a formal department. It is the informal set of people who take part in one purchase; the same person can play several roles.
+
 ### Characteristics of Industrial Markets
+**In one line:** Industrial markets have derived demand, few and large buyers, professional buying and long, technical negotiations.
+
 - **Derived demand**: demand comes from demand for consumer goods (steel from car demand).
-- **Fewer, larger buyers**; geographically concentrated.
+- **Fewer, larger buyers**: geographically concentrated.
 - **Inelastic demand** in the short run; **fluctuating demand** (small consumer change -> large industrial change).
 - **Rational, professional buying** with specifications, tenders and purchase committees.
 - **Technical and complex products**; after-sales service is vital.
@@ -388,19 +549,31 @@ Several people take part; together they form the **buying centre** (Webster and 
 | Buying process | Shorter, emotional | Longer, rational, formal |
 | Channel | Intermediaries | Often direct |
 
+> **Example:** If people stop buying cars, demand for steel, tyres and paint falls even more sharply. That is derived and fluctuating demand.
+
 ### Buying Situations
+**In one line:** Industrial purchases fall into three buying situations: straight rebuy, modified rebuy and new task.
+
 - **Straight rebuy**: routine reorder from the same supplier.
 - **Modified rebuy**: change specifications, price or supplier.
 - **New task**: first-time purchase, most information and people involved.
 
+> **Example:** Reordering stationery from the usual vendor is a straight rebuy. Switching to a cheaper vendor for the same item is a modified rebuy. Buying an ERP system for the first time is a new task.
+
+> **Remember:** the more new the purchase, the more people, time and information are involved: Straight (least) < Modified < New task (most).
+
 ### Factors Influencing Industrial Buying
+**In one line:** Industrial buying is influenced by environmental, organisational, interpersonal and individual factors.
+
 1. **Environmental**: economic conditions, technology, politics, competition, regulation.
 2. **Organisational**: objectives, policies, procedures, structure, systems.
 3. **Interpersonal**: authority, status, empathy and persuasiveness of those in the buying centre.
 4. **Individual**: age, income, education, job position, personality, attitude to risk.
 
+> **Remember:** from outside to inside: Environment -> Organisation -> Interpersonal -> Individual.
+
 ### Factors Influencing Industrial Markets
-Industrial (business) markets are shaped by the following groups of factors. Together they explain why business buying differs from consumer buying.
+**In one line:** Industrial (business) markets are shaped by demand, market and buyer, environmental, organisational, interpersonal and individual factors, which explain why business buying differs from consumer buying.
 
 **1. Demand factors**
 - **Derived demand**: demand for steel depends on demand for cars and buildings. Watch the final consumer market.
@@ -430,7 +603,11 @@ Industrial (business) markets are shaped by the following groups of factors. Tog
 
 **Marketing implications**: build long-term relationships, offer technical service and after-sales support, understand the buying centre, quote competitively, deliver on time, and track the customer's own industry cycle.
 
+> **Why:** the "accelerator effect" arises because a small fall in consumer sales makes firms stop adding capacity and cut orders for machines and materials much more than the fall in sales.
+
 ### Stages of Industrial Buying Process (Buygrid Model)
+**In one line:** The buygrid model (Robinson, Faris and Wind) describes eight stages of an organisational purchase.
+
 1. **Problem (need) recognition**
 2. **General need description**
 3. **Product specification**
@@ -442,8 +619,12 @@ Industrial (business) markets are shaped by the following groups of factors. Tog
 
 *Marketing implication*: build relationships, offer technical support, deliver on time, quality and service, and win the buying-centre members one by one.
 
+> **Example:** A factory notices its machine breaks down often (1), decides it needs a more reliable machine (2), lists the technical specifications (3), searches for suppliers (4), invites quotations (5), picks one (6), fixes delivery and payment terms (7), and reviews its performance after a year (8).
+
+> **Remember:** Need, Describe, Specify, Search, Solicit, Select, Order-routine, Review (8 stages). In a straight rebuy, stages 1 to 6 are skipped.
+
 ### Customer and Marketing of Services
-**Services** are intangible activities offered for sale (banking, education, healthcare, telecom, hotels).
+**In one line:** Services are intangible activities offered for sale (banking, education, healthcare, telecom, hotels), and they need extra marketing attention because of four special characteristics.
 
 **Characteristics of services**
 | Characteristic | Meaning | Response |
@@ -462,6 +643,10 @@ Industrial (business) markets are shaped by the following groups of factors. Tog
 **Services marketing mix (7 Ps)**: Product, Price, Place, Promotion + **People, Process, Physical evidence.**
 
 **Service quality**: measured on **five dimensions (RATER)**: Reliability, Assurance, Tangibles, Empathy, Responsiveness (SERVQUAL, gap between expectation and perception).
+
+> **Example:** An empty flight seat or an empty hotel room cannot be sold tomorrow: that is perishability. Airlines respond with dynamic pricing and early-booking offers to fill seats.
+
+> **Remember:** IIVP = Intangibility, Inseparability, Variability, Perishability. RATER = Reliability, Assurance, Tangibles, Empathy, Responsiveness. 7 Ps = 4 Ps + People, Process, Physical evidence.
 
 ---
 
@@ -484,8 +669,16 @@ Industrial (business) markets are shaped by the following groups of factors. Tog
 - Nicosia: four fields, firm-consumer loop.
 - EKB: input, information processing, decision stages, influencing variables.
 
+### Memory tricks
+- **Perception steps**: Exposure, Attention, Interpretation, Retention.
+- **Learning theories**: Classical = Association (Pavlov), Operant = Reward (Skinner), Cognitive = Thinking, Observational = Watching.
+- **Attitude components**: Cognitive (Know), Affective (Feel), Conative (Do).
+- **Decision process**: Need, Search, Evaluate, Purchase, Post-purchase.
+- **Buying centre**: Initiator, User, Influencer, Decider, Buyer, Gatekeeper.
+- **Services**: Intangibility, Inseparability, Variability, Perishability; RATER.
+
 ### Exam tips
-- For model questions, draw a simple **box diagram** and explain each part.
-- Give **Indian examples** (festival buying, joint family, Tata, Amul, Maruti).
-- Use **headings and tables** (Consumer vs industrial; models comparison; types of family decisions).
+- For model questions, draw a simple box diagram and explain each part.
+- Give Indian examples (festival buying, joint family, Tata, Amul, Maruti).
+- Use headings and tables (consumer vs industrial; models comparison; types of family decisions).
 - Attitude, learning, perception, family life cycle and the decision process are asked most often.
