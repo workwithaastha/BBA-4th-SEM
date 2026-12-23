@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { sfx } from './audio'
 import type { Mcq } from './content'
+import { getBm, toggleBm } from './store'
 
 const shuffle = <T,>(a: T[]) => {
   const b = [...a]
@@ -10,121 +11,410 @@ const shuffle = <T,>(a: T[]) => {
   }
   return b
 }
+const L = (n: number) => String.fromCharCode(65 + n)
+const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 
-type Run = { list: Mcq[]; i: number; picked: number | null; score: number; done: boolean }
+type Mode = 'practice' | 'exam'
+type Run = { list: Mcq[]; ans: (number | null)[]; seen: boolean[]; i: number; mode: Mode; submitted: boolean; limit: number; used: number }
+type Filter = 'all' | 'wrong' | 'skipped' | 'right' | 'marked'
 
-export default function Quiz({ mcqs, locked = false, onDone }: { mcqs: Mcq[]; locked?: boolean; onDone?: (unit: number, score: number, total: number) => void }) {
+type Props = {
+  slug: string
+  mcqs: Mcq[]
+  /** Fixed to one unit: hide the unit picker. */
+  locked?: boolean
+  /** Message shown when there are no questions (e.g. an empty bookmarks list). */
+  empty?: string
+  /** Called when a bookmark is added or removed. */
+  onBookmark?: () => void
+  onDone?: (unit: number, score: number, total: number) => void
+}
+
+export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, onDone }: Props) {
   const units = [...new Set(mcqs.map((m) => m.unit))].sort()
   const [unit, setUnit] = useState(0) // 0 = all units
-  const [order, setOrder] = useState(false)
+  const [count, setCount] = useState(0) // 0 = all
+  const [mode, setMode] = useState<Mode>('practice')
+  const [timed, setTimed] = useState(false)
+  const [shuf, setShuf] = useState(false)
   const [run, setRun] = useState<Run | null>(null)
+  const [bm, setBm] = useState<number[]>(() => getBm(slug))
+  const [confirm, setConfirm] = useState(false)
+  const [filter, setFilter] = useState<Filter>('all')
+  const [pal, setPal] = useState(false)
+  const runRef = useRef(run)
+  runRef.current = run
 
+  const pool = unit && !locked ? mcqs.filter((m) => m.unit === unit) : mcqs
+  const take = count && count < pool.length ? count : pool.length
+
+  const begin = (list: Mcq[], m: Mode, limitMin: boolean) =>
+    setRun({ list, ans: list.map(() => null), seen: list.map((_, i) => i === 0), i: 0, mode: m, submitted: false, limit: m === 'exam' && limitMin ? list.length * 60 : 0, used: 0 })
   const start = () => {
-    const base = unit && !locked ? mcqs.filter((m) => m.unit === unit) : mcqs
-    setRun({ list: order ? shuffle(base) : base, i: 0, picked: null, score: 0, done: false })
+    const base = shuf || count ? shuffle(pool) : pool
+    setConfirm(false)
+    setFilter('all')
+    begin(base.slice(0, take), mode, timed)
   }
 
+  const submit = useCallback(() => {
+    const r = runRef.current
+    if (!r || r.submitted) return
+    const score = r.list.reduce((n, q, k) => n + (r.ans[k] === q.answer ? 1 : 0), 0)
+    onDone?.(locked ? r.list[0].unit : unit, score, r.list.length)
+    sfx.chime()
+    setConfirm(false)
+    setRun({ ...r, submitted: true })
+  }, [locked, onDone, unit])
+
+  // exam timer
+  useEffect(() => {
+    if (!run || run.submitted) return
+    const id = setInterval(() => {
+      const r = runRef.current
+      if (!r || r.submitted) return
+      const used = r.used + 1
+      if (r.limit && used >= r.limit) {
+        setRun({ ...r, used })
+        submit()
+      } else setRun({ ...r, used })
+    }, 1000)
+    return () => clearInterval(id)
+  }, [run?.submitted, !!run, submit]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const go = (to: number) =>
+    setRun((r) => {
+      if (!r || to < 0 || to >= r.list.length) return r
+      const seen = [...r.seen]
+      seen[to] = true
+      return { ...r, i: to, seen }
+    })
+  const pick = (n: number) =>
+    setRun((r) => {
+      if (!r || r.submitted) return r
+      if (r.mode === 'practice' && r.ans[r.i] !== null) return r
+      const ans = [...r.ans]
+      ans[r.i] = n
+      if (r.mode === 'practice') (n === r.list[r.i].answer ? sfx.correct : sfx.wrong)()
+      else sfx.tick()
+      return { ...r, ans }
+    })
+  const clear = () =>
+    setRun((r) => {
+      if (!r || r.mode !== 'exam') return r
+      const ans = [...r.ans]
+      ans[r.i] = null
+      return { ...r, ans }
+    })
+  const mark = (id: number) => {
+    sfx.pop()
+    setBm(toggleBm(slug, id))
+    onBookmark?.()
+  }
+
+  // keyboard: A-D / 1-4 pick, arrows move, B bookmark
+  useEffect(() => {
+    if (!run || run.submitted) return
+    const h = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return
+      const k = e.key.toLowerCase()
+      const q = run.list[run.i]
+      if (['a', 'b', 'c', 'd', '1', '2', '3', '4'].includes(k)) pick(/\d/.test(k) ? Number(k) - 1 : k.charCodeAt(0) - 97)
+      else if (k === 'm') mark(q.id)
+      else if (k === 'arrowright') go(run.i + 1)
+      else if (k === 'arrowleft') go(run.i - 1)
+    }
+    window.addEventListener('keydown', h)
+    return () => window.removeEventListener('keydown', h)
+  }) // eslint-disable-line react-hooks/exhaustive-deps
+
+  /* ---------- setup ---------- */
   if (!run) {
-    const count = unit && !locked ? mcqs.filter((m) => m.unit === unit).length : mcqs.length
+    if (pool.length === 0)
+      return (
+        <div className="quiz-setup">
+          <h2>🔖 Nothing here yet</h2>
+          <p className="muted">{empty ?? 'No questions.'}</p>
+        </div>
+      )
+    const sizes = [10, 25, 50].filter((n) => n < pool.length)
     return (
-      <div className="quiz-setup">
-        <h2>{locked ? `${count} practice questions` : 'Practice MCQs'}</h2>
+      <div className="quiz-setup qz-setup">
+        <h2>{locked ? 'Unit MCQs' : 'Test setup'}</h2>
         <p className="muted">
-          {locked ? 'Answer one question at a time.' : 'Choose a unit, then answer one question at a time.'} You get the explanation after each answer.
+          {pool.length} questions available. Bookmark any question with ★ and find it again under <b>Bookmarks</b>.
         </p>
-        {!locked && (
-        <div className="chips">
-          <button className={unit === 0 ? 'chip on' : 'chip'} onClick={() => setUnit(0)}>
-            All units
+
+        <div className="qz-modes">
+          <button className={mode === 'practice' ? 'qz-mode on' : 'qz-mode'} onClick={() => setMode('practice')}>
+            <b>📖 Practice</b>
+            <small>See the answer and explanation right after each question.</small>
           </button>
-          {units.map((u) => (
-            <button key={u} className={unit === u ? 'chip on' : 'chip'} onClick={() => setUnit(u)}>
-              Unit {u}
+          <button className={mode === 'exam' ? 'qz-mode on' : 'qz-mode'} onClick={() => setMode('exam')}>
+            <b>📝 Exam</b>
+            <small>Answers stay hidden. Change answers, mark for review, submit at the end.</small>
+          </button>
+        </div>
+
+        {!locked && units.length > 1 && (
+          <>
+            <p className="qz-lbl">Unit</p>
+            <div className="chips qz-chips">
+              <button className={unit === 0 ? 'chip on' : 'chip'} onClick={() => setUnit(0)}>
+                All units
+              </button>
+              {units.map((u) => (
+                <button key={u} className={unit === u ? 'chip on' : 'chip'} onClick={() => setUnit(u)}>
+                  Unit {u}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+        {sizes.length > 0 && (
+          <>
+            <p className="qz-lbl">Number of questions</p>
+            <div className="chips qz-chips">
+              {[...sizes, 0].map((n) => (
+                <button key={n} className={count === n ? 'chip on' : 'chip'} onClick={() => setCount(n)}>
+                  {n === 0 ? `All (${pool.length})` : n}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+        <div className="qz-checks">
+          <label className="check">
+            <input type="checkbox" checked={shuf || count > 0} disabled={count > 0} onChange={(e) => setShuf(e.target.checked)} /> Shuffle questions
+          </label>
+          {mode === 'exam' && (
+            <label className="check">
+              <input type="checkbox" checked={timed} onChange={(e) => setTimed(e.target.checked)} /> Timer (1 min per question)
+            </label>
+          )}
+        </div>
+        <button className="primary" onClick={start}>
+          Start {mode === 'exam' ? 'exam' : 'practice'} ({take} questions)
+        </button>
+        <p className="muted qz-keys">Keys: A-D choose · ← → move · M bookmark</p>
+      </div>
+    )
+  }
+
+  const { list, ans, seen, i, mode: m } = run
+  const correctN = list.reduce((n, q, k) => n + (ans[k] === q.answer ? 1 : 0), 0)
+  const answeredN = ans.filter((a) => a !== null).length
+  const markedN = list.filter((q) => bm.includes(q.id)).length
+  const left = run.limit ? Math.max(0, run.limit - run.used) : null
+
+  /* ---------- result ---------- */
+  if (run.submitted) {
+    const pct = Math.round((correctN / list.length) * 100)
+    const wrongN = list.reduce((n, q, k) => n + (ans[k] !== null && ans[k] !== q.answer ? 1 : 0), 0)
+    const skipN = list.length - answeredN
+    const rows = list
+      .map((q, k) => ({ q, k }))
+      .filter(({ q, k }) =>
+        filter === 'all' ? true : filter === 'wrong' ? ans[k] !== null && ans[k] !== q.answer : filter === 'skipped' ? ans[k] === null : filter === 'right' ? ans[k] === q.answer : bm.includes(q.id),
+      )
+    const redo = list.filter((q, k) => ans[k] !== q.answer)
+    return (
+      <div className="qz-result">
+        <div className="quiz-setup">
+          <h2>{pct >= 80 ? 'Superb! 🎉' : pct >= 50 ? 'Good job! 👍' : 'Keep practising 💪'}</h2>
+          <p className="score">
+            {correctN} / {list.length} <span>({pct}%)</span>
+          </p>
+          <div className="qz-stats">
+            <span className="s ok">✅ {correctN} correct</span>
+            <span className="s bad">❌ {wrongN} wrong</span>
+            <span className="s skip">⏭️ {skipN} not answered</span>
+            <span className="s">⏱️ {mmss(run.used)}</span>
+          </div>
+          <div className="row">
+            <button className="primary" onClick={start}>
+              Try again
+            </button>
+            {redo.length > 0 && (
+              <button className="ghost" onClick={() => begin(redo, m, false)}>
+                Redo {redo.length} missed
+              </button>
+            )}
+            <button className="ghost" onClick={() => setRun(null)}>
+              Change setup
+            </button>
+          </div>
+        </div>
+
+        <h3 className="sec">Review answers</h3>
+        <div className="chips qz-chips">
+          {(
+            [
+              ['all', `All (${list.length})`],
+              ['wrong', `Wrong (${wrongN})`],
+              ['skipped', `Not answered (${skipN})`],
+              ['right', `Correct (${correctN})`],
+              ['marked', `★ Bookmarked (${markedN})`],
+            ] as [Filter, string][]
+          ).map(([f, t]) => (
+            <button key={f} className={filter === f ? 'chip on' : 'chip'} onClick={() => setFilter(f)}>
+              {t}
             </button>
           ))}
         </div>
-        )}
-        <label className="check">
-          <input type="checkbox" checked={order} onChange={(e) => setOrder(e.target.checked)} /> Shuffle questions
-        </label>
-        <button className="primary" onClick={start}>
-          Start quiz ({count} questions)
-        </button>
+        {rows.length === 0 && <p className="muted">Nothing in this list.</p>}
+        {rows.map(({ q, k }) => (
+          <article key={q.id} className="qz-rev">
+            <header>
+              <b>
+                Q{k + 1} · Unit {q.unit}
+              </b>
+              <span className={ans[k] === q.answer ? 'tag ok' : ans[k] === null ? 'tag skip' : 'tag bad'}>
+                {ans[k] === q.answer ? 'Correct' : ans[k] === null ? 'Not answered' : 'Wrong'}
+              </span>
+              <button className={bm.includes(q.id) ? 'star on' : 'star'} onClick={() => mark(q.id)} aria-label="Bookmark question" title="Bookmark">
+                {bm.includes(q.id) ? '★' : '☆'}
+              </button>
+            </header>
+            <p className="q">{q.question}</p>
+            <div className="opts">
+              {q.options.map((o, n) => (
+                <div key={n} className={n === q.answer ? 'opt right' : n === ans[k] ? 'opt wrong' : 'opt dim'}>
+                  <b>{L(n)}</b> {o}
+                  {n === q.answer && <em> ✓ correct</em>}
+                  {n === ans[k] && n !== q.answer && <em> ✗ your answer</em>}
+                </div>
+              ))}
+            </div>
+            <div className="explain ok">{q.explanation}</div>
+          </article>
+        ))}
       </div>
     )
   }
 
-  if (run.done) {
-    const pct = Math.round((run.score / run.list.length) * 100)
-    return (
-      <div className="quiz-setup">
-        <h2>{pct >= 80 ? 'Superb! 🎉' : pct >= 50 ? 'Good job! 👍' : 'Keep practising 💪'}</h2>
-        <p className="score">
-          {run.score} / {run.list.length} <span>({pct}%)</span>
-        </p>
-        <div className="row">
-          <button className="primary" onClick={start}>
-            Try again
-          </button>
-          <button className="ghost" onClick={() => setRun(null)}>
-            Change unit
-          </button>
-        </div>
-      </div>
-    )
-  }
-
-  const q = run.list[run.i]
-  const answered = run.picked !== null
-  const pick = (n: number) => {
-    if (answered) return
-    if (n === q.answer) sfx.correct()
-    else sfx.wrong()
-    setRun({ ...run, picked: n, score: run.score + (n === q.answer ? 1 : 0) })
-  }
-  const next = () => {
-    if (run.i + 1 >= run.list.length) {
-      onDone?.(locked || !unit ? (locked ? run.list[0].unit : 0) : unit, run.score, run.list.length)
-      setRun({ ...run, done: true })
-    }
-    else setRun({ ...run, i: run.i + 1, picked: null })
-  }
+  /* ---------- question screen ---------- */
+  const q = list[i]
+  const picked = ans[i]
+  const reveal = m === 'practice' && picked !== null
+  const status = (k: number) => (k === i ? 'cur' : ans[k] !== null ? 'ans' : seen[k] ? 'seen' : 'new')
+  const last = i + 1 >= list.length
 
   return (
-    <div className="quiz">
-      <div className="progress" aria-hidden>
-        <span style={{ width: `${(run.i / run.list.length) * 100}%` }} />
+    <div className="qz">
+      <div className="qz-bar">
+        <span className="qz-pill">
+          Question {i + 1} / {list.length}
+        </span>
+        <span className="qz-pill muted-pill">Unit {q.unit}</span>
+        {left !== null && <span className={left < 60 ? 'qz-pill time low' : 'qz-pill time'}>⏱️ {mmss(left)}</span>}
+        {m === 'practice' && <span className="qz-pill">Score {correctN}</span>}
+        <button className="qz-palbtn ghost" onClick={() => setPal((p) => !p)}>
+          ▦ Questions
+        </button>
       </div>
-      <p className="muted">
-        Question {run.i + 1} of {run.list.length} · Unit {q.unit} · Score {run.score}
-      </p>
-      <h3 className="q">{q.question}</h3>
-      <div className="opts">
-        {q.options.map((o, n) => {
-          const cls = !answered ? 'opt' : n === q.answer ? 'opt right' : n === run.picked ? 'opt wrong' : 'opt dim'
-          return (
-            <button key={n} className={cls} onClick={() => pick(n)} disabled={answered}>
-              <b>{String.fromCharCode(65 + n)}</b> {o}
+
+      <div className="qz-grid">
+        <section className="qz-main">
+          <div className="progress" aria-hidden>
+            <span style={{ width: `${(answeredN / list.length) * 100}%` }} />
+          </div>
+          <div className="qz-qhead">
+            <h3 className="q">{q.question}</h3>
+            <button className={bm.includes(q.id) ? 'star big on' : 'star big'} onClick={() => mark(q.id)} aria-label="Bookmark question" title="Bookmark (M)">
+              {bm.includes(q.id) ? '★' : '☆'}
             </button>
-          )
-        })}
+          </div>
+          <div className="opts">
+            {q.options.map((o, n) => {
+              const cls = reveal ? (n === q.answer ? 'opt right' : n === picked ? 'opt wrong' : 'opt dim') : n === picked ? 'opt chosen' : 'opt'
+              return (
+                <button key={n} className={cls} onClick={() => pick(n)} disabled={reveal}>
+                  <b>{L(n)}</b> {o}
+                </button>
+              )
+            })}
+          </div>
+          {reveal && (
+            <div className={picked === q.answer ? 'explain ok' : 'explain bad'}>
+              <b>{picked === q.answer ? 'Correct! ' : `Not quite. Answer: ${L(q.answer)}. `}</b>
+              {q.explanation}
+            </div>
+          )}
+
+          <div className="qz-actions">
+            <button className="ghost" disabled={i === 0} onClick={() => go(i - 1)}>
+              ← Previous
+            </button>
+            {m === 'exam' && (
+              <button className="ghost" disabled={picked === null} onClick={clear}>
+                Clear
+              </button>
+            )}
+            {!last ? (
+              <button className="primary" onClick={() => go(i + 1)}>
+                {m === 'exam' ? 'Save & next →' : 'Next →'}
+              </button>
+            ) : (
+              <button className="primary" onClick={() => (m === 'exam' ? setConfirm(true) : submit())}>
+                {m === 'exam' ? 'Finish & submit' : 'See score'}
+              </button>
+            )}
+          </div>
+        </section>
+
+        <aside className={pal ? 'qz-pal open' : 'qz-pal'} aria-label="Question palette">
+          <h4>Question palette</h4>
+          <div className="qz-nums">
+            {list.map((qq, k) => (
+              <button key={qq.id} className={`n ${status(k)}${bm.includes(qq.id) ? ' bm' : ''}`} onClick={() => { go(k); setPal(false) }} aria-label={`Question ${k + 1}`}>
+                {k + 1}
+              </button>
+            ))}
+          </div>
+          <ul className="qz-legend">
+            <li>
+              <i className="n ans" /> Answered <b>{answeredN}</b>
+            </li>
+            <li>
+              <i className="n seen" /> Not answered <b>{list.filter((_, k) => ans[k] === null && seen[k]).length}</b>
+            </li>
+            <li>
+              <i className="n new" /> Not visited <b>{list.filter((_, k) => !seen[k]).length}</b>
+            </li>
+            <li>
+              <i className="n bm" /> ★ Bookmarked <b>{markedN}</b>
+            </li>
+          </ul>
+          <button className="primary wide" onClick={() => (m === 'exam' ? setConfirm(true) : submit())}>
+            Submit {m === 'exam' ? 'test' : 'now'}
+          </button>
+          <button className="ghost wide" onClick={() => setRun(null)}>
+            Quit
+          </button>
+        </aside>
       </div>
-      {answered && (
-        <div className={run.picked === q.answer ? 'explain ok' : 'explain bad'}>
-          <b>{run.picked === q.answer ? 'Correct! ' : `Not quite. Answer: ${String.fromCharCode(65 + q.answer)}. `}</b>
-          {q.explanation}
+
+      {confirm && (
+        <div className="qz-modal" role="dialog" aria-modal>
+          <div className="box">
+            <h3>Submit your test?</h3>
+            <p>
+              Answered <b>{answeredN}</b> of {list.length}.{' '}
+              {list.length - answeredN > 0 ? <span className="warn">{list.length - answeredN} not answered.</span> : 'All answered.'}
+              {markedN > 0 && <> {markedN} bookmarked.</>}
+            </p>
+            <div className="row">
+              <button className="ghost" onClick={() => setConfirm(false)}>
+                Keep going
+              </button>
+              <button className="primary" onClick={submit}>
+                Submit
+              </button>
+            </div>
+          </div>
         </div>
       )}
-      <div className="row">
-        <button className="ghost" onClick={() => setRun(null)}>
-          Quit
-        </button>
-        {answered && (
-          <button className="primary" onClick={next}>
-            {run.i + 1 >= run.list.length ? 'See score' : 'Next →'}
-          </button>
-        )}
-      </div>
     </div>
   )
 }

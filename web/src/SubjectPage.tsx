@@ -2,15 +2,15 @@ import { useEffect, useState } from 'react'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { getSubject, roman } from './content'
-import type { Unit } from './content'
+import type { Mcq, Unit } from './content'
 import Doc from './Doc'
 import QaList from './QaList'
 import Quiz from './Quiz'
-import { getBest, getDone, getLast, saveBest, saveLast, toggleDone } from './store'
+import { getBest, getBm, getDone, getLast, saveBest, saveLast, toggleDone } from './store'
 import type { Last } from './store'
 
 type Tab = 'notes' | 'quiz' | 'qa'
-type View = { k: 'home' } | { k: 'unit'; no: number; tab: Tab } | { k: 'extra'; id: string } | { k: 'mock' }
+type View = { k: 'home' } | { k: 'unit'; no: number; tab: Tab } | { k: 'extra'; id: string } | { k: 'mock' } | { k: 'bm' }
 
 const short = (t: string) => t.replace(/\s*\(.*\)$/, '')
 
@@ -21,6 +21,7 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
     return u ? { k: 'unit', no: u.no, tab: resume!.tab } : { k: 'home' }
   })
   const [, bump] = useState(0)
+  const [bmSnap, setBmSnap] = useState<Mcq[]>([])
   useEffect(() => {
     window.scrollTo({ top: 0 })
     if (view.k === 'unit') saveLast({ slug, no: view.no, tab: view.tab })
@@ -34,6 +35,12 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
   const last = getLast()
   const lastUnit = last ? s.units.find((u) => u.no === last.no) : undefined
 
+  const bmCount = s.mcqs.filter((m) => getBm(slug).includes(m.id)).length
+  const openBm = () => {
+    const ids = getBm(slug)
+    setBmSnap(s.mcqs.filter((m) => ids.includes(m.id)))
+    setView({ k: 'bm' })
+  }
   const open = (no: number, tab: Tab = 'notes') => setView({ k: 'unit', no, tab })
   const navClass = (on: boolean) => (on ? 'side-item on' : 'side-item')
 
@@ -82,6 +89,11 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
             {s.mcqs.length > 0 && (
               <button className={navClass(view.k === 'mock')} onClick={() => setView({ k: 'mock' })}>
                 <b>⚡ Mock test</b>
+              </button>
+            )}
+            {s.mcqs.length > 0 && (
+              <button className={navClass(view.k === 'bm')} onClick={openBm}>
+                <b>🔖 Bookmarks{bmCount > 0 && ` (${bmCount})`}</b>
               </button>
             )}
           </aside>
@@ -171,6 +183,15 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
                       )}
                     </button>
                   )}
+                  {s.mcqs.length > 0 && (
+                    <button className="unit-card tool" onClick={openBm}>
+                      <span className="unit-no">🔖</span>
+                      <h3>Bookmarked questions</h3>
+                      <div className="tags">
+                        <span>{bmCount} saved</span>
+                      </div>
+                    </button>
+                  )}
                 </div>
               </>
             )}
@@ -195,6 +216,8 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
                   {view.tab === 'quiz' && (
                     <Quiz
                       key={unit.no}
+                      slug={slug}
+                      onBookmark={() => bump((n) => n + 1)}
                       mcqs={unit.mcqs}
                       locked
                       onDone={(u, score, total) => {
@@ -239,12 +262,25 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
                 </div>
                 <div className="panel">
                   <Quiz
+                    slug={slug}
+                    onBookmark={() => bump((n) => n + 1)}
                     mcqs={s.mcqs}
                     onDone={(u, score, total) => {
                       saveBest(slug, u === 0 ? 0 : u, score, total)
                       bump((n) => n + 1)
                     }}
                   />
+                </div>
+              </>
+            )}
+            {view.k === 'bm' && (
+              <>
+                <div className="unit-head">
+                  <small>YOUR SAVED QUESTIONS</small>
+                  <h1>🔖 Bookmarks</h1>
+                </div>
+                <div className="panel">
+                  <Quiz slug={slug} mcqs={bmSnap} empty="Tap the ☆ star on any MCQ to save it here for quick revision." onBookmark={() => bump((n) => n + 1)} />
                 </div>
               </>
             )}

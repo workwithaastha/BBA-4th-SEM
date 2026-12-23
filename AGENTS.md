@@ -63,3 +63,4 @@ From repo root: `npm run setup` once, then `npm run dev` (both forward to `web/`
 - Fix real crash when opening a unit: useEffect returned window.scrollTo() (a Promise in new Chrome) so React crashed on cleanup; wrapped in braces. Crash screen now shows the error text and retries once on DOM-race errors.
 - Continue where you left off: last unit + tab saved in localStorage ('last'); resume banner on subjects page and subject overview.
 - Consumer Behaviour notes done (5 units + quick revision sheet), shown on site. Next: CB MCQs, Q&A.
+- Exam-style MCQ UI: Practice/Exam modes, one question at a time, question palette (answered / not answered / not visited / bookmarked), optional timer, submit confirm, review screen, redo missed; bookmarks (localStorage 'bm:<slug>') with a Bookmarks page per subject. Keys: A-D, arrows, M.

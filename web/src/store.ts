@@ -32,3 +32,12 @@ export const saveBest = (slug: string, unit: number | 'all', score: number, tota
 export type Last = { slug: string; no: number; tab: 'notes' | 'quiz' | 'qa' }
 export const getLast = () => get<Last | null>('last', null)
 export const saveLast = (l: Last) => set('last', l)
+
+/** Bookmarked MCQ ids per subject. */
+export const getBm = (slug: string) => get<number[]>(`bm:${slug}`, [])
+export const toggleBm = (slug: string, id: number) => {
+  const b = getBm(slug)
+  const n = b.includes(id) ? b.filter((x) => x !== id) : [...b, id]
+  set(`bm:${slug}`, n)
+  return n
+}
