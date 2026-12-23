@@ -41,3 +41,89 @@ export const toggleBm = (slug: string, id: number) => {
   set(`bm:${slug}`, n)
   return n
 }
+
+/** Today as YYYY-MM-DD in IST, so streaks follow her day, not the server's. */
+export const dayKey = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(d)
+
+/** Study activity per day (any unit opened, quiz finished, card graded...). Drives the streak. */
+export const getDays = () => get<Record<string, number>>('days', {})
+export const touchDay = () => {
+  const d = getDays()
+  const k = dayKey()
+  d[k] = (d[k] ?? 0) + 1
+  set('days', d)
+}
+
+/** Minutes spent in focus mode per day. */
+export const getFocusMins = () => get<Record<string, number>>('fmin', {})
+export const addFocusMins = (m: number) => {
+  if (m <= 0) return
+  const f = getFocusMins()
+  const k = dayKey()
+  f[k] = (f[k] ?? 0) + m
+  set('fmin', f)
+}
+
+/** Consecutive study days ending today (or yesterday, so the streak survives until she studies today). */
+export const streakInfo = () => {
+  const d = getDays()
+  const keys = Object.keys(d).sort()
+  const has = (t: number) => !!d[dayKey(new Date(t))]
+  const DAY = 86400000
+  let now = Date.now()
+  if (!has(now)) now -= DAY
+  let cur = 0
+  for (let t = now; has(t); t -= DAY) cur++
+  let best = 0
+  let run = 0
+  let prev = 0
+  for (const k of keys) {
+    const t = Date.parse(k + 'T00:00:00Z')
+    run = prev && t - prev === DAY ? run + 1 : 1
+    best = Math.max(best, run)
+    prev = t
+  }
+  return { cur, best, total: keys.length }
+}
+
+/** Every finished quiz: when, which subject and unit (0 = mixed), score. Newest last, capped. */
+export type Attempt = { t: number; slug: string; unit: number; score: number; total: number }
+export const getHist = () => get<Attempt[]>('hist', [])
+
+/** Right/wrong counts per MCQ id, to find weak questions and weak units. */
+export type QStat = { r: number; w: number }
+export const getStats = (slug: string) => get<Record<number, QStat>>(`stats:${slug}`, {})
+export const logQuiz = (slug: string, unit: number, list: { id: number; answer: number }[], ans: (number | null)[]) => {
+  const st = getStats(slug)
+  let score = 0
+  list.forEach((q, k) => {
+    if (ans[k] === null) return
+    const s = st[q.id] ?? { r: 0, w: 0 }
+    if (ans[k] === q.answer) {
+      s.r++
+      score++
+    } else s.w++
+    st[q.id] = s
+  })
+  set(`stats:${slug}`, st)
+  set('hist', [...getHist(), { t: Date.now(), slug, unit, score, total: list.length }].slice(-80))
+  touchDay()
+}
+
+/** Bookmarked note sections and Q&A answers, keyed "n:<unit>:<id>" and "q:<unit>:<id>". */
+export const getNb = (slug: string) => get<string[]>(`nb:${slug}`, [])
+export const toggleNb = (slug: string, key: string) => {
+  const b = getNb(slug)
+  const n = b.includes(key) ? b.filter((x) => x !== key) : [...b, key]
+  set(`nb:${slug}`, n)
+  return n
+}
+
+/** Flashcard grades per card id: 1 = knows it, 0 = still learning. */
+export const getFc = (slug: string) => get<Record<string, 0 | 1>>(`fc:${slug}`, {})
+export const setFc = (slug: string, id: string, v: 0 | 1 | null) => {
+  const f = getFc(slug)
+  if (v === null) delete f[id]
+  else f[id] = v
+  set(`fc:${slug}`, f)
+}

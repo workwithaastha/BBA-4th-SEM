@@ -89,3 +89,83 @@ export const getSubject = (slug: string) => subjects.find((s) => s.slug === slug
 export const readyParts = (s: SubjectInfo) =>
   [s.units.some((u) => u.notes) && 'Notes', s.mcqs.length > 0 && 'MCQs', s.units.some((u) => u.qa) && 'Q&A'].filter(Boolean) as string[]
 export const roman = (n: number) => ['', 'I', 'II', 'III', 'IV', 'V'][n] ?? String(n)
+
+// ---- Pieces parsed out of the notes and Q&A, used by bookmarks and flashcards ----
+
+export const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const hash = (s: string) => {
+  let h = 5381
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0
+  return (h >>> 0).toString(36)
+}
+
+export type Section = { id: string; title: string; body: string }
+/** A unit's notes split at its "### " sub-headings (text before the first one is dropped). */
+export function noteSections(md: string): Section[] {
+  const out: Section[] = []
+  let cur: { title: string; body: string[] } | null = null
+  const flush = () => cur && out.push({ id: slugify(cur.title), title: cur.title, body: cur.body.join('\n').replace(/\n*-{3,}\s*$/, '').trim() })
+  for (const line of md.split('\n')) {
+    if (line.startsWith('### ')) {
+      flush()
+      cur = { title: line.slice(4).trim(), body: [] }
+    } else cur?.body.push(line)
+  }
+  flush()
+  return out
+}
+
+export type QaItem = { id: string; q: string; a: string[] }
+export type QaGroup = { title: string; items: QaItem[] }
+const qaItemRe = /^\*\*([QN]\d+)\.\s*(.+?)\*\*\s*$/
+export function parseQa(body: string): QaGroup[] {
+  const groups: QaGroup[] = []
+  let group: QaGroup | null = null
+  let item: QaItem | null = null
+  for (const line of body.split('\n')) {
+    if (line.startsWith('### ')) {
+      group = { title: line.slice(4).trim(), items: [] }
+      groups.push(group)
+      item = null
+      continue
+    }
+    const m = line.match(qaItemRe)
+    if (m) {
+      if (!group) {
+        group = { title: 'Questions', items: [] }
+        groups.push(group)
+      }
+      item = { id: m[1], q: m[2], a: [] }
+      group.items.push(item)
+      continue
+    }
+    if (item) item.a.push(line)
+  }
+  return groups.filter((g) => g.items.length)
+}
+
+export type Card = { id: string; unit: number; kind: 'term' | 'qa'; front: string; back: string }
+const termRe = /^\s*(?:[-*]\s+)?\*\*([^*]{2,60})\*\*\s*(?::|\u2013|\u2014|-)\s*(.{25,})$/
+const clean = (s: string) => s.replace(/\*\*/g, '').replace(/\s+/g, ' ').trim()
+/** Flashcards built straight from the notes (bold term: meaning) and the short Q&A answers. */
+export function cardsFor(s: SubjectInfo): Card[] {
+  const cards: Card[] = []
+  const seen = new Set<string>()
+  const add = (unit: number, kind: Card['kind'], front: string, back: string) => {
+    const key = front.toLowerCase()
+    if (seen.has(key) || !back.trim()) return
+    seen.add(key)
+    cards.push({ id: `${unit}:${kind[0]}:${hash(front)}`, unit, kind, front, back })
+  }
+  for (const u of s.units) {
+    for (const line of (u.notes ?? '').split('\n')) {
+      const m = line.match(termRe)
+      if (m) add(u.no, 'term', clean(m[1]), m[2].trim())
+    }
+    for (const g of u.qa ? parseQa(u.qa) : []) {
+      if (!/short/i.test(g.title)) continue
+      for (const it of g.items) add(u.no, 'qa', it.q.replace(/\s*\(\d+\s*marks?\)/i, ''), it.a.join('\n').trim())
+    }
+  }
+  return cards
+}

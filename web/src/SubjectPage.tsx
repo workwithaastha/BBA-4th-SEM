@@ -8,11 +8,14 @@ import QaList from './QaList'
 import Quiz from './Quiz'
 import { isMuted, setMuted } from './audio'
 import { praise } from './toast'
-import { getBest, getBm, getDone, getLast, saveBest, saveLast, toggleDone } from './store'
+import Flashcards from './Flashcards'
+import { SavedNotes, SavedQa } from './Saved'
+import { addFocusMins, getBest, getBm, getDone, getFc, getLast, getNb, saveBest, saveLast, toggleDone, touchDay } from './store'
+import { cardsFor } from './content'
 import type { Last } from './store'
 
 type Tab = 'notes' | 'quiz' | 'qa'
-type View = { k: 'home' } | { k: 'unit'; no: number; tab: Tab } | { k: 'extra'; id: string } | { k: 'mock' } | { k: 'bm' }
+type View = { k: 'home' } | { k: 'unit'; no: number; tab: Tab } | { k: 'extra'; id: string } | { k: 'mock' } | { k: 'bm' } | { k: 'flash' }
 
 const short = (t: string) => t.replace(/\s*\(.*\)$/, '')
 
@@ -24,6 +27,7 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
   })
   const [, bump] = useState(0)
   const [bmSnap, setBmSnap] = useState<Mcq[]>([])
+  const [bmTab, setBmTab] = useState<'mcq' | 'notes' | 'qa'>('mcq')
   const [focus, setFocus] = useState(false)
   const [secs, setSecs] = useState(0)
   const wasMuted = useRef(false)
@@ -49,13 +53,17 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
       window.removeEventListener('keydown', esc)
       document.body.classList.remove('focus-mode')
       if (!wasMuted.current) setMuted(false)
+      addFocusMins(Math.floor(t / 60))
       praise.focusDone(Math.floor(t / 60))
     }
   }, [focus])
   useEffect(() => () => document.body.classList.remove('focus-mode'), [])
   useEffect(() => {
     window.scrollTo({ top: 0 })
-    if (view.k === 'unit') saveLast({ slug, no: view.no, tab: view.tab })
+    if (view.k === 'unit') {
+      saveLast({ slug, no: view.no, tab: view.tab })
+      touchDay()
+    }
   }, [view, slug])
   if (!s) return null
 
@@ -67,6 +75,12 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
   const lastUnit = last ? s.units.find((u) => u.no === last.no) : undefined
 
   const bmCount = s.mcqs.filter((m) => getBm(slug).includes(m.id)).length
+  const nbAll = getNb(slug)
+  const nbNotes = nbAll.filter((k) => k.startsWith('n:')).length
+  const nbQa = nbAll.filter((k) => k.startsWith('q:')).length
+  const savedTotal = bmCount + nbNotes + nbQa
+  const cards = cardsFor(s)
+  const fcKnown = cards.filter((c) => getFc(slug)[c.id] === 1).length
   const openBm = () => {
     const ids = getBm(slug)
     setBmSnap(s.mcqs.filter((m) => ids.includes(m.id)))
@@ -125,14 +139,17 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
                 <b>⚡ Mock test</b>
               </button>
             )}
-            {s.mcqs.length > 0 && (
-              <button className={navClass(view.k === 'bm')} onClick={openBm}>
-                <b>🔖 Bookmarks{bmCount > 0 && ` (${bmCount})`}</b>
+            {cards.length > 0 && (
+              <button className={navClass(view.k === 'flash')} onClick={() => setView({ k: 'flash' })}>
+                <b>🃏 Flashcards</b>
               </button>
             )}
+            <button className={navClass(view.k === 'bm')} onClick={openBm}>
+              <b>🔖 Saved{savedTotal > 0 && ` (${savedTotal})`}</b>
+            </button>
           </aside>
 
-          <section className={view.k === 'unit' ? 'sp-main has-tabs' : 'sp-main'}>
+          <section className={view.k === 'unit' || view.k === 'bm' ? 'sp-main has-tabs' : 'sp-main'}>
             {view.k === 'home' && (
               <>
                 <div className="hero-card">
@@ -193,7 +210,7 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
                     )
                   })}
                 </div>
-                {(s.extras.length > 0 || s.mcqs.length > 0) && <h2 className="sec">Revision tools</h2>}
+                <h2 className="sec">Revision tools</h2>
                 <div className="unit-grid">
                   {s.extras.map((x) => (
                     <button key={x.id} className="unit-card tool" onClick={() => setView({ k: 'extra', id: x.id })}>
@@ -217,15 +234,27 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
                       )}
                     </button>
                   )}
-                  {s.mcqs.length > 0 && (
-                    <button className="unit-card tool" onClick={openBm}>
-                      <span className="unit-no">🔖</span>
-                      <h3>Bookmarked questions</h3>
+                  {cards.length > 0 && (
+                    <button className="unit-card tool" onClick={() => setView({ k: 'flash' })}>
+                      <span className="unit-no">🃏</span>
+                      <h3>Flashcards</h3>
                       <div className="tags">
-                        <span>{bmCount} saved</span>
+                        <span>{cards.length} cards</span>
+                      </div>
+                      <div className="unit-foot">
+                        <span>{fcKnown} known</span>
                       </div>
                     </button>
                   )}
+                  <button className="unit-card tool" onClick={openBm}>
+                    <span className="unit-no">🔖</span>
+                    <h3>Saved for revision</h3>
+                    <div className="tags">
+                      <span>{bmCount} MCQs</span>
+                      <span>{nbNotes} notes</span>
+                      <span>{nbQa} Q&A</span>
+                    </div>
+                  </button>
                 </div>
               </>
             )}
@@ -246,7 +275,7 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
                   ))}
                 </div>
                 <div className="panel">
-                  {view.tab === 'notes' && unit.notes && <Doc text={unit.notes} toc />}
+                  {view.tab === 'notes' && unit.notes && <Doc text={unit.notes} toc save={{ slug, unit: unit.no, onChange: () => bump((n) => n + 1) }} />}
                   {view.tab === 'quiz' && (
                     <Quiz
                       key={unit.no}
@@ -261,7 +290,7 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
                       }}
                     />
                   )}
-                  {view.tab === 'qa' && unit.qa && <QaList body={unit.qa} />}
+                  {view.tab === 'qa' && unit.qa && <QaList body={unit.qa} slug={slug} unit={unit.no} onSave={() => bump((n) => n + 1)} />}
                 </div>
                 <div className="unit-nav">
                   <button className="ghost" disabled={idx <= 0} onClick={() => open(s.units[idx - 1].no)}>
@@ -272,6 +301,7 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
                     onClick={() => {
                       const was = done.includes(unit.no)
                       toggleDone(slug, unit.no)
+                      touchDay()
                       bump((n) => n + 1)
                       if (!was) (done.length + 1 >= s.units.length ? praise.subject : praise.unit)()
                     }}
@@ -311,14 +341,40 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
                 </div>
               </>
             )}
+            {view.k === 'flash' && (
+              <>
+                <div className="unit-head">
+                  <small>FLIP AND REVISE</small>
+                  <h1>🃏 Flashcards</h1>
+                </div>
+                <div className="panel">
+                  <Flashcards s={s} onChange={() => bump((n) => n + 1)} />
+                </div>
+              </>
+            )}
             {view.k === 'bm' && (
               <>
                 <div className="unit-head">
-                  <small>YOUR SAVED QUESTIONS</small>
-                  <h1>🔖 Bookmarks</h1>
+                  <small>YOUR SAVED ITEMS</small>
+                  <h1>🔖 Saved for revision</h1>
+                </div>
+                <div className="tabs sticky-tabs" role="tablist">
+                  {(
+                    [
+                      ['mcq', `✅ MCQs (${bmCount})`],
+                      ['notes', `📖 Notes (${nbNotes})`],
+                      ['qa', `✍️ Q&A (${nbQa})`],
+                    ] as const
+                  ).map(([id, label]) => (
+                    <button key={id} role="tab" aria-selected={bmTab === id} className={bmTab === id ? 'tab on' : 'tab'} onClick={() => setBmTab(id)}>
+                      {label}
+                    </button>
+                  ))}
                 </div>
                 <div className="panel">
-                  <Quiz slug={slug} mcqs={bmSnap} empty="Tap the ☆ star on any MCQ to save it here for quick revision." onBookmark={() => bump((n) => n + 1)} />
+                  {bmTab === 'mcq' && <Quiz slug={slug} mcqs={bmSnap} empty="Tap the ☆ star on any MCQ to save it here for quick revision." onBookmark={() => bump((n) => n + 1)} />}
+                  {bmTab === 'notes' && <SavedNotes s={s} onChange={() => bump((n) => n + 1)} />}
+                  {bmTab === 'qa' && <SavedQa s={s} onChange={() => bump((n) => n + 1)} />}
                 </div>
               </>
             )}

@@ -13,11 +13,12 @@ const Home = lazyPage(() => import('./Home'))
 const Garden = lazyPage(() => import('./Garden'))
 const Subjects = lazyPage(() => import('./Subjects'))
 const SubjectPage = lazyPage(() => import('./SubjectPage'))
+const Progress = lazyPage(() => import('./Progress'))
 const Surprise = lazyPage(() => import('./Surprise'))
 
 import './index.css'
 
-type Page = 'splash' | 'home' | 'subjects' | 'subject' | 'garden'
+type Page = 'splash' | 'home' | 'subjects' | 'subject' | 'garden' | 'progress'
 
 export default function App() {
   const [page, setPage] = useState<Page>('splash')
@@ -68,7 +69,7 @@ export default function App() {
     if (to === 'garden') {
       setZoom(true)
       sfx.sparkle()
-    } else if (to === 'subjects' || to === 'subject') sfx.chime()
+    } else if (to === 'subjects' || to === 'subject' || to === 'progress') sfx.chime()
     else if (page === 'splash') {
       sfx.bloop()
       startAmbient()
@@ -100,7 +101,8 @@ export default function App() {
         {page === 'splash' && <Splash onStart={() => go('home')} disabled={wipe !== null} night={night} />}
         {page === 'home' && <Home onOpen={() => go('subjects')} onGarden={() => go('garden')} night={night} greeting={special ? 'Happy Birthday Astha 🎂' : greeting.text} party={special} zoom={zoom} />}
         {page === 'garden' && <Garden onBack={() => go('home')} />}
-        {page === 'subjects' && <Subjects onBack={() => go('home')} onOpen={(sl, from) => go('subject', sl, from)} greeting={greeting} />}
+        {page === 'subjects' && <Subjects onBack={() => go('home')} onProgress={() => go('progress')} onOpen={(sl, from) => go('subject', sl, from)} greeting={greeting} />}
+        {page === 'progress' && <Progress onBack={() => go('subjects')} onOpen={(sl, from) => go('subject', sl, from)} />}
         {page === 'subject' && <SubjectPage key={slug + (resume ? 'r' : '')} slug={slug} resume={resume} onBack={() => go('subjects')} />}
         {special && <Surprise active ready={page !== 'splash'} />}
       </Suspense>

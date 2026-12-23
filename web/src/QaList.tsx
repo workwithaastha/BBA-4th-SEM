@@ -1,41 +1,13 @@
 import { useMemo, useRef, useState } from 'react'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-
-type Item = { id: string; q: string; a: string[] }
-type Group = { title: string; items: Item[] }
-
-const itemRe = /^\*\*([QN]\d+)\.\s*(.+?)\*\*\s*$/
-
-function parse(body: string): Group[] {
-  const groups: Group[] = []
-  let group: Group | null = null
-  let item: Item | null = null
-  for (const line of body.split('\n')) {
-    if (line.startsWith('### ')) {
-      group = { title: line.slice(4).trim(), items: [] }
-      groups.push(group)
-      item = null
-      continue
-    }
-    const m = line.match(itemRe)
-    if (m) {
-      if (!group) {
-        group = { title: 'Questions', items: [] }
-        groups.push(group)
-      }
-      item = { id: m[1], q: m[2], a: [] }
-      group.items.push(item)
-      continue
-    }
-    if (item) item.a.push(line)
-  }
-  return groups.filter((g) => g.items.length)
-}
+import { parseQa } from './content'
+import { getNb, toggleNb } from './store'
 
 /** Q&A as tap-to-open answers, filterable by Short / Long / Numericals. */
-export default function QaList({ body }: { body: string }) {
-  const groups = useMemo(() => parse(body), [body])
+export default function QaList({ body, slug, unit, onSave }: { body: string; slug: string; unit: number; onSave?: () => void }) {
+  const groups = useMemo(() => parseQa(body), [body])
+  const [nb, setNb] = useState<string[]>(() => getNb(slug))
   const [filter, setFilter] = useState('all')
   const box = useRef<HTMLDivElement>(null)
   const setAll = (open: boolean) => box.current?.querySelectorAll('details').forEach((d) => (d.open = open))
@@ -74,6 +46,20 @@ export default function QaList({ body }: { body: string }) {
                   <span className="qid">{it.id}</span>
                   <span className="qtext">{it.q.replace(/\s*\(\d+\s*marks?\)/i, '')}</span>
                   {marks && <span className="marks">{marks} marks</span>}
+                  <button
+                    type="button"
+                    className={nb.includes(`q:${unit}:${it.id}`) ? 'star on' : 'star'}
+                    aria-label="Save this answer"
+                    title="Save this answer"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      e.stopPropagation()
+                      setNb(toggleNb(slug, `q:${unit}:${it.id}`))
+                      onSave?.()
+                    }}
+                  >
+                    {nb.includes(`q:${unit}:${it.id}`) ? '★' : '☆'}
+                  </button>
                 </summary>
                 <div className="md qa-ans">
                   <Markdown remarkPlugins={[remarkGfm]}>{it.a.join('\n').trim()}</Markdown>

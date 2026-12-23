@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { sfx } from './audio'
 import type { Mcq } from './content'
-import { getBm, toggleBm } from './store'
+import { getBm, logQuiz, toggleBm } from './store'
 import { praise } from './toast'
 
 const shuffle = <T,>(a: T[]) => {
@@ -64,11 +64,13 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
     const r = runRef.current
     if (!r || r.submitted) return
     const score = r.list.reduce((n, q, k) => n + (r.ans[k] === q.answer ? 1 : 0), 0)
-    onDone?.(locked ? r.list[0].unit : unit, score, r.list.length)
+    const u = locked ? r.list[0].unit : unit
+    logQuiz(slug, u, r.list, r.ans)
+    onDone?.(u, score, r.list.length)
     sfx.chime()
     setConfirm(false)
     setRun({ ...r, submitted: true })
-  }, [locked, onDone, unit])
+  }, [locked, onDone, unit, slug])
 
   // exam timer
   useEffect(() => {

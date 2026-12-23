@@ -72,3 +72,4 @@ From repo root: `npm run setup` once, then `npm run dev` (both forward to `web/`
 - Dance party button on the desk: all pets dance the same 16-beat routine to a synthesised tune (BPM 116); stops when leaving the room.
 - Consumer Behaviour Q&A done (46 questions, units I-V plus quick revision), shown on site.
 - Sales Management (BBA N 404) done: notes (5 units + quick revision), 104 MCQs (20/20/24/20/20), Q&A (44 questions). All 4 subjects now have Notes, MCQs and Q&A.
+- New features: star (bookmark) any notes section or Q&A answer (localStorage 'nb:<slug>'), Saved page per subject with MCQ / Notes / Q&A tabs; Flashcards per subject auto-built from bold key terms in notes + short Q&A (grades in 'fc:<slug>'); My progress dashboard (streak, last 14 days, per-subject and per-unit accuracy, weak units, most-missed MCQs, recent quizzes) fed by 'days', 'hist', 'stats:<slug>', 'fmin'.
