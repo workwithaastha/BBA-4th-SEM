@@ -98,7 +98,13 @@ const getGeos = (): Geos => {
     paint(place(new THREE.SphereGeometry(0.28, 8, 6), 0.3, 0.26, 0.1, 0, 0, 0, 1, 0.8, 1), '#256b3b'),
     paint(place(new THREE.SphereGeometry(0.28, 8, 6), -0.28, 0.24, -0.12, 0, 0, 0, 1, 0.8, 1), '#1b4f2d'),
   ])!
-  const rose = new THREE.SphereGeometry(0.1, 10, 8)
+  // a rose: round bloom, a darker folded centre and a ring of petals (grey vertex colours shade the instance colour)
+  const roseParts: THREE.BufferGeometry[] = [paint(new THREE.SphereGeometry(0.1, 10, 8), '#ffffff'), paint(place(new THREE.SphereGeometry(0.062, 8, 6), 0, 0.075, 0), '#9a9a9a')]
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2
+    roseParts.push(paint(place(new THREE.SphereGeometry(0.055, 8, 6), Math.cos(a) * 0.092, 0.01, Math.sin(a) * 0.092, 0, 0, 0, 1, 0.8, 1), i % 2 ? '#e6e6e6' : '#ffffff'))
+  }
+  const rose = mergeGeometries(roseParts)!
   const tuft = new THREE.ConeGeometry(0.05, 0.3, 4).translate(0, 0.15, 0)
   const mound = new THREE.SphereGeometry(1, 12, 8)
   return (geos = { tulipStem, tulipBloom, sunStem, sunHead, bush, rose, tuft, mound })
@@ -112,7 +118,7 @@ const getMats = () =>
     sStem: swayMat(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 }), 0.018),
     sHead: swayMat(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, emissive: '#ffb400', emissiveIntensity: 0.12 }), 0.018),
     bush: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 }),
-    rose: new THREE.MeshStandardMaterial({ roughness: 0.45 }),
+    rose: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.4 }),
     tuft: swayMat(new THREE.MeshStandardMaterial({ roughness: 1 }), 0.15),
     snow: new THREE.MeshStandardMaterial({ color: '#f2f7ff', roughness: 1 }),
     bulb: new THREE.MeshBasicMaterial({ color: '#ffffff', toneMapped: false }),
@@ -221,6 +227,20 @@ function makeLayout(lite: boolean) {
   const suns: { x: number; z: number; h: number; ry: number }[] = []
   const roses: { x: number; z: number; s: number; ry: number; blooms: { x: number; y: number; z: number; c: string; s: number }[] }[] = []
   const tufts: { x: number; z: number; s: number; ry: number; c: string }[] = []
+  const mkRose = (x: number, z: number, col: string, s: number) => {
+    const blooms = Array.from({ length: 13 }, () => {
+      const a = r() * 6.28
+      const e = 0.05 + r() * 0.95
+      return { x: Math.cos(a) * 0.44 * Math.cos(e) * s, y: (0.3 + 0.36 * Math.sin(e)) * s, z: Math.sin(a) * 0.44 * Math.cos(e) * s, c: r() < 0.85 ? col : ROSES[Math.floor(r() * ROSES.length)], s: s * (1.25 + r() * 0.5) }
+    })
+    return { x, z, s, ry: r() * 6, blooms }
+  }
+  // rose borders inside the garden: down both hedges and in front of the fence
+  const border: [number, number][] = []
+  for (let i = 0; i < 7; i++) border.push([-6.5, 4.6 - i * 1.25], [6.5, 4.6 - i * 1.25])
+  for (let i = 0; i < 9; i++) if (Math.abs(-6 + i * 1.5) > 0.9) border.push([-6 + i * 1.5, -5.5])
+  border.push([-2.6, 4.9], [-3.9, 5.3], [-5.2, 5.4], [2.6, 4.9], [5.2, 5.4], [-2.2, 3.4], [2.3, 3.5])
+  border.filter(([x, z]) => free(x, z, 0.3)).forEach(([x, z], i) => roses.push(mkRose(x, z, ROSES[i % ROSES.length], 0.9 + r() * 0.3)))
   const attempts = lite ? 900 : 2000
   const field = (x: number, z: number) => Math.abs(Math.sin(Math.floor(x / 3.2) * 12.9898 + Math.floor(z / 3.2) * 78.233) * 43758.5453) % 1
   for (let i = 0; i < attempts; i++) {
@@ -232,20 +252,13 @@ function makeLayout(lite: boolean) {
     const f = field(x, z)
     const q = r()
     // each patch of ground has its own mix
-    const kind = f < 0.28 ? (q < 0.85 ? 't' : q < 0.95 ? 'r' : 's') : f < 0.5 ? (q < 0.55 ? 'r' : q < 0.95 ? 't' : 's') : f < 0.75 ? (q < 0.45 ? 's' : q < 0.9 ? 't' : 'r') : q < 0.5 ? 't' : q < 0.75 ? 'r' : 's'
-    const rad = kind === 'r' ? 0.5 : kind === 's' ? 0.35 : 0.1
+    const kind = f < 0.28 ? (q < 0.6 ? 't' : q < 0.92 ? 'r' : 's') : f < 0.5 ? (q < 0.8 ? 'r' : q < 0.97 ? 't' : 's') : f < 0.75 ? (q < 0.4 ? 's' : q < 0.7 ? 'r' : 't') : q < 0.4 ? 't' : q < 0.8 ? 'r' : 's'
+    const rad = kind === 'r' ? 0.65 : kind === 's' ? 0.35 : 0.1
     if (!free(x, z, rad)) continue
     taken.add(k)
     if (kind === 'r') {
       for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) taken.add(`${Math.round(x / 0.55) + dx},${Math.round(z / 0.55) + dz}`)
-      const s = 0.8 + r() * 0.7
-      const col = ROSES[Math.floor(f * 97) % ROSES.length]
-      const blooms = Array.from({ length: 6 }, () => {
-        const a = r() * 6.28
-        const e = 0.1 + r() * 0.9
-        return { x: Math.cos(a) * 0.4 * Math.cos(e) * s, y: (0.28 + 0.34 * Math.sin(e)) * s, z: Math.sin(a) * 0.4 * Math.cos(e) * s, c: r() < 0.8 ? col : ROSES[Math.floor(r() * ROSES.length)], s: s * (0.8 + r() * 0.5) }
-      })
-      roses.push({ x, z, s, ry: r() * 6, blooms })
+      roses.push(mkRose(x, z, ROSES[Math.floor(f * 97) % ROSES.length], 1.1 + r() * 0.8))
     } else if (kind === 's') {
       const near = z > 2 ? 0.65 : 1
       suns.push({ x, z, h: (2.3 + r() * 1.1) * near, ry: Math.atan2(-x, 12 - z) + (r() - 0.5) * 0.7 })

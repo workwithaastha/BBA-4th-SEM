@@ -83,3 +83,4 @@ From repo root: `npm run setup` once, then `npm run dev` (both forward to `web/`
 - Christmas room decor (RoomXmas.tsx, Dec 1 - Jan 5): twinkling bulb strings on curtains, window frame and wall, tabletop and sill trees, tappable gifts.
 - Room Christmas point lights turn off in lite mode.
 - Garden fill (GardenFill.tsx): instanced tulips, roses, sunflowers and grass out to every edge the camera can orbit to; Christmas season adds decorated trees, snowmen, gifts, lamp posts, snow drifts and light strings.
+- Roses: richer bloom shape, bigger bushes with 13 blooms, more of them, rose borders along hedges, fence and path.
