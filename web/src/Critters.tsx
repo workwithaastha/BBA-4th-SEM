@@ -4,6 +4,7 @@ import { createContext, useContext, useRef } from 'react'
 import type { ReactNode } from 'react'
 import type { Group, Mesh } from 'three'
 import { popCurve } from './anim'
+import { sfx } from './audio'
 import type { V3 } from './anim'
 import { burst } from './Extras'
 
@@ -86,7 +87,7 @@ function NameTag({ name, y, delay, emoji = '♥' }: { name: string; y: number; d
 }
 
 /** Each pet runs its own looping routine (pose) and its own trick when tapped. */
-function Pet({ children, position, pose, intro, name, tagY, emoji }: { children: ReactNode; position: V3; pose: PoseFn; intro: number; name: string; tagY: number; emoji: string }) {
+function Pet({ children, position, pose, intro, name, tagY, emoji, sound }: { children: ReactNode; position: V3; pose: PoseFn; intro: number; name: string; tagY: number; emoji: string; sound: () => void }) {
   const g = useRef<Group>(null)
   const tapAt = useRef(-99)
   const clock = useThree((s) => s.clock)
@@ -108,6 +109,7 @@ function Pet({ children, position, pose, intro, name, tagY, emoji }: { children:
         onClick={(e) => {
           e.stopPropagation()
           tapAt.current = clock.elapsedTime
+          sound()
           burst([position[0], position[1] + 0.9, position[2]])
         }}
         onPointerOver={() => { document.body.style.cursor = 'pointer' }}
@@ -140,7 +142,7 @@ const bunnyPose: PoseFn = (T, tp) => {
 
 function Bunny() {
   return (
-    <Pet position={[-2.4, 0.07, 0.8]} pose={bunnyPose} intro={1.2} name="Mochi" tagY={1.25} emoji="🐰">
+    <Pet position={[-2.4, 0.07, 0.8]} pose={bunnyPose} intro={1.2} name="Mochi" tagY={1.25} emoji="🐰" sound={sfx.boing}>
       <Ball p={[0, 0.22, 0]} r={0.22} c="#ffffff" s={[1, 0.95, 1]} />
       <Ball p={[0, 0.58, 0.02]} r={0.18} c="#ffffff" />
       <Ball p={[-0.08, 0.88, 0]} r={0.06} c="#ffffff" s={[0.7, 3, 0.5]} />
@@ -191,7 +193,7 @@ const teddyPose: PoseFn = (T, tp) => {
 function Teddy() {
   const brown = '#c68b59'
   return (
-    <Pet position={[-1.2, 0.07, 1.0]} pose={teddyPose} intro={1.5} name="Honey" tagY={1.1} emoji="🧸">
+    <Pet position={[-1.2, 0.07, 1.0]} pose={teddyPose} intro={1.5} name="Honey" tagY={1.1} emoji="🧸" sound={sfx.aww}>
       <Ball p={[0, 0.25, 0]} r={0.25} c={brown} s={[1, 1.05, 0.9]} />
       <Ball p={[0, 0.25, 0.18]} r={0.14} c="#f1d3b3" s={[1, 1.1, 0.5]} />
       <Ball p={[0, 0.66, 0]} r={0.21} c={brown} />
@@ -242,7 +244,7 @@ const penguinPose: PoseFn = (T, tp) => {
 
 function Penguin() {
   return (
-    <Pet position={[0.3, 0.07, 1.15]} pose={penguinPose} intro={1.8} name="Pebble" tagY={1.0} emoji="🐧">
+    <Pet position={[0.3, 0.07, 1.15]} pose={penguinPose} intro={1.8} name="Pebble" tagY={1.0} emoji="🐧" sound={sfx.slide}>
       <Ball p={[0, 0.28, 0]} r={0.28} c="#2b2d42" s={[1, 1.15, 0.9]} />
       <Ball p={[0, 0.25, 0.1]} r={0.2} c="#ffffff" s={[1, 1.1, 0.7]} />
       <Ball p={[0, 0.66, 0]} r={0.18} c="#2b2d42" />
@@ -336,7 +338,7 @@ function DinoTail() {
 function Dino() {
   const green = '#6ee7b7'
   return (
-    <Pet position={[1.3, 0.07, 1.1]} pose={dinoPose} intro={2.1} name="Rexy" tagY={1.3} emoji="🦖">
+    <Pet position={[1.3, 0.07, 1.1]} pose={dinoPose} intro={2.1} name="Rexy" tagY={1.3} emoji="🦖" sound={sfx.roar}>
       <Ball p={[0, 0.28, 0]} r={0.28} c={green} s={[1, 0.95, 1.2]} />
       <Ball p={[0, 0.2, 0.1]} r={0.2} c="#d8f9e8" s={[0.9, 0.9, 1]} />
       <DinoHead />
@@ -394,7 +396,7 @@ function Cat() {
     })
   })
   return (
-    <Pet position={[2.55, 0.07, 1.0]} pose={catPose} intro={2.4} name="Biscuit" tagY={0.62} emoji="🐱">
+    <Pet position={[2.55, 0.07, 1.0]} pose={catPose} intro={2.4} name="Biscuit" tagY={0.62} emoji="🐱" sound={sfx.meow}>
       <group ref={body}>
         <Ball p={[0, 0.2, 0]} r={0.32} c={fur} s={[1.3, 0.75, 1]} />
         <Ball p={[0, 0.22, 0.38]} r={0.19} c={fur} />
@@ -454,6 +456,7 @@ function Butterfly({ color, radius, speed, offset, y, name }: { color: string; r
       onClick={(e) => {
         e.stopPropagation()
         tapAt.current = clock.elapsedTime
+        sfx.sparkle()
         if (g.current) burst([g.current.position.x, g.current.position.y, g.current.position.z])
       }}
       onPointerOver={() => { document.body.style.cursor = 'pointer' }}

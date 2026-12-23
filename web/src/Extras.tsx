@@ -3,6 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { easeOutCubic, Pop } from './anim'
+import { sfx } from './audio'
 
 function heartShape() {
   const s = new THREE.Shape()
@@ -206,6 +207,7 @@ export function Balloons() {
 // ---- Confetti: critters call burst() when clicked
 const bus = new EventTarget()
 export function burst(p: [number, number, number]) {
+  sfx.pop()
   bus.dispatchEvent(new CustomEvent('burst', { detail: p }))
 }
 

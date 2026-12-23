@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { sfx } from './audio'
 import type { ReactNode } from 'react'
 
 /** SVG goo (metaball) filters. Render once near the app root. */
@@ -22,7 +23,7 @@ export function GooDefs() {
 /** Gooey pill button: drops stretch out of the pill and merge back. */
 export function GooButton({ onClick, disabled, children }: { onClick: () => void; disabled?: boolean; children: ReactNode }) {
   return (
-    <button className="goo-btn" onClick={onClick} disabled={disabled}>
+    <button className="goo-btn" onClick={onClick} disabled={disabled} onPointerEnter={sfx.tick}>
       <span className="goo-layer" aria-hidden>
         <span className="pill" />
         {[0, 1, 2, 3, 4, 5].map((i) => (

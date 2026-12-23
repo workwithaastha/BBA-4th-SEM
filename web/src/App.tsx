@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from 'react'
 import Desk from './Desk'
 import { CameraFit } from './Extras'
 import { GooDefs, GooWipe } from './Goo'
+import { sfx, startAmbient, unlock } from './audio'
+import SoundToggle from './SoundToggle'
 import Splash from './Splash'
 import Subjects from './Subjects'
 import './index.css'
@@ -24,6 +26,7 @@ export default function App() {
     if (wipe === 'in') {
       const id = setTimeout(() => {
         setPage(target.current)
+        sfx.whoosh(false)
         setWipe('out')
       }, 1300)
       return () => clearTimeout(id)
@@ -37,6 +40,13 @@ export default function App() {
   /** Goo wipe to another page (or instant if the user prefers reduced motion). */
   const go = (to: Page) => {
     if (wipe) return
+    unlock()
+    if (to === 'subjects') sfx.chime()
+    else if (page === 'splash') {
+      sfx.bloop()
+      startAmbient()
+    }
+    sfx.whoosh(true)
     target.current = to
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPage(to)
     else setWipe('in')
@@ -45,6 +55,7 @@ export default function App() {
   return (
     <>
       <GooDefs />
+      <SoundToggle />
       {page === 'splash' && <Splash onStart={() => go('home')} disabled={wipe !== null} />}
       {page === 'home' && (
         <main className="hero">
