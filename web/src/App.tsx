@@ -3,10 +3,11 @@ import { useEffect, useRef, useState } from 'react'
 import Desk from './Desk'
 import { CameraFit } from './Extras'
 import { GooDefs, GooWipe } from './Goo'
-import { sfx, startAmbient, unlock } from './audio'
+import { setNightAudio, sfx, startAmbient, unlock } from './audio'
 import SoundToggle from './SoundToggle'
 import Splash from './Splash'
 import Subjects from './Subjects'
+import { useKolkata } from './theme'
 import './index.css'
 
 type Page = 'splash' | 'home' | 'subjects'
@@ -15,6 +16,11 @@ export default function App() {
   const [page, setPage] = useState<Page>('splash')
   const [wipe, setWipe] = useState<'in' | 'out' | null>(null)
   const target = useRef<Page>('home')
+  const { night, greeting, time } = useKolkata()
+
+  useEffect(() => {
+    setNightAudio(night)
+  }, [night])
 
   // The home (desk) screen never scrolls; the subjects page may.
   useEffect(() => {
@@ -56,7 +62,7 @@ export default function App() {
     <>
       <GooDefs />
       <SoundToggle />
-      {page === 'splash' && <Splash onStart={() => go('home')} disabled={wipe !== null} />}
+      {page === 'splash' && <Splash onStart={() => go('home')} disabled={wipe !== null} night={night} />}
       {page === 'home' && (
         <main className="hero">
           <div className="blob b1" />
@@ -65,13 +71,16 @@ export default function App() {
           <div className="stage">
             <Canvas shadows camera={{ fov: 55, position: [0, 3, 8] }} dpr={[1, 2]}>
               <CameraFit />
-              <Desk onOpen={() => go('subjects')} />
+              <Desk onOpen={() => go('subjects')} night={night} greeting={greeting.text} />
             </Canvas>
           </div>
           <div className="vignette" aria-hidden />
         </main>
       )}
-      {page === 'subjects' && <Subjects onBack={() => go('home')} />}
+      {page === 'subjects' && <Subjects onBack={() => go('home')} greeting={greeting} />}
+      <div className="mode-chip">
+        {night ? '🌙 Night mode' : '☀️ Morning mode'} · {time} IST
+      </div>
       {wipe && <GooWipe phase={wipe} />}
     </>
   )

@@ -26,6 +26,7 @@ From repo root: `npm run setup` once, then `npm run dev` (both forward to `web/`
 ## Decisions
 - Flow: goo splash ("Click to start") -> goo wipe -> home = single-screen 3D desk (NO scrolling, desk stable and front-facing, close-up VR-style camera, fov 55, auto-fit to viewport) -> click the LAPTOP -> goo wipe -> subjects page (4 subject cards, Back button). Pages are React state in App.tsx (no router).
 - Pet animations: each pet has its own looping routine (Pet + pose fn in Critters.tsx) and own tap trick: Mochi backflip, Honey squish-hug, Pebble belly slide, Rexy big roar, Biscuit startled jump, butterflies loop-the-loop.
+- Theme: morning (day) mode 06:00-17:59 and night mode 18:00-05:59 by Asia/Kolkata time (web/src/theme.ts, auto, rechecked every 30s). Night: dark CSS vars, moon + stars, dim blue light, bright lamp, no rainbow, slower lower lullaby; greeting by hour; mode chip bottom-left.
 - Sounds: all synthesised in web/src/audio.ts (Web Audio, no files). Unlocked on first click; music-box lullaby after Start; per-pet tap sounds; goo whooshes; mute button top-right (persisted in localStorage).
 - Pet names: bunny Mochi, teddy Honey, penguin Pebble, dino Rexy, cat Biscuit; butterflies Petal, Misty, Sunny (DOM name tags via drei Html).
 - Desk scene: cinematic dolly-in intro, staggered pop-in, soft shadows, in-scene Environment lighting, plush sheen materials, animated video loop on the laptop screen, waving/flapping/blinking critters, sleeping cat, balloons, rainbow, smiling sun and clouds, confetti on tap.

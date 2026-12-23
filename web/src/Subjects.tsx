@@ -5,7 +5,7 @@ const subjects = [
   { code: 'BBA N 404', name: 'Sales Management', emoji: '🤝', ready: false },
 ]
 
-export default function Subjects({ onBack }: { onBack: () => void }) {
+export default function Subjects({ onBack, greeting }: { onBack: () => void; greeting: { text: string; emoji: string } }) {
   return (
     <main className="subjects-page">
       <div className="blob b1" />
@@ -14,8 +14,10 @@ export default function Subjects({ onBack }: { onBack: () => void }) {
         <button className="back" onClick={onBack}>
           ← Back to desk
         </button>
-        <h1>Let&apos;s study! 📚</h1>
-        <p className="lead">Pick a subject for Semester 4 · BBA · CSJMU</p>
+        <h1>
+          {greeting.text}, Astha! {greeting.emoji}
+        </h1>
+        <p className="lead">Let&apos;s study! Pick a subject for Semester 4 · BBA · CSJMU</p>
         <div className="cards">
           {subjects.map((s) => (
             <article key={s.code} className="card">

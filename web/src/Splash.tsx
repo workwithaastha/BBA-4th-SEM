@@ -28,7 +28,7 @@ function Orbiter({ c, r, s, o, size, y }: (typeof orbiters)[number]) {
   )
 }
 
-function GooWorld({ mouse }: { mouse: React.MutableRefObject<[number, number]> }) {
+function GooWorld({ mouse, night }: { mouse: React.MutableRefObject<[number, number]>; night: boolean }) {
   const g = useRef<Group>(null)
   const { size } = useThree()
   const fit = Math.min(1, 0.69 * (size.width / size.height))
@@ -41,8 +41,8 @@ function GooWorld({ mouse }: { mouse: React.MutableRefObject<[number, number]> }
   })
   return (
     <>
-      <ambientLight intensity={0.8} />
-      <directionalLight position={[4, 5, 5]} intensity={2.2} />
+      <ambientLight intensity={night ? 0.4 : 0.8} />
+      <directionalLight position={[4, 5, 5]} intensity={night ? 1.3 : 2.2} color={night ? '#b9c4ff' : '#ffffff'} />
       <pointLight position={[-4, -2, 3]} intensity={30} color="#ff9ecb" />
       <group ref={g} scale={fit}>
         <mesh>
@@ -53,12 +53,12 @@ function GooWorld({ mouse }: { mouse: React.MutableRefObject<[number, number]> }
           <Orbiter key={o.c} {...o} />
         ))}
       </group>
-      <Sparkles count={60} scale={[9, 5, 3]} size={6} speed={0.5} color="#ffffff" />
+      <Sparkles count={60} scale={[9, 5, 3]} size={6} speed={0.5} color={night ? '#fff2a8' : '#ffffff'} />
     </>
   )
 }
 
-export default function Splash({ onStart, disabled }: { onStart: () => void; disabled: boolean }) {
+export default function Splash({ onStart, disabled, night }: { onStart: () => void; disabled: boolean; night: boolean }) {
   const mouse = useRef<[number, number]>([0, 0])
   return (
     <main
@@ -68,7 +68,7 @@ export default function Splash({ onStart, disabled }: { onStart: () => void; dis
       }}
     >
       <Canvas camera={{ fov: 40, position: [0, 0, 7] }} dpr={[1, 2]}>
-        <GooWorld mouse={mouse} />
+        <GooWorld mouse={mouse} night={night} />
       </Canvas>
       <div className="start">
         <GooButton onClick={onStart} disabled={disabled}>

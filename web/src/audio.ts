@@ -9,6 +9,8 @@ let ctx: AudioContext | null = null
 let master: GainNode | null = null
 let muted = typeof localStorage !== 'undefined' && localStorage.getItem('muted') === '1'
 let ambientOn = false
+let night = false
+export const setNightAudio = (n: boolean) => { night = n }
 
 export const isMuted = () => muted
 
@@ -152,11 +154,11 @@ export function startAmbient() {
   let n = 0
   const step = () => {
     if (!ambientOn) return
-    const f = scale[Math.floor(Math.random() * scale.length)]
+    const f = scale[Math.floor(Math.random() * scale.length)] * (night ? 0.5 : 1)
     tone(f, 1.6, { type: 'triangle', vol: 0.05 })
     tone(f * 2, 0.8, { type: 'sine', vol: 0.015 })
     if (n++ % 4 === 0) tone(bass[Math.floor(Math.random() * bass.length)], 2.2, { type: 'sine', vol: 0.06 })
-    setTimeout(step, 450 + Math.random() * 450)
+    setTimeout(step, (450 + Math.random() * 450) * (night ? 1.7 : 1))
   }
   step()
 }

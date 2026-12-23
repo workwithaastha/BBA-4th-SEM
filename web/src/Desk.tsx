@@ -1,10 +1,10 @@
-import { ContactShadows, Environment, Html, Lightformer, RoundedBox } from '@react-three/drei'
+import { ContactShadows, Environment, Html, Lightformer, RoundedBox, Stars as SkyStars } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { Pop } from './anim'
 import Critters from './Critters'
-import { Balloons, Confetti, Hearts, Rainbow, Sky, Stars, Sun } from './Extras'
+import { Balloons, Confetti, Hearts, Moon, Rainbow, Sky, Stars, Sun } from './Extras'
 
 const bookColors = ['#ff7aa2', '#7aa2ff', '#ffd166', '#6ee7b7']
 
@@ -101,7 +101,7 @@ function Screen() {
   )
 }
 
-function Laptop({ onOpen }: { onOpen: () => void }) {
+function Laptop({ onOpen, night, greeting }: { onOpen: () => void; night: boolean; greeting: string }) {
   return (
     <Pop position={[0.2, 0.07, -0.5]} delay={0.8}>
       <group
@@ -122,12 +122,12 @@ function Laptop({ onOpen }: { onOpen: () => void }) {
           <meshStandardMaterial color="#cfd6e4" metalness={0.5} roughness={0.35} />
         </RoundedBox>
         <Screen />
-        <pointLight position={[0, 0.5, 0.6]} intensity={1.2} color="#ffb3d9" distance={2.5} />
+        <pointLight position={[0, 0.5, 0.6]} intensity={night ? 3.5 : 1.2} color="#ffb3d9" distance={night ? 4 : 2.5} />
       </group>
       </group>
       <Html position={[0, 2.0, -0.4]} center zIndexRange={[5, 0]} style={{ pointerEvents: 'none' }}>
         <div className="pet-tag hint" style={{ ['--d' as string]: '3s' }}>
-          <span>💻</span> Click the laptop to start studying
+          <span>💻</span> {greeting}! Click the laptop to start studying
         </div>
       </Html>
     </Pop>
@@ -196,7 +196,7 @@ function Plant() {
   )
 }
 
-function Lamp() {
+function Lamp({ night }: { night: boolean }) {
   return (
     <Pop position={[-2.3, 0.07, -0.8]} delay={1.2}>
       <mesh castShadow>
@@ -211,7 +211,7 @@ function Lamp() {
         <coneGeometry args={[0.3, 0.4, 24, 1, true]} />
         <meshStandardMaterial color="#ffd166" side={2} emissive="#ffb703" emissiveIntensity={0.7} />
       </mesh>
-      <pointLight position={[0.2, 1.3, 0.1]} intensity={2.5} color="#ffd9a0" distance={5} />
+      <pointLight position={[0.2, 1.3, 0.1]} intensity={night ? 9 : 2.5} color="#ffd9a0" distance={night ? 8 : 5} />
     </Pop>
   )
 }
@@ -236,18 +236,19 @@ function DeskTop() {
   )
 }
 
-export default function Desk({ onOpen }: { onOpen: () => void }) {
+export default function Desk({ onOpen, night, greeting }: { onOpen: () => void; night: boolean; greeting: string }) {
   return (
     <>
-      <Environment resolution={256} frames={1}>
-        <Lightformer form="rect" intensity={2.5} position={[0, 5, 3]} scale={[10, 3, 1]} color="#fff0f5" />
+      <Environment key={night ? 'n' : 'd'} resolution={256} frames={1}>
+        <Lightformer form="rect" intensity={night ? 0.8 : 2.5} position={[0, 5, 3]} scale={[10, 3, 1]} color={night ? '#8f9cff' : '#fff0f5'} />
         <Lightformer form="rect" intensity={1.6} position={[-5, 2, -2]} scale={[4, 6, 1]} color="#cdb8ff" rotation-y={Math.PI / 2} />
         <Lightformer form="ring" intensity={1.2} position={[4, 3, -3]} scale={3} color="#ffd9a0" />
       </Environment>
-      <ambientLight intensity={0.35} />
+      <ambientLight intensity={night ? 0.18 : 0.35} color={night ? '#7480d8' : '#ffffff'} />
       <directionalLight
-        position={[4, 6, 3]}
-        intensity={1.8}
+        position={night ? [-4, 6, 3] : [4, 6, 3]}
+        color={night ? '#a9b8ff' : '#ffffff'}
+        intensity={night ? 0.8 : 1.8}
         castShadow
         shadow-mapSize={[2048, 2048]}
         shadow-camera-left={-7}
@@ -258,20 +259,29 @@ export default function Desk({ onOpen }: { onOpen: () => void }) {
         shadow-camera-far={20}
         shadow-bias={-0.0005}
       />
-      <Sky />
+      <Sky night={night} />
       <Stars />
-      <Pop position={[0, -0.6, -4.2]} delay={0.4}>
-        <Rainbow />
-      </Pop>
-      <Sun />
+      {night ? (
+        <>
+          <SkyStars radius={30} depth={20} count={1500} factor={4} saturation={0} fade speed={1} />
+          <Moon />
+        </>
+      ) : (
+        <>
+          <Pop position={[0, -0.6, -4.2]} delay={0.4}>
+            <Rainbow />
+          </Pop>
+          <Sun />
+        </>
+      )}
       <group>
         <group>
           <DeskTop />
           <Books />
-          <Laptop onOpen={onOpen} />
+          <Laptop onOpen={onOpen} night={night} greeting={greeting} />
           <Mug />
           <Plant />
-          <Lamp />
+          <Lamp night={night} />
           <Critters />
           <Hearts />
           <Confetti />

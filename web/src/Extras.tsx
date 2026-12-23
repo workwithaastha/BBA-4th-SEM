@@ -105,7 +105,7 @@ function Face({ z, eye = 0.15, r = 0.04 }: { z: number; eye?: number; r?: number
   )
 }
 
-function Cloud({ y, z, speed, offset, scale }: { y: number; z: number; speed: number; offset: number; scale: number }) {
+function Cloud({ y, z, speed, offset, scale, night }: { y: number; z: number; speed: number; offset: number; scale: number; night: boolean }) {
   const g = useRef<THREE.Group>(null)
   useFrame(({ clock }) => {
     if (g.current) {
@@ -118,7 +118,7 @@ function Cloud({ y, z, speed, offset, scale }: { y: number; z: number; speed: nu
       {([[0, 0, 0.45], [0.5, 0.1, 0.35], [-0.5, 0.05, 0.35], [0.2, 0.25, 0.3]] as const).map(([x, yy, r], i) => (
         <mesh key={i} position={[x, yy, 0]}>
           <sphereGeometry args={[r, 20, 20]} />
-          <meshPhysicalMaterial color="#ffffff" roughness={0.9} sheen={1} sheenColor="#ffd9ec" />
+          <meshPhysicalMaterial color={night ? '#9aa3d8' : '#ffffff'} roughness={0.9} sheen={1} sheenColor={night ? '#5a62b8' : '#ffd9ec'} />
         </mesh>
       ))}
       <Face z={0.44} />
@@ -166,13 +166,36 @@ export function Rainbow() {
   )
 }
 
-export function Sky() {
+export function Moon() {
+  return (
+    <group position={[3.7, 3.0, -3.5]}>
+      <mesh>
+        <sphereGeometry args={[0.6, 32, 32]} />
+        <meshStandardMaterial color="#fff6d6" emissive="#ffe9a8" emissiveIntensity={0.7} />
+      </mesh>
+      <mesh>
+        <sphereGeometry args={[0.95, 24, 24]} />
+        <meshBasicMaterial color="#fff2b8" transparent opacity={0.14} depthWrite={false} />
+      </mesh>
+      <Face z={0.56} eye={0.2} r={0.055} />
+    </group>
+  )
+}
+
+export function Sky({ night = false }: { night?: boolean }) {
   return (
     <>
-      <Cloud y={2.6} z={-3} speed={0.12} offset={0} scale={1.2} />
-      <Cloud y={1.4} z={-4} speed={0.08} offset={5} scale={1.6} />
-      <Cloud y={3.4} z={-3.5} speed={0.1} offset={9} scale={0.9} />
-      <Sparkles count={50} scale={[8, 4.5, 4]} size={5} speed={0.4} color="#ff9ecb" position={[0, 1.2, 0]} />
+      <Cloud y={2.6} z={-3} speed={0.12} offset={0} scale={1.2} night={night} />
+      <Cloud y={1.4} z={-4} speed={0.08} offset={5} scale={1.6} night={night} />
+      <Cloud y={3.4} z={-3.5} speed={0.1} offset={9} scale={0.9} night={night} />
+      <Sparkles
+        count={night ? 100 : 50}
+        scale={[8, 4.5, 4]}
+        size={night ? 6 : 5}
+        speed={0.4}
+        color={night ? '#fff2a8' : '#ff9ecb'}
+        position={[0, 1.2, 0]}
+      />
     </>
   )
 }
