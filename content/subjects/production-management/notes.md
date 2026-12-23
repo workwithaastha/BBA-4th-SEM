@@ -2,102 +2,194 @@
 
 CSJMU BBA 4th Semester. Books: B.S. Goel, Buffa, S.N. Chary.
 
+**How to read these notes.** Every topic follows the same pattern, so you can scan fast and write answers easily:
+1. **In one line**: the definition you can write straight into an answer.
+2. **Explained**: the idea in simple words, with the reason behind it.
+3. **Key points**: the list examiners expect, each point explained.
+4. Coloured boxes: **Example** (real company or situation), **Fact**, **Remember** (a memory trick), **Exam answer** (how to write it for the marks), **Mistake** (what students get wrong) and **Why** (the logic behind a rule).
+
 ---
 
 ## Unit I: Nature, Scope and Functions
 
 ### Meaning
-Production management is planning, organising, directing and controlling the activities that convert inputs (men, material, machines, money, methods) into outputs (goods and services) in the best, cheapest way.
+**In one line:** Production management is planning, organising, directing and controlling the activities that convert inputs (men, material, machines, money, methods) into outputs (goods and services) in the best and cheapest way.
+
+**Explained.** Every business takes something in, changes it, and gives something out. A bakery takes flour, sugar and labour and gives bread. A hospital takes patients, doctors and equipment and gives treatment. Production management makes this conversion smooth: the right amount, at the right quality, at the right cost, at the right time. The conversion is called the **transformation process**, and the results are checked through **feedback** so that the next round improves.
 
 **Input -> Transformation process -> Output**, with a feedback loop for control.
 
+**The 5 Ms of input**: Men, Materials, Machines, Money, Methods.
+
+> **Example:** Parle-G. Inputs: wheat flour, sugar, edible oil, ovens, workers. Transformation: mixing, baking, packing. Output: packets of biscuits. Feedback: sales and quality complaints go back to the plant, which then changes the recipe or the process.
+
+> **Remember:** the 5 Ms (Men, Materials, Machines, Money, Methods) go IN; goods and services come OUT; feedback goes back.
+
+> **Exam answer (3 marks):** definition + the input-process-output diagram + one example.
+
 ### Nature
-- Concerned with *conversion* of inputs into finished goods.
-- Applies to manufacturing and services (so also called Operations Management).
-- Uses the management functions: planning, organising, directing, controlling.
-- Balances cost, quality, quantity and time.
-- Dynamic and system-oriented: linked with marketing, finance, HR.
+**In one line:** Nature means the basic character of production management: it is a conversion process, a managerial function, applies to goods and services, and is system oriented.
+
+**Explained.** Nature answers "what kind of subject is this?". It is not just machine work; it is management applied to production.
+
+**Key points**
+- **Conversion of inputs into outputs**: the core activity is to add value. Raw cotton becomes yarn, yarn becomes cloth.
+- **Uses the management functions**: planning, organising, directing and controlling are all applied to production.
+- **Goods and services**: it applies to a factory as well as a bank, hospital or hotel. That is why it is also called Operations Management.
+- **Balances four things**: cost, quality, quantity and time. Improving one often hurts another (higher quality can raise cost), so the manager must balance them.
+- **Dynamic and system oriented**: production is linked with marketing (what to make), finance (money for it) and HR (people to do it). A change in one part affects the others.
+- **Both art and science**: it is an art because success depends on skill in handling people and machines. It is a science because it uses methods such as work study, forecasting and statistics.
+
+> **Example:** Maruti Suzuki has to balance cost (price must stay in the budget segment), quality (reliable cars), quantity (lakhs of cars a year) and time (delivery before the festive season). That balancing is the nature of production management in action.
+
+> **Exam answer (5 marks):** write 5 features as headings, give one line of explanation for each, and end with "art and science".
 
 ### Scope
-1. Plant location and layout
-2. Product design and development
-3. Production planning and control
-4. Materials management and inventory control
-5. Quality control
-6. Maintenance management
-7. Work study (method study and work measurement)
-8. Cost and value analysis
+**In one line:** Scope is the list of areas that production management covers, from plant location to cost control.
+
+**Explained.** Think of scope as the "map" of the subject. Each area below is a chapter of the syllabus or a department in a factory.
+
+**Key points**
+1. **Plant location and layout**: where to build the factory and how to arrange machines inside it.
+2. **Product design and development**: what to make and how it should look and work.
+3. **Production planning and control (PPC)**: deciding quantities and schedules and then making the plan happen.
+4. **Materials management and inventory control**: buying and storing the right materials.
+5. **Quality control**: making sure products meet standards.
+6. **Maintenance management**: keeping machines running and avoiding breakdowns.
+7. **Work study**: finding the best method of doing a job and the time it should take (method study and work measurement).
+8. **Cost and value analysis**: reducing cost without reducing the value that the customer sees.
+
+> **Remember:** "L-D-P-M-Q-M-W-C" = Location, Design, Planning, Materials, Quality, Maintenance, Work study, Cost.
 
 ### Nature and Scope of Production Management
-**Nature in brief**: a *conversion process* (inputs to outputs), a *managerial* activity (plan, organise, direct, control), applies to *goods and services*, balances *cost, quality, quantity and time*, and is *system-oriented*, linked with marketing, finance and HR. It is both an **art** (skill in handling men and machines) and a **science** (uses methods, work study, statistics).
+**In one line:** Production management is a conversion process and a managerial function whose scope runs across the whole life of production: before, during and after.
+
+**Explained.** A good way to remember scope is to follow a product through time. First you decide what to make and where (before production). Then you make it (during production). Then you check costs and improve (after production).
+
+**Nature in brief**: a conversion process, a managerial activity, applies to goods and services, balances cost, quality, quantity and time, is system-oriented, and is both an art and a science.
 
 **Scope arranged by stage of production**
-| Stage | Areas covered |
-|-------|---------------|
-| **Before production (design)** | Demand forecasting, product design and development, plant location, plant layout, selection of process and equipment |
-| **During production (operation)** | Production planning and control (routing, scheduling, dispatching), materials management and inventory control, quality control, maintenance, work study |
-| **After production (control and improvement)** | Cost control and cost reduction, value analysis, waste and scrap management, productivity improvement, feedback for redesign |
+| Stage | Areas covered | Why it belongs here |
+|-------|---------------|---------------------|
+| **Before production (design)** | Demand forecasting, product design and development, plant location, plant layout, selection of process and equipment | Big, long-term decisions that are costly to change later |
+| **During production (operation)** | Production planning and control (routing, scheduling, dispatching), materials management and inventory control, quality control, maintenance, work study | These run every day |
+| **After production (control and improvement)** | Cost control and cost reduction, value analysis, waste and scrap management, productivity improvement, feedback for redesign | These use the results to do better next time |
 
 **Modern scope**: services and operations (banks, hospitals), supply chain management, lean and JIT, total quality management, automation, green and sustainable production.
 
-**Why it matters**: lower cost, better quality, on-time delivery, better use of resources and a competitive edge.
+**Difference from related terms**
+| Term | Meaning |
+|------|---------|
+| Production management | Managing the manufacturing process |
+| Operations management | The same ideas extended to services as well |
+| Industrial management | Wider: all functions of the factory (production, finance, marketing, HR) |
 
-**Difference from related terms**: *production management* (managing the manufacturing process), *operations management* (the same idea extended to services), *industrial management* (wider: all functions of the factory).
+> **Fact:** Henry Ford introduced the moving assembly line for the Model T in 1913. The time to build one car fell sharply, and this is often taken as the start of modern mass production management.
+
+> **Exam answer (8 marks):** (1) meaning, (2) six lines on nature, (3) the before / during / after table, (4) modern scope, (5) one line on why it matters: lower cost, better quality, on-time delivery.
 
 ### Functions of Production Management
-| Type | Functions |
-|------|-----------|
-| Planning | Forecasting demand, capacity planning, plant location, layout, product design |
-| Organising | Setting structure, assigning duties, arranging men, machines, materials |
-| Directing | Supervising, guiding, motivating workers, giving instructions |
-| Controlling | Comparing actual vs planned output, quality, cost, time and taking corrective action |
+**In one line:** The functions of production management are the four management functions applied to production: planning, organising, directing and controlling.
+
+**Explained.** Whatever the factory makes, the manager does four things in a loop: decide what to do (plan), arrange the resources (organise), get people to work (direct), and check results (control). Control then feeds the next plan.
+
+| Function | Includes | Everyday meaning |
+|----------|----------|------------------|
+| Planning | Forecasting demand, capacity planning, plant location, layout, product design | "What will we make, how much, where, with what?" |
+| Organising | Setting structure, assigning duties, arranging men, machines, materials | "Who does what, and where are the machines?" |
+| Directing | Supervising, guiding, motivating workers, giving instructions | "Get the work started and keep people motivated." |
+| Controlling | Comparing actual vs planned output, quality, cost, time, and taking corrective action | "Are we on track? If not, fix it." |
+
+> **Example:** A pharma plant plans 10 lakh tablets for the month, organises three shifts, directs supervisors to start batches, and controls by testing each batch against specification. A failed batch triggers corrective action.
+
+> **Remember:** P-O-D-C, the same four functions as in general management.
 
 ### Production Systems
-1. **Job production**: one or few units made to customer order (shipbuilding, tailoring).
-2. **Batch production**: fixed quantity made in lots (bakery, pharma tablets).
-3. **Mass / flow production**: large volume of standardised items continuously (cars, bottles).
-4. **Process production**: continuous flow of materials through stages (oil refinery, sugar, chemicals).
+**In one line:** A production system is the way a firm organises its production, and the four basic types are job, batch, mass and process production.
+
+**Explained.** The right system depends on how varied the product is and how many units are needed. The more standard the product and the larger the volume, the more continuous the system.
+
+1. **Job production**: one or a few units made to a customer's order, by skilled labour on general-purpose machines. Example: shipbuilding (Cochin Shipyard builds ships one at a time), a tailor, a custom-made bridge.
+2. **Batch production**: a fixed quantity is made in a lot, then the machines are set up for the next product. Example: a bakery making a batch of bread, a pharma company making a batch of tablets, a garment maker making 500 shirts of one design.
+3. **Mass (flow) production**: a very large volume of standardised items made continuously on special-purpose machines. Example: cars, scooters, bottles, mobile phones.
+4. **Process production**: material flows continuously through stages and changes form (chemical or physical). Example: oil refinery, sugar mill, cement, fertiliser, steel.
+
+| Basis | Job | Batch | Mass | Process |
+|-------|-----|-------|------|---------|
+| Volume | Very low | Medium | Very high | Very high, continuous |
+| Variety | Very high | Medium | Very low | Very low |
+| Machines | General purpose | General purpose | Special purpose | Special plant |
+| Labour | Very skilled | Skilled | Semi-skilled | Operators and monitors |
+| Layout | Process or fixed | Process | Product | Product |
+| Cost per unit | Highest | Medium | Low | Lowest |
+
+> **Remember:** Job -> Batch -> Mass -> Process: volume rises, variety falls, cost per unit falls.
+
+> **Mistake:** do not confuse batch with mass. In batch, machines are re-set after every lot; in mass, the line runs the same item all day.
 
 ### Responsibilities of a Production Manager
-- Prepare production plans and schedules.
-- Ensure right materials, machines and manpower at right time.
-- Maintain quality standards and reduce wastage.
-- Control cost of production.
-- Ensure maintenance of plant and safe working conditions.
-- Coordinate with purchase, marketing, finance and HR.
-- Introduce improved methods and technology.
+**In one line:** A production manager is responsible for getting the right output, at the right quality, at the right cost and time, with safe and efficient use of resources.
+
+**Explained.** The manager sits between top management (who set targets) and the shop floor (who make the product). Each responsibility below connects to one function of production management.
+
+**Key points**
+- **Prepare plans and schedules**: decide what to make each day or week.
+- **Arrange materials, machines and manpower on time**: a late supply stops the whole line.
+- **Maintain quality and reduce wastage**: rework and scrap cost money.
+- **Control cost of production**: compare actual cost with the standard and correct.
+- **Ensure maintenance and safety**: accidents and breakdowns cost both money and goodwill.
+- **Coordinate with other departments**: purchase, marketing, finance and HR. Production cannot work alone.
+- **Introduce better methods and technology**: continuous improvement keeps the firm competitive.
+
+> **Exam answer (5 marks):** list any five responsibilities with one explanatory line each and finish by saying that the manager must balance cost, quality, quantity and time.
 
 ---
 
 ## Unit II: PPC, Manufacturing Systems, Product Design
 
 ### Production Planning and Control (PPC)
-**Meaning**: planning in advance what, when, how much and how to produce, then controlling the actual work so it follows the plan.
+**In one line:** PPC means planning in advance what, when, how much and how to produce, and then controlling the actual work so that it follows the plan.
+
+**Explained.** Planning without control is only a wish; control without a plan has nothing to compare with. PPC joins them: plan first, then watch, then correct. It answers questions such as: how many units, on which machine, in which order, by which date?
 
 **Objectives of PPC**
-- Ensure uninterrupted flow of production.
-- Use men, machines and materials fully (optimum utilisation).
-- Deliver goods on time.
-- Minimise inventory and production cost.
-- Maintain quality and reduce wastage.
-- Provide flexibility to handle changes in demand.
+- **Uninterrupted flow**: no machine or worker should wait for material.
+- **Full use of resources**: idle capacity is lost money.
+- **On-time delivery**: late delivery loses customers.
+- **Low inventory and cost**: stock locked in the store is locked money.
+- **Quality and less wastage**.
+- **Flexibility**: ability to handle changes in demand.
 
 **Stages / Functions of PPC**
-1. **Planning**: estimating demand and resources.
-2. **Routing**: deciding the path/sequence of operations and machines.
-3. **Scheduling**: fixing time (start and finish) for each operation.
-4. **Dispatching**: issuing orders, materials and tools to start work.
-5. **Follow-up (Expediting)**: checking progress, removing delays.
-6. **Inspection and corrective action**.
+1. **Planning**: estimating demand and resources (materials, machine hours, manpower).
+2. **Routing**: deciding the path or sequence of operations and the machines to be used. Example: a steel part goes cutting -> turning -> drilling -> polishing.
+3. **Scheduling**: fixing the start and finish time of each operation. A Gantt chart is the common tool.
+4. **Dispatching**: issuing orders, materials, tools and drawings to start work. This is the "go" signal.
+5. **Follow-up (Expediting)**: checking progress and removing delays.
+6. **Inspection and corrective action**: checking quality and correcting deviations.
+
+> **Remember:** "P R S D F I" = Planning, Routing, Scheduling, Dispatching, Follow-up, Inspection.
+
+> **Example:** A two-wheeler factory plans 1,000 bikes a day (planning), decides which engine part goes through which machine (routing), sets when each model's batch will start (scheduling), releases parts to the line at the start of the shift (dispatching), has an expediter chasing a delayed supplier (follow-up) and checks each bike at the end (inspection).
+
+> **Why:** routing comes before scheduling because you can only fix times when you know the sequence and the machines.
+
+> **Exam answer (8 marks):** meaning, objectives (4-5), the six stages each explained with one line, and a small flow diagram.
 
 ### Types of Manufacturing Systems
-**Intermittent system**: production in lots/jobs, general purpose machines, work stops and starts.
-- Types: job and batch.
-- Pros: flexible, varied products. Cons: higher unit cost, more handling, more skilled labour.
+**In one line:** Manufacturing systems are either intermittent (work in jobs or lots, stopping and starting) or continuous (work flows without a break).
 
-**Continuous system**: production flows without break, special purpose machines.
+**Explained.** If customers want many different products in small numbers, the factory must be flexible: intermittent. If customers want a large number of identical products, the factory is built as a line: continuous.
+
+**Intermittent system**: production in lots or jobs on general-purpose machines. Work stops and starts.
+- Types: job and batch.
+- Pros: flexible, can make varied products, a breakdown affects only one machine.
+- Cons: higher unit cost, more material handling, more skilled labour, more work-in-process.
+
+**Continuous system**: production flows without a break on special-purpose machines.
 - Types: mass and process.
-- Pros: low unit cost, high output, easy control. Cons: rigid, heavy investment, breakdown stops all.
+- Pros: low unit cost, high output, easy control, less handling.
+- Cons: rigid, heavy investment, a breakdown at one point stops the whole line.
 
 | Basis | Intermittent | Continuous |
 |-------|-------------|------------|
@@ -108,167 +200,328 @@ Production management is planning, organising, directing and controlling the act
 | Flexibility | High | Low |
 | Unit cost | High | Low |
 
-### Product Design and Development
-**Product design**: deciding shape, size, material, features, appearance, function of a product.
+> **Example:** A furniture workshop making made-to-order wardrobes is intermittent. A soap line making the same soap all day is continuous.
 
-**Factors**: customer needs, cost, quality, standardisation, simplification, ease of manufacture, safety, aesthetics.
+> **Remember:** Intermittent = Job + Batch; Continuous = Mass + Process.
+
+### Product Design and Development
+**In one line:** Product design decides the shape, size, material, features, appearance and function of a product, and development turns the idea into a product that can be sold.
+
+**Explained.** Most of the cost of a product is fixed at the design stage, so good design is the cheapest way to save money. A good design must please the customer and also be easy and cheap to make.
+
+**Factors in design**: customer needs, cost, quality, standardisation, simplification, ease of manufacture, safety, aesthetics (looks).
 
 **Stages of product development**
-1. Idea generation
-2. Screening
-3. Concept testing
-4. Business analysis
-5. Prototype / design
-6. Test marketing
-7. Commercial production
+1. **Idea generation**: sources are customers, salespeople, R&D, competitors, employees.
+2. **Screening**: drop ideas that do not fit the firm's skills or the market.
+3. **Concept testing**: ask target customers whether they like the idea.
+4. **Business analysis**: estimate demand, cost, price, profit.
+5. **Prototype / design**: build a working model.
+6. **Test marketing**: sell in a small area to see the reaction.
+7. **Commercial production**: launch fully.
 
-**Standardisation**: fixing uniform size, quality, material. **Simplification**: reducing variety of products. **Specialisation**: concentrating on few products.
+**Standardisation**: fixing uniform size, quality and material (so parts are interchangeable). **Simplification**: reducing the variety of products or parts. **Specialisation**: concentrating on a few products.
+
+> **Example:** Tata Nano (2008) was designed to be the lowest-priced car, so its design was kept extremely simple. But it was marketed as "the cheapest car", and many buyers avoided it for the same reason. Design must match what customers value, not only what is cheap to make.
+
+> **Remember:** I-S-C-B-P-T-C = Idea, Screening, Concept, Business analysis, Prototype, Test market, Commercial launch.
+
+> **Mistake:** standardisation is not simplification. Standardisation = same specification for parts; simplification = fewer varieties.
 
 ---
 
 ## Unit III: Plant Location and Plant Layout
 
 ### Plant Location
-Choosing the geographical site for a factory.
+**In one line:** Plant location is choosing the geographical site for a factory, a long-term decision that is costly to change.
+
+**Explained.** A wrong site increases transport cost, labour trouble or shortages for decades. So firms compare sites on cost and non-cost factors before choosing.
 
 **Factors affecting location**
-- Nearness to raw material
-- Nearness to market
-- Labour availability and cost
-- Power, water, fuel supply
-- Transport and communication
-- Government policy, tax benefits, subsidies, backward-area incentives
-- Climate, land cost, living facilities
-- Waste disposal and environment rules
+- **Nearness to raw material**: essential when the material is bulky or loses weight in processing (sugar mills near cane fields, cement near limestone, steel near iron ore and coal).
+- **Nearness to market**: important for perishable or fragile goods (bakery, ice cream, glass).
+- **Labour availability and cost**: skilled labour clusters attract industries (Tiruppur for knitwear).
+- **Power, water, fuel supply**: heavy industries need these in large quantities.
+- **Transport and communication**: road, rail, port and airport access.
+- **Government policy**: tax benefits, subsidies and backward-area incentives.
+- **Climate, land cost, living facilities**.
+- **Waste disposal and environment rules**.
 
-**Importance**: location is a long-term decision, hard to change; affects cost, competitiveness and profit.
+**Importance.** Location is a long-term decision, hard to reverse. It affects cost, competitiveness and profit for many years.
 
-**Urban / Semi-urban / Rural**: urban gives market and labour but costly land; rural gives cheap land but poor facilities.
+**Urban / semi-urban / rural**: urban gives market and labour but land is costly; rural gives cheap land and fewer rules but poor facilities.
+
+> **Example:** In 2008 Tata Motors moved the Nano plant from Singur in West Bengal to Sanand in Gujarat after land protests. The move delayed the launch, showing how costly a location problem can be.
+
+> **Fact:** many industries form clusters: automobiles around Chennai and Pune, IT around Bengaluru, textiles around Tiruppur, pharma around Hyderabad. Suppliers, labour and services gather around the first big firms.
+
+> **Remember:** "R-M-L-P-T-G-C" = Raw material, Market, Labour, Power, Transport, Government, Climate.
+
+> **Exam answer (8 marks):** meaning, why location is important, 8 factors each in one line, and a note on urban vs rural.
 
 ### Plant Layout
-Arrangement of machines, equipment, workers, materials and service areas inside the plant for smooth flow.
+**In one line:** Plant layout is the arrangement of machines, equipment, workers, materials and service areas inside the plant for smooth flow of work.
 
-**Objectives**: smooth material flow, minimum handling cost, best space use, worker safety and convenience, flexibility, ease of supervision.
+**Explained.** Location decides where; layout decides how things are arranged inside. A good layout reduces the distance material travels, because moving material adds cost but no value.
+
+**Objectives**: smooth material flow, minimum handling cost, best use of space, worker safety and convenience, flexibility, ease of supervision.
 
 **Types of layout**
-1. **Product (line) layout**: machines in order of operations. For mass production.
-   - Pros: low handling, less work-in-process, simple control.
-   - Cons: inflexible, breakdown stops line, costly.
-2. **Process (functional) layout**: similar machines grouped together (lathe section, drill section). For job/batch.
-   - Pros: flexible, general machines, breakdown less harmful.
+1. **Product (line) layout**: machines are arranged in the order of operations. Best for mass production.
+   - Pros: low handling, less work-in-process, simple control, low unit cost.
+   - Cons: inflexible, a breakdown stops the line, high investment.
+   - Example: car assembly line, bottling plant.
+2. **Process (functional) layout**: similar machines are grouped together (lathe section, drilling section). Best for job and batch work.
+   - Pros: flexible, general machines, a breakdown does less harm.
    - Cons: more handling, more work-in-process, complex scheduling.
-3. **Fixed position layout**: product stays, workers and machines move to it (ships, bridges, buildings).
-4. **Cellular / Group layout**: group technology; machines grouped into cells for part families.
-5. **Combined layout**: mix of the above.
+   - Example: a machine shop, a hospital (X-ray department, pathology department).
+3. **Fixed position layout**: the product stays in one place; workers and machines move to it. For very large or heavy products (ships, bridges, buildings, aircraft).
+   - Example: bridge construction, shipbuilding.
+4. **Cellular / group layout**: based on group technology; machines are grouped into "cells" that make a family of similar parts.
+5. **Combined layout**: a mix of the above, used by most real plants.
 
-**Principles of good layout**: minimum movement, straight flow, use of cubic space, safety, flexibility, integration of all factors.
+| Basis | Product layout | Process layout |
+|-------|----------------|----------------|
+| Arrangement | By sequence of operations | By type of machine |
+| Product | Standard | Varied |
+| Flexibility | Low | High |
+| Material handling | Less | More |
+| Work-in-process | Less | More |
+| Supervision | Easy | Harder |
+
+**Principles of good layout**: minimum movement, straight-line flow, use of cubic (vertical) space, safety, flexibility, integration of all factors.
+
+> **Remember:** Product layout = Production in a line (mass); Process layout = Processes grouped (job / batch).
+
+> **Mistake:** "location" and "layout" are different. Location is the site of the plant; layout is the arrangement inside it.
 
 ---
 
 ## Unit IV: Materials Management and Inventory Control
 
 ### Materials Management
-Planning and controlling all activities to get the right material, in the right quantity and quality, at the right time, place and price.
+**In one line:** Materials management is planning and controlling all the activities needed to have the right material, in the right quantity and quality, at the right time, place and price.
+
+**Explained.** In many factories, materials are more than half of the cost of the product. A small saving in materials therefore raises profit more than a similar saving elsewhere. It joins purchasing, storing, issuing and controlling into a single system.
 
 **Functions**: material planning, purchasing, storing, issuing, inventory control, standardisation, material handling, disposal of scrap.
 
+> **Example:** In a car plant, thousands of parts must arrive in the correct sequence. If a seat is missing, a half-built car waits on the line. Materials management prevents this.
+
+> **Remember:** the "5 Rs" of purchasing: Right quality, Right quantity, Right price, Right time, Right source.
+
 ### Purchasing
-- Steps: receive requisition -> select supplier -> enquiry/quotation -> purchase order -> follow-up -> receive and inspect goods -> payment.
-- Principles: right quality, quantity, price, time, source.
+**In one line:** Purchasing is the function of buying materials of the right quality, quantity, price, time and from the right source.
+
+**Explained.** The department does not just place orders; it also looks for good suppliers and negotiates price and credit.
+
+**Steps**
+1. Receive the **purchase requisition** from the user department.
+2. **Select the supplier** (compare quality, price, delivery, past record).
+3. **Enquiry / quotation**: ask suppliers for their prices.
+4. Place the **purchase order**.
+5. **Follow-up** on delivery.
+6. **Receive and inspect** the goods.
+7. **Payment** after verification.
+
+> **Exam answer (5 marks):** list the 7 steps as a flow and add the "5 Rs" principles.
 
 ### Inventory Control
-Inventory = stock of raw materials, work-in-process, finished goods, stores and spares.
+**In one line:** Inventory control is maintaining the right level of stock of raw materials, work-in-process, finished goods and spares, so that production is never held up and money is not wasted.
 
-**Reasons to hold inventory**: avoid stock-out, smooth production, take quantity discounts, hedge against price rise.
+**Explained.** Stock protects the firm from delays but costs money to keep. Inventory control finds the balance.
+
+**Reasons to hold inventory**: avoid stock-outs, smooth production, take quantity discounts, hedge against price rise.
 
 **Costs**
-- Ordering cost (per order)
-- Carrying/holding cost (storage, insurance, interest, obsolescence)
-- Stock-out cost
-- Purchase cost
+- **Ordering cost** (per order): paperwork, transport, inspection.
+- **Carrying / holding cost**: storage, insurance, interest on money locked, obsolescence, theft.
+- **Stock-out cost**: lost sales, idle labour and machines, loss of goodwill.
+- **Purchase cost**: the price paid for the material.
+
+> **Fact:** the two costs pull opposite ways. Ordering in big lots means few orders (low ordering cost) but a large stock (high carrying cost); ordering in small lots means the opposite. EOQ finds the lowest point.
+
+> **Remember:** inventory has three main stocks: raw materials, work-in-process and finished goods (plus spares).
 
 ### Economic Order Quantity (EOQ)
-Order size that makes total of ordering cost + carrying cost minimum.
+**In one line:** EOQ is the order size at which the total of ordering cost and carrying cost is the lowest.
 
-**EOQ = sqrt( 2 x A x O / C )**
+**Explained.** Imagine buying rice for a hostel. Buying 1 kg daily means many shop visits (high ordering cost); buying a year's rice needs a godown and attracts pests (high carrying cost). EOQ is the sweet spot between them.
+
+**Formula: EOQ = square root of ( 2 x A x O / C )**
 - A = annual consumption (units)
 - O = ordering cost per order
 - C = carrying cost per unit per year
 
-**Example**: A = 2,400 units, O = Rs 50, C = Rs 6.
-EOQ = sqrt(2 x 2400 x 50 / 6) = sqrt(40,000) = **200 units**.
-Number of orders = 2400 / 200 = 12 per year.
-Total cost = ordering (12 x 50 = 600) + carrying (200/2 x 6 = 600) = Rs 1,200.
+**Worked example**: A = 2,400 units, O = Rs 50, C = Rs 6.
+- EOQ = square root of (2 x 2,400 x 50 / 6) = square root of 40,000 = **200 units**.
+- Number of orders = 2,400 / 200 = **12 a year** (one a month).
+- Ordering cost = 12 x 50 = Rs 600. Carrying cost = (200 / 2) x 6 = Rs 600.
+- Total relevant cost = **Rs 1,200**.
+
+> **Fact:** at EOQ, the annual ordering cost and annual carrying cost are equal (both Rs 600 above). Use this to check your answer in the exam.
 
 **Assumptions**: constant demand, constant price, instant delivery, no stock-outs.
 
-**Economic Lot Quantity (ELQ)**: same idea for production runs; = sqrt( 2 x A x S / C ) where S = set-up cost per run.
+**Economic Lot Quantity (ELQ)**: the same idea for production runs: ELQ = square root of ( 2 x A x S / C ), where S = set-up cost per run.
+
+> **Exam answer (numerical):** write the formula, substitute values, show the square-root step, state the result with the unit, then add number of orders and total cost for full marks.
+
+> **Mistake:** the carrying cost uses average stock = EOQ / 2, not the full EOQ.
 
 ### Lead Time
-Time between placing an order and receiving the goods. (Procurement lead time or production lead time.)
+**In one line:** Lead time is the time between placing an order and receiving the goods.
+
+**Explained.** It covers all the waiting: preparing the order, supplier's making time, transport and inspection. Longer or uncertain lead time forces the firm to hold more stock. Two kinds: **procurement lead time** (for bought items) and **production lead time** (for items made in-house).
+
+> **Example:** If an imported spare part takes 45 days to arrive, the plant must keep at least 45 days of usage as stock (or a safety margin), otherwise a breakdown will halt production.
 
 ### Reorder Level (ROL)
-Stock level at which a fresh order is placed.
+**In one line:** Reorder level is the stock level at which a fresh order should be placed.
 
-**ROL = Maximum daily usage x Maximum lead time**
-or **ROL = Normal usage x Lead time + Safety stock**
+**Explained.** You must order before the stock runs out, because the new supply takes time (the lead time). The reorder level covers the usage during that waiting period.
 
-Related levels:
+**Formulas**
+- **ROL = Maximum daily usage x Maximum lead time**
+- or **ROL = Normal usage x Lead time + Safety stock**
+
+Related levels
 - **Minimum level** = ROL - (Normal usage x Normal lead time)
-- **Maximum level** = ROL + ROQ - (Min usage x Min lead time)
+- **Maximum level** = ROL + ROQ - (Minimum usage x Minimum lead time)
 - **Danger level** = Normal usage x Emergency lead time
 - **Safety (buffer) stock**: extra stock for uncertainty.
 
-**Example**: normal usage 50 units/day, max usage 70, lead time 10 to 15 days.
+**Example**: normal usage 50 units a day, maximum usage 70, lead time 10 to 15 days.
 ROL = 70 x 15 = **1,050 units**.
 
+> **Remember:** Reorder level is the "time to order" line; minimum level is the "do not go below" line; maximum level is the "do not go above" line.
+
+> **Why:** the maximum level formula subtracts minimum usage over minimum lead time because, in the best case, the stock falls the slowest while the new supply arrives the fastest.
+
 ### ABC Analysis
-Classifies items by value (Always Better Control).
+**In one line:** ABC analysis classifies inventory by value so that the most control is given to the few items that carry most of the money (Always Better Control).
+
+**Explained.** It is the 80/20 (Pareto) idea: a small number of items account for most of the money. Watch those closely and keep things simple for the rest.
+
 | Class | % of items | % of value | Control |
 |-------|-----------|------------|---------|
-| A | ~10 | ~70 | Tight, frequent review |
-| B | ~20 | ~20 | Moderate |
-| C | ~70 | ~10 | Loose, bulk ordering |
+| A | about 10 | about 70 | Tight, frequent review, small orders often |
+| B | about 20 | about 20 | Moderate |
+| C | about 70 | about 10 | Loose, bulk ordering, simple records |
 
-Other tools: VED (vital-essential-desirable), FSN (fast-slow-non-moving), HML (high-medium-low price).
+> **Example:** In a bicycle factory, steel frames and tyres are A items; chains and bells are B; nuts, washers and screws are C. A missing nut is cheap to fix; a lost frame consignment is not.
+
+Other tools
+- **VED**: Vital, Essential, Desirable (by importance to production, for spares).
+- **FSN**: Fast, Slow, Non-moving (by speed of use).
+- **HML**: High, Medium, Low price (by unit price).
+
+> **Mistake:** ABC is based on value of consumption, not on how often the item is used (that is FSN).
 
 ### Stock Keeping
-Storing and recording materials: store layout, bin cards, stores ledger, issue by requisition, perpetual inventory, periodic physical verification, FIFO/LIFO issue.
+**In one line:** Stock keeping is storing materials safely and recording every receipt and issue.
+
+**Explained.** Good records tell you at any moment what is in the store, so purchasing knows when to reorder and the accounts know the value of stock.
+
+**Key points**
+- **Bin card**: quantity record kept with the item in the store.
+- **Stores ledger**: value record kept in the office.
+- **Requisition**: issue only against a signed requisition.
+- **Perpetual inventory**: updating records after every transaction, with periodic physical verification.
+- **FIFO**: first in, first out. **LIFO**: last in, first out.
+
+> **Example:** Medicines and food are issued FIFO so that old stock is used before it expires.
 
 ---
 
 ## Unit V: Quality Control
 
 ### Quality
-Fitness for use; conformance to specification; ability to satisfy customer needs.
-Dimensions: performance, features, reliability, durability, serviceability, aesthetics, conformance.
+**In one line:** Quality is fitness for use: how well a product meets customer needs and its specification.
+
+**Explained.** Quality does not mean "expensive". A Rs 5 pen that writes smoothly every time has good quality for its price. Customers judge quality by many dimensions, not one.
+
+**Dimensions**: performance (does it do its job), features (extras), reliability (works without failure), durability (lasts long), serviceability (easy to repair), aesthetics (looks), conformance (matches specification).
+
+> **Example:** A watch is judged on accuracy (performance), design (aesthetics), warranty and service network (serviceability) and how long it lasts (durability).
 
 ### Quality Control (QC)
-Set standards, inspect, compare, correct deviations. Inspection types: incoming, in-process, final.
+**In one line:** Quality control is setting standards, inspecting, comparing results with the standards and correcting deviations.
+
+**Explained.** QC is mainly detection: find defects, remove them, and find the cause. Inspection takes place at three points: **incoming** (materials from suppliers), **in-process** (during production) and **final** (before dispatch).
 
 ### Quality Assurance (QA)
-Preventive, system-wide activities to ensure quality is built in, not just inspected. QC is product-oriented and detects; QA is process-oriented and prevents.
+**In one line:** Quality assurance is the set of planned, preventive activities across the whole system that ensures quality is built in, not just inspected.
+
+| Basis | Quality control | Quality assurance |
+|-------|-----------------|-------------------|
+| Aim | Detect defects | Prevent defects |
+| Focus | Product | Process and system |
+| Timing | After or during production | Before and during production |
+| Who | Inspectors, QC department | Everyone, system level |
+
+> **Remember:** QC = Catch (the defect); QA = Avoid (the defect).
 
 ### Quality Circles
-Small voluntary group (6-12) of workers from same area meeting regularly to find and solve work problems. Originated in Japan. Benefits: better morale, ideas, quality, team spirit.
+**In one line:** A quality circle is a small voluntary group (6 to 12) of workers from the same area who meet regularly to find and solve work-related problems.
+
+**Explained.** Workers know the job best, so their ideas are valuable. The group studies a problem, finds the cause, suggests a solution and presents it to management.
+
+**Key points**: voluntary, small, same work area, regular meetings, a leader (often the supervisor), training in problem-solving tools, management support and recognition.
+
+> **Fact:** quality circles began in Japan in the early 1960s, associated with Dr Kaoru Ishikawa and the Union of Japanese Scientists and Engineers. They spread to India in the 1980s, notably through BHEL.
+
+**Benefits**: better morale, new ideas, better quality, team spirit, lower cost.
 
 ### Total Quality Management (TQM)
-Organisation-wide approach to continuously improve quality with everyone involved.
-**Principles**: customer focus, total involvement, continuous improvement (Kaizen), process approach, leadership, fact-based decisions.
-Tools: PDCA cycle, Pareto chart, fishbone diagram, control charts. ISO 9000 is related certification.
+**In one line:** TQM is an organisation-wide approach to continuously improve quality, with everyone involved and the customer at the centre.
+
+**Explained.** In traditional quality control, only inspectors cared about quality. In TQM, every employee, from the top manager to the sweeper, owns quality.
+
+**Principles**: customer focus, total involvement, continuous improvement (Kaizen), process approach, leadership, fact-based decisions, supplier partnership.
+
+**Tools**: **PDCA cycle** (Plan-Do-Check-Act), **Pareto chart** (the vital few causes), **fishbone / cause-and-effect diagram**, **control charts**, check sheets, histograms.
+
+> **Example:** At Toyota, workers can stop the assembly line if they see a defect (the andon cord). The problem is fixed at once instead of being passed on.
+
+> **Fact:** ISO 9001 is the international standard for a quality management system. Six Sigma, developed at Motorola in the 1980s, aims at no more than about 3.4 defects per million opportunities.
+
+> **Remember:** Kaizen = "change for the better", small improvements every day. PDCA is the loop that drives them.
 
 ### Just-In-Time (JIT)
-Produce and deliver only what is needed, when needed, in the quantity needed.
-**Aims**: zero inventory, remove waste (muda), small lots, short set-up, supplier partnership. Kanban cards used for pull system. Origin: Toyota.
-**Pros**: low inventory cost, less space, quick problem detection. **Cons**: risk of supply disruption, needs reliable suppliers.
+**In one line:** JIT means producing and delivering only what is needed, when it is needed, and in the quantity needed.
+
+**Explained.** Stock hides problems (late suppliers, defects, breakdowns). JIT removes the stock, so any problem shows up immediately and must be solved. It demands reliable suppliers and well-maintained machines.
+
+**Aims**: zero inventory, removal of waste (muda), small lots, short set-up times, supplier partnership. **Kanban** cards are used for a **pull system**: a process makes more only when the next process asks for it.
+
+| Push system | Pull system (JIT) |
+|-------------|-------------------|
+| Produce as per forecast | Produce as per actual demand |
+| More inventory | Little inventory |
+| Problems hidden | Problems visible |
+
+**Pros**: low inventory cost, less space, quick problem detection, better quality. **Cons**: risk of supply disruption, needs very reliable suppliers, little protection against sudden demand.
+
+> **Fact:** JIT and Kanban were developed at Toyota by Taiichi Ohno after the Second World War. The supply shortages during the COVID-19 period (for example of chips for cars) showed the downside of very lean stocks.
 
 ### Statistical Quality Control (SQC)
-Using statistics to control quality.
-1. **Acceptance sampling**: inspect a sample to accept or reject a lot.
-2. **Process control (control charts)**: monitor process during production.
-   - **X-bar chart**: average of samples (variables).
-   - **R chart**: range of samples (variability).
-   - **p chart**: proportion defective; **c chart**: number of defects per unit (attributes).
-   - Control limits: UCL and LCL (usually mean +/- 3 sigma). Points outside = process out of control.
+**In one line:** Statistical quality control uses statistics (sampling and control charts) to control quality economically.
+
+**Explained.** Inspecting every item is costly and sometimes impossible (testing a bulb to destruction). So we inspect a sample and use statistics to judge the whole lot or the process.
+
+1. **Acceptance sampling**: inspect a sample from a lot to decide whether to accept or reject the lot. Used for incoming materials and finished lots.
+2. **Process control (control charts)**: take samples regularly during production and plot them to see whether the process is stable.
+   - **X-bar chart**: average of samples (for measurable quantities such as length).
+   - **R chart**: range of samples (shows variation).
+   - **p chart**: proportion defective (attributes: good or bad).
+   - **c chart**: number of defects per unit.
+   - **Control limits**: UCL (upper) and LCL (lower), usually the mean plus or minus 3 sigma. A point outside the limits means the process is out of control and the cause must be found.
+
+> **Fact:** control charts were invented by Walter Shewhart at Bell Laboratories in the 1920s.
+
+> **Remember:** variables (measured: length, weight) use X-bar and R charts. Attributes (counted: defective or not) use p and c charts.
 
 **Advantages**: economical, quick detection of defects, less inspection, better quality.
+
+> **Exam answer (5 marks):** definition, two techniques (acceptance sampling and control charts), the chart types in a small table, and the plus or minus 3 sigma rule.
