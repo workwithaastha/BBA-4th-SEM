@@ -434,69 +434,143 @@ const dinoPose: PoseFn = (T, tp) => {
   return p
 }
 
+const DINO = { green: '#58d6a7', dark: '#3fbf93', belly: '#fff1c9', plate: '#ff9f6b' }
+
+function Plate({ p, h, tilt = -0.6 }: { p: V3; h: number; tilt?: number }) {
+  return (
+    <mesh position={p} rotation={[tilt, 0, 0]} castShadow>
+      <coneGeometry args={[h * 0.55, h, 5]} />
+      <meshPhysicalMaterial color={DINO.plate} roughness={0.45} clearcoat={0.5} />
+    </mesh>
+  )
+}
+
+/** Big friendly head: snout, teeth, jaw that opens for a roar, blinking eyes, rosy cheeks, little crest. */
 function DinoHead() {
   const head = useRef<Group>(null)
+  const jaw = useRef<Group>(null)
   const tap = useContext(TapCtx)
   useFrame(({ clock }) => {
-    if (!head.current) return
+    if (!head.current || !jaw.current) return
     const t = clock.elapsedTime
     const a = sg(t, 12, 3, 4.5)
-    let rx = (a >= 0 ? -0.5 * bump(a) : 0) + Math.sin(t * 2) * 0.05
-    if (t - tap.current < 1.6) rx = -0.7 * bump((t - tap.current) / 1.6)
-    head.current.rotation.x = rx
+    const k = t - tap.current < 1.6 ? bump((t - tap.current) / 1.6) : a >= 0 ? bump(a) : 0
+    const chew = sg(t, 12, 9, 11) >= 0 ? (Math.sin(t * 14) * 0.5 + 0.5) * 0.18 : 0
+    head.current.rotation.x = -0.55 * k + Math.sin(t * 2) * 0.05
+    head.current.rotation.z = Math.sin(t * 1.3) * 0.05 + (k > 0 ? Math.sin(t * 30) * 0.05 * k : 0)
+    jaw.current.rotation.x = 0.85 * k + chew
   })
+  const g = DINO.green
   return (
-    <group ref={head} position={[0, 0.5, 0.2]}>
-      <Ball p={[0, 0.15, 0]} r={0.22} c="#6ee7b7" />
-      <Ball p={[0, 0.1, 0.18]} r={0.12} c="#6ee7b7" s={[1.1, 0.8, 1]} />
-      <Eyes y={0.22} z={0.18} x={0.1} r={0.045} off={3} />
-      <Ball p={[-0.14, 0.05, 0.25]} r={0.035} c="#ffb3c6" s={[1.4, 0.8, 0.5]} />
-      <Ball p={[0.14, 0.05, 0.25]} r={0.035} c="#ffb3c6" s={[1.4, 0.8, 0.5]} />
-      <mesh position={[0, 0.38, 0]} castShadow>
-        <coneGeometry args={[0.06, 0.14, 4]} />
-        <meshStandardMaterial color="#ff9f6b" roughness={0.5} />
-      </mesh>
+    <group ref={head} position={[0, 0.8, 0.12]}>
+      <Ball p={[0, 0.02, 0]} r={0.27} c={g} s={[1.1, 0.95, 1.1]} />
+      <Ball p={[0, -0.04, 0.26]} r={0.17} c={g} s={[1, 0.75, 1.25]} />
+      <Ball glossy p={[-0.05, 0.0, 0.44]} r={0.018} c="#1f6f55" />
+      <Ball glossy p={[0.05, 0.0, 0.44]} r={0.018} c="#1f6f55" />
+      {[-0.075, -0.025, 0.025, 0.075].map((x) => (
+        <mesh key={x} position={[x, -0.115, 0.33]} rotation={[Math.PI, 0, 0]}>
+          <coneGeometry args={[0.014, 0.045, 6]} />
+          <meshStandardMaterial color="#ffffff" roughness={0.3} />
+        </mesh>
+      ))}
+      {/* lower jaw opens from the hinge */}
+      <group ref={jaw} position={[0, -0.1, 0.12]}>
+        <Ball p={[0, -0.03, 0.13]} r={0.12} c={DINO.dark} s={[1.05, 0.42, 1.35]} />
+        <Ball p={[0, 0.0, 0.14]} r={0.085} c="#d8537c" s={[1, 0.3, 1.3]} />
+        {[-0.05, 0.05].map((x) => (
+          <mesh key={x} position={[x, 0.025, 0.27]}>
+            <coneGeometry args={[0.012, 0.035, 6]} />
+            <meshStandardMaterial color="#ffffff" roughness={0.3} />
+          </mesh>
+        ))}
+      </group>
+      <Eyes y={0.1} z={0.22} x={0.13} r={0.058} off={3} />
+      <Ball p={[-0.13, 0.17, 0.2]} r={0.05} c={DINO.dark} s={[1.4, 0.55, 0.9]} />
+      <Ball p={[0.13, 0.17, 0.2]} r={0.05} c={DINO.dark} s={[1.4, 0.55, 0.9]} />
+      <Ball p={[-0.2, -0.04, 0.2]} r={0.045} c="#ffa6c0" s={[1.4, 0.8, 0.4]} />
+      <Ball p={[0.2, -0.04, 0.2]} r={0.045} c="#ffa6c0" s={[1.4, 0.8, 0.4]} />
+      <Plate p={[0, 0.3, 0.02]} h={0.14} tilt={-0.25} />
+      <Plate p={[0, 0.27, -0.1]} h={0.12} tilt={-0.5} />
     </group>
   )
 }
 
+/** Thick tapering tail made of linked segments that sway in a wave. */
 function DinoTail() {
-  const tail = useRef<Group>(null)
+  const segs = useRef<(Group | null)[]>([])
   const tap = useContext(TapCtx)
+  const R = [0.2, 0.16, 0.125, 0.09, 0.06]
   useFrame(({ clock }) => {
-    if (!tail.current) return
     const t = clock.elapsedTime
     const fast = t - tap.current < 1.6 || sg(t, 12, 4.5, 7) >= 0
-    tail.current.rotation.y = Math.sin(t * (fast ? 12 : 4)) * 0.4
+    segs.current.forEach((s, i) => {
+      if (!s) return
+      s.rotation.y = Math.sin(t * (fast ? 9 : 2.6) - i * 0.7) * (fast ? 0.35 : 0.22)
+      s.rotation.x = 0.08 + Math.sin(t * 1.8 - i * 0.5) * 0.03
+    })
+  })
+  const seg = (i: number): ReactNode => {
+    if (i >= R.length) return null
+    return (
+      <group ref={(el) => { segs.current[i] = el }} position={[0, 0, i === 0 ? 0 : -R[i - 1] * 1.25]}>
+        <Ball p={[0, 0, -R[i] * 0.9]} r={R[i]} c={i % 2 ? DINO.green : DINO.dark} s={[0.95, 0.9, 1.35]} />
+        {i < 4 && <Plate p={[0, R[i] * 0.85, -R[i] * 0.9]} h={0.07 + R[i] * 0.3} tilt={-0.5} />}
+        {seg(i + 1)}
+      </group>
+    )
+  }
+  return <group position={[0, 0.24, -0.26]}>{seg(0)}</group>
+}
+
+/** Chunky legs with three-toed feet that take little steps in place. */
+function DinoLegs() {
+  const feet = useRef<(Group | null)[]>([])
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime
+    feet.current.forEach((f, i) => {
+      if (!f) return
+      const s = Math.sin(t * 2.4 + i * Math.PI)
+      f.position.y = Math.max(s, 0) * 0.035
+      f.rotation.x = -Math.max(s, 0) * 0.25
+    })
   })
   return (
-    <group ref={tail} position={[0, 0.2, -0.3]}>
-      <mesh position={[0, 0, -0.2]} rotation={[-Math.PI / 2, 0, 0]} castShadow>
-        <coneGeometry args={[0.15, 0.5, 12]} />
-        <meshPhysicalMaterial color="#6ee7b7" roughness={0.8} sheen={1} sheenColor="#ffffff" />
-      </mesh>
-    </group>
+    <>
+      {[-1, 1].map((sx, i) => (
+        <group key={sx} ref={(el) => { feet.current[i] = el }} position={[sx * 0.17, 0, 0]}>
+          <Ball p={[0, 0.14, -0.02]} r={0.16} c={DINO.green} s={[0.85, 1.15, 1]} />
+          <Ball p={[0, 0.04, 0.1]} r={0.1} c={DINO.dark} s={[1, 0.55, 1.6]} />
+          {[-0.05, 0, 0.05].map((x) => (
+            <Ball key={x} p={[x, 0.025, 0.26]} r={0.032} c={DINO.belly} s={[1, 0.8, 1.3]} />
+          ))}
+        </group>
+      ))}
+    </>
   )
 }
 
 function Dino() {
-  const green = '#6ee7b7'
+  const g = DINO.green
   return (
-    <Pet position={[1.3, 0.07, 1.1]} pose={dinoPose} intro={2.1} name="Rexy" tagY={1.3} emoji="🦖" sound={sfx.roar}>
-      <Ball p={[0, 0.28, 0]} r={0.28} c={green} s={[1, 0.95, 1.2]} />
-      <Ball p={[0, 0.2, 0.1]} r={0.2} c="#d8f9e8" s={[0.9, 0.9, 1]} />
-      <DinoHead />
-      {[0.1, 0, -0.1].map((z, i) => (
-        <mesh key={i} position={[0, 0.58 - i * 0.05, z - 0.05]} castShadow>
-          <coneGeometry args={[0.06, 0.14, 4]} />
-          <meshStandardMaterial color="#ff9f6b" roughness={0.5} />
-        </mesh>
+    <Pet position={[1.3, 0.07, 1.1]} pose={dinoPose} intro={2.1} name="Rexy" tagY={1.5} emoji="🦖" sound={sfx.roar}>
+      <DinoLegs />
+      <Ball p={[0, 0.34, -0.06]} r={0.3} c={g} s={[1.02, 1.1, 1.15]} />
+      <Ball p={[0, 0.58, 0.04]} r={0.22} c={g} s={[1, 1.1, 1]} />
+      <Ball p={[0, 0.36, 0.12]} r={0.25} c={DINO.belly} s={[0.85, 1.25, 0.6]} />
+      {[0.5, 0.38, 0.26].map((y) => (
+        <Ball key={y} p={[0, y, 0.255]} r={0.2} c="#ffe3a3" s={[0.8, 0.05, 0.25]} />
       ))}
+      {[[-0.14, 0.52, -0.18], [0.12, 0.42, -0.24], [-0.1, 0.28, -0.3], [0.16, 0.6, -0.1]].map(([x, y, z], i) => (
+        <Ball key={i} p={[x, y, z]} r={0.045} c={DINO.dark} s={[1, 1, 0.5]} />
+      ))}
+      <Plate p={[0, 0.9, -0.02]} h={0.13} tilt={-0.35} />
+      <Plate p={[0, 0.76, -0.2]} h={0.16} tilt={-0.55} />
+      <Plate p={[0, 0.58, -0.32]} h={0.17} tilt={-0.65} />
+      <Plate p={[0, 0.4, -0.38]} h={0.14} tilt={-0.7} />
+      <DinoHead />
       <DinoTail />
-      <Arm p={[-0.22, 0.32, 0.22]} side={-1} c={green} r={0.05} len={1.3} />
-      <Arm p={[0.22, 0.32, 0.22]} side={1} c={green} r={0.05} len={1.3} />
-      <Ball p={[-0.14, 0.03, 0.05]} r={0.09} c={green} s={[1, 0.6, 1.4]} />
-      <Ball p={[0.14, 0.03, 0.05]} r={0.09} c={green} s={[1, 0.6, 1.4]} />
+      <Arm p={[-0.24, 0.52, 0.2]} side={-1} c={g} r={0.045} len={1.2} />
+      <Arm p={[0.24, 0.52, 0.2]} side={1} c={g} r={0.045} len={1.2} mode="wave" off={1.5} />
     </Pet>
   )
 }
