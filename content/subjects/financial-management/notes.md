@@ -145,7 +145,7 @@ Planning and evaluating long-term investment in fixed assets whose benefits come
 
 *ARR*: profit after depreciation = 15,000, 15,000, 15,000, 5,000; average = Rs 12,500. Average investment = 1,00,000 / 2 = 50,000. **ARR = 12,500 / 50,000 = 25%** (on initial investment it would be 12.5%).
 
-*NPV at 10%*: PV = 40,000 x 0.9091 + 40,000 x 0.8264 + 40,000 x 0.7513 + 30,000 x 0.6830 = 36,364 + 33,058 + 30,053 + 20,490 = Rs 1,19,964.
+*NPV at 10%* (exact discount factors; with 4-digit table values you get about Rs 1,19,960): PV = 40,000 x 0.9091 + 40,000 x 0.8264 + 40,000 x 0.7513 + 30,000 x 0.6830 = 36,364 + 33,058 + 30,053 + 20,490 = Rs 1,19,964.
 **NPV = 1,19,964 - 1,00,000 = Rs 19,964** (positive, accept). **PI = 1.20**.
 
 *IRR*: NPV at 15% = Rs 8,482; NPV at 20% = Rs -1,273. IRR = 15 + [8,482 / (8,482 + 1,273)] x 5 = 15 + 4.35 = **about 19.35%**, above 10%, so accept.
