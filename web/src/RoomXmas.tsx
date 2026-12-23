@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { useLite } from './perf'
 import { bulbGeo, getBulbMats, GiftTap, Twinkle, XmasTree } from './GardenChristmas'
 
 /** Christmas inside the desk room: twinkling string lights round the window and curtains, a tabletop tree, two tiny trees on
@@ -34,6 +35,7 @@ function Strand({ pts, n, sag = 0, offset = 0, scale = 1.25 }: { pts: P[]; n: nu
 }
 
 export default function RoomXmas() {
+  const lite = useLite()
   const zL = WALL_Z + 0.62 // just in front of the curtains
   // along the curtain rod, in swags
   const rod: P[] = [[-3.4, 3.15, zL], [-2.3, 3.15, zL], [-1.1, 3.15, zL], [0.1, 3.15, zL], [1.2, 3.15, zL], [2.3, 3.15, zL], [3.5, 3.15, zL], [4.6, 3.15, zL]]
@@ -55,7 +57,7 @@ export default function RoomXmas() {
       <Strand pts={wallR} n={30} sag={0.35} offset={3} />
       <Strand pts={frame} n={40} offset={5} scale={1.0} />
       {/* tabletop trees */}
-      <XmasTree x={3.95} z={-1.7} y={0.07} s={0.4} glow />
+      <XmasTree x={3.95} z={-1.7} y={0.07} s={0.4} glow={!lite} />
       <XmasTree x={-3.55} z={-1.9} y={0.07} s={0.3} />
       {/* tiny trees on the window sill */}
       <XmasTree x={-0.3} z={-2.72} y={0.63} s={0.17} />
@@ -76,7 +78,7 @@ export default function RoomXmas() {
         </group>
       ))}
       {/* a soft warm glow from the window lights */}
-      <pointLight position={[1.2, 2.9, zL + 0.3]} color="#ffc98a" intensity={3} distance={6} decay={2} />
+      {!lite && <pointLight position={[1.2, 2.9, zL + 0.3]} color="#ffc98a" intensity={3} distance={6} decay={2} />}
     </group>
   )
 }
