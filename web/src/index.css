@@ -837,3 +837,6 @@ mark { background: #fde68a; color: #1a1500; border-radius: 4px; padding: 0 2px; 
   .qz-learn, .qz-stats { justify-content: center; }
   .qz-past li { grid-template-columns: 3rem 1fr 5.4rem; }
 }
+
+.qz-mode { text-align: left; }
+.qz-mode .i-row { justify-content: flex-start; }

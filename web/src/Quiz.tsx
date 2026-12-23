@@ -43,7 +43,7 @@ function Ring({ pct, label, size = 104, tone }: { pct: number; label: string; si
     <div className={`ring ${t}`} style={{ width: size, height: size }} role="img" aria-label={`${pct}% ${label}`}>
       <svg viewBox="0 0 100 100">
         <circle className="ring-bg" cx="50" cy="50" r={r} />
-        <circle className="ring-fg" cx="50" cy="50" r={r} strokeDasharray={`${(c * Math.max(0, Math.min(100, pct))) / 100} ${c}`} transform="rotate(-90 50 50)" />
+        {pct > 0 && <circle className="ring-fg" cx="50" cy="50" r={r} strokeDasharray={`${(c * Math.max(0, Math.min(100, pct))) / 100} ${c}`} transform="rotate(-90 50 50)" />}
       </svg>
       <b>{pct}%</b>
       <small>{label}</small>
@@ -199,7 +199,7 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
         <div className="qz-hero">
           <Ring pct={L0.pct} label="learned" size={mock ? 124 : 104} />
           <div className="qz-hero-t">
-            <h2>{mock ? 'Mock test' : locked ? 'Unit MCQs' : 'Test setup'}</h2>
+            <h2>{mock ? 'Your progress' : locked ? 'Unit MCQs' : 'Test setup'}</h2>
             <p className="muted">
               {mock ? 'Questions from every unit, like the real paper. ' : ''}
               {pool.length} questions available. Star a question to find it again under <b>Saved</b>.
