@@ -5,6 +5,7 @@ import * as THREE from 'three'
 import { sfx } from './audio'
 import { setLite, useLite } from './perf'
 import { gust } from './Window'
+import GardenExtras from './GardenExtras'
 
 /** Tiny seeded random so the garden always looks the same. */
 function rng(seed: number) {
@@ -568,6 +569,7 @@ function World() {
       <Tree />
       <Flowers />
       <Petals />
+      <GardenExtras />
       <Butterfly c="#fff3b0" r={4} s={0.5} o={0} y={1.5} />
       <Butterfly c="#ffd1e8" r={3} s={0.7} o={2} y={1.2} />
       <Butterfly c="#ffffff" r={5} s={0.4} o={4} y={2.0} />
