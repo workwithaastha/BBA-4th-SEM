@@ -570,29 +570,78 @@ function Mug() {
   )
 }
 
+const CACTUS_LINES = [
+  'Ouch! Careful, I am prickly!',
+  'I only need water once a week. Do not forget me!',
+  'Fun fact: I can live without water for ages. Can you skip chai that long?',
+  'Hug me? Maybe not. Wave from far away instead.',
+  'I am not grumpy. I am just spiky on the outside.',
+  'Sunshine is my favourite subject. What is yours?',
+  'Study a little, rest a little. I will keep watch.',
+  'You are doing great. I am rooting for you. Get it? Rooting!',
+  'Even a cactus blooms when the time is right. So will you.',
+  'Pssst, drink some water. I will not tell anyone.',
+]
+
+/** The little cactus on the desk: tap it and it wobbles, goes "ouch" and chats. */
 function Plant() {
   const leaves = useRef<THREE.Group>(null)
-  useFrame(({ clock }) => {
-    if (leaves.current) leaves.current.rotation.z = Math.sin(clock.elapsedTime * 1.2) * 0.05
+  const pot = useRef<THREE.Group>(null)
+  const clock = useThree((s) => s.clock)
+  const tapAt = useRef(-99)
+  const [line, setLine] = useState<string | null>(null)
+  const n = useRef(Math.floor(Math.random() * CACTUS_LINES.length))
+  const timer = useRef(0)
+  useEffect(() => () => window.clearTimeout(timer.current), [])
+  const tap = (e: { stopPropagation: () => void }) => {
+    e.stopPropagation()
+    tapAt.current = clock.elapsedTime
+    const text = CACTUS_LINES[n.current++ % CACTUS_LINES.length]
+    setLine(text)
+    sfx.boing()
+    window.setTimeout(() => babble('Cactus', text), 250)
+    window.clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => setLine(null), 5200)
+  }
+  useFrame(({ clock: c }) => {
+    const k = c.elapsedTime - tapAt.current
+    if (leaves.current) leaves.current.rotation.z = Math.sin(c.elapsedTime * 1.2) * 0.05
+    if (pot.current) {
+      const w = k < 1 ? Math.sin(k * 22) * 0.12 * (1 - k) : 0
+      pot.current.rotation.z = w
+      pot.current.scale.set(1 + Math.abs(w) * 0.4, 1 - Math.abs(w) * 0.5, 1 + Math.abs(w) * 0.4)
+    }
   })
   return (
     <Pop position={[2.1, 0.07, -0.7]} delay={1.1}>
-      <mesh position={[0, 0.2, 0]} castShadow>
-        <cylinderGeometry args={[0.25, 0.18, 0.4, 20]} />
-        <meshStandardMaterial color="#ff9f6b" roughness={0.7} />
-      </mesh>
-      <group ref={leaves} position={[0, 0.4, 0]}>
-        {[0, 1, 2, 3, 4].map((i) => (
-          <mesh key={i} position={[Math.sin(i * 1.3) * 0.15, 0.2 + (i % 2) * 0.1, Math.cos(i * 1.3) * 0.15]} castShadow>
-            <sphereGeometry args={[0.18, 16, 16]} />
-            <meshStandardMaterial color="#4cc38a" roughness={0.6} />
-          </mesh>
-        ))}
-        <mesh position={[0.1, 0.52, 0.05]}>
-          <sphereGeometry args={[0.06, 12, 12]} />
-          <meshStandardMaterial color="#ff5c8a" emissive="#ff5c8a" emissiveIntensity={0.3} />
+      <group
+        ref={pot}
+        onClick={tap}
+        onPointerOver={() => { document.body.style.cursor = 'pointer' }}
+        onPointerOut={() => { document.body.style.cursor = '' }}
+      >
+        <mesh position={[0, 0.2, 0]} castShadow>
+          <cylinderGeometry args={[0.25, 0.18, 0.4, 20]} />
+          <meshStandardMaterial color="#ff9f6b" roughness={0.7} />
         </mesh>
+        <group ref={leaves} position={[0, 0.4, 0]}>
+          {[0, 1, 2, 3, 4].map((i) => (
+            <mesh key={i} position={[Math.sin(i * 1.3) * 0.15, 0.2 + (i % 2) * 0.1, Math.cos(i * 1.3) * 0.15]} castShadow>
+              <sphereGeometry args={[0.18, 16, 16]} />
+              <meshStandardMaterial color="#4cc38a" roughness={0.6} />
+            </mesh>
+          ))}
+          <mesh position={[0.1, 0.52, 0.05]}>
+            <sphereGeometry args={[0.06, 12, 12]} />
+            <meshStandardMaterial color="#ff5c8a" emissive="#ff5c8a" emissiveIntensity={0.3} />
+          </mesh>
+        </group>
       </group>
+      {line && (
+        <Html position={[0, 1.35, 0]} center zIndexRange={[20, 10]} style={{ pointerEvents: 'none' }}>
+          <div className="pet-say" key={line}>{line}</div>
+        </Html>
+      )}
     </Pop>
   )
 }

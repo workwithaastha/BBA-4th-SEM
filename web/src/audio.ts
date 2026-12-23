@@ -218,6 +218,7 @@ const BABBLE: Record<string, Babble> = {
   Biscuit: { type: 'sawtooth', base: 520, semis: [0, 2, 5, 7, 9], dur: 0.17, gap: 0.19, glide: 1.45, vol: 0.09, filter: ['bandpass', 1500, 2.5] },
   Petal: { type: 'sine', base: 2000, semis: [0, 2, 4, 7, 9, 12], dur: 0.045, gap: 0.055, glide: 1.1, vol: 0.09 },
   Misty: { type: 'sine', base: 1250, semis: [0, 2, 5, 7, 9], dur: 0.11, gap: 0.12, glide: 0.97, vol: 0.11, vib: 4 },
+  Cactus: { type: 'triangle', base: 520, semis: [0, 3, 5, 8, 10], dur: 0.09, gap: 0.1, glide: 1.15, vol: 0.14, filter: ['bandpass', 1800, 1.5] },
   Chai: { type: 'sine', base: 392, semis: [0, 2, 4, 7, 9], dur: 0.14, gap: 0.15, glide: 0.9, vol: 0.2, vib: 5 },
   Sunny: { type: 'square', base: 1050, semis: [0, 4, 7, 12, 7, 4], dur: 0.065, gap: 0.085, glide: 1.0, vol: 0.045 },
 }
