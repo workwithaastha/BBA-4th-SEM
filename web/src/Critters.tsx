@@ -764,31 +764,81 @@ function Cat() {
   )
 }
 
-// ---------- Bao the panda: munches bamboo, sways, tumbles. Tap: happy spin-hop.
+// ---------- Bao the panda: munches bamboo, kung-fu moves, spin kick, polite bow, a big sneeze, waves. Tap: "Hi-yah!" flying jump.
 const baoPose: PoseFn = (T, tp) => {
   const p: Pose = {}
-  let a = sg(T, 13, 0, 4)
+  let a = sg(T, 14, 0, 3.5) // munch
   if (a >= 0) {
     p.rx = 0.12 + Math.sin(a * Math.PI * 12) * 0.05
     p.y = Math.abs(Math.sin(a * Math.PI * 12)) * 0.015
   }
-  a = sg(T, 13, 4, 7)
-  if (a >= 0) p.rz = Math.sin(a * Math.PI * 4) * 0.2
-  a = sg(T, 13, 8, 10.5)
+  a = sg(T, 14, 3.5, 6.5) // kung-fu stance, turning side to side
   if (a >= 0) {
-    p.rz = a * Math.PI * 2
-    p.y = bump(a) * 0.18
-    p.x = Math.sin(a * Math.PI) * 0.0
+    p.sy = 0.92
+    p.sx = 1.05
+    p.rx = 0.1
+    p.rz = Math.sin(a * Math.PI * 8) * 0.06
+    p.ry = Math.sin(a * Math.PI * 4) * 0.4
   }
-  a = sg(T, 13, 11, 12.5)
-  if (a >= 0) p.sy = 1 + Math.sin(a * Math.PI * 6) * 0.05
+  a = sg(T, 14, 6.5, 8.5) // spin kick
+  if (a >= 0) {
+    p.ry = a * Math.PI * 4
+    p.y = bump(a) * 0.32
+    p.rz = bump(a) * 0.22
+  }
+  a = sg(T, 14, 8.5, 10) // polite bow
+  if (a >= 0) p.rx = bump(a) * 0.55
+  a = sg(T, 14, 10, 11.5) // ahh... ahh... ACHOO!
+  if (a >= 0) {
+    if (a < 0.7) {
+      p.rx = -0.3 * (a / 0.7)
+      p.sy = 1 + (a / 0.7) * 0.05
+    } else {
+      const k = (a - 0.7) / 0.3
+      p.rx = -0.3 * (1 - k) + 0.4 * bump(k)
+      p.sy = 1.05 - 0.12 * bump(k)
+      p.y = bump(k) * 0.08
+    }
+  }
+  a = sg(T, 14, 12, 14) // happy sway
+  if (a >= 0) p.rz = Math.sin(a * Math.PI * 4) * 0.12
   if (tp < 1.3) {
     const k = tp / 1.3
     p.ry = k * Math.PI * 4
-    p.y = (p.y ?? 0) + Math.abs(Math.sin(k * Math.PI * 2)) * 0.45
-    p.sy = 1 + Math.sin(k * Math.PI * 8) * 0.08 * (1 - k)
+    p.y = (p.y ?? 0) + bump(k) * 0.6
+    p.rx = -0.25 * bump(k)
+    p.sy = 1 + Math.sin(k * Math.PI * 8) * 0.06 * (1 - k)
   }
   return p
+}
+
+/** Panda arm that can throw kung-fu punches, wave hello, and thrust out on a tap. */
+function PandaArm({ p, side, c, off = 0 }: { p: V3; side: 1 | -1; c: string; off?: number }) {
+  const g = useRef<Group>(null)
+  const tap = useContext(TapCtx)
+  useFrame(({ clock }) => {
+    if (!g.current) return
+    const t = clock.elapsedTime
+    let x = 0
+    let z = 0.28 + Math.sin(t * 2 + off) * 0.05
+    const k = sg(t, 14, 3.5, 6.5)
+    if (k >= 0) {
+      x = -Math.max(Math.sin(k * Math.PI * 8 + (side > 0 ? 0 : Math.PI)), 0) * 1.6
+      z = 0.5
+    }
+    const w = sg(t, 14, 12, 14)
+    if (w >= 0 && side > 0) z = 2.3 + Math.sin(t * 9) * 0.35
+    if (t - tap.current < 1.3) {
+      x = -1.4
+      z = 0.45
+    }
+    g.current.rotation.set(x, 0, side * z)
+  })
+  return (
+    <group ref={g} position={p}>
+      <Ball p={[0, -0.075 * 1.7 * 0.9, 0]} r={0.075} c={c} s={[0.7, 1.7, 0.7]} />
+    </group>
+  )
 }
 
 function Panda() {
@@ -809,8 +859,8 @@ function Panda() {
       <Ball glossy p={[0, 0.7, 0.3]} r={0.035} c={black} s={[1.3, 0.8, 0.8]} />
       <Ball p={[-0.17, 0.66, 0.2]} r={0.045} c="#ffb3c6" s={[1.4, 0.8, 0.4]} />
       <Ball p={[0.17, 0.66, 0.2]} r={0.045} c="#ffb3c6" s={[1.4, 0.8, 0.4]} />
-      <Arm p={[-0.29, 0.42, 0.06]} side={-1} c={black} r={0.075} len={1.7} />
-      <Arm p={[0.29, 0.42, 0.06]} side={1} c={black} r={0.075} len={1.7} mode="wave" off={1} />
+      <PandaArm p={[-0.29, 0.42, 0.06]} side={-1} c={black} />
+      <PandaArm p={[0.29, 0.42, 0.06]} side={1} c={black} off={1} />
       {/* bamboo snack */}
       <mesh position={[0.34, 0.2, 0.28]} rotation={[0, 0, 0.12]} castShadow>
         <cylinderGeometry args={[0.025, 0.025, 0.55, 8]} />
