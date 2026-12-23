@@ -588,3 +588,7 @@ body { color: var(--text); }
 .garden-title { margin-top: auto; align-self: center; text-align: center; padding: 10px 20px; border-radius: 18px; background: #0b0b0dcc; border: 1px solid #ffffff1f; backdrop-filter: blur(6px); display: grid; gap: 2px; max-width: 92vw; }
 .garden-title b { color: #ffb454; font-size: 1.05rem; }
 .garden-title small { color: var(--muted); }
+
+/* lazy-load placeholder */
+.loading { position: fixed; inset: 0; display: grid; place-items: center; background: var(--splash-grad); color: var(--muted); font-weight: 700; letter-spacing: 0.08em; z-index: 5; animation: load-pulse 1.4s ease-in-out infinite; }
+@keyframes load-pulse { 50% { opacity: 0.6; } }

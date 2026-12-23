@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { Moon, Sun } from './Extras'
+import { useLite } from './perf'
 import { skyTexture, streakTexture } from './textures'
 
 /** Window geometry (world units). The wall sits behind the desk; the opening shows the outside view. */
@@ -71,6 +72,7 @@ function Frame() {
 
 /** The painted world outside: sky, hills, the moon (or sun), drifting stars. */
 function Outside({ night }: { night: boolean }) {
+  const lite = useLite()
   const map = useMemo(() => skyTexture(night), [night])
   return (
     <group>
@@ -79,7 +81,7 @@ function Outside({ night }: { night: boolean }) {
         <meshBasicMaterial map={map} toneMapped={false} />
       </mesh>
       {night ? <Moon position={[1.7, 2.35, -6.2]} scale={1.25} /> : <Sun position={[1.7, 2.3, -6.2]} scale={1.1} />}
-      <Sparkles count={night ? 40 : 14} scale={[7, 3, 1]} position={[1.6, 2, -5]} size={night ? 5 : 3} speed={0.3} color={night ? '#fff2a8' : '#ffffff'} />
+      {!lite && <Sparkles count={night ? 40 : 14} scale={[7, 3, 1]} position={[1.6, 2, -5]} size={night ? 5 : 3} speed={0.3} color={night ? '#fff2a8' : '#ffffff'} />}
     </group>
   )
 }
@@ -230,11 +232,12 @@ function Portal({ onOpen }: { onOpen: () => void }) {
 }
 
 export default function Window({ night, onOpen }: { night: boolean; onOpen: () => void }) {
+  const lite = useLite()
   return (
     <group>
       <Portal onOpen={onOpen} />
       <Outside night={night} />
-      <Streaks />
+      {!lite && <Streaks />}
       <Wall night={night} />
       <Frame />
       <Rod night={night} />
@@ -250,8 +253,8 @@ export default function Window({ night, onOpen }: { night: boolean; onOpen: () =
         distance={22}
         decay={1.4}
         color={night ? '#b9c6ff' : '#fff1c9'}
-        castShadow
-        shadow-mapSize={[1024, 1024]}
+        castShadow={!lite}
+        shadow-mapSize={[512, 512]}
         shadow-bias={-0.0004}
       />
     </group>

@@ -1,8 +1,9 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { OrbitControls, Sparkles, Stars } from '@react-three/drei'
+import { OrbitControls, PerformanceMonitor, Sparkles, Stars } from '@react-three/drei'
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { sfx } from './audio'
+import { setLite, useLite } from './perf'
 import { gust } from './Window'
 
 /** Tiny seeded random so the garden always looks the same. */
@@ -113,7 +114,7 @@ function Ground() {
     const m = new THREE.Matrix4()
     const q = new THREE.Quaternion()
     const out: THREE.Matrix4[] = []
-    for (let i = 0; i < 520; i++) {
+    for (let i = 0; i < 360; i++) {
       const a = rand() * Math.PI * 2
       const r = Math.sqrt(rand()) * 16
       const s = 0.6 + rand() * 0.9
@@ -145,7 +146,7 @@ function Ground() {
           <meshStandardMaterial color={i % 2 ? '#14281d' : '#183223'} roughness={1} />
         </mesh>
       ))}
-      <instancedMesh ref={tuft} args={[undefined, undefined, tufts.length]} castShadow>
+      <instancedMesh ref={tuft} args={[undefined, undefined, tufts.length]}>
         <coneGeometry args={[0.05, 0.3, 4]} />
         <meshStandardMaterial color="#2c5e3c" roughness={1} />
       </instancedMesh>
@@ -292,7 +293,7 @@ function Tree() {
             <meshBasicMaterial color={i % 3 ? '#ffe9a8' : '#ffd1e0'} />
           </mesh>
         ))}
-        <Sparkles count={45} scale={[4.5, 3.5, 3.5]} position={[0, 5, 0]} size={5} speed={0.35} color="#ffe9b0" />
+        <Sparkles count={25} scale={[4.5, 3.5, 3.5]} position={[0, 5, 0]} size={5} speed={0.35} color="#ffe9b0" />
       </group>
       {/* hanging lantern */}
       <group position={[1.8, 3.2, 0.3]}>
@@ -337,21 +338,21 @@ function Tulip({ x, z, color, s, ph }: { x: number; z: number; color: string; s:
       onPointerOver={() => hand(g.current, true)}
       onPointerOut={() => hand(null, false)}
     >
-      <mesh position={[0, 0.45, 0]} castShadow>
+      <mesh position={[0, 0.45, 0]}>
         <cylinderGeometry args={[0.022, 0.028, 0.9, 6]} />
         <meshStandardMaterial color="#3f8f4f" roughness={0.9} />
       </mesh>
       {[0, 1, 2].map((i) => {
         const a = (i / 3) * Math.PI * 2
         return (
-          <mesh key={i} position={[Math.cos(a) * 0.05, 0.97, Math.sin(a) * 0.05]} rotation={[Math.sin(a) * 0.12, 0, -Math.cos(a) * 0.12]} scale={[0.55, 1.25, 0.5]} castShadow>
+          <mesh key={i} position={[Math.cos(a) * 0.05, 0.97, Math.sin(a) * 0.05]} rotation={[Math.sin(a) * 0.12, 0, -Math.cos(a) * 0.12]} scale={[0.55, 1.25, 0.5]}>
             <sphereGeometry args={[0.15, 10, 8]} />
             <meshStandardMaterial color={color} roughness={0.55} emissive={color} emissiveIntensity={0.08} />
           </mesh>
         )
       })}
       {[-1, 1].map((d) => (
-        <mesh key={d} position={[d * 0.1, 0.28, 0]} rotation={[0, 0, -d * 0.45]} scale={[1, 1, 0.22]} castShadow>
+        <mesh key={d} position={[d * 0.1, 0.28, 0]} rotation={[0, 0, -d * 0.45]} scale={[1, 1, 0.22]}>
           <coneGeometry args={[0.07, 0.62, 5]} />
           <meshStandardMaterial color="#357f44" roughness={0.9} />
         </mesh>
@@ -434,21 +435,22 @@ function Sunflower({ x, z, h, ph }: { x: number; z: number; h: number; ph: numbe
 }
 
 function Flowers() {
+  const lite = useLite()
   const { tulips, suns } = useMemo(() => {
     const r = rng(23)
     const avoidPath = (x: number, z: number) => Math.abs(x - (Math.sin((5.6 - z) / 1.05 * 0.55) * 0.9 - 0.2)) < 0.8 && z > -0.4
     const avoidPond = (x: number, z: number) => Math.hypot((x - 3.4) / 2.2, (z - 2.6) / 1.5) < 1
     const tulips: { x: number; z: number; color: string; s: number; ph: number }[] = []
     let guard = 0
-    while (tulips.length < 70 && guard++ < 800) {
+    while (tulips.length < (lite ? 36 : 55) && guard++ < 800) {
       const x = (r() - 0.5) * 13
       const z = 0.2 + r() * 5.4
       if (avoidPath(x, z) || avoidPond(x, z) || Math.hypot(x + 4.6, z + 3.2) < 1.5) continue
       tulips.push({ x, z, color: TULIP_COLORS[Math.floor(r() * TULIP_COLORS.length)], s: 0.8 + r() * 0.5, ph: r() * 6 })
     }
-    const suns = Array.from({ length: 13 }, (_, i) => ({ x: -6.8 + i * 1.12 + (r() - 0.5) * 0.5, z: -2.6 - r() * 1.6, h: 2.3 + r() * 1.1, ph: r() * 6 }))
+    const suns = Array.from({ length: lite ? 9 : 13 }, (_, i) => ({ x: -6.8 + i * 1.12 + (r() - 0.5) * 0.5, z: -2.6 - r() * 1.6, h: 2.3 + r() * 1.1, ph: r() * 6 }))
     return { tulips, suns }
-  }, [])
+  }, [lite])
   return (
     <group>
       {tulips.map((t, i) => (
@@ -534,20 +536,21 @@ function Intro({ ready }: { ready: React.MutableRefObject<boolean> }) {
 
 function World() {
   const ready = useRef(false)
+  const lite = useLite()
   return (
     <>
       <color attach="background" args={['#05060c']} />
       <fog attach="fog" args={['#0d1424', 14, 46]} />
       <Sky />
-      <Stars radius={60} depth={30} count={1800} factor={4} fade speed={0.6} />
+      <Stars radius={60} depth={30} count={lite ? 700 : 1500} factor={4} fade speed={0.6} />
       <hemisphereLight args={['#7f8fc0', '#1c2b20', 0.75]} />
       <ambientLight intensity={0.22} />
       <directionalLight
         position={[-8, 11, -9]}
         intensity={2.1}
         color="#d6defa"
-        castShadow
-        shadow-mapSize={[2048, 2048]}
+        castShadow={!lite}
+        shadow-mapSize={[1024, 1024]}
         shadow-camera-left={-14}
         shadow-camera-right={14}
         shadow-camera-top={14}
@@ -569,7 +572,7 @@ function World() {
       <Butterfly c="#ffd1e8" r={3} s={0.7} o={2} y={1.2} />
       <Butterfly c="#ffffff" r={5} s={0.4} o={4} y={2.0} />
       <Butterfly c="#ffd36b" r={3.5} s={0.6} o={1} y={1.0} />
-      <Sparkles count={90} scale={[16, 4.5, 11]} position={[0, 1.8, 1]} size={7} speed={0.5} color="#e8ffa0" />
+      <Sparkles count={lite ? 40 : 70} scale={[16, 4.5, 11]} position={[0, 1.8, 1]} size={7} speed={0.5} color="#e8ffa0" />
       <Intro ready={ready} />
       <OrbitControls
         target={[0, 1.6, 0]}
@@ -588,6 +591,7 @@ function World() {
 }
 
 export default function Garden({ onBack }: { onBack: () => void }) {
+  const lite = useLite()
   useEffect(() => {
     const k = (e: KeyboardEvent) => e.key === 'Escape' && onBack()
     window.addEventListener('keydown', k)
@@ -598,7 +602,8 @@ export default function Garden({ onBack }: { onBack: () => void }) {
   }, [onBack])
   return (
     <main className="garden">
-      <Canvas shadows camera={{ fov: 50, position: [0, 1.9, 15], near: 0.1, far: 120 }} dpr={[1, 2]}>
+      <Canvas shadows={!lite} camera={{ fov: 50, position: [0, 1.9, 15], near: 0.1, far: 120 }} dpr={lite ? 1 : [1, 1.5]}>
+        <PerformanceMonitor onFallback={() => setLite(true)} flipflops={2} />
         <World />
       </Canvas>
       <div className="garden-ui">

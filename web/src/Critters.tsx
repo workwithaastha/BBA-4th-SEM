@@ -10,6 +10,7 @@ import { popCurve } from './anim'
 import { babble, sfx } from './audio'
 import type { V3 } from './anim'
 import { burst } from './Extras'
+import { useLite } from './perf'
 import { isSpecial, partyBus, SPECIAL_LINES } from './special'
 import { blobTexture, fuzzTextures } from './textures'
 
@@ -36,16 +37,17 @@ const GEO_LO = new SphereGeometry(1, 14, 14)
 
 /** Plush ball: soft sheen + fuzzy bump, and two thin cut-out "hair" shells on bigger parts so edges look furry. */
 function Ball({ p, r, c, s = [1, 1, 1], glossy = false }: { p: V3; r: number; c: string; s?: V3; glossy?: boolean }) {
+  const lite = useLite()
   const fuzzy = !glossy && r >= 0.055
   const tip = useMemo(() => new Color(c).offsetHSL(0, 0, 0.05), [c])
   const F = fuzzy ? fuzzTextures() : null
   return (
     <group position={p} scale={[s[0] * r, s[1] * r, s[2] * r]}>
-      <mesh geometry={GEO} castShadow>
+      <mesh geometry={GEO} castShadow={!lite}>
         {glossy ? (
           <meshPhysicalMaterial color={c} roughness={0.12} clearcoat={1} clearcoatRoughness={0.08} />
         ) : (
-          <meshPhysicalMaterial color={c} roughness={0.92} sheen={1} sheenRoughness={0.45} sheenColor="#ffffff" bumpMap={F?.bump ?? null} bumpScale={F ? 2 : 0} />
+          lite ? <meshStandardMaterial color={c} roughness={0.95} bumpMap={F?.bump ?? null} bumpScale={F ? 2 : 0} /> : <meshPhysicalMaterial color={c} roughness={0.92} sheen={1} sheenRoughness={0.45} sheenColor="#ffffff" bumpMap={F?.bump ?? null} bumpScale={F ? 2 : 0} />
         )}
       </mesh>
       {F && (
@@ -53,9 +55,11 @@ function Ball({ p, r, c, s = [1, 1, 1], glossy = false }: { p: V3; r: number; c:
           <mesh geometry={GEO_LO} scale={1.035}>
             <meshStandardMaterial color={c} roughness={1} alphaMap={F.a1} alphaTest={0.5} />
           </mesh>
-          <mesh geometry={GEO_LO} scale={1.07}>
-            <meshStandardMaterial color={tip} roughness={1} alphaMap={F.a2} alphaTest={0.5} />
-          </mesh>
+          {!lite && (
+            <mesh geometry={GEO_LO} scale={1.07}>
+              <meshStandardMaterial color={tip} roughness={1} alphaMap={F.a2} alphaTest={0.5} />
+            </mesh>
+          )}
         </>
       )}
     </group>

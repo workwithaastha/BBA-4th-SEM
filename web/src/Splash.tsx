@@ -22,7 +22,7 @@ function Orbiter({ c, r, s, o, size, y }: (typeof orbiters)[number]) {
   })
   return (
     <mesh ref={m}>
-      <sphereGeometry args={[size, 48, 48]} />
+      <sphereGeometry args={[size, 28, 28]} />
       <MeshDistortMaterial color={c} distort={0.45} speed={3} roughness={0.2} />
     </mesh>
   )
@@ -53,7 +53,7 @@ function GooWorld({ mouse, night }: { mouse: React.MutableRefObject<[number, num
           <Orbiter key={o.c} {...o} />
         ))}
       </group>
-      <Sparkles count={60} scale={[9, 5, 3]} size={6} speed={0.5} color={night ? '#fff2a8' : '#ffffff'} />
+      <Sparkles count={40} scale={[9, 5, 3]} size={6} speed={0.5} color={night ? '#fff2a8' : '#ffffff'} />
     </>
   )
 }
@@ -67,7 +67,7 @@ export default function Splash({ onStart, disabled, night }: { onStart: () => vo
         mouse.current = [(e.clientX / window.innerWidth) * 2 - 1, (e.clientY / window.innerHeight) * 2 - 1]
       }}
     >
-      <Canvas camera={{ fov: 40, position: [0, 0, 7] }} dpr={[1, 2]}>
+      <Canvas camera={{ fov: 40, position: [0, 0, 7] }} dpr={[1, 1.5]}>
         <GooWorld mouse={mouse} night={night} />
       </Canvas>
       <div className="start">

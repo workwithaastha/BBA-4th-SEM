@@ -10,6 +10,7 @@ import { glowTexture, weaveTextures, woodTextures } from './textures'
 import Bunting from './Bunting'
 import Party3D from './Party3D'
 import Window from './Window'
+import { useLite } from './perf'
 
 const bookColors = ['#ff7aa2', '#7aa2ff', '#ffd166', '#6ee7b7']
 
@@ -540,6 +541,7 @@ function DeskTop() {
 }
 
 export default function Desk({ onOpen, onGarden, night, greeting, party = false }: { onOpen: () => void; onGarden: () => void; night: boolean; greeting: string; party?: boolean }) {
+  const lite = useLite()
   useEffect(() => {
     if (!party) return
     const id = setInterval(() => burst([(Math.random() - 0.5) * 6, 1.4 + Math.random() * 1.4, (Math.random() - 0.5) * 2.5]), 2600)
@@ -559,8 +561,8 @@ export default function Desk({ onOpen, onGarden, night, greeting, party = false 
         position={night ? [-4, 6, 3] : [4, 6, 3]}
         color={night ? '#a9b8ff' : '#ffffff'}
         intensity={night ? 0.8 : 1.8}
-        castShadow
-        shadow-mapSize={[2048, 2048]}
+        castShadow={!lite}
+        shadow-mapSize={[1024, 1024]}
         shadow-camera-left={-7}
         shadow-camera-right={7}
         shadow-camera-top={6}
@@ -571,7 +573,7 @@ export default function Desk({ onOpen, onGarden, night, greeting, party = false 
         shadow-radius={4}
       />
       <Sky night={night} />
-      <Stars />
+      {!lite && <Stars />}
       <Window night={night} onOpen={onGarden} />
       {party && <Bunting />}
       {party && <Party3D night={night} />}

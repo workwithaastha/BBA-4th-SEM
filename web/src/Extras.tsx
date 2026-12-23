@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { easeOutCubic, Pop } from './anim'
 import { sfx } from './audio'
+import { useLite } from './perf'
 
 function heartShape() {
   const s = new THREE.Shape()
@@ -193,13 +194,14 @@ export function Moon({ position = [3.7, 3.0, -3.5], scale = 1 }: { position?: [n
 }
 
 export function Sky({ night = false }: { night?: boolean }) {
+  const lite = useLite()
   return (
     <>
       <Cloud y={2.6} z={-5.3} speed={0.12} offset={0} scale={1.2} night={night} />
       <Cloud y={1.4} z={-6} speed={0.08} offset={5} scale={1.6} night={night} />
       <Cloud y={3.4} z={-5.6} speed={0.1} offset={9} scale={0.9} night={night} />
       <Sparkles
-        count={night ? 100 : 50}
+        count={lite ? 25 : night ? 60 : 40}
         scale={[8, 4.5, 4]}
         size={night ? 6 : 5}
         speed={0.4}

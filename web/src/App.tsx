@@ -1,18 +1,18 @@
-import { Canvas } from '@react-three/fiber'
-import { useEffect, useRef, useState } from 'react'
-import Desk from './Desk'
-import Garden from './Garden'
-import { CameraFit } from './Extras'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import { GooDefs, GooWipe } from './Goo'
 import { setNightAudio, sfx, startAmbient, unlock } from './audio'
 import { useSpecial } from './special'
 import SoundToggle from './SoundToggle'
-import Surprise from './Surprise'
-import Splash from './Splash'
-import Subjects from './Subjects'
-import SubjectPage from './SubjectPage'
+import { lazyPage } from './perf'
 import { useKolkata } from './theme'
 import type { Last } from './store'
+
+const Splash = lazyPage(() => import('./Splash'))
+const Home = lazyPage(() => import('./Home'))
+const Garden = lazyPage(() => import('./Garden'))
+const Subjects = lazyPage(() => import('./Subjects'))
+const SubjectPage = lazyPage(() => import('./SubjectPage'))
+const Surprise = lazyPage(() => import('./Surprise'))
 
 import './index.css'
 
@@ -82,30 +82,28 @@ export default function App() {
     else setWipe('in')
   }
 
+  // warm up the heavy chunks while she is still on the splash screen
+  useEffect(() => {
+    const idle = (window as unknown as { requestIdleCallback?: (f: () => void) => number }).requestIdleCallback ?? ((f: () => void) => window.setTimeout(f, 1200))
+    idle(() => {
+      void import('./Home')
+      void import('./Subjects')
+    })
+  }, [])
+
   return (
     <>
       <GooDefs />
       <SoundToggle />
-      {page === 'splash' && <Splash onStart={() => go('home')} disabled={wipe !== null} night={night} />}
-      {page === 'home' && (
-        <main className={zoom ? 'hero zoom' : 'hero'}>
-          <div className="blob b1" />
-          <div className="blob b2" />
-          <div className="blob b3" />
-          <div className="stage">
-            <Canvas shadows camera={{ fov: 55, position: [0, 3, 8] }} dpr={[1, 2]}>
-              <CameraFit />
-              <Desk onOpen={() => go('subjects')} onGarden={() => go('garden')} night={night} greeting={special ? 'Happy Birthday Astha 🎂' : greeting.text} party={special} />
-            </Canvas>
-          </div>
-          <div className="vignette" aria-hidden />
-        </main>
-      )}
-      {page === 'garden' && <Garden onBack={() => go('home')} />}
-      {page === 'subjects' && <Subjects onBack={() => go('home')} onOpen={(sl, from) => go('subject', sl, from)} greeting={greeting} />}
-      {page === 'subject' && <SubjectPage key={slug + (resume ? 'r' : '')} slug={slug} resume={resume} onBack={() => go('subjects')} />}
+      <Suspense fallback={<div className="loading">Loading…</div>}>
+        {page === 'splash' && <Splash onStart={() => go('home')} disabled={wipe !== null} night={night} />}
+        {page === 'home' && <Home onOpen={() => go('subjects')} onGarden={() => go('garden')} night={night} greeting={special ? 'Happy Birthday Astha 🎂' : greeting.text} party={special} zoom={zoom} />}
+        {page === 'garden' && <Garden onBack={() => go('home')} />}
+        {page === 'subjects' && <Subjects onBack={() => go('home')} onOpen={(sl, from) => go('subject', sl, from)} greeting={greeting} />}
+        {page === 'subject' && <SubjectPage key={slug + (resume ? 'r' : '')} slug={slug} resume={resume} onBack={() => go('subjects')} />}
+        {special && <Surprise active ready={page !== 'splash'} />}
+      </Suspense>
       <div className="mode-chip">🕒 {time} IST</div>
-      <Surprise active={special} ready={page !== 'splash'} />
       {wipe && <GooWipe phase={wipe} />}
     </>
   )
