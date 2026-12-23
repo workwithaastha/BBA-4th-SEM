@@ -36,7 +36,7 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
   const units = [...new Set(mcqs.map((m) => m.unit))].sort()
   const [unit, setUnit] = useState(0) // 0 = all units
   const [count, setCount] = useState(0) // 0 = all
-  const [mode, setMode] = useState<Mode>('practice')
+  const [mode, setMode] = useState<Mode>('exam')
   const [timed, setTimed] = useState(false)
   const [shuf, setShuf] = useState(false)
   const [run, setRun] = useState<Run | null>(null)
