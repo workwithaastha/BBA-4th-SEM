@@ -114,7 +114,7 @@ type Voice = { lines: string[]; pitch: number; rate: number }
 const VOICES: Record<string, Voice> = {
   Mochi: { pitch: 1.9, rate: 1.1, lines: ['Hi Astha! How was your day? 🥰', 'Did you eat yet? Mochi is worried! 🥕', 'Binky binky! Come study with me! 🐰', 'You are my favourite human 💕'] },
   Honey: { pitch: 0.95, rate: 0.85, lines: ['Come here, big hug? 🧸💗', 'Did you drink water today, love?', 'Tell Honey one good thing from your day 🥺', 'Honey is so proud of you 💖'] },
-  Pebble: { pitch: 1.5, rate: 1.25, lines: ['Waddle waddle! How are you feeling? 🐧', 'Did anyone make you smile today?', 'One more unit? Pwease? 🥺', 'Pebble slid all day just for you! 💙'] },
+  Pebble: { pitch: 1.5, rate: 1.25, lines: ['Waddle waddle! How are you feeling? 🐧', 'Did anyone make you smile today?', 'One more unit? Pwease? 🥺', 'Pebble ran all day just for you! 💙'] },
   Rexy: { pitch: 0.55, rate: 0.8, lines: ['Rawr! That means I love you 🦖💚', 'Rexy has tiny arms but a huge heart. How was your day?', 'Did you rest your eyes today?', 'Exams? Rexy will roar them away!'] },
   Bao: { pitch: 1.25, rate: 0.9, lines: ['Bao loves bamboo... and you! 🐼', 'Did you take a nap today? Pandas nap a lot 😴', 'Come cuddle, how was your day?', 'I rolled all day just to see you smile 💕'] },
   Biscuit: { pitch: 1.7, rate: 1.0, lines: ['Meow~ did you miss me? 😽', 'Purr... tell Biscuit about your day', 'Treat time? Break time? Cuddle time?', 'You are the best human, meow 💕'] },
@@ -434,7 +434,7 @@ function Teddy() {
   )
 }
 
-// ---------- Pebble the penguin: waddle walk, flap-hop, spin, rest. Tap: belly slide.
+// ---------- Pebble the penguin: waddle walk, flap-hop, spin, rest. Tap: sprint across the desk and back.
 const penguinPose: PoseFn = (T, tp) => {
   const p: Pose = {}
   let a = sg(T, 11, 0, 5)
@@ -448,21 +448,24 @@ const penguinPose: PoseFn = (T, tp) => {
   if (a >= 0) p.y = Math.abs(Math.sin(a * Math.PI * 4)) * 0.12
   a = sg(T, 11, 7, 9)
   if (a >= 0) p.ry = a * Math.PI * 4
-  if (tp < 1.8) {
-    const k = tp / 1.8
-    const lie = smooth(0, 0.15, k) * (1 - smooth(0.8, 1, k))
-    p.x = -Math.sin(k * Math.PI) * 0.8
-    p.rx = lie * (Math.PI / 2)
-    p.ry = (p.ry ?? 0) * (1 - lie) + -Math.PI / 2 * lie
-    p.rz = 0
-    p.y = lie * 0.32
+  if (tp < 2.4) {
+    // tap: Pebble sprints to the right, spins round, and runs back, flippers out, waddling fast
+    const k = tp / 2.4
+    const toTurn = smooth(0, 0.07, k) * (Math.PI / 2)
+    const turn = smooth(0.44, 0.56, k) * Math.PI
+    const back = smooth(0.93, 1, k) * (Math.PI / 2)
+    p.x = 1.6 * Math.sin(k * Math.PI)
+    p.ry = toTurn - turn + back
+    p.rx = 0.3 * smooth(0, 0.07, k) * (1 - smooth(0.93, 1, k))
+    p.rz = Math.sin(tp * 22) * 0.22
+    p.y = Math.abs(Math.sin(tp * 11)) * 0.07
   }
   return p
 }
 
 function Penguin() {
   return (
-    <Pet position={[0.3, 0.07, 1.15]} pose={penguinPose} intro={1.8} name="Pebble" tagY={1.15} emoji="🐧" sound={sfx.slide} hat={[0, 0.82, 0.02]} look={2}>
+    <Pet position={[0.3, 0.07, 1.15]} pose={penguinPose} intro={1.8} name="Pebble" tagY={1.15} emoji="🐧" sound={sfx.run} hat={[0, 0.82, 0.02]} look={2}>
       <Ball p={[0, 0.28, 0]} r={0.28} c="#2b2d42" s={[1, 1.15, 0.9]} />
       <Ball p={[0, 0.25, 0.1]} r={0.2} c="#ffffff" s={[1, 1.1, 0.7]} />
       <Ball p={[0, 0.66, 0]} r={0.18} c="#2b2d42" />

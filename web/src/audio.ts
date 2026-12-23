@@ -167,6 +167,16 @@ export const sfx = {
     }
     ;[523.25, 659.25, 783.99, 1046.5].forEach((f) => tone(f, 1.4, { type: 'triangle', vol: 0.1, at: t + 0.1 }))
   },
+  /** Pebble sprinting: quick pitter-patter steps with a happy chirp at each end. */
+  run: () => {
+    tone(900, 0.12, { type: 'triangle', to: 1300, vol: 0.12 })
+    for (let i = 0; i < 16; i++) {
+      tone(i % 2 ? 620 : 820, 0.06, { type: 'triangle', vol: 0.1, at: 0.15 + i * 0.13 })
+      noise(0.04, 0.12, ['highpass', 2500, 1500], 0.15 + i * 0.13)
+    }
+    tone(1300, 0.2, { type: 'triangle', to: 900, vol: 0.12, at: 1.2 })
+    tone(1000, 0.25, { type: 'triangle', to: 1500, vol: 0.12, at: 2.3 })
+  },
   slurp: () => {
     tone(500, 0.5, { type: 'sine', to: 1100, vol: 0.12, vib: 22 })
     tone(900, 0.25, { type: 'triangle', to: 500, vol: 0.1, at: 0.5 })
