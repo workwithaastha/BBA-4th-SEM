@@ -2,8 +2,8 @@
   "name": "bba-4th-sem",
   "private": true,
   "scripts": {
-    "postinstall": "npm --prefix web install",
-    "dev": "npm --prefix web run dev",
-    "build": "npm --prefix web run build"
+    "setup": "cd web && npm install",
+    "dev": "cd web && npm run dev",
+    "build": "cd web && npm run build"
   }
 }
