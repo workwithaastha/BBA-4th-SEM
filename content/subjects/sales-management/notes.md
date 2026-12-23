@@ -52,6 +52,22 @@ Typical hierarchy: **Chief Sales Executive / Vice-President (Sales)** -> **Gener
 7. **Market information**: feed back competitor and customer information to management.
 8. **Coordination** with other departments.
 
+### Objectives of Sales Management Positions
+Each position in the sales hierarchy has its own objectives that together achieve the firm's sales goals.
+
+| Position | Main objectives |
+|----------|-----------------|
+| **Chief sales executive / VP (Sales)** | Set sales policy and strategy, approve targets and budget, coordinate with top management, build the organisation |
+| **General sales manager** | Turn policy into plans, allocate territories and quotas, supervise the managers below, control sales and cost |
+| **Regional / zonal manager** | Reach the regional target, expand market share, appoint and guide distributors, maintain regional profitability |
+| **Area / branch manager** | Cover the area fully, recruit and train the team, review daily performance, resolve dealer problems |
+| **Sales supervisor / team leader** | Guide and motivate salespeople in the field, check calls and reports, give on-the-job training |
+| **Salesperson / sales representative** | Achieve the individual quota, find new customers, serve existing ones, collect payment, report market information |
+
+**Common objectives of all positions**: achieve the sales target, control selling cost, satisfy customers, develop people and give accurate information to the next level.
+
+**Management by objectives (MBO)**: targets are broken down from the top, from company to region to area to individual, so every position knows what is expected.
+
 ### Relation of Sales Management with Other Executives
 | Department | How sales works with it |
 |------------|-------------------------|
@@ -157,6 +173,31 @@ Other types: *inside* vs *outside* salespeople, *key account managers*, *retail*
 - **Knowledge**: of the product, company, competitors, customers and market.
 - **Communication**: clear voice, listening skills, persuasion.
 - **Social**: friendliness, team spirit, ethics.
+
+### Qualities of Sales Executives
+A sales executive (manager) leads salespeople, so he needs the qualities of a good salesperson **plus managerial qualities**.
+
+**Managerial qualities**
+1. **Leadership**: inspires, sets an example, builds team spirit.
+2. **Planning and organising ability**: forecasts, sets targets, divides territories and work.
+3. **Decision-making**: takes quick and sound decisions with limited information.
+4. **Communication**: explains goals clearly, listens to the field, writes good reports.
+5. **Motivating and coaching skill**: recognises effort, gives training and feedback.
+6. **Analytical ability**: reads sales figures, costs, market and competitor data.
+7. **Integrity and fairness**: honest with customers and team, no favouritism.
+8. **Knowledge**: product, market, company policy and law.
+9. **Adaptability and creativity**: handles change, new channels and technology.
+10. **Delegation and control**: shares work and checks results.
+11. **Interpersonal and customer relationship skills**: deals with dealers, key accounts and other departments.
+
+**Salesperson vs sales executive**
+| Basis | Salesperson | Sales executive |
+|-------|-------------|-----------------|
+| Focus | Customer and the sale | Team, targets and system |
+| Key skill | Persuasion, empathy | Leadership, planning, control |
+| Work | Calls, presentation, closing | Hiring, training, supervision, review |
+
+Research by Mayer and Greenberg highlighted **empathy** (feeling as the customer feels) and **ego drive** (a strong need to win the sale) as the two core traits of effective selling. Sales leaders look for both in their team.
 
 ### Personal Selling Process (Steps)
 1. **Prospecting**: searching and identifying potential customers.

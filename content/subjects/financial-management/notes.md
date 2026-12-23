@@ -35,6 +35,30 @@ Supporting functions: working capital management, raising funds, financial plann
 | Time value of money | Ignored | Considered |
 | Concept | Narrow | Broad |
 
+### Objectives: Profitability vs Shareholder Wealth Maximization
+**Profitability (profit maximisation) objective**: the firm should make the largest possible profit. It is simple, but weak.
+
+**Shareholder wealth maximisation (SWM)**: the firm should increase the market value of its equity shares, which means the total wealth of the owners. Wealth = number of shares x market price per share.
+
+**Why profit maximisation fails (with a small example)**
+| Year | Project A (profit Rs) | Project B (profit Rs) |
+|------|----------------------|----------------------|
+| 1 | 50,000 | 20,000 |
+| 2 | 30,000 | 30,000 |
+| 3 | 20,000 | 50,000 |
+| Total | 1,00,000 | 1,00,000 |
+Both give the same total profit, yet **A is better** because the money arrives earlier and can be reinvested. Profit maximisation cannot see this; wealth maximisation (using present value) can.
+
+**Other defects of profit maximisation**: ambiguous (gross, net, before or after tax?), ignores risk, ignores quality and certainty of earnings, may encourage short-term gain at the cost of long-term health, ignores social responsibility.
+
+**Merits of wealth maximisation**: uses cash flows, not accounting profit; recognises time value of money; recognises risk (through the discount rate); is long-term; reflects the interest of all shareholders; gives a clear test: accept a project if its **NPV is positive**.
+
+**How wealth is measured**: market price per share, NPV of projects, Economic Value Added (EVA), total shareholder return (dividend + price gain).
+
+**Agency problem**: managers (agents) may pursue their own goals (salary, perks, empire building) instead of owners' wealth. It is reduced by ESOPs, performance-linked pay, monitoring by auditors and the board, and the threat of takeover.
+
+**Conclusion for answers**: profit is necessary (it is the source of dividend and growth) but is only a *means*. The accepted goal of financial management is **wealth maximisation**, with profit as a part of it.
+
 ### Time value of money (TVM)
 A rupee today is worth more than a rupee tomorrow because it can be invested to earn interest, and because of inflation and risk.
 
@@ -60,6 +84,31 @@ Total amount of long-term capital of a company: equity + preference + reserves +
 **Bases of capitalization**
 1. **Cost theory**: capitalization = actual cost of fixed assets + working capital + promotion and other start-up costs.
 2. **Earnings theory**: capitalization = expected annual earnings / normal rate of return. Example: earnings Rs 3,00,000, normal rate 10%, capitalization = Rs 30,00,000.
+
+### Capitalization Concept
+**Meaning.** Capitalization is the total amount of long-term funds (owned and borrowed) invested in the business: share capital, reserves and surplus, debentures and long-term loans.
+
+**Capitalization = Share capital + Preference capital + Reserves and surplus + Long-term debt**
+
+**Related terms (often confused)**
+| Term | Meaning |
+|------|---------|
+| Capital | Total funds used, long term and short term |
+| **Capitalization** | Long-term funds only (a quantity: how much) |
+| **Capital structure** | The *proportion* of debt, preference and equity in capitalization (how mixed) |
+| Financial structure | All liabilities: long-term plus short-term (the whole right side of the balance sheet) |
+
+**Why it matters**: a wrong amount of capital is costly, over-capitalisation lowers returns on each share and under-capitalisation can mean excess profit that invites competition.
+
+**Fair (proper) capitalization** is when the capital is just enough for the earning capacity of the firm.
+- *Over-capitalisation* = **actual capitalisation - proper capitalisation** (when actual is more).
+- *Under-capitalisation* = **proper capitalisation - actual capitalisation** (when actual is less).
+
+**Example.** A firm earns Rs 4,00,000 a year. The normal rate of return in the industry is 10%.
+Proper capitalisation = 4,00,000 / 10% = **Rs 40,00,000**.
+Actual capital employed is Rs 50,00,000, so the firm is **over-capitalised by Rs 10,00,000**. If actual were Rs 30,00,000, it would be under-capitalised by Rs 10,00,000.
+
+**Bases**: cost theory and earnings theory (see above). The earnings theory is more suitable for going concerns, the cost theory for new companies.
 
 ### Over-capitalization
 Actual capital is more than what is justified by earnings, so earning per rupee of capital is low.
@@ -175,6 +224,62 @@ Time from paying cash for raw material to getting cash from the sale of goods.
 **Example**: R = 30, W = 15, F = 20, D = 40, C = 25 days: cycle = 30 + 15 + 20 + 40 - 25 = **80 days**.
 If annual cash cost of operations is Rs 7,20,000 (360 days), daily cost = Rs 2,000, so working capital needed = 2,000 x 80 = **Rs 1,60,000**.
 
+### Determining Working Capital (Numericals)
+**Methods of estimating the requirement**
+1. **Operating cycle method**: working capital = cash cost per day x length of the operating cycle.
+2. **Estimation of current assets and current liabilities** (the cost-sheet or "balance sheet" method): the most common exam question.
+3. **Percentage of sales method**: working capital is a fixed % of sales (for example 20%).
+4. **Percentage of fixed investment** or **regression** methods (based on past data).
+
+**Steps for the current assets and current liabilities method**
+1. Find the output and cost per unit (raw material, labour, overheads).
+2. Calculate each current asset: stock of raw material, work-in-progress (use *the degree of completion*), finished goods, debtors (at cost unless told to use sales value), cash.
+3. Calculate each current liability: creditors, outstanding wages and expenses.
+4. **Net working capital = current assets - current liabilities.**
+5. Add a **safety margin or contingency** if given.
+Ignore depreciation (a non-cash item) in cash cost.
+
+**Numerical 1: Cost-sheet method**
+A firm produces 60,000 units a year (5,000 a month). Cost per unit: raw material Rs 20, labour Rs 10, overheads Rs 10 (total Rs 40). Raw material is held for 1 month, work-in-progress for half a month (materials 100%, labour and overheads 50% complete), finished goods for 1 month. Debtors get 2 months' credit. Creditors for raw material give 1 month, wages are paid half a month late, overheads one month late. Cash balance Rs 20,000. Allow 10% for contingencies. Find the working capital.
+
+*Monthly costs*: raw material Rs 1,00,000; labour Rs 50,000; overheads Rs 50,000.
+
+| Current assets | Working | Rs |
+|----------------|---------|----|
+| Raw material stock | 1 month x 1,00,000 | 1,00,000 |
+| Work-in-progress | RM 2,500 x 20 = 50,000 + labour 2,500 x 10 x 50% = 12,500 + overheads 12,500 | 75,000 |
+| Finished goods | 5,000 x 40 | 2,00,000 |
+| Debtors (at cost) | 2 months x 2,00,000 | 4,00,000 |
+| Cash | given | 20,000 |
+| **Total current assets** | | **7,95,000** |
+
+| Current liabilities | Working | Rs |
+|---------------------|---------|----|
+| Creditors | 1 month x 1,00,000 | 1,00,000 |
+| Outstanding wages | half month x 50,000 | 25,000 |
+| Outstanding overheads | 1 month x 50,000 | 50,000 |
+| **Total current liabilities** | | **1,75,000** |
+
+Net working capital = 7,95,000 - 1,75,000 = **Rs 6,20,000**.
+Add contingency 10% = 62,000, so **working capital required = Rs 6,82,000**.
+
+**Numerical 2: Operating cycle from ratios**
+Annual figures (Rs): cost of goods sold 24,00,000; raw material consumed 12,00,000; credit sales 30,00,000; purchases 12,00,000. Average balances: raw material 1,00,000; finished goods 2,00,000; debtors 5,00,000; creditors 1,00,000. Work-in-progress period is 15 days. Take a year as 360 days.
+
+| Period | Working | Days |
+|--------|---------|------|
+| Raw material holding | 1,00,000 / 12,00,000 x 360 | 30 |
+| Work-in-progress | given | 15 |
+| Finished goods holding | 2,00,000 / 24,00,000 x 360 | 30 |
+| Debtors collection | 5,00,000 / 30,00,000 x 360 | 60 |
+| Creditors payment | 1,00,000 / 12,00,000 x 360 | (30) |
+
+Operating cycle = 30 + 15 + 30 + 60 - 30 = **105 days**.
+Cash cost per day = 24,00,000 / 360 = Rs 6,667 (approx).
+Working capital = 24,00,000 x 105 / 360 = **Rs 7,00,000**.
+
+**Exam tips**: show each working line, state assumptions (debtors at cost, 360 days), keep the formats of both tables, and write the final answer clearly.
+
 ### Factors affecting working capital
 Nature and size of business, production cycle length, credit policy (given and taken), seasonal variations, growth, profit and dividend policy, price level, availability of raw material, efficiency of operations.
 
@@ -183,11 +288,43 @@ Nature and size of business, production cycle length, credit policy (given and t
 2. **Conservative approach**: use more long-term funds, even for part of temporary needs. Safe, but costly and idle funds.
 3. **Aggressive approach**: use more short-term funds, even for part of permanent needs. Cheap, but risky (renewal and liquidity risk).
 
-### Management of components
+### Quick summary: components of working capital
 - **Cash**: motives (transaction, precautionary, speculative); tools: cash budget, speeding collections, controlling payments, investing idle cash in marketable securities.
 - **Receivables**: credit policy (standards, terms, collection), credit analysis (5 Cs: character, capacity, capital, collateral, conditions), ageing schedule, collection efforts.
 - **Inventory**: EOQ, reorder level, ABC analysis, JIT; balance carrying cost against stock-out cost.
 - **Payables**: use trade credit and take advantage of discounts when worthwhile.
+
+### Management of Components of Working Capital
+Working capital is managed by controlling each current asset and liability separately.
+
+**1. Cash management**
+- *Motives*: transaction (daily payments), precautionary (emergencies), speculative (bargains).
+- *Aims*: meet payments on time and keep idle cash low.
+- *Tools*: cash budget, speeding up collection (lock-box, bank collection), delaying payments within terms, investing surplus in marketable securities.
+- **Baumol model** (optimum cash to hold when cash is used steadily): **C = square root of (2 x U x P / S)**, where U = total cash needed in the year, P = cost of each transaction (selling securities), S = annual interest rate on securities.
+  *Example*: U = Rs 5,00,000, P = Rs 40, S = 10%. C = root of (2 x 5,00,000 x 40 / 0.10) = root of 40,00,00,000 = **Rs 20,000**. Number of transactions = 5,00,000 / 20,000 = 25 a year.
+
+**2. Receivables (debtors) management**
+- *Credit policy variables*: credit standards (who gets credit), credit period, cash discount, collection effort.
+- *Credit analysis*: 5 Cs: character, capacity, capital, collateral, conditions.
+- *Control*: ageing schedule, collection period ratio, follow-up and legal action.
+- *Decision rule*: extend credit if the **extra contribution is more than the extra cost** (funds locked in debtors + bad debts + collection cost).
+  *Example*: sales now Rs 10,00,000 on a 30-day period. A 45-day period would raise sales to Rs 12,00,000. Variable cost is 70% of sales, bad debts on extra sales 2%, cost of funds 15%.
+  Extra contribution = 2,00,000 x 30% = Rs 60,000.
+  Investment in debtors (at variable cost) = 12,00,000 x 70% x 45/360 = 1,05,000 against 10,00,000 x 70% x 30/360 = 58,333, so extra investment = 46,667. Carrying cost = 15% x 46,667 = Rs 7,000.
+  Extra bad debts = 2% x 2,00,000 = Rs 4,000.
+  **Net benefit = 60,000 - 7,000 - 4,000 = Rs 49,000**, so the longer credit period is worthwhile.
+
+**3. Inventory management**
+- Costs: *ordering cost* and *carrying cost* (see EOQ in Production Management), plus stock-out cost.
+- Tools: EOQ, reorder level, safety stock, **ABC analysis** (A = high value, few items, tight control; C = low value, many items, loose control), **VED** (vital, essential, desirable), **JIT** (stock arrives just when needed).
+- Aim: enough stock to run production and sales, no more.
+
+**4. Payables (creditors) management**
+- Use trade credit, a free source of funds, but pay on time to protect goodwill.
+- Take a cash discount only if its effective cost of credit is higher than the cost of borrowing. *Example*: terms 2/10 net 30 mean about 36.7% a year (2/98 x 360/20), much higher than a bank loan, so take the discount.
+
+**5. Short-term financing sources** (to fund the above): trade credit, bank overdraft and cash credit, commercial paper, bills discounting, short-term loans.
 
 ---
 
@@ -195,6 +332,30 @@ Nature and size of business, production cycle length, credit policy (given and t
 
 ### Meaning and relevance
 Dividend decision is how much of net profit to distribute to shareholders and how much to retain. Dividend is the return for shareholders; retained earnings are a cheap source of growth funds. The two compete, so the policy must be balanced.
+
+### Dividend Decision: Concept and Relevance
+**Concept.** Dividend is the part of net profit (after tax and preference dividend) paid to equity shareholders. The **dividend decision** is how much of the profit to **pay out** and how much to **retain** for growth.
+
+- **Dividend payout ratio** = dividend per share (DPS) / earnings per share (EPS) x 100.
+- **Retention ratio** = 1 - payout ratio.
+- *Example*: EPS Rs 10, DPS Rs 4: payout = 40%, retention = 60%.
+- **Dividend yield** = DPS / market price x 100.
+
+**Link with other decisions**: profit retained cuts the need for external finance (investment and financing decisions are linked). Higher dividend means less retention, so more outside funds are needed.
+
+**Relevance: does dividend policy affect share value?**
+| View | Idea | Who |
+|------|------|-----|
+| **Relevance** | Dividend policy changes the value of the firm | Walter, Gordon ("bird in the hand": investors prefer sure dividends to uncertain future gains) |
+| **Irrelevance** | Value depends only on earning power and investment policy; shareholders can create their own dividend by selling shares | Modigliani and Miller (under perfect market assumptions) |
+
+**Why dividends matter in practice**
+1. **Signalling**: a rise in dividend tells the market that management expects good future profit.
+2. **Clientele effect**: some investors (retired people) want regular income, others prefer growth.
+3. **Liquidity and stability**: steady dividends build confidence in the share.
+4. **Taxes and legal rules**: tax on dividends and company law restrict payout.
+
+**Conclusion**: dividend policy should balance *shareholders' income needs* and the *firm's growth needs*, keeping share value high.
 
 ### Dividend models
 Symbols: P = market price per share, D = dividend per share, E = earnings per share, r = return on investment, Ke = cost of capital (capitalisation rate), b = retention ratio.

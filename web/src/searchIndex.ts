@@ -46,8 +46,8 @@ export function index(): Entry[] {
 }
 
 const STOP = new Set(['the', 'and', 'of', 'to', 'in', 'a', 'an', 'for', 'on', 'with', 'is', 'are', 'its', 'by', 'or', 'as', 'at', 'from'])
-/** Spelling variants treated as one word (the syllabus says Seth, the textbooks say Sheth). */
-const norm = (s: string) => s.toLowerCase().replace(/sheth/g, 'seth')
+/** Spelling variants treated as one word (Seth/Sheth, and -ise/-ize: the syllabus uses US spelling, the notes UK). */
+const norm = (s: string) => s.toLowerCase().replace(/sheth/g, 'seth').replace(/is(ation|ing|ed|e)\b/g, 'iz$1')
 export const tokens = (q: string) => norm(q).split(/[^a-z0-9&]+/).filter((t) => t.length > 1 && !STOP.has(t))
 
 /** Position of the first match, or -1. Matches whole word prefixes first so "pric" finds "pricing". */

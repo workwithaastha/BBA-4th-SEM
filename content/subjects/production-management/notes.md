@@ -28,6 +28,22 @@ Production management is planning, organising, directing and controlling the act
 7. Work study (method study and work measurement)
 8. Cost and value analysis
 
+### Nature and Scope of Production Management
+**Nature in brief**: a *conversion process* (inputs to outputs), a *managerial* activity (plan, organise, direct, control), applies to *goods and services*, balances *cost, quality, quantity and time*, and is *system-oriented*, linked with marketing, finance and HR. It is both an **art** (skill in handling men and machines) and a **science** (uses methods, work study, statistics).
+
+**Scope arranged by stage of production**
+| Stage | Areas covered |
+|-------|---------------|
+| **Before production (design)** | Demand forecasting, product design and development, plant location, plant layout, selection of process and equipment |
+| **During production (operation)** | Production planning and control (routing, scheduling, dispatching), materials management and inventory control, quality control, maintenance, work study |
+| **After production (control and improvement)** | Cost control and cost reduction, value analysis, waste and scrap management, productivity improvement, feedback for redesign |
+
+**Modern scope**: services and operations (banks, hospitals), supply chain management, lean and JIT, total quality management, automation, green and sustainable production.
+
+**Why it matters**: lower cost, better quality, on-time delivery, better use of resources and a competitive edge.
+
+**Difference from related terms**: *production management* (managing the manufacturing process), *operations management* (the same idea extended to services), *industrial management* (wider: all functions of the factory).
+
 ### Functions of Production Management
 | Type | Functions |
 |------|-----------|

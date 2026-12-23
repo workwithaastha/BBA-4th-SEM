@@ -223,6 +223,33 @@ The most complete decision-process model (also called the Engel-Blackwell-Miniar
 
 **Brand personality**: human characteristics attached to a brand (Aaker: sincerity, excitement, competence, sophistication, ruggedness). Consumers choose brands matching their own personality.
 
+### Personality: Meaning and Nature
+**Meaning.** Personality is the distinctive pattern of thinking, feeling and behaving that makes one person different from another and stays fairly steady across situations. The word comes from the Latin *persona* (the mask worn by an actor).
+
+**Definitions**
+- *Allport*: personality is the dynamic organisation within the individual of those psychophysical systems that determine his unique adjustment to his environment.
+- *Kotler*: the distinguishing psychological characteristics of a person that lead to relatively consistent and lasting responses to his or her own environment.
+
+**Nature (characteristics) of personality**
+1. **Unique**: no two people have exactly the same personality.
+2. **Consistent and enduring**: it produces similar reactions again and again, so marketers can predict behaviour.
+3. **Can change**: slowly, with age, marriage, a new job or major life events.
+4. **Psychophysical**: it combines mind (attitudes, motives) and body (appearance, health).
+5. **Goal directed**: it drives behaviour towards satisfying needs.
+6. **Shown through behaviour**: it is seen in how a person buys, talks, dresses and reacts.
+7. **Organised whole**: traits work together, they are not separate pieces.
+
+**Determinants (what shapes it)**
+| Factor | Meaning | Example |
+|--------|---------|---------|
+| Heredity | Genetic make-up, temperament, looks | Naturally shy or outgoing |
+| Environment | Family, culture, school, peers | Thrifty habits from a middle-class home |
+| Situation | Present circumstances can bring out a trait | Calm shopper becomes impulsive at a sale |
+
+**Why marketers study it**: to *segment* markets (adventurous, cautious, status-seeking buyers), to design *brand personality*, to choose *advertising appeals* (a fun appeal for extroverts, facts for analytical buyers) and to predict *innovation adoption*.
+
+**Link with other topics**: personality shapes self-concept, attitude and life style; the same person buys differently when the product matches how he sees himself.
+
 ### Self-Concept
 **Self-concept** is the **image a person has of himself or herself.** People buy products that match or improve this image.
 
@@ -371,6 +398,37 @@ Several people take part; together they form the **buying centre** (Webster and 
 2. **Organisational**: objectives, policies, procedures, structure, systems.
 3. **Interpersonal**: authority, status, empathy and persuasiveness of those in the buying centre.
 4. **Individual**: age, income, education, job position, personality, attitude to risk.
+
+### Factors Influencing Industrial Markets
+Industrial (business) markets are shaped by the following groups of factors. Together they explain why business buying differs from consumer buying.
+
+**1. Demand factors**
+- **Derived demand**: demand for steel depends on demand for cars and buildings. Watch the final consumer market.
+- **Inelastic demand**: a price change in a component changes the total demand little in the short term.
+- **Fluctuating demand**: a small change in consumer demand causes a large swing in business demand (the *accelerator effect*).
+- **Joint demand**: items used together (tyres and rims) are bought together.
+
+**2. Market and buyer factors**
+- **Few and large buyers**, often geographically concentrated (textile clusters, auto belts).
+- **Professional buyers** with written specifications, formal approval and committee decisions.
+- **Direct and long-term dealing**, **reciprocity** (you buy from me, I buy from you) and **leasing** instead of buying.
+
+**3. Environmental factors**
+| Factor | Effect on buying |
+|--------|------------------|
+| Economic | Recession cuts purchase of machines and raw material; interest rates affect capital goods |
+| Technological | New machines and automation change specifications |
+| Political and legal | Import duties, GST, licences, environment rules, government tenders |
+| Competitive | Number of suppliers, price pressure |
+| Social and cultural | Ethics, social responsibility, local sourcing preferences |
+
+**4. Organisational factors**: purchasing policy, procedures, structure, systems, the importance given to purchasing, centralised or decentralised buying.
+
+**5. Interpersonal factors**: the roles and relative power of users, influencers, buyers, deciders and gatekeepers in the buying centre.
+
+**6. Individual factors**: age, education, job position, personality and attitude to risk of each participant.
+
+**Marketing implications**: build long-term relationships, offer technical service and after-sales support, understand the buying centre, quote competitively, deliver on time, and track the customer's own industry cycle.
 
 ### Stages of Industrial Buying Process (Buygrid Model)
 1. **Problem (need) recognition**

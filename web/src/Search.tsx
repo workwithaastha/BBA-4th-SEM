@@ -16,7 +16,7 @@ const short = (t: string) => t.replace(/\s*\(.*\)$/, '')
 
 function mark(text: string, toks: string[]): ReactNode {
   if (!toks.length) return text
-  const re = new RegExp(`(${toks.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/seth/g, 's(?:h)?eth')).join('|')})`, 'gi')
+  const re = new RegExp(`(${toks.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/seth/g, 's(?:h)?eth').replace(/iz/g, 'i[sz]')).join('|')})`, 'gi')
   return text.split(re).map((p, i) => (i % 2 ? <mark key={i}>{p}</mark> : p))
 }
 
