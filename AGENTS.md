@@ -15,6 +15,9 @@ Student: Astha. College: Allen House Business School, Kanpur. University: CSJMU.
 4. Ask owner questions one at a time (option popups).
 5. Content order: one subject at a time; notes, then MCQs, then Q&A.
 
+## Run locally
+From repo root: `npm install` then `npm run dev` (forwards to `web/`).
+
 ## Structure
 - `web/` React + Vite + TS + Three.js (react-three-fiber). Base path `/BBA-4th-SEM/`.
 - `mobile/` Expo React Native (later).
