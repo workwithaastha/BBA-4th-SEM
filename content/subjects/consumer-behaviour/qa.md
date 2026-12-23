@@ -1,0 +1,282 @@
+# Consumer Behaviour (BBA N 401) - Question and Answer Bank
+
+CSJMU BBA 4th Semester. Short answers (2 to 4 marks) and long answers (8 to 10 marks), unit-wise.
+Tip: start with a one-line definition, then points or a table, then an Indian example (Amul, Tata, Maruti, festival buying).
+
+---
+
+## UNIT I: Introduction to Consumer Behaviour
+
+### Short answers
+
+**Q1. Define consumer behaviour. (2 marks)**
+Consumer behaviour is the study of how individuals, groups and organisations select, buy, use, evaluate and dispose of products, services, ideas or experiences to satisfy their needs and wants.
+
+**Q2. Differentiate between a consumer and a customer. (3 marks)**
+| Basis | Consumer | Customer |
+|-------|----------|----------|
+| Meaning | The one who uses the product | The one who buys the product |
+| Example | Child eating a chocolate | Parent who pays for it |
+| Role | End user | Purchaser (may or may not use it) |
+
+**Q3. Write any four features of consumer behaviour. (3 marks)**
+1. It is complex, because many factors act together.
+2. It is dynamic and changes with time, income and technology.
+3. It differs from person to person, so markets are segmented.
+4. It is a process that covers before, during and after purchase.
+5. It can be influenced through marketing.
+
+**Q4. What are the 5Ws and 1H of consumer behaviour? (3 marks)**
+Who buys, What they buy, Why they buy (motives), When they buy (timing), Where they buy (shop or online) and How they buy (search, evaluation, payment).
+
+**Q5. What is secondary data? Give two sources. (2 marks)**
+Data that already exists and was collected earlier for another purpose. Sources: company records, government reports, trade journals, internet research reports.
+
+**Q6. Name any four methods of collecting primary data in consumer research. (3 marks)**
+Survey (questionnaire), observation, experiment, focus group, depth interview and projective techniques.
+
+### Long answers
+
+**Q7. Explain the importance of studying consumer behaviour. (8 marks)**
+Understanding consumer behaviour is the base of the marketing concept (customer first).
+1. **Segmentation and targeting**: groups of buyers behave alike, so the market can be divided and served better.
+2. **Product development**: design features, pack and brand name that buyers want.
+3. **Pricing**: know price sensitivity and perceived value.
+4. **Promotion**: pick the right message, media and appeal.
+5. **Distribution**: know where and how customers like to shop.
+6. **Demand forecasting**: spot trends such as online shopping and healthy food.
+7. **Competitive advantage**: loyalty comes from understanding customers better than rivals.
+8. **Consumer welfare**: helps avoid misleading ads and supports ethical marketing.
+
+**Q8. Explain the consumer research process with a diagram of the steps. (10 marks)**
+Steps: Define the problem and objectives -> Develop the research design -> Collect secondary data -> Collect primary data -> Design the sample -> Collect data in the field -> Analyse and interpret -> Report findings and act.
+
+- **Research design**: exploratory (find ideas), descriptive (describe who, what, when) or causal (cause and effect, experiments).
+- **Primary methods**: survey, observation, experiment, focus group, depth interview, projective techniques (word association, sentence completion).
+- **Qualitative research** explains why; **quantitative research** measures how many.
+- Results must be used for decisions and followed up.
+*Example*: a biscuit firm interviews 500 buyers to decide a new flavour.
+
+---
+
+## UNIT II: Consumer Models
+
+### Short answers
+
+**Q9. What is a consumer behaviour model? (2 marks)**
+A simplified picture of how buyers make decisions. It helps marketers explain and predict behaviour.
+
+**Q10. State the main assumption of the economic model. (2 marks)**
+The consumer is rational and tries to get maximum utility (satisfaction) from limited income, so buying depends on price, income and tastes.
+
+**Q11. Explain Freud's id, ego and superego. (3 marks)**
+- **Id**: instinctive desires seeking quick satisfaction.
+- **Ego**: practical part that deals with reality.
+- **Superego**: conscience and social rules.
+Buying is the result of the balance between these three.
+
+**Q12. What is conspicuous consumption? (2 marks)**
+Buying goods to show wealth and status to others (Veblen's idea), such as luxury cars and branded watches.
+
+**Q13. List the four fields of the Nicosia model. (3 marks)**
+Field 1: firm's message and consumer's attitude. Field 2: search and evaluation. Field 3: act of purchase. Field 4: feedback from use and experience.
+
+**Q14. Name the three kinds of input stimuli in the Howard-Sheth model. (3 marks)**
+Significative (actual product facts such as price and quality), symbolic (ads and brand image) and social (family, friends, groups).
+
+### Long answers
+
+**Q15. Explain the Howard-Sheth model of buying behaviour. (10 marks)**
+It explains **repeat purchase and brand loyalty**.
+1. **Inputs**: significative, symbolic and social stimuli.
+2. **Hypothetical constructs (inside the mind)**: *perceptual* (attention, sensitivity to information, perceptual bias) and *learning* (motives, choice criteria, brand comprehension, attitude, confidence, intention, satisfaction).
+3. **Outputs**: attention -> brand comprehension -> attitude -> intention -> purchase.
+4. **Exogenous variables**: importance of purchase, personality, social class, culture, finances, time pressure.
+5. **Feedback**: satisfaction strengthens the brand for the next purchase.
+Applies to routine, limited and extensive problem solving.
+
+**Q16. Compare the psychoanalytic and the sociological models of consumer behaviour. (8 marks)**
+| Basis | Psychoanalytic | Sociological |
+|-------|----------------|--------------|
+| Founder | Sigmund Freud | Veblen and social scientists |
+| Driver | Hidden unconscious motives | Social groups, family, class, culture |
+| Buyer is | Emotional, symbolic | Social, status seeking |
+| Marketing use | Motivational research, symbolic packs | Reference group ads, celebrity endorsement |
+| Limitation | Hard to test, subjective | Ignores individual needs |
+
+**Q17. Explain the Engel-Kollat-Blackwell (EKB) model. (10 marks)**
+The most complete decision-process model.
+- **Input**: information from marketers and other sources.
+- **Information processing**: exposure, attention, comprehension, acceptance and retention.
+- **Decision process**: need recognition -> information search -> evaluation of alternatives -> purchase -> outcomes (satisfaction or dissonance).
+- **Variables that influence**: individual (motives, attitudes, personality, lifestyle) and environmental (culture, social class, family, situation).
+
+---
+
+## UNIT III: Individual Determinants
+
+### Short answers
+
+**Q18. Define perception. (2 marks)**
+The process by which a person selects, organises and interprets stimuli into a meaningful picture of the world.
+
+**Q19. What is selective perception? Name its forms. (3 marks)**
+People take in only part of the information around them. Forms: selective exposure, selective attention, selective distortion and selective retention.
+
+**Q20. What is JND? Give a marketing use. (3 marks)**
+The just noticeable difference is the minimum change in a stimulus that people can detect (Weber's law). Firms reduce pack size or raise price in small steps below the JND, and make improvements big enough to be seen.
+
+**Q21. Differentiate between classical and operant conditioning. (4 marks)**
+| Basis | Classical (Pavlov) | Operant (Skinner) |
+|-------|--------------------|-------------------|
+| Learning by | Association of stimuli | Reward or punishment |
+| Example | Jingle linked with a brand | Loyalty points for repeat buying |
+
+**Q22. Write the three components of attitude with examples. (3 marks)**
+Cognitive (belief: "this phone has a good camera"), affective (feeling: "I love this brand") and conative (intention: "I will buy it").
+
+**Q23. Name any four techniques of attitude measurement. (3 marks)**
+Likert scale, semantic differential scale, rank order or paired comparison, Thurstone scale and projective techniques.
+
+### Long answers
+
+**Q24. Explain the perceptual process and its marketing implications. (10 marks)**
+Stages: exposure -> attention -> interpretation -> retention.
+- *Selective exposure, attention, distortion and retention* filter information.
+- *Organisation* (Gestalt): figure and ground, grouping, closure.
+- *JND* and *perceived risk* (financial, performance, social, physical).
+Marketing use: eye-catching packs, colour and logo, consistent price-quality image, warranties and free trials to reduce risk, repetition to improve retention.
+
+**Q25. Explain the theories of consumer learning. (10 marks)**
+1. **Classical conditioning** (Pavlov): association; celebrity and music in ads.
+2. **Operant conditioning** (Skinner): reinforcement; discounts, loyalty points, free samples.
+3. **Cognitive learning**: thinking and problem solving; comparing features before a big purchase.
+4. **Observational learning** (Bandura): watching role models and influencers.
+Also explain *stimulus generalisation* (new product under known brand) and *discrimination*. Brand loyalty is learning reinforced by satisfaction.
+
+**Q26. What is personality? Explain the theories of personality used in marketing. (8 marks)**
+Personality is the inner psychological characteristics that decide how a person responds to the environment; it is unique, consistent and enduring.
+- **Freudian**: id, ego, superego, unconscious needs.
+- **Neo-Freudian (Horney)**: compliant (towards others), aggressive (against) and detached (away).
+- **Trait theory**: innovativeness, dogmatism, materialism, need for cognition, ethnocentrism.
+*Brand personality* (Aaker): sincerity, excitement, competence, sophistication, ruggedness. Buyers prefer brands that match their own personality.
+
+**Q27. Explain the concept of self-concept and its types. (8 marks)**
+Self-concept is the image a person has of himself or herself. Types: actual self, ideal self, social self, ideal social self and extended self (possessions). People buy products that match or improve their self-image, so ads promise a step towards the ideal self.
+
+---
+
+## UNIT IV: Influences and Consumer Decision Making
+
+### Short answers
+
+**Q28. List the family buying roles. (3 marks)**
+Initiator, influencer, gatekeeper, decider, buyer, preparer, user, maintainer and disposer.
+
+**Q29. Explain syncratic and autonomic family decisions. (3 marks)**
+Syncratic: husband and wife decide jointly (house, holiday). Autonomic: each decides alone (personal items).
+
+**Q30. What is a reference group? Name its types. (3 marks)**
+A group that serves as a comparison point for a person's beliefs and behaviour. Types: primary and secondary, formal and informal, membership, aspirational and dissociative.
+
+**Q31. Distinguish between culture and sub-culture. (3 marks)**
+Culture is the set of values, beliefs and customs learned in a society. Sub-culture is a smaller group inside it with its own features (religion, region, language, age).
+
+**Q32. What is cognitive dissonance? How can it be reduced? (3 marks)**
+Doubt felt after a purchase about whether the right choice was made. Reduced by assurance in ads, warranties, after-sales calls and easy return.
+
+**Q33. What is AIDA? (2 marks)**
+Attention, Interest, Desire and Action: the stages through which an advertisement moves a buyer.
+
+### Long answers
+
+**Q34. Explain the consumer decision-making process. (10 marks)**
+1. **Problem recognition**: a gap between actual and desired state.
+2. **Information search**: internal (memory) and external (friends, ads, reviews).
+3. **Evaluation of alternatives**: compare brands on criteria such as price, quality, features.
+4. **Purchase decision**: choose brand, seller, time and payment.
+5. **Post-purchase behaviour**: satisfaction or dissonance.
+Decision types: routine (milk), limited (new snack), extensive (laptop, car). Involvement, risk and time change the effort.
+
+**Q35. Discuss the influence of family and reference groups on buying behaviour. (10 marks)**
+*Family*: roles, decision types, family life cycle (bachelor to solitary survivor); children influence snacks and toys.
+*Reference groups*: informational, utilitarian and value-expressive influence; aspirational groups such as film stars; opinion leaders and word of mouth.
+Influence is strongest for visible, status products (phones, cars, clothes).
+Marketing: celebrity endorsement, family packs, influencer campaigns.
+
+**Q36. Explain the communication process in consumer behaviour. (8 marks)**
+Sender -> encoding -> message -> medium -> decoding -> receiver -> feedback, with noise at any stage. Source credibility, message design (appeals, repetition) and choice of medium decide success. Two-step flow: media reaches opinion leaders who influence followers.
+
+**Q37. What is consumer satisfaction? How is it measured? (8 marks)**
+Satisfaction is the result of comparing perceived performance with expectations: below = dissatisfied, equal = satisfied, above = delighted.
+*Measurement*: complaint and suggestion systems, surveys, mystery shopping, lost-customer analysis, review and social media tracking.
+*Importance*: repeat purchase, loyalty, positive word of mouth, lower cost than winning new buyers.
+Consumer rights are protected by the Consumer Protection Act, 2019.
+
+---
+
+## UNIT V: Industrial Buying Behaviour
+
+### Short answers
+
+**Q38. What is the buying centre? (2 marks)**
+All the individuals who take part in an organisational purchase decision: initiators, users, influencers, deciders, buyers and gatekeepers.
+
+**Q39. What is derived demand? (2 marks)**
+Demand for industrial goods that comes from the demand for consumer goods, such as steel from car demand.
+
+**Q40. Name the three buying situations in industrial buying. (3 marks)**
+Straight rebuy, modified rebuy and new task.
+
+**Q41. Write any four characteristics of industrial markets. (3 marks)**
+Derived demand, fewer and larger buyers, professional buying by committees, technical products and after-sales service, direct dealing, reciprocity and long negotiation.
+
+**Q42. List the characteristics of services. (3 marks)**
+Intangibility, inseparability, variability (heterogeneity) and perishability.
+
+### Long answers
+
+**Q43. Differentiate between consumer and industrial buying behaviour. (8 marks)**
+| Basis | Consumer | Industrial |
+|-------|----------|------------|
+| Buyers | Many, scattered | Few, concentrated |
+| Purchase decided by | Individual or family | Buying centre (group) |
+| Motive | Personal satisfaction | Business needs, profit |
+| Demand | Direct | Derived |
+| Process | Short, often emotional | Long, rational, formal |
+| Channel | Through intermediaries | Often direct |
+
+**Q44. Explain the stages of the industrial buying process. (10 marks)**
+1. Problem (need) recognition
+2. General need description
+3. Product specification
+4. Supplier search
+5. Proposal solicitation (quotations and tenders)
+6. Supplier selection
+7. Order-routine specification
+8. Performance review
+Factors influencing it: environmental, organisational, interpersonal and individual.
+
+**Q45. Explain the factors influencing industrial buying behaviour. (8 marks)**
+- *Environmental*: economy, technology, politics, competition.
+- *Organisational*: objectives, policies, procedures, structure.
+- *Interpersonal*: authority, status and empathy in the buying centre.
+- *Individual*: age, education, job position, personality and risk attitude.
+
+**Q46. Explain how consumers buy services and how services should be marketed. (10 marks)**
+*Buying*: higher perceived risk, more reliance on word of mouth; search, experience and credence qualities; customer takes part in production; service encounter decides satisfaction.
+*Marketing*: 7Ps (Product, Price, Place, Promotion + People, Process, Physical evidence); manage intangibility with tangible cues, train staff for inseparability and variability, balance demand and capacity for perishability; measure quality using RATER (Reliability, Assurance, Tangibles, Empathy, Responsiveness).
+
+---
+
+## Quick revision: most expected questions
+
+- Importance of studying consumer behaviour; consumer research process.
+- Howard-Sheth, Nicosia and EKB models (draw the diagram).
+- Perception process, selective perception, JND.
+- Learning theories; attitude components, formation, change and measurement.
+- Personality theories; self-concept.
+- Family roles and life cycle; reference groups.
+- Consumer decision-making process; post-purchase dissonance.
+- Communication process; consumer satisfaction.
+- Industrial vs consumer buying; stages of industrial buying; services marketing.

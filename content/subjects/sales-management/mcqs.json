@@ -1,0 +1,1358 @@
+{
+ "subject": "Sales Management",
+ "code": "BBA N 404",
+ "mcqs": [
+  {
+   "id": 1,
+   "unit": 1,
+   "question": "Sales management is mainly concerned with",
+   "options": [
+    "planning, directing and controlling personal selling and the sales force",
+    "only advertising",
+    "only manufacturing",
+    "only accounting"
+   ],
+   "answer": 0,
+   "explanation": "Sales management manages the people and process of selling: recruiting, training, supervising, paying and motivating the sales force."
+  },
+  {
+   "id": 2,
+   "unit": 1,
+   "question": "The act of persuading a customer to buy is called",
+   "options": [
+    "sales management",
+    "budgeting",
+    "branding",
+    "selling"
+   ],
+   "answer": 3,
+   "explanation": "Selling is the act; sales management is the management of the sales effort and sales force."
+  },
+  {
+   "id": 3,
+   "unit": 1,
+   "question": "In which era did firms think 'good products sell themselves'?",
+   "options": [
+    "Sales era",
+    "Marketing era",
+    "Production era",
+    "Relationship era"
+   ],
+   "answer": 2,
+   "explanation": "In the production era demand exceeded supply, so the focus was on making more products."
+  },
+  {
+   "id": 4,
+   "unit": 1,
+   "question": "Hard selling to clear stock is typical of the",
+   "options": [
+    "production era",
+    "sales era",
+    "marketing era",
+    "relationship era"
+   ],
+   "answer": 1,
+   "explanation": "In the sales era firms pushed products aggressively because supply began to exceed demand."
+  },
+  {
+   "id": 5,
+   "unit": 1,
+   "question": "The marketing era of selling emphasises",
+   "options": [
+    "finding customer needs and then selling the solution",
+    "selling whatever is produced",
+    "barter of goods",
+    "price cutting only"
+   ],
+   "answer": 0,
+   "explanation": "The marketing concept starts with the customer's need."
+  },
+  {
+   "id": 6,
+   "unit": 1,
+   "question": "Building long-term trust with customers is the focus of the",
+   "options": [
+    "production era",
+    "sales era",
+    "barter period",
+    "relationship era"
+   ],
+   "answer": 3,
+   "explanation": "CRM and relationship selling aim at loyalty and repeat business."
+  },
+  {
+   "id": 7,
+   "unit": 1,
+   "question": "Which of these is a sales-volume objective?",
+   "options": [
+    "Reducing the number of dealers",
+    "Closing the showroom",
+    "Increasing market share",
+    "Cutting all advertising"
+   ],
+   "answer": 2,
+   "explanation": "Volume objectives include achieving targeted sales and increasing market share."
+  },
+  {
+   "id": 8,
+   "unit": 1,
+   "question": "Controlling selling cost is an example of a ____ objective.",
+   "options": [
+    "service",
+    "profit",
+    "volume only",
+    "production"
+   ],
+   "answer": 1,
+   "explanation": "Profit objectives include target profit, cost control and better product mix."
+  },
+  {
+   "id": 9,
+   "unit": 1,
+   "question": "Who is at the top of the sales hierarchy?",
+   "options": [
+    "Chief sales executive / VP (Sales)",
+    "Salesperson",
+    "Sales supervisor",
+    "Area manager"
+   ],
+   "answer": 0,
+   "explanation": "The hierarchy runs from chief sales executive down to the salesperson."
+  },
+  {
+   "id": 10,
+   "unit": 1,
+   "question": "Preparing sales forecasts, targets and budgets is part of",
+   "options": [
+    "sales control",
+    "staffing",
+    "distribution",
+    "sales planning"
+   ],
+   "answer": 3,
+   "explanation": "Sales planning sets targets and territory plans."
+  },
+  {
+   "id": 11,
+   "unit": 1,
+   "question": "Comparing actual sales with targets and correcting deviations is",
+   "options": [
+    "planning",
+    "organising",
+    "controlling",
+    "staffing"
+   ],
+   "answer": 2,
+   "explanation": "Control involves analysis of sales and cost and corrective action."
+  },
+  {
+   "id": 12,
+   "unit": 1,
+   "question": "A sales executive passes competitor and customer information to management as part of",
+   "options": [
+    "credit function",
+    "market information function",
+    "production function",
+    "legal function"
+   ],
+   "answer": 1,
+   "explanation": "The sales force is the eyes and ears of the company in the market."
+  },
+  {
+   "id": 13,
+   "unit": 1,
+   "question": "Sharing forecasts with production so output matches demand shows relation of sales with",
+   "options": [
+    "production department",
+    "finance department only",
+    "legal department only",
+    "transport only"
+   ],
+   "answer": 0,
+   "explanation": "Coordination with production avoids stock-outs and overproduction."
+  },
+  {
+   "id": 14,
+   "unit": 1,
+   "question": "Credit policy for customers is decided together with the",
+   "options": [
+    "production department",
+    "purchase department",
+    "R&D",
+    "finance department"
+   ],
+   "answer": 3,
+   "explanation": "Sales and finance coordinate on credit and collection."
+  },
+  {
+   "id": 15,
+   "unit": 1,
+   "question": "Which function suffers if sales promises unrealistic delivery dates?",
+   "options": [
+    "Advertising only",
+    "Legal only",
+    "Production",
+    "Canteen"
+   ],
+   "answer": 2,
+   "explanation": "Production cannot meet unrealistic deadlines, which causes conflict."
+  },
+  {
+   "id": 16,
+   "unit": 1,
+   "question": "The skill of an individual seller is called",
+   "options": [
+    "sales management",
+    "salesmanship",
+    "sales forecasting",
+    "merchandising"
+   ],
+   "answer": 1,
+   "explanation": "Salesmanship is the personal ability to persuade buyers."
+  },
+  {
+   "id": 17,
+   "unit": 1,
+   "question": "Sales management is a part of",
+   "options": [
+    "marketing management",
+    "production management",
+    "financial management only",
+    "office management"
+   ],
+   "answer": 0,
+   "explanation": "It is the revenue-generating part of marketing."
+  },
+  {
+   "id": 18,
+   "unit": 1,
+   "question": "The recruitment, training and pay of salespeople are ____ functions of a sales executive.",
+   "options": [
+    "controlling",
+    "forecasting",
+    "packaging",
+    "staffing"
+   ],
+   "answer": 3,
+   "explanation": "Staffing covers recruiting, selecting and training the sales force."
+  },
+  {
+   "id": 19,
+   "unit": 1,
+   "question": "Today the ideal salesperson is mainly a",
+   "options": [
+    "simple order taker",
+    "pure advertiser",
+    "problem solver and relationship builder",
+    "stock keeper"
+   ],
+   "answer": 2,
+   "explanation": "Modern selling is consultative and customer-focused."
+  },
+  {
+   "id": 20,
+   "unit": 1,
+   "question": "E-commerce, social selling and analytics belong to the",
+   "options": [
+    "barter era",
+    "digital era",
+    "production era",
+    "sales era"
+   ],
+   "answer": 1,
+   "explanation": "The digital era uses technology and data for selling."
+  },
+  {
+   "id": 21,
+   "unit": 2,
+   "question": "A sales organisation is",
+   "options": [
+    "the structure that divides selling tasks and defines authority and responsibility",
+    "a retail shop",
+    "an advertising agency",
+    "a bank branch"
+   ],
+   "answer": 0,
+   "explanation": "It groups selling tasks and fixes who does what."
+  },
+  {
+   "id": 22,
+   "unit": 2,
+   "question": "Which is a purpose of a sales organisation?",
+   "options": [
+    "Increasing production cost",
+    "Reducing market coverage",
+    "Avoiding control",
+    "Fixing authority and responsibility"
+   ],
+   "answer": 3,
+   "explanation": "It clarifies roles, improves coordination and makes control easy."
+  },
+  {
+   "id": 23,
+   "unit": 2,
+   "question": "In a line sales organisation, authority flows",
+   "options": [
+    "only through staff specialists",
+    "randomly",
+    "straight from the top to the bottom",
+    "only upwards"
+   ],
+   "answer": 2,
+   "explanation": "Line organisation has a direct chain of command."
+  },
+  {
+   "id": 24,
+   "unit": 2,
+   "question": "A merit of line organisation is",
+   "options": [
+    "expert staff advice",
+    "simple and quick decision making",
+    "specialisation",
+    "low risk of overload"
+   ],
+   "answer": 1,
+   "explanation": "It is simple and cheap, but lacks specialist help."
+  },
+  {
+   "id": 25,
+   "unit": 2,
+   "question": "Sales research, training and sales analysis specialists are found in",
+   "options": [
+    "line and staff organisation",
+    "line organisation",
+    "pure functional organisation only",
+    "no organisation"
+   ],
+   "answer": 0,
+   "explanation": "Staff specialists support the line managers."
+  },
+  {
+   "id": 26,
+   "unit": 2,
+   "question": "A demerit of line and staff organisation is",
+   "options": [
+    "no expert advice",
+    "no chain of command",
+    "no planning",
+    "possible conflict between line and staff"
+   ],
+   "answer": 3,
+   "explanation": "Conflicts and higher cost are the drawbacks."
+  },
+  {
+   "id": 27,
+   "unit": 2,
+   "question": "Dual command and confusion of authority is a demerit of",
+   "options": [
+    "line organisation",
+    "geographic organisation",
+    "functional organisation",
+    "product organisation"
+   ],
+   "answer": 2,
+   "explanation": "In a functional structure a salesperson may report to several functional heads."
+  },
+  {
+   "id": 28,
+   "unit": 2,
+   "question": "Dividing the market into areas, each handled by one salesperson, is",
+   "options": [
+    "product-based organisation",
+    "geographic (territorial) organisation",
+    "customer-based organisation",
+    "functional organisation"
+   ],
+   "answer": 1,
+   "explanation": "Territorial structure suits firms with one product line spread over a wide area."
+  },
+  {
+   "id": 29,
+   "unit": 2,
+   "question": "A separate sales team for each product line is",
+   "options": [
+    "product-based organisation",
+    "territorial organisation",
+    "line organisation",
+    "customer-based organisation"
+   ],
+   "answer": 0,
+   "explanation": "Useful when products are technical or very different."
+  },
+  {
+   "id": 30,
+   "unit": 2,
+   "question": "Teams for retail, institutional and key account customers show",
+   "options": [
+    "product-based organisation",
+    "line organisation",
+    "functional organisation",
+    "customer-based organisation"
+   ],
+   "answer": 3,
+   "explanation": "The sales force is specialised by type of customer."
+  },
+  {
+   "id": 31,
+   "unit": 2,
+   "question": "Large firms with many products and markets usually use",
+   "options": [
+    "only line organisation",
+    "no structure",
+    "a combination of structures",
+    "only one salesperson"
+   ],
+   "answer": 2,
+   "explanation": "They combine territory, product and customer bases."
+  },
+  {
+   "id": 32,
+   "unit": 2,
+   "question": "Which of these is an external relation of the sales department?",
+   "options": [
+    "Production manager",
+    "Dealers and distributors",
+    "Finance manager",
+    "HR manager"
+   ],
+   "answer": 1,
+   "explanation": "External relations involve parties outside the firm: customers, dealers, banks, government, competitors."
+  },
+  {
+   "id": 33,
+   "unit": 2,
+   "question": "Dealing with banks for credit and collection is a(n)",
+   "options": [
+    "external relation",
+    "internal relation",
+    "production function",
+    "legal function"
+   ],
+   "answer": 0,
+   "explanation": "Banks and financial institutions are external parties."
+  },
+  {
+   "id": 34,
+   "unit": 2,
+   "question": "Fair margins, discounts and credit to dealers help to build",
+   "options": [
+    "competitor relations",
+    "production planning",
+    "advertising budget",
+    "distributive network relations"
+   ],
+   "answer": 3,
+   "explanation": "Middlemen need fair terms to stay loyal."
+  },
+  {
+   "id": 35,
+   "unit": 2,
+   "question": "Conflict between dealers who cut prices or overlap territories is called",
+   "options": [
+    "sales promotion",
+    "brand extension",
+    "channel conflict",
+    "market penetration"
+   ],
+   "answer": 2,
+   "explanation": "The firm must resolve it to keep the network healthy."
+  },
+  {
+   "id": 36,
+   "unit": 2,
+   "question": "Dealer meets and incentive trips are used to",
+   "options": [
+    "reduce stock",
+    "motivate the distribution network",
+    "stop production",
+    "close dealers"
+   ],
+   "answer": 1,
+   "explanation": "They build relationships and loyalty."
+  },
+  {
+   "id": 37,
+   "unit": 2,
+   "question": "Training of dealers' salespeople and display material support is",
+   "options": [
+    "assistance to middlemen",
+    "a legal requirement",
+    "a competitor tactic",
+    "a production activity"
+   ],
+   "answer": 0,
+   "explanation": "Support helps dealers sell more of the firm's products."
+  },
+  {
+   "id": 38,
+   "unit": 2,
+   "question": "The long-term aim in dealer relations is",
+   "options": [
+    "short-term profit only",
+    "avoiding communication",
+    "price war",
+    "trust and mutual benefit"
+   ],
+   "answer": 3,
+   "explanation": "Partnerships last when both sides benefit."
+  },
+  {
+   "id": 39,
+   "unit": 2,
+   "question": "Government laws on weights, taxes and consumer protection affect the sales department as part of its",
+   "options": [
+    "internal environment",
+    "production system",
+    "external environment",
+    "accounting system"
+   ],
+   "answer": 2,
+   "explanation": "The sales department must comply with laws and trade rules."
+  },
+  {
+   "id": 40,
+   "unit": 2,
+   "question": "Which statement about the sales organisation is true?",
+   "options": [
+    "It reduces coordination",
+    "It makes control and evaluation easier",
+    "It avoids responsibility",
+    "It is needed only for tiny firms"
+   ],
+   "answer": 1,
+   "explanation": "A clear structure helps in evaluating results."
+  },
+  {
+   "id": 41,
+   "unit": 3,
+   "question": "Salesmanship is",
+   "options": [
+    "the ability to persuade people to buy in a way that satisfies both buyer and seller",
+    "only advertising",
+    "only price fixing",
+    "only packaging"
+   ],
+   "answer": 0,
+   "explanation": "It involves persuasion with mutual satisfaction."
+  },
+  {
+   "id": 42,
+   "unit": 3,
+   "question": "Salesmanship is considered",
+   "options": [
+    "only a science",
+    "neither art nor science",
+    "only a law",
+    "both an art and a science"
+   ],
+   "answer": 3,
+   "explanation": "It needs skill and creativity (art) as well as principles and steps (science)."
+  },
+  {
+   "id": 43,
+   "unit": 3,
+   "question": "In the AIDAS theory, the final 'S' stands for",
+   "options": [
+    "Sales",
+    "Service",
+    "Satisfaction",
+    "Selling"
+   ],
+   "answer": 2,
+   "explanation": "AIDAS: Attention, Interest, Desire, Action, Satisfaction."
+  },
+  {
+   "id": 44,
+   "unit": 3,
+   "question": "The AIDAS theory of selling is a ____ theory.",
+   "options": [
+    "need-satisfaction",
+    "stimulus-response",
+    "problem-solving only",
+    "legal"
+   ],
+   "answer": 1,
+   "explanation": "The salesperson gives stimuli to get a buying response."
+  },
+  {
+   "id": 45,
+   "unit": 3,
+   "question": "The 'buying formula' theory is also called the",
+   "options": [
+    "need-satisfaction theory",
+    "stimulus-response theory",
+    "situation-response theory",
+    "price theory"
+   ],
+   "answer": 0,
+   "explanation": "It identifies the buyer's need and shows how the product satisfies it."
+  },
+  {
+   "id": 46,
+   "unit": 3,
+   "question": "The 'right set of circumstances' theory is also called the",
+   "options": [
+    "need-satisfaction theory",
+    "AIDAS theory",
+    "behavioural theory only",
+    "situation-response theory"
+   ],
+   "answer": 3,
+   "explanation": "The salesperson creates the right circumstances for a sale."
+  },
+  {
+   "id": 47,
+   "unit": 3,
+   "question": "A salesperson who creates new demand and finds new customers is an",
+   "options": [
+    "order taker",
+    "missionary only",
+    "order getter",
+    "stock clerk"
+   ],
+   "answer": 2,
+   "explanation": "Order getters persuade; order takers handle routine orders."
+  },
+  {
+   "id": 48,
+   "unit": 3,
+   "question": "A counter salesperson in a shop, handling routine orders, is an",
+   "options": [
+    "order getter",
+    "order taker",
+    "technical specialist",
+    "broker"
+   ],
+   "answer": 1,
+   "explanation": "Order takers deal with routine repeat orders."
+  },
+  {
+   "id": 49,
+   "unit": 3,
+   "question": "A salesperson who promotes the product and educates users but does not take orders is a",
+   "options": [
+    "missionary salesperson",
+    "order taker",
+    "order getter",
+    "wholesaler"
+   ],
+   "answer": 0,
+   "explanation": "Missionary salespeople are support salespeople."
+  },
+  {
+   "id": 50,
+   "unit": 3,
+   "question": "Which is a quality of a good salesperson?",
+   "options": [
+    "Arrogance",
+    "Dishonesty",
+    "Lack of interest",
+    "Product knowledge and honesty"
+   ],
+   "answer": 3,
+   "explanation": "Knowledge, honesty, enthusiasm and courtesy are key qualities."
+  },
+  {
+   "id": 51,
+   "unit": 3,
+   "question": "Which sequence of the selling process is correct?",
+   "options": [
+    "Closing, prospecting, approach, follow-up",
+    "Approach, prospecting, closing, presentation",
+    "Prospecting, pre-approach, approach, presentation, objections, closing, follow-up",
+    "Presentation, approach, pre-approach, closing"
+   ],
+   "answer": 2,
+   "explanation": "The usual steps run from finding prospects to follow-up after the sale."
+  },
+  {
+   "id": 52,
+   "unit": 3,
+   "question": "A prospect is a person who has",
+   "options": [
+    "only an interest in sightseeing",
+    "money, authority and need to buy",
+    "only money",
+    "only time"
+   ],
+   "answer": 1,
+   "explanation": "MAN: money, authority, need."
+  },
+  {
+   "id": 53,
+   "unit": 3,
+   "question": "Searching for potential customers is called",
+   "options": [
+    "prospecting",
+    "approach",
+    "closing",
+    "follow-up"
+   ],
+   "answer": 0,
+   "explanation": "Prospecting identifies and qualifies leads."
+  },
+  {
+   "id": 54,
+   "unit": 3,
+   "question": "Referrals from satisfied customers to new buyers are called the",
+   "options": [
+    "cold canvassing",
+    "exhibition method",
+    "spotter method only",
+    "endless chain method"
+   ],
+   "answer": 3,
+   "explanation": "Each satisfied customer gives names of new prospects."
+  },
+  {
+   "id": 55,
+   "unit": 3,
+   "question": "Calling on people without prior information or appointment is",
+   "options": [
+    "endless chain",
+    "pre-approach",
+    "cold canvassing",
+    "post-approach"
+   ],
+   "answer": 2,
+   "explanation": "Cold canvassing is contacting unknown prospects."
+  },
+  {
+   "id": 56,
+   "unit": 3,
+   "question": "Planning the sales call and gathering information about the prospect is the",
+   "options": [
+    "closing",
+    "pre-approach",
+    "post-approach",
+    "presentation"
+   ],
+   "answer": 1,
+   "explanation": "The seller prepares before meeting the buyer."
+  },
+  {
+   "id": 57,
+   "unit": 3,
+   "question": "The first contact with a prospect is the",
+   "options": [
+    "approach",
+    "pre-approach",
+    "closing",
+    "prospecting"
+   ],
+   "answer": 0,
+   "explanation": "The approach creates the first impression and gains attention."
+  },
+  {
+   "id": 58,
+   "unit": 3,
+   "question": "'Yes, but ...' and 'feel-felt-found' are techniques for",
+   "options": [
+    "closing the sale",
+    "prospecting",
+    "pre-approach",
+    "handling objections"
+   ],
+   "answer": 3,
+   "explanation": "The salesperson agrees first, then answers with facts."
+  },
+  {
+   "id": 59,
+   "unit": 3,
+   "question": "Offering the customer a choice between two options to complete the sale is the",
+   "options": [
+    "assumptive close",
+    "urgency close",
+    "alternative-choice close",
+    "summary close"
+   ],
+   "answer": 2,
+   "explanation": "It assumes the customer will buy and asks which option he prefers."
+  },
+  {
+   "id": 60,
+   "unit": 3,
+   "question": "Thanking the customer, checking satisfaction and handling complaints is part of the",
+   "options": [
+    "pre-approach",
+    "post-approach (follow-up)",
+    "approach",
+    "prospecting"
+   ],
+   "answer": 1,
+   "explanation": "Follow-up builds goodwill and repeat sales."
+  },
+  {
+   "id": 61,
+   "unit": 3,
+   "question": "Window displays are used mainly to",
+   "options": [
+    "attract passers-by to the shop",
+    "store goods",
+    "pay salaries",
+    "train staff"
+   ],
+   "answer": 0,
+   "explanation": "A display attracts attention and interest."
+  },
+  {
+   "id": 62,
+   "unit": 3,
+   "question": "A temporary show where many firms display products to buyers is a",
+   "options": [
+    "showroom",
+    "warehouse",
+    "depot",
+    "trade fair or exhibition"
+   ],
+   "answer": 3,
+   "explanation": "Exhibitions give leads, orders and market information."
+  },
+  {
+   "id": 63,
+   "unit": 3,
+   "question": "A showroom is a place where",
+   "options": [
+    "goods are only stored",
+    "goods are manufactured",
+    "goods are exhibited and sold",
+    "salaries are decided"
+   ],
+   "answer": 2,
+   "explanation": "Showrooms need good location, layout, lighting and trained staff."
+  },
+  {
+   "id": 64,
+   "unit": 3,
+   "question": "After an exhibition, the most important step is to",
+   "options": [
+    "throw away the visitor cards",
+    "follow up on the leads collected",
+    "stop all advertising",
+    "fire the staff"
+   ],
+   "answer": 1,
+   "explanation": "Leads must be followed up to convert them into sales."
+  },
+  {
+   "id": 65,
+   "unit": 4,
+   "question": "A marketing channel is",
+   "options": [
+    "the path through which goods move from producer to consumer",
+    "only a TV channel",
+    "a type of tax",
+    "a stock exchange"
+   ],
+   "answer": 0,
+   "explanation": "It includes the middlemen between producer and consumer."
+  },
+  {
+   "id": 66,
+   "unit": 4,
+   "question": "A zero-level channel means",
+   "options": [
+    "producer sells through a wholesaler",
+    "producer sells through two retailers",
+    "no sales at all",
+    "producer sells directly to the consumer"
+   ],
+   "answer": 3,
+   "explanation": "Examples: door-to-door selling, own outlets and online stores."
+  },
+  {
+   "id": 67,
+   "unit": 4,
+   "question": "Producer -> Retailer -> Consumer is a",
+   "options": [
+    "zero-level channel",
+    "two-level channel",
+    "one-level channel",
+    "three-level channel"
+   ],
+   "answer": 2,
+   "explanation": "One middleman (the retailer) is involved."
+  },
+  {
+   "id": 68,
+   "unit": 4,
+   "question": "Producer -> Wholesaler -> Retailer -> Consumer is a",
+   "options": [
+    "zero-level channel",
+    "two-level channel",
+    "one-level channel",
+    "three-level channel"
+   ],
+   "answer": 1,
+   "explanation": "Two middlemen are involved."
+  },
+  {
+   "id": 69,
+   "unit": 4,
+   "question": "Perishable goods such as milk usually need",
+   "options": [
+    "short, direct channels",
+    "very long channels",
+    "no channel",
+    "only agents abroad"
+   ],
+   "answer": 0,
+   "explanation": "Speed is essential for perishables."
+  },
+  {
+   "id": 70,
+   "unit": 4,
+   "question": "Highly technical products are usually sold through",
+   "options": [
+    "long channels with many middlemen",
+    "weekly markets only",
+    "brokers only",
+    "direct or short channels"
+   ],
+   "answer": 3,
+   "explanation": "Technical goods need expert selling and service."
+  },
+  {
+   "id": 71,
+   "unit": 4,
+   "question": "Low-priced standard goods like soap are usually sold through",
+   "options": [
+    "direct selling only",
+    "no middlemen",
+    "long channels",
+    "only the producer's showroom"
+   ],
+   "answer": 2,
+   "explanation": "FMCG needs wide availability."
+  },
+  {
+   "id": 72,
+   "unit": 4,
+   "question": "Which is a market factor affecting channel choice?",
+   "options": [
+    "The seller's logo",
+    "Number and location of customers",
+    "Company anthem",
+    "Colour of the pack"
+   ],
+   "answer": 1,
+   "explanation": "Many scattered customers need longer channels."
+  },
+  {
+   "id": 73,
+   "unit": 4,
+   "question": "A company with strong finances and wanting more control may choose",
+   "options": [
+    "a shorter channel",
+    "a longer channel always",
+    "no channel",
+    "only agents"
+   ],
+   "answer": 0,
+   "explanation": "Strong firms can sell directly and keep control."
+  },
+  {
+   "id": 74,
+   "unit": 4,
+   "question": "A wholesaler",
+   "options": [
+    "sells only to final consumers",
+    "never takes title",
+    "only transports goods",
+    "buys in bulk and sells in smaller lots to retailers"
+   ],
+   "answer": 3,
+   "explanation": "Wholesalers provide storage, credit and risk bearing."
+  },
+  {
+   "id": 75,
+   "unit": 4,
+   "question": "A retailer sells goods to",
+   "options": [
+    "only manufacturers",
+    "only wholesalers",
+    "final consumers",
+    "only the government"
+   ],
+   "answer": 2,
+   "explanation": "Retailers are the last link in the channel."
+  },
+  {
+   "id": 76,
+   "unit": 4,
+   "question": "A middleman who brings buyer and seller together for a commission and does not take title is a",
+   "options": [
+    "wholesaler",
+    "broker",
+    "retailer",
+    "stockist"
+   ],
+   "answer": 1,
+   "explanation": "Brokers have no continuous relationship."
+  },
+  {
+   "id": 77,
+   "unit": 4,
+   "question": "An agent who guarantees payment from buyers for extra commission is a",
+   "options": [
+    "del credere agent",
+    "broker",
+    "retailer",
+    "rack jobber"
+   ],
+   "answer": 0,
+   "explanation": "The agent bears the risk of bad debt."
+  },
+  {
+   "id": 78,
+   "unit": 4,
+   "question": "Which agent receives, stores and dispatches a firm's goods in a region?",
+   "options": [
+    "Broker",
+    "Itinerant retailer",
+    "Auctioneer only",
+    "C&F agent"
+   ],
+   "answer": 3,
+   "explanation": "C&F means carrying and forwarding agent."
+  },
+  {
+   "id": 79,
+   "unit": 4,
+   "question": "Which of these is a merchant middleman?",
+   "options": [
+    "Broker",
+    "Commission agent",
+    "Wholesaler",
+    "Del credere agent"
+   ],
+   "answer": 2,
+   "explanation": "Merchant middlemen take title to goods; agents do not."
+  },
+  {
+   "id": 80,
+   "unit": 4,
+   "question": "Physical distribution refers to",
+   "options": [
+    "making the product",
+    "moving finished goods to customers at the right time, place and cost",
+    "advertising the product",
+    "training salespeople"
+   ],
+   "answer": 1,
+   "explanation": "It is also called logistics."
+  },
+  {
+   "id": 81,
+   "unit": 4,
+   "question": "Which is an element of physical distribution?",
+   "options": [
+    "Order processing",
+    "Job evaluation",
+    "Brand naming",
+    "Company law"
+   ],
+   "answer": 0,
+   "explanation": "Others: transport, warehousing, inventory, packaging and materials handling."
+  },
+  {
+   "id": 82,
+   "unit": 4,
+   "question": "Which mode of transport is fastest but costly?",
+   "options": [
+    "Rail",
+    "Water",
+    "Pipeline",
+    "Air"
+   ],
+   "answer": 3,
+   "explanation": "Air transport suits urgent or high-value goods."
+  },
+  {
+   "id": 83,
+   "unit": 4,
+   "question": "Holding stock at depots and C&F points is called",
+   "options": [
+    "order processing",
+    "pricing",
+    "warehousing",
+    "prospecting"
+   ],
+   "answer": 2,
+   "explanation": "Warehousing stores and sorts goods."
+  },
+  {
+   "id": 84,
+   "unit": 4,
+   "question": "The objective of physical distribution is to",
+   "options": [
+    "maximise stock",
+    "deliver goods at lowest total cost with the desired service level",
+    "delay delivery",
+    "increase damage"
+   ],
+   "answer": 1,
+   "explanation": "It balances cost and customer service."
+  },
+  {
+   "id": 85,
+   "unit": 5,
+   "question": "Recruitment of salespeople means",
+   "options": [
+    "finding and attracting enough qualified candidates",
+    "choosing the final candidate only",
+    "training only",
+    "paying salaries"
+   ],
+   "answer": 0,
+   "explanation": "Selection then chooses the best from those recruited."
+  },
+  {
+   "id": 86,
+   "unit": 5,
+   "question": "The job description lists",
+   "options": [
+    "the qualities needed in a person only",
+    "the salary slabs only",
+    "the company history",
+    "duties and responsibilities of the job"
+   ],
+   "answer": 3,
+   "explanation": "The job specification lists the qualifications needed."
+  },
+  {
+   "id": 87,
+   "unit": 5,
+   "question": "Promotion of existing employees to sales jobs is a(n)",
+   "options": [
+    "external source",
+    "campus placement",
+    "internal source of recruitment",
+    "newspaper advertisement"
+   ],
+   "answer": 2,
+   "explanation": "Internal sources are promotion, transfer and employee referral."
+  },
+  {
+   "id": 88,
+   "unit": 5,
+   "question": "Campus placement is a(n)",
+   "options": [
+    "internal source",
+    "external source of recruitment",
+    "retirement plan",
+    "training method"
+   ],
+   "answer": 1,
+   "explanation": "External sources include advertisements, consultants and campuses."
+  },
+  {
+   "id": 89,
+   "unit": 5,
+   "question": "Which test measures a candidate's ability to learn selling skills?",
+   "options": [
+    "Aptitude test",
+    "Medical test only",
+    "Eyesight test only",
+    "Typing test only"
+   ],
+   "answer": 0,
+   "explanation": "Aptitude and personality tests are used in selection."
+  },
+  {
+   "id": 90,
+   "unit": 5,
+   "question": "Which is NOT a step in the selection process?",
+   "options": [
+    "Screening of applications",
+    "Interview",
+    "Medical examination",
+    "Retirement"
+   ],
+   "answer": 3,
+   "explanation": "Selection steps lead to appointment and placement."
+  },
+  {
+   "id": 91,
+   "unit": 5,
+   "question": "Sales training is needed to",
+   "options": [
+    "increase labour disputes",
+    "reduce sales",
+    "improve product knowledge and selling skills",
+    "avoid customers"
+   ],
+   "answer": 2,
+   "explanation": "Training increases productivity and morale."
+  },
+  {
+   "id": 92,
+   "unit": 5,
+   "question": "Role playing is a method of",
+   "options": [
+    "recruitment",
+    "sales training",
+    "compensation",
+    "advertising"
+   ],
+   "answer": 1,
+   "explanation": "Trainees act out selling situations to practise skills."
+  },
+  {
+   "id": 93,
+   "unit": 5,
+   "question": "Learning on the job with a senior salesperson (ride-along) is",
+   "options": [
+    "on-the-job training",
+    "classroom training only",
+    "campus recruitment",
+    "job evaluation"
+   ],
+   "answer": 0,
+   "explanation": "Field coaching teaches by doing."
+  },
+  {
+   "id": 94,
+   "unit": 5,
+   "question": "Product knowledge, company policy and customer knowledge belong to the",
+   "options": [
+    "methods of recruitment",
+    "types of compensation",
+    "types of channels",
+    "content of sales training"
+   ],
+   "answer": 3,
+   "explanation": "Training content also includes selling skills and attitude."
+  },
+  {
+   "id": 95,
+   "unit": 5,
+   "question": "Fixed monthly pay without incentive is",
+   "options": [
+    "straight commission",
+    "bonus",
+    "straight salary",
+    "fringe benefit"
+   ],
+   "answer": 2,
+   "explanation": "It gives security but little incentive."
+  },
+  {
+   "id": 96,
+   "unit": 5,
+   "question": "Pay only as a percentage of sales is",
+   "options": [
+    "straight salary",
+    "straight commission",
+    "fixed allowance",
+    "fringe benefit"
+   ],
+   "answer": 1,
+   "explanation": "It gives a strong incentive but no security."
+  },
+  {
+   "id": 97,
+   "unit": 5,
+   "question": "A merit of straight salary is",
+   "options": [
+    "security of income",
+    "strong incentive",
+    "no cost to the company",
+    "no control"
+   ],
+   "answer": 0,
+   "explanation": "Employees feel secure and can be directed easily."
+  },
+  {
+   "id": 98,
+   "unit": 5,
+   "question": "A demerit of straight commission is",
+   "options": [
+    "no incentive",
+    "high fixed cost",
+    "too much supervision",
+    "insecurity and hard selling"
+   ],
+   "answer": 3,
+   "explanation": "Commission-only plans lead to insecurity and high turnover."
+  },
+  {
+   "id": 99,
+   "unit": 5,
+   "question": "Salary plus commission or bonus is a",
+   "options": [
+    "straight salary",
+    "straight commission only",
+    "combination plan",
+    "no compensation"
+   ],
+   "answer": 2,
+   "explanation": "It balances security with motivation."
+  },
+  {
+   "id": 100,
+   "unit": 5,
+   "question": "An extra payment for achieving a target is a",
+   "options": [
+    "salary",
+    "bonus",
+    "fine",
+    "allowance only"
+   ],
+   "answer": 1,
+   "explanation": "Bonuses reward results."
+  },
+  {
+   "id": 101,
+   "unit": 5,
+   "question": "Provident fund, medical benefits and TA/DA are",
+   "options": [
+    "fringe benefits",
+    "commission",
+    "penalties",
+    "advertising costs"
+   ],
+   "answer": 0,
+   "explanation": "Fringe benefits add to satisfaction and loyalty."
+  },
+  {
+   "id": 102,
+   "unit": 5,
+   "question": "Which is a non-financial motivator?",
+   "options": [
+    "Commission",
+    "Bonus",
+    "Salary",
+    "Recognition and awards"
+   ],
+   "answer": 3,
+   "explanation": "Recognition, promotions and good supervision motivate without extra pay."
+  },
+  {
+   "id": 103,
+   "unit": 5,
+   "question": "A good compensation plan should be",
+   "options": [
+    "secret and confusing",
+    "unrelated to results",
+    "simple, fair and linked to performance",
+    "very costly"
+   ],
+   "answer": 2,
+   "explanation": "Clarity, fairness and flexibility make a plan effective."
+  },
+  {
+   "id": 104,
+   "unit": 5,
+   "question": "Evaluation of training can be done through",
+   "options": [
+    "guessing",
+    "tests, feedback and sales results",
+    "ignoring results",
+    "only company profit"
+   ],
+   "answer": 1,
+   "explanation": "Training effects are checked by tests, supervisors' views and sales performance."
+  }
+ ]
+}

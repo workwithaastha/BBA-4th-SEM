@@ -629,4 +629,4 @@ body.focus-mode { --stick: 0px; }
 .dance-btn { position: absolute; right: 16px; bottom: 16px; z-index: 5; border: 1px solid #ffffff33; cursor: pointer; padding: 12px 20px; border-radius: 999px; background: var(--acc); color: var(--acc-ink); font: inherit; font-weight: 800; box-shadow: 0 10px 30px #000a; transition: transform 0.2s; }
 .dance-btn:hover { transform: translateY(-3px) scale(1.05); }
 .dance-btn.on { background: #ffb454; animation: dance-pulse 0.52s ease-in-out infinite; }
-@keyframes dance-pulse { 50% { transform: scale(1.07); } }
+@keyframes dance-pulse { 50% { box-shadow: 0 0 0 8px #ffb45455, 0 10px 30px #000a; } }
