@@ -149,6 +149,27 @@ export const sfx = {
     tone(480, 0.25, { type: 'sawtooth', to: 850, vol: 0.16, filter: ['bandpass', 1200, 3] })
     tone(850, 0.45, { type: 'sawtooth', to: 420, vol: 0.16, at: 0.25, filter: ['bandpass', 1000, 3] })
   },
+  /** "Happy Birthday" on a music box, then a little fanfare. */
+  birthday: () => {
+    // [semitones from C5, beats]
+    const song: [number, number][] = [
+      [0, 0.75], [0, 0.25], [2, 1], [0, 1], [5, 1], [4, 2],
+      [0, 0.75], [0, 0.25], [2, 1], [0, 1], [7, 1], [5, 2],
+      [0, 0.75], [0, 0.25], [12, 1], [9, 1], [5, 1], [4, 1], [2, 2],
+      [10, 0.75], [10, 0.25], [9, 1], [5, 1], [7, 1], [5, 2],
+    ]
+    let t = 0
+    for (const [s, b] of song) {
+      const f = 523.25 * Math.pow(2, s / 12)
+      tone(f, 0.7, { type: 'triangle', vol: 0.16, at: t })
+      tone(f * 2, 0.4, { type: 'sine', vol: 0.05, at: t })
+      t += b * 0.42
+    }
+    ;[523.25, 659.25, 783.99, 1046.5].forEach((f) => tone(f, 1.4, { type: 'triangle', vol: 0.1, at: t + 0.1 }))
+  },
+  blow: () => {
+    noise(0.7, 0.3, ['bandpass', 1800, 500])
+  },
   munch: () => {
     for (let i = 0; i < 3; i++) {
       noise(0.07, 0.25, ['bandpass', 2400, 900], i * 0.14)

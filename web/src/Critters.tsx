@@ -10,6 +10,7 @@ import { popCurve } from './anim'
 import { babble, sfx } from './audio'
 import type { V3 } from './anim'
 import { burst } from './Extras'
+import { isSpecial, SPECIAL_LINES } from './special'
 import { blobTexture, fuzzTextures } from './textures'
 
 // ---------- helpers
@@ -129,7 +130,8 @@ function useTalk(name: string) {
   useEffect(() => () => window.clearTimeout(timer.current), [])
   const say = () => {
     const v = VOICES[name]
-    const text = v.lines[n.current++ % v.lines.length]
+    const pool = isSpecial() ? SPECIAL_LINES[name] ?? v.lines : v.lines
+    const text = pool[n.current++ % pool.length]
     setLine(text)
     babble(name, text)
     window.clearTimeout(timer.current)

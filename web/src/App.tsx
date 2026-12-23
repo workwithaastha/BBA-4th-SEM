@@ -4,7 +4,9 @@ import Desk from './Desk'
 import { CameraFit } from './Extras'
 import { GooDefs, GooWipe } from './Goo'
 import { setNightAudio, sfx, startAmbient, unlock } from './audio'
+import { useSpecial } from './special'
 import SoundToggle from './SoundToggle'
+import Surprise from './Surprise'
 import Splash from './Splash'
 import Subjects from './Subjects'
 import { useKolkata } from './theme'
@@ -21,6 +23,7 @@ export default function App() {
   const target = useRef<Page>('home')
   const targetSlug = useRef('')
   const { night, greeting, time, toggle } = useKolkata()
+  const special = useSpecial()
 
   useEffect(() => {
     setNightAudio(night)
@@ -80,7 +83,7 @@ export default function App() {
           <div className="stage">
             <Canvas shadows camera={{ fov: 55, position: [0, 3, 8] }} dpr={[1, 2]}>
               <CameraFit />
-              <Desk onOpen={() => go('subjects')} night={night} greeting={greeting.text} />
+              <Desk onOpen={() => go('subjects')} night={night} greeting={special ? 'Happy Birthday Astha 🎂' : greeting.text} party={special} />
             </Canvas>
           </div>
           <div className="vignette" aria-hidden />
@@ -95,6 +98,7 @@ export default function App() {
       <button className="mode-chip" onClick={() => { sfx.tick(); toggle() }} title="Switch day / night">
         {night ? '🌙 Moonlight mode' : '☀️ Morning mode'} · {time} IST
       </button>
+      <Surprise active={special} ready={page !== 'splash'} />
       {wipe && <GooWipe phase={wipe} />}
     </>
   )

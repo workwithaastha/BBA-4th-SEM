@@ -1,11 +1,12 @@
 import { ContactShadows, Environment, Html, Lightformer, RoundedBox } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
-import { useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { Pop } from './anim'
 import Critters from './Critters'
-import { Balloons, Confetti, Hearts, Rainbow, Sky, Stars } from './Extras'
+import { Balloons, burst, Confetti, Hearts, Rainbow, Sky, Stars } from './Extras'
 import { glowTexture, weaveTextures, woodTextures } from './textures'
+import Bunting from './Bunting'
 import Window from './Window'
 
 const bookColors = ['#ff7aa2', '#7aa2ff', '#ffd166', '#6ee7b7']
@@ -265,7 +266,12 @@ function DeskTop() {
   )
 }
 
-export default function Desk({ onOpen, night, greeting }: { onOpen: () => void; night: boolean; greeting: string }) {
+export default function Desk({ onOpen, night, greeting, party = false }: { onOpen: () => void; night: boolean; greeting: string; party?: boolean }) {
+  useEffect(() => {
+    if (!party) return
+    const id = setInterval(() => burst([(Math.random() - 0.5) * 6, 1.4 + Math.random() * 1.4, (Math.random() - 0.5) * 2.5]), 2600)
+    return () => clearInterval(id)
+  }, [party])
   return (
     <>
       <Environment key={night ? 'n' : 'd'} resolution={256} frames={1}>
@@ -294,6 +300,7 @@ export default function Desk({ onOpen, night, greeting }: { onOpen: () => void; 
       <Sky night={night} />
       <Stars />
       <Window night={night} />
+      {party && <Bunting />}
       {!night && (
         <Pop position={[1.4, -1.2, -7.6]} delay={0.4}>
           <Rainbow />
