@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { sfx } from './audio'
 import type { Mcq } from './content'
 import { getBm, toggleBm } from './store'
+import { praise } from './toast'
 
 const shuffle = <T,>(a: T[]) => {
   const b = [...a]
@@ -42,6 +43,7 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
   const [confirm, setConfirm] = useState(false)
   const [filter, setFilter] = useState<Filter>('all')
   const [pal, setPal] = useState(false)
+  const streak = useRef(0)
   const runRef = useRef(run)
   runRef.current = run
 
@@ -54,6 +56,7 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
     const base = shuf || count ? shuffle(pool) : pool
     setConfirm(false)
     setFilter('all')
+    streak.current = 0
     begin(base.slice(0, take), mode, timed)
   }
 
@@ -95,7 +98,12 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
       if (r.mode === 'practice' && r.ans[r.i] !== null) return r
       const ans = [...r.ans]
       ans[r.i] = n
-      if (r.mode === 'practice') (n === r.list[r.i].answer ? sfx.correct : sfx.wrong)()
+      if (r.mode === 'practice') {
+        const ok = n === r.list[r.i].answer
+        ;(ok ? sfx.correct : sfx.wrong)()
+        streak.current = ok ? streak.current + 1 : 0
+        if (ok && [3, 5, 8, 12, 20].includes(streak.current)) praise.streak(streak.current)
+      }
       else sfx.tick()
       return { ...r, ans }
     })

@@ -29,6 +29,7 @@ export function unlock() {
 export function setMuted(m: boolean) {
   muted = m
   localStorage.setItem('muted', m ? '1' : '0')
+  window.dispatchEvent(new Event('mutechange'))
   if (m) {
     if ('speechSynthesis' in window) window.speechSynthesis.cancel()
     master?.gain.setTargetAtTime(0, ctx?.currentTime ?? 0, 0.05)

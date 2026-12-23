@@ -215,7 +215,7 @@ body.no-scroll { overflow: hidden; height: 100svh; }
 .subjects-page {
   position: relative;
   min-height: 100svh;
-  overflow: hidden;
+  overflow: clip;
   padding-block: clamp(28px, 5vw, 64px);
   background: var(--grad);
 }
@@ -592,3 +592,35 @@ body { color: var(--text); }
 /* lazy-load placeholder */
 .loading { position: fixed; inset: 0; display: grid; place-items: center; background: var(--splash-grad); color: var(--muted); font-weight: 700; letter-spacing: 0.08em; z-index: 5; animation: load-pulse 1.4s ease-in-out infinite; }
 @keyframes load-pulse { 50% { opacity: 0.6; } }
+
+/* ===== sticky bars: filters and tabs stay visible while the content scrolls ===== */
+:root { --stick: 0px; --tabs-h: 68px; }
+@media (max-width: 960px) { :root { --stick: 60px; } }
+.sp-main { --off: var(--stick); }
+.sp-main.has-tabs { --off: calc(var(--stick) + var(--tabs-h)); }
+.sticky-tabs { position: sticky; top: var(--stick); z-index: 25; margin: 0 -10px 14px; padding: 10px; background: #09090bd9; backdrop-filter: blur(12px); border-bottom: 1px solid #ffffff14; border-radius: 0 0 16px 16px; }
+.jump { top: var(--off); z-index: 18; }
+.qa-bar { position: sticky; top: var(--off); z-index: 18; margin: 0 -8px 10px; padding: 8px; background: #101114ee; backdrop-filter: blur(10px); border: 1px solid #ffffff14; border-radius: 14px; }
+.qz-bar { position: sticky; top: var(--off); z-index: 18; margin: 0 -8px 12px; padding: 8px; background: #101114ee; backdrop-filter: blur(10px); border-radius: 14px; border: 1px solid #ffffff14; }
+.qz-result > .qz-chips { position: sticky; top: var(--off); z-index: 18; margin: 0 -8px 10px; padding: 8px; background: #101114ee; backdrop-filter: blur(10px); border-radius: 14px; border: 1px solid #ffffff14; }
+.qz-pal { top: calc(var(--off) + 64px); }
+.md h2, .md h3 { scroll-margin-top: calc(var(--off) + 84px); }
+.subjects-page .back { position: sticky; top: 12px; z-index: 30; }
+@media (max-width: 960px) { .sticky-tabs { top: var(--stick); } }
+
+/* ===== top tools, focus mode, toasts ===== */
+.top-tools { position: fixed; top: 14px; right: 14px; z-index: 200; display: flex; gap: 8px; }
+.top-tools .sound-toggle { position: static; }
+.focus-btn { margin-left: auto; border: 1px solid #ffffff2e; cursor: pointer; padding: 9px 16px; border-radius: 999px; background: var(--pill); color: var(--text); font: inherit; font-weight: 700; transition: transform 0.2s; }
+.focus-btn:hover { transform: translateY(-2px); }
+.focus-btn.on { background: var(--acc); color: var(--acc-ink); }
+body.focus-mode .sp-side, body.focus-mode .blob, body.focus-mode .mode-chip, body.focus-mode .crumb, body.focus-mode .back { display: none; }
+body.focus-mode .sp-layout { grid-template-columns: minmax(0, 1fr); max-width: 940px; margin-inline: auto; }
+body.focus-mode .crumbs { position: sticky; top: 0; z-index: 40; justify-content: flex-end; margin-bottom: 6px; }
+body.focus-mode .subject-page { background: #050506; }
+body.focus-mode .md { font-size: clamp(1.05rem, 1.35vw, 1.22rem); line-height: 1.85; }
+body.focus-mode { --stick: 0px; }
+.toasts { position: fixed; left: 50%; bottom: 64px; transform: translateX(-50%); z-index: 300; pointer-events: none; display: grid; justify-items: center; width: min(92vw, 520px); }
+.toast { padding: 13px 22px; border-radius: 18px; background: #f4f4f6; color: #09090b; font-weight: 800; text-align: center; box-shadow: 0 14px 40px #000a; animation: toast-in 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both, toast-out 0.5s ease 4.2s forwards; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(24px) scale(0.9); } }
+@keyframes toast-out { to { opacity: 0; transform: translateY(10px); } }

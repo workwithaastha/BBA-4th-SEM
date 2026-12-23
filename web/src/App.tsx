@@ -3,6 +3,7 @@ import { GooDefs, GooWipe } from './Goo'
 import { setNightAudio, sfx, startAmbient, unlock } from './audio'
 import { useSpecial } from './special'
 import SoundToggle from './SoundToggle'
+import Toasts from './Toasts'
 import { lazyPage } from './perf'
 import { useKolkata } from './theme'
 import type { Last } from './store'
@@ -103,6 +104,7 @@ export default function App() {
         {page === 'subject' && <SubjectPage key={slug + (resume ? 'r' : '')} slug={slug} resume={resume} onBack={() => go('subjects')} />}
         {special && <Surprise active ready={page !== 'splash'} />}
       </Suspense>
+      <Toasts />
       <div className="mode-chip">🕒 {time} IST</div>
       {wipe && <GooWipe phase={wipe} />}
     </>

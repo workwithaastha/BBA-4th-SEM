@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { getSubject, roman } from './content'
@@ -6,6 +6,8 @@ import type { Mcq, Unit } from './content'
 import Doc from './Doc'
 import QaList from './QaList'
 import Quiz from './Quiz'
+import { isMuted, setMuted } from './audio'
+import { praise } from './toast'
 import { getBest, getBm, getDone, getLast, saveBest, saveLast, toggleDone } from './store'
 import type { Last } from './store'
 
@@ -22,6 +24,35 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
   })
   const [, bump] = useState(0)
   const [bmSnap, setBmSnap] = useState<Mcq[]>([])
+  const [focus, setFocus] = useState(false)
+  const [secs, setSecs] = useState(0)
+  const wasMuted = useRef(false)
+
+  // Focus mode: hide distractions, pause the music, count study time, cheer her on.
+  useEffect(() => {
+    if (!focus) return
+    wasMuted.current = isMuted()
+    setMuted(true)
+    document.body.classList.add('focus-mode')
+    setSecs(0)
+    praise.focusOn()
+    let t = 0
+    const id = setInterval(() => {
+      t += 1
+      setSecs(t)
+      if (t % 600 === 0) praise.focus(t / 60)
+    }, 1000)
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setFocus(false)
+    window.addEventListener('keydown', esc)
+    return () => {
+      clearInterval(id)
+      window.removeEventListener('keydown', esc)
+      document.body.classList.remove('focus-mode')
+      if (!wasMuted.current) setMuted(false)
+      praise.focusDone(Math.floor(t / 60))
+    }
+  }, [focus])
+  useEffect(() => () => document.body.classList.remove('focus-mode'), [])
   useEffect(() => {
     window.scrollTo({ top: 0 })
     if (view.k === 'unit') saveLast({ slug, no: view.no, tab: view.tab })
@@ -65,6 +96,9 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
             {s.emoji} {s.name}
             {unit && <> › Unit {roman(unit.no)}</>}
           </span>
+          <button className={focus ? 'focus-btn on' : 'focus-btn'} onClick={() => setFocus((f) => !f)} title="Hide distractions and pause the music (Esc to exit)">
+            {focus ? `🎯 Focusing ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')} · Exit` : '🎯 Focus mode'}
+          </button>
         </div>
 
         <div className="sp-layout">
@@ -98,7 +132,7 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
             )}
           </aside>
 
-          <section className="sp-main">
+          <section className={view.k === 'unit' ? 'sp-main has-tabs' : 'sp-main'}>
             {view.k === 'home' && (
               <>
                 <div className="hero-card">
@@ -203,13 +237,13 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
                     UNIT {roman(unit.no)} OF {roman(s.units.length)}
                   </small>
                   <h1>{unit.title}</h1>
-                  <div className="tabs" role="tablist">
-                    {tabsFor(unit).map((t) => (
-                      <button key={t.id} role="tab" aria-selected={view.tab === t.id} className={view.tab === t.id ? 'tab on' : 'tab'} onClick={() => setView({ ...view, tab: t.id })}>
-                        {t.label}
-                      </button>
-                    ))}
-                  </div>
+                </div>
+                <div className="tabs sticky-tabs" role="tablist">
+                  {tabsFor(unit).map((t) => (
+                    <button key={t.id} role="tab" aria-selected={view.tab === t.id} className={view.tab === t.id ? 'tab on' : 'tab'} onClick={() => setView({ ...view, tab: t.id })}>
+                      {t.label}
+                    </button>
+                  ))}
                 </div>
                 <div className="panel">
                   {view.tab === 'notes' && unit.notes && <Doc text={unit.notes} toc />}
@@ -223,6 +257,7 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
                       onDone={(u, score, total) => {
                         saveBest(slug, u, score, total)
                         bump((n) => n + 1)
+                        praise.quiz((score / total) * 100)
                       }}
                     />
                   )}
@@ -235,8 +270,10 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
                   <button
                     className={done.includes(unit.no) ? 'primary done' : 'primary'}
                     onClick={() => {
+                      const was = done.includes(unit.no)
                       toggleDone(slug, unit.no)
                       bump((n) => n + 1)
+                      if (!was) (done.length + 1 >= s.units.length ? praise.subject : praise.unit)()
                     }}
                   >
                     {done.includes(unit.no) ? '✓ Completed (tap to undo)' : 'Mark unit as completed'}
@@ -268,6 +305,7 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
                     onDone={(u, score, total) => {
                       saveBest(slug, u === 0 ? 0 : u, score, total)
                       bump((n) => n + 1)
+                      praise.quiz((score / total) * 100)
                     }}
                   />
                 </div>
