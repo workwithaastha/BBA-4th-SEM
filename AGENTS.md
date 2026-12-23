@@ -24,7 +24,9 @@ From repo root: `npm run setup` once, then `npm run dev` (both forward to `web/`
 - `content/` shared syllabus, notes, MCQs, Q&A (later).
 
 ## Decisions
-- Layout: hero is a full-page 3D scene (no text overlay), camera auto-fits any viewport; below it, 4 subject cards in a 1450px max-width container.
+- Flow: goo splash (3D distorted blob + orbiters, gooey "Click to start" button) -> goo wipe transition -> full-page 3D desk scene -> 4 subject cards (1450px max-width container).
+- Desk scene: cinematic dolly-in intro, staggered pop-in, soft shadows, in-scene Environment lighting, plush sheen materials, animated video loop on the laptop screen, waving/flapping/blinking critters, sleeping cat, balloons, rainbow, smiling sun and clouds, confetti on tap.
+- @react-three/postprocessing NOT used: its peer range stops at three 0.187 but project uses three 0.188.
 - Platform: website first, mobile app later, monorepo with shared content.
 - Landing page: cute 3D isometric student desk.
 

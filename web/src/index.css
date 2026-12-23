@@ -39,3 +39,102 @@ body {
   .blob, .down { animation: none; }
   html { scroll-behavior: auto; }
 }
+
+/* ---- Goo splash, button, wipe ---- */
+.goo-defs { position: absolute; width: 0; height: 0; }
+.splash {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #ffe3f1 0%, #e5deff 60%, #d3c8ff 100%);
+}
+.splash canvas { position: absolute; inset: 0; }
+.start { position: absolute; left: 50%; bottom: max(9svh, 48px); translate: -50% 0; z-index: 2; }
+.goo-btn {
+  position: relative;
+  width: 260px;
+  height: 78px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.goo-btn:disabled { cursor: default; }
+.goo-layer { position: absolute; inset: -40px; filter: url(#goo); display: block; pointer-events: none; }
+.goo-layer .pill {
+  position: absolute;
+  inset: 40px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff4d8d, #6c5ce7);
+  transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+  animation: pill-breathe 2.4s ease-in-out infinite;
+  box-shadow: 0 10px 24px #6c5ce755;
+}
+@keyframes pill-breathe { 50% { transform: scale(1.04, 0.96); } }
+.goo-btn:hover .pill { transform: scale(1.1, 1.08); }
+.goo-btn:active .pill { transform: scale(0.94); }
+.goo-layer .drop {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--s, 26px);
+  height: var(--s, 26px);
+  margin: calc(var(--s, 26px) / -2);
+  border-radius: 50%;
+  background: var(--c, #ff4d8d);
+  animation: drop 3s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.goo-btn:hover .drop { animation-duration: 1.3s; }
+@keyframes drop {
+  0%, 100% { transform: translate(calc(var(--x) * 0.55), calc(var(--y) * 0.55)) scale(0.75); }
+  50% { transform: translate(var(--x), var(--y)) scale(1.05); }
+}
+.d0 { --x: -95px; --y: -50px; --s: 30px; --c: #ff4d8d; --d: 0s; }
+.d1 { --x: -35px; --y: 54px; --s: 24px; --c: #8f7bff; --d: -0.6s; }
+.d2 { --x: 35px; --y: -56px; --s: 28px; --c: #ff4d8d; --d: -1.2s; }
+.d3 { --x: 98px; --y: 50px; --s: 30px; --c: #6c5ce7; --d: -1.8s; }
+.d4 { --x: -140px; --y: 6px; --s: 22px; --c: #ff4d8d; --d: -2.2s; }
+.d5 { --x: 142px; --y: -10px; --s: 24px; --c: #6c5ce7; --d: -0.9s; }
+.goo-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  text-shadow: 0 2px 8px #0003;
+}
+.goo-btn:focus-visible { outline: 3px solid #2d2250; outline-offset: 10px; border-radius: 999px; }
+
+.goo-wipe { position: fixed; inset: 0; z-index: 100; filter: url(#goo-big); }
+.goo-wipe .wb {
+  position: absolute;
+  width: 46vmax;
+  height: 46vmax;
+  margin: -23vmax 0 0 -23vmax;
+  border-radius: 50%;
+  transform: scale(0);
+}
+.goo-wipe.in .wb { animation: wipe-in 0.8s cubic-bezier(0.6, 0, 0.3, 1) forwards; }
+.goo-wipe.out .wb { transform: scale(1); animation: wipe-out 0.8s cubic-bezier(0.6, 0, 0.3, 1) forwards; }
+@keyframes wipe-in { to { transform: scale(1); } }
+@keyframes wipe-out { from { transform: scale(1); } to { transform: scale(0); } }
+
+/* cinematic vignette over the 3D hero */
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, #3a1d6a33 100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .goo-layer .pill, .goo-layer .drop { animation: none; }
+}

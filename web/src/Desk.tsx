@@ -1,15 +1,16 @@
-import { Float, RoundedBox, ContactShadows } from '@react-three/drei'
+import { ContactShadows, Environment, Float, Lightformer, RoundedBox } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
-import { useRef } from 'react'
-import type { Group } from 'three'
+import { useMemo, useRef } from 'react'
+import * as THREE from 'three'
+import { Pop } from './anim'
 import Critters from './Critters'
-import { Hearts, Stars, Sky } from './Extras'
+import { Balloons, Confetti, Hearts, Rainbow, Sky, Stars, Sun } from './Extras'
 
 const bookColors = ['#ff7aa2', '#7aa2ff', '#ffd166', '#6ee7b7']
 
 function Books() {
   return (
-    <group position={[-1.5, 0.12, 0.2]}>
+    <Pop position={[-1.5, 0.12, 0.2]} delay={0.6}>
       {bookColors.map((c, i) => (
         <RoundedBox
           key={c}
@@ -17,124 +18,201 @@ function Books() {
           radius={0.04}
           position={[i % 2 ? 0.05 : -0.05, i * 0.21, 0]}
           rotation={[0, (i - 1.5) * 0.12, 0]}
+          castShadow
+          receiveShadow
         >
-          <meshStandardMaterial color={c} />
+          <meshPhysicalMaterial color={c} roughness={0.45} clearcoat={0.4} />
         </RoundedBox>
       ))}
-    </group>
+    </Pop>
+  )
+}
+
+/** Animated "video" playing on the laptop: gradient, twinkles, bouncing smiley ball, progress bar. */
+function Screen() {
+  const { canvas, tex } = useMemo(() => {
+    const canvas = document.createElement('canvas')
+    canvas.width = 320
+    canvas.height = 200
+    const tex = new THREE.CanvasTexture(canvas)
+    tex.colorSpace = THREE.SRGBColorSpace
+    return { canvas, tex }
+  }, [])
+  useFrame(({ clock }) => {
+    const c = canvas.getContext('2d')
+    if (!c) return
+    const t = clock.elapsedTime
+    const W = 320
+    const H = 200
+    const g = c.createLinearGradient(0, 0, W, H)
+    g.addColorStop(0, `hsl(${(t * 20) % 360},85%,78%)`)
+    g.addColorStop(1, `hsl(${(t * 20 + 70) % 360},85%,70%)`)
+    c.fillStyle = g
+    c.fillRect(0, 0, W, H)
+    for (let i = 0; i < 9; i++) {
+      const a = 0.4 + 0.6 * Math.abs(Math.sin(t * 2 + i))
+      c.fillStyle = `rgba(255,255,255,${a})`
+      c.beginPath()
+      c.arc((i * 97 + 40) % W, (i * 53 + 20) % 110, 2 + a * 2.5, 0, Math.PI * 2)
+      c.fill()
+    }
+    const bx = W / 2 + Math.sin(t * 1.5) * 90
+    const by = 130 - Math.abs(Math.sin(t * 3)) * 70
+    c.fillStyle = 'rgba(0,0,0,0.15)'
+    c.beginPath()
+    c.ellipse(bx, 162, Math.max(10, 28 - (130 - by) * 0.18), 7, 0, 0, Math.PI * 2)
+    c.fill()
+    c.fillStyle = '#ff5c8a'
+    c.beginPath()
+    c.arc(bx, by, 28, 0, Math.PI * 2)
+    c.fill()
+    c.fillStyle = '#22223b'
+    c.beginPath()
+    c.arc(bx - 9, by - 4, 3.5, 0, Math.PI * 2)
+    c.fill()
+    c.beginPath()
+    c.arc(bx + 9, by - 4, 3.5, 0, Math.PI * 2)
+    c.fill()
+    c.strokeStyle = '#22223b'
+    c.lineWidth = 2.5
+    c.beginPath()
+    c.arc(bx, by + 2, 9, 0.15 * Math.PI, 0.85 * Math.PI)
+    c.stroke()
+    c.fillStyle = 'rgba(255,255,255,0.45)'
+    c.fillRect(20, 184, W - 40, 6)
+    c.fillStyle = '#ffffff'
+    c.fillRect(20, 184, ((t / 8) % 1) * (W - 40), 6)
+    tex.needsUpdate = true
+  })
+  return (
+    <mesh position={[0, 0.55, 0.04]}>
+      <planeGeometry args={[1.5, 0.92]} />
+      <meshBasicMaterial map={tex} toneMapped={false} />
+    </mesh>
   )
 }
 
 function Laptop() {
   return (
-    <group position={[0.4, 0.07, -0.1]} rotation={[0, -0.25, 0]}>
-      <RoundedBox args={[1.7, 0.1, 1.1]} radius={0.04}>
-        <meshStandardMaterial color="#cfd6e4" />
+    <Pop position={[0.4, 0.07, -0.1]} rotation={[0, -0.25, 0]} delay={0.8}>
+      <RoundedBox args={[1.7, 0.1, 1.1]} radius={0.04} castShadow receiveShadow>
+        <meshStandardMaterial color="#cfd6e4" metalness={0.5} roughness={0.35} />
       </RoundedBox>
       <group position={[0, 0.05, -0.55]} rotation={[-0.25, 0, 0]}>
-        <RoundedBox args={[1.7, 1.1, 0.07]} radius={0.04} position={[0, 0.55, 0]}>
-          <meshStandardMaterial color="#cfd6e4" />
+        <RoundedBox args={[1.7, 1.1, 0.07]} radius={0.04} position={[0, 0.55, 0]} castShadow>
+          <meshStandardMaterial color="#cfd6e4" metalness={0.5} roughness={0.35} />
         </RoundedBox>
-        <mesh position={[0, 0.55, 0.04]}>
-          <planeGeometry args={[1.5, 0.92]} />
-          <meshBasicMaterial color="#6c5ce7" />
-        </mesh>
-        <mesh position={[-0.25, 0.68, 0.05]}>
-          <circleGeometry args={[0.07, 16]} />
-          <meshBasicMaterial color="#ffffff" />
-        </mesh>
-        <mesh position={[0.25, 0.68, 0.05]}>
-          <circleGeometry args={[0.07, 16]} />
-          <meshBasicMaterial color="#ffffff" />
-        </mesh>
-        <mesh position={[0, 0.5, 0.05]} rotation={[0, 0, Math.PI]}>
-          <torusGeometry args={[0.2, 0.025, 8, 24, Math.PI]} />
-          <meshBasicMaterial color="#ffffff" />
-        </mesh>
-        <mesh position={[-0.42, 0.52, 0.05]}>
-          <circleGeometry args={[0.07, 16]} />
-          <meshBasicMaterial color="#ff9ecb" />
-        </mesh>
-        <mesh position={[0.42, 0.52, 0.05]}>
-          <circleGeometry args={[0.07, 16]} />
-          <meshBasicMaterial color="#ff9ecb" />
-        </mesh>
+        <Screen />
+        <pointLight position={[0, 0.5, 0.6]} intensity={1.2} color="#ffb3d9" distance={2.5} />
       </group>
-    </group>
+    </Pop>
   )
 }
 
 function Mug() {
-  const steam = useRef<Group>(null)
+  const puffs = useRef<(THREE.Mesh | null)[]>([])
   useFrame(({ clock }) => {
-    if (steam.current) {
-      steam.current.position.y = 0.55 + Math.sin(clock.elapsedTime * 2) * 0.05
-      steam.current.scale.setScalar(0.9 + Math.sin(clock.elapsedTime * 3) * 0.1)
-    }
+    puffs.current.forEach((m, i) => {
+      if (!m) return
+      const p = (clock.elapsedTime * 0.35 + i / 3) % 1
+      m.position.set(Math.sin(p * 7 + i * 2) * 0.06, 0.5 + p * 0.6, 0)
+      m.scale.setScalar(0.04 + p * 0.1)
+      ;(m.material as THREE.MeshBasicMaterial).opacity = 0.5 * (1 - p)
+    })
   })
   return (
-    <group position={[1.9, 0.07, 0.6]}>
-      <mesh position={[0, 0.2, 0]}>
-        <cylinderGeometry args={[0.2, 0.18, 0.4, 24]} />
-        <meshStandardMaterial color="#ffffff" />
+    <Pop position={[1.9, 0.07, 0.6]} delay={1.0}>
+      <mesh position={[0, 0.2, 0]} castShadow>
+        <cylinderGeometry args={[0.2, 0.18, 0.4, 32]} />
+        <meshPhysicalMaterial color="#ffffff" roughness={0.2} clearcoat={1} />
       </mesh>
       <mesh position={[0, 0.38, 0]}>
-        <cylinderGeometry args={[0.17, 0.17, 0.02, 24]} />
-        <meshStandardMaterial color="#6f4e37" />
+        <cylinderGeometry args={[0.17, 0.17, 0.02, 32]} />
+        <meshStandardMaterial color="#6f4e37" roughness={0.3} />
       </mesh>
-      <mesh position={[0.23, 0.2, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[0.1, 0.03, 8, 16]} />
-        <meshStandardMaterial color="#ffffff" />
+      <mesh position={[0.23, 0.2, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow>
+        <torusGeometry args={[0.1, 0.03, 10, 20]} />
+        <meshPhysicalMaterial color="#ffffff" roughness={0.2} clearcoat={1} />
       </mesh>
-      <group ref={steam} position={[0, 0.55, 0]}>
-        <mesh>
-          <sphereGeometry args={[0.07, 12, 12]} />
-          <meshStandardMaterial color="#ffffff" transparent opacity={0.5} />
+      {[0, 1, 2].map((i) => (
+        <mesh key={i} ref={(el) => { puffs.current[i] = el }}>
+          <sphereGeometry args={[1, 12, 12]} />
+          <meshBasicMaterial color="#ffffff" transparent opacity={0.5} />
         </mesh>
-      </group>
-    </group>
+      ))}
+    </Pop>
   )
 }
 
 function Plant() {
+  const leaves = useRef<THREE.Group>(null)
+  useFrame(({ clock }) => {
+    if (leaves.current) leaves.current.rotation.z = Math.sin(clock.elapsedTime * 1.2) * 0.05
+  })
   return (
-    <group position={[2.1, 0.07, -0.7]}>
-      <mesh position={[0, 0.2, 0]}>
-        <cylinderGeometry args={[0.25, 0.18, 0.4, 16]} />
-        <meshStandardMaterial color="#ff9f6b" />
+    <Pop position={[2.1, 0.07, -0.7]} delay={1.1}>
+      <mesh position={[0, 0.2, 0]} castShadow>
+        <cylinderGeometry args={[0.25, 0.18, 0.4, 20]} />
+        <meshStandardMaterial color="#ff9f6b" roughness={0.7} />
       </mesh>
-      {[0, 1, 2, 3, 4].map((i) => (
-        <mesh key={i} position={[Math.sin(i * 1.3) * 0.15, 0.6 + (i % 2) * 0.1, Math.cos(i * 1.3) * 0.15]}>
-          <sphereGeometry args={[0.18, 12, 12]} />
-          <meshStandardMaterial color="#4cc38a" />
+      <group ref={leaves} position={[0, 0.4, 0]}>
+        {[0, 1, 2, 3, 4].map((i) => (
+          <mesh key={i} position={[Math.sin(i * 1.3) * 0.15, 0.2 + (i % 2) * 0.1, Math.cos(i * 1.3) * 0.15]} castShadow>
+            <sphereGeometry args={[0.18, 16, 16]} />
+            <meshStandardMaterial color="#4cc38a" roughness={0.6} />
+          </mesh>
+        ))}
+        <mesh position={[0.1, 0.52, 0.05]}>
+          <sphereGeometry args={[0.06, 12, 12]} />
+          <meshStandardMaterial color="#ff5c8a" emissive="#ff5c8a" emissiveIntensity={0.3} />
         </mesh>
-      ))}
-    </group>
+      </group>
+    </Pop>
   )
 }
 
 function Lamp() {
   return (
-    <group position={[-2.3, 0.07, -0.8]}>
-      <mesh>
-        <cylinderGeometry args={[0.3, 0.3, 0.06, 20]} />
-        <meshStandardMaterial color="#2d3436" />
+    <Pop position={[-2.3, 0.07, -0.8]} delay={1.2}>
+      <mesh castShadow>
+        <cylinderGeometry args={[0.3, 0.3, 0.06, 24]} />
+        <meshStandardMaterial color="#2d3436" roughness={0.4} metalness={0.4} />
       </mesh>
-      <mesh position={[0, 0.7, 0]}>
+      <mesh position={[0, 0.7, 0]} castShadow>
         <cylinderGeometry args={[0.03, 0.03, 1.4, 8]} />
-        <meshStandardMaterial color="#2d3436" />
+        <meshStandardMaterial color="#2d3436" roughness={0.4} metalness={0.4} />
       </mesh>
       <mesh position={[0.15, 1.4, 0]} rotation={[0, 0, -0.5]}>
-        <coneGeometry args={[0.3, 0.4, 20, 1, true]} />
-        <meshStandardMaterial color="#ffd166" side={2} emissive="#ffb703" emissiveIntensity={0.6} />
+        <coneGeometry args={[0.3, 0.4, 24, 1, true]} />
+        <meshStandardMaterial color="#ffd166" side={2} emissive="#ffb703" emissiveIntensity={0.7} />
       </mesh>
-      <pointLight position={[0.2, 1.3, 0.1]} intensity={2} color="#ffd9a0" distance={5} />
-    </group>
+      <pointLight position={[0.2, 1.3, 0.1]} intensity={2.5} color="#ffd9a0" distance={5} />
+    </Pop>
+  )
+}
+
+function DeskTop() {
+  return (
+    <Pop delay={0.1}>
+      <RoundedBox args={[6, 0.14, 3]} radius={0.06} receiveShadow castShadow>
+        <meshPhysicalMaterial color="#e8b894" roughness={0.55} clearcoat={0.25} />
+      </RoundedBox>
+      {[[-2.7, -1.25], [2.7, -1.25], [-2.7, 1.25], [2.7, 1.25]].map(([x, z]) => (
+        <mesh key={`${x}${z}`} position={[x, -0.75, z]} castShadow>
+          <cylinderGeometry args={[0.1, 0.07, 1.4, 12]} />
+          <meshStandardMaterial color="#c99a73" roughness={0.6} />
+        </mesh>
+      ))}
+      <mesh position={[0.2, 0.075, 1.0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <circleGeometry args={[1.9, 64]} />
+        <meshStandardMaterial color="#ffc2dc" roughness={1} />
+      </mesh>
+    </Pop>
   )
 }
 
 export default function Desk({ mouse }: { mouse: React.MutableRefObject<[number, number]> }) {
-  const group = useRef<Group>(null)
+  const group = useRef<THREE.Group>(null)
   useFrame(() => {
     if (!group.current) return
     const [mx, my] = mouse.current
@@ -143,19 +221,34 @@ export default function Desk({ mouse }: { mouse: React.MutableRefObject<[number,
   })
   return (
     <>
-      <ambientLight intensity={0.8} />
-      <directionalLight position={[4, 6, 3]} intensity={1.6} />
+      <Environment resolution={256} frames={1}>
+        <Lightformer form="rect" intensity={2.5} position={[0, 5, 3]} scale={[10, 3, 1]} color="#fff0f5" />
+        <Lightformer form="rect" intensity={1.6} position={[-5, 2, -2]} scale={[4, 6, 1]} color="#cdb8ff" rotation-y={Math.PI / 2} />
+        <Lightformer form="ring" intensity={1.2} position={[4, 3, -3]} scale={3} color="#ffd9a0" />
+      </Environment>
+      <ambientLight intensity={0.35} />
+      <directionalLight
+        position={[4, 6, 3]}
+        intensity={1.8}
+        castShadow
+        shadow-mapSize={[2048, 2048]}
+        shadow-camera-left={-5}
+        shadow-camera-right={5}
+        shadow-camera-top={5}
+        shadow-camera-bottom={-5}
+        shadow-camera-near={0.5}
+        shadow-camera-far={20}
+        shadow-bias={-0.0005}
+      />
       <Sky />
       <Stars />
+      <Pop position={[0, -0.6, -4.2]} delay={0.4}>
+        <Rainbow />
+      </Pop>
+      <Sun />
       <group ref={group}>
         <Float speed={1.5} rotationIntensity={0.1} floatIntensity={0.4}>
-          <RoundedBox args={[6, 0.14, 3]} radius={0.06}>
-            <meshStandardMaterial color="#e8b894" />
-          </RoundedBox>
-          <mesh position={[0.2, 0.075, 1.0]} rotation={[-Math.PI / 2, 0, 0]}>
-            <circleGeometry args={[1.9, 48]} />
-            <meshStandardMaterial color="#ffc2dc" />
-          </mesh>
+          <DeskTop />
           <Books />
           <Laptop />
           <Mug />
@@ -163,9 +256,11 @@ export default function Desk({ mouse }: { mouse: React.MutableRefObject<[number,
           <Lamp />
           <Critters />
           <Hearts />
+          <Confetti />
+          <Balloons />
         </Float>
       </group>
-      <ContactShadows position={[0, -1.4, 0]} opacity={0.3} scale={10} blur={2.5} />
+      <ContactShadows position={[0, -1.4, 0]} opacity={0.35} scale={10} blur={2.5} />
     </>
   )
 }
