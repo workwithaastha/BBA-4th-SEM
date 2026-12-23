@@ -1,0 +1,1618 @@
+{
+ "subject": "Financial Management",
+ "code": "BBA N 402",
+ "mcqs": [
+  {
+   "id": 1,
+   "unit": 1,
+   "question": "Which of the following is NOT one of the three major finance decisions?",
+   "options": [
+    "Investment decision",
+    "Production scheduling decision",
+    "Financing decision",
+    "Dividend decision"
+   ],
+   "answer": 1,
+   "explanation": "The three key decisions are investment, financing and dividend."
+  },
+  {
+   "id": 2,
+   "unit": 1,
+   "question": "The investment decision is also called",
+   "options": [
+    "Capital structure",
+    "Working capital planning",
+    "Capital budgeting",
+    "Dividend policy"
+   ],
+   "answer": 2,
+   "explanation": "It decides which long-term assets or projects to invest in."
+  },
+  {
+   "id": 3,
+   "unit": 1,
+   "question": "The financing decision mainly deals with",
+   "options": [
+    "Which project to accept",
+    "How much dividend to pay",
+    "Daily cash handling",
+    "The mix of debt and equity (capital structure)"
+   ],
+   "answer": 3,
+   "explanation": "It decides where the funds come from."
+  },
+  {
+   "id": 4,
+   "unit": 1,
+   "question": "The modern objective of financial management is",
+   "options": [
+    "Wealth (value) maximisation",
+    "Profit maximisation",
+    "Sales maximisation",
+    "Cost minimisation only"
+   ],
+   "answer": 0,
+   "explanation": "It considers risk, time value and long-term value of shareholders."
+  },
+  {
+   "id": 5,
+   "unit": 1,
+   "question": "A limitation of profit maximisation is that it",
+   "options": [
+    "Considers risk",
+    "Ignores time value of money and risk",
+    "Measures market value",
+    "Is a long-term goal"
+   ],
+   "answer": 1,
+   "explanation": "Profit is an accounting figure and ignores timing and risk of returns."
+  },
+  {
+   "id": 6,
+   "unit": 1,
+   "question": "Wealth maximisation is measured by",
+   "options": [
+    "Accounting profit",
+    "Total sales",
+    "Market value of shareholders' equity",
+    "Number of employees"
+   ],
+   "answer": 2,
+   "explanation": "A rising share price shows wealth is growing."
+  },
+  {
+   "id": 7,
+   "unit": 1,
+   "question": "Future value of a single sum is",
+   "options": [
+    "PV / (1 + r)^n",
+    "PV x r x n",
+    "PV - r",
+    "PV x (1 + r)^n"
+   ],
+   "answer": 3,
+   "explanation": "Compounding formula."
+  },
+  {
+   "id": 8,
+   "unit": 1,
+   "question": "The future value of Rs 10,000 at 10% compound interest after 2 years is",
+   "options": [
+    "Rs 12,100",
+    "Rs 11,000",
+    "Rs 12,000",
+    "Rs 13,310"
+   ],
+   "answer": 0,
+   "explanation": "10,000 x 1.10 x 1.10 = 12,100."
+  },
+  {
+   "id": 9,
+   "unit": 1,
+   "question": "The present value of Rs 13,310 due after 3 years at 10% is",
+   "options": [
+    "Rs 9,000",
+    "Rs 10,000",
+    "Rs 11,000",
+    "Rs 12,100"
+   ],
+   "answer": 1,
+   "explanation": "13,310 / 1.331 = 10,000."
+  },
+  {
+   "id": 10,
+   "unit": 1,
+   "question": "The process of finding present value of future cash flows is called",
+   "options": [
+    "Compounding",
+    "Amortisation",
+    "Discounting",
+    "Capitalisation"
+   ],
+   "answer": 2,
+   "explanation": "Discounting brings future money back to today's value."
+  },
+  {
+   "id": 11,
+   "unit": 1,
+   "question": "The process of finding future value of present money is called",
+   "options": [
+    "Discounting",
+    "Depreciation",
+    "Amortisation",
+    "Compounding"
+   ],
+   "answer": 3,
+   "explanation": "Interest is earned on interest."
+  },
+  {
+   "id": 12,
+   "unit": 1,
+   "question": "An annuity is",
+   "options": [
+    "A series of equal payments at regular intervals",
+    "A single lump-sum payment",
+    "A payment with growing amounts",
+    "A loan without interest"
+   ],
+   "answer": 0,
+   "explanation": "E.g. Rs 1,000 every year for 3 years."
+  },
+  {
+   "id": 13,
+   "unit": 1,
+   "question": "The present value of an annuity is",
+   "options": [
+    "A x (1 + r)^n",
+    "A x [1 - (1 + r)^-n] / r",
+    "A x r x n",
+    "A / r^n"
+   ],
+   "answer": 1,
+   "explanation": "Standard annuity discount formula."
+  },
+  {
+   "id": 14,
+   "unit": 1,
+   "question": "By the Rule of 72, money doubles at 8% interest in about",
+   "options": [
+    "6 years",
+    "8 years",
+    "9 years",
+    "12 years"
+   ],
+   "answer": 2,
+   "explanation": "72 / 8 = 9."
+  },
+  {
+   "id": 15,
+   "unit": 1,
+   "question": "Time value of money exists because",
+   "options": [
+    "Prices never change",
+    "Money has no risk",
+    "Interest is illegal",
+    "A rupee today can be invested to earn a return"
+   ],
+   "answer": 3,
+   "explanation": "Earning capacity, inflation and risk make today's money worth more."
+  },
+  {
+   "id": 16,
+   "unit": 1,
+   "question": "Rs 5,000 invested at 10% for one year grows to",
+   "options": [
+    "Rs 5,500",
+    "Rs 5,000",
+    "Rs 6,000",
+    "Rs 5,100"
+   ],
+   "answer": 0,
+   "explanation": "5,000 x 1.10."
+  },
+  {
+   "id": 17,
+   "unit": 1,
+   "question": "Compound interest on Rs 1,000 at 10% for 2 years is",
+   "options": [
+    "Rs 200",
+    "Rs 210",
+    "Rs 220",
+    "Rs 110"
+   ],
+   "answer": 1,
+   "explanation": "1,000 x 1.21 = 1,210, so interest is 210."
+  },
+  {
+   "id": 18,
+   "unit": 1,
+   "question": "The main task of a finance manager is to",
+   "options": [
+    "Maximise production",
+    "Reduce staff",
+    "Maximise shareholders' wealth",
+    "Increase advertising"
+   ],
+   "answer": 2,
+   "explanation": "All finance decisions aim at long-term value."
+  },
+  {
+   "id": 19,
+   "unit": 1,
+   "question": "Financial management mainly deals with",
+   "options": [
+    "Only book keeping",
+    "Only taxation",
+    "Only marketing",
+    "Procurement and effective use of funds"
+   ],
+   "answer": 3,
+   "explanation": "Raising funds and using them well."
+  },
+  {
+   "id": 20,
+   "unit": 1,
+   "question": "A criticism of profit maximisation is that it ignores",
+   "options": [
+    "The timing of returns",
+    "Short-term profit",
+    "Annual profit",
+    "Sales growth"
+   ],
+   "answer": 0,
+   "explanation": "Profit today and profit after 5 years are treated the same."
+  },
+  {
+   "id": 21,
+   "unit": 1,
+   "question": "The present value of Rs 1,000 received after one year at 10% is about",
+   "options": [
+    "Rs 1,100",
+    "Rs 909",
+    "Rs 990",
+    "Rs 1,000"
+   ],
+   "answer": 1,
+   "explanation": "1,000 / 1.10 = 909.09."
+  },
+  {
+   "id": 22,
+   "unit": 1,
+   "question": "If the discount rate rises, the present value of a future sum",
+   "options": [
+    "Rises",
+    "Stays the same",
+    "Falls",
+    "Becomes zero"
+   ],
+   "answer": 2,
+   "explanation": "Higher rates discount the future more."
+  },
+  {
+   "id": 23,
+   "unit": 2,
+   "question": "Capitalization means",
+   "options": [
+    "Only equity capital",
+    "Only borrowed money",
+    "Current assets",
+    "Total long-term capital of a company"
+   ],
+   "answer": 3,
+   "explanation": "Equity + preference + reserves + long-term debt."
+  },
+  {
+   "id": 24,
+   "unit": 2,
+   "question": "Under the cost theory, capitalization equals",
+   "options": [
+    "Cost of fixed assets + working capital + promotion cost",
+    "Earnings / normal rate",
+    "Share price x shares",
+    "Net profit only"
+   ],
+   "answer": 0,
+   "explanation": "It is based on the actual cost of setting up."
+  },
+  {
+   "id": 25,
+   "unit": 2,
+   "question": "Under the earnings theory, capitalization is",
+   "options": [
+    "Earnings x normal rate",
+    "Expected annual earnings / normal rate of return",
+    "Cost of assets",
+    "Sales / assets"
+   ],
+   "answer": 1,
+   "explanation": "Capital is valued by what it can earn."
+  },
+  {
+   "id": 26,
+   "unit": 2,
+   "question": "If expected earnings are Rs 3,00,000 and the normal rate of return is 10%, capitalization is",
+   "options": [
+    "Rs 3,00,000",
+    "Rs 10,00,000",
+    "Rs 30,00,000",
+    "Rs 33,00,000"
+   ],
+   "answer": 2,
+   "explanation": "3,00,000 / 0.10 = 30,00,000."
+  },
+  {
+   "id": 27,
+   "unit": 2,
+   "question": "Over-capitalization means",
+   "options": [
+    "Actual capital is less than needed",
+    "Capital equals earnings",
+    "The firm has no debt",
+    "Actual capital is more than that justified by earnings"
+   ],
+   "answer": 3,
+   "explanation": "Earning per rupee of capital is low."
+  },
+  {
+   "id": 28,
+   "unit": 2,
+   "question": "A common cause of over-capitalization is",
+   "options": [
+    "Overestimating future earnings",
+    "Underestimating earnings",
+    "Very low promotion cost",
+    "Rising prices"
+   ],
+   "answer": 0,
+   "explanation": "Companies raise more capital than earnings can support."
+  },
+  {
+   "id": 29,
+   "unit": 2,
+   "question": "An over-capitalised company usually has",
+   "options": [
+    "High earning per share",
+    "Low earning per share and dividend",
+    "Rising share price",
+    "Surplus profit"
+   ],
+   "answer": 1,
+   "explanation": "Profit is spread over too much capital."
+  },
+  {
+   "id": 30,
+   "unit": 2,
+   "question": "A remedy for over-capitalization is",
+   "options": [
+    "Issuing bonus shares",
+    "Splitting shares",
+    "Reducing capital (buy back or redeem shares)",
+    "Raising more equity"
+   ],
+   "answer": 2,
+   "explanation": "The capital base should be brought in line with earnings."
+  },
+  {
+   "id": 31,
+   "unit": 2,
+   "question": "Under-capitalization means the firm's earnings are",
+   "options": [
+    "Lower than normal",
+    "Zero",
+    "Equal to dividends",
+    "Higher than normal for the capital employed"
+   ],
+   "answer": 3,
+   "explanation": "Capital is too small for the earning power."
+  },
+  {
+   "id": 32,
+   "unit": 2,
+   "question": "A remedy for under-capitalization is",
+   "options": [
+    "Issuing bonus shares or splitting shares",
+    "Buying back shares",
+    "Reducing assets",
+    "Reducing dividend to zero"
+   ],
+   "answer": 0,
+   "explanation": "This increases capital base and brings the rate of earnings down."
+  },
+  {
+   "id": 33,
+   "unit": 2,
+   "question": "Capital structure refers to",
+   "options": [
+    "Total assets",
+    "The mix of debt, preference and equity in long-term funds",
+    "Only share capital",
+    "Current liabilities"
+   ],
+   "answer": 1,
+   "explanation": "It is the proportion of each source of long-term finance."
+  },
+  {
+   "id": 34,
+   "unit": 2,
+   "question": "The optimum capital structure is the one that",
+   "options": [
+    "Has maximum debt",
+    "Has only equity",
+    "Minimises cost of capital and maximises firm value",
+    "Has the lowest profit"
+   ],
+   "answer": 2,
+   "explanation": "It balances cost and risk."
+  },
+  {
+   "id": 35,
+   "unit": 2,
+   "question": "The tax advantage of debt arises because",
+   "options": [
+    "Dividends are tax-free",
+    "Debt has no interest",
+    "Debt has no repayment",
+    "Interest is a tax-deductible expense"
+   ],
+   "answer": 3,
+   "explanation": "Tax on profit is reduced by interest."
+  },
+  {
+   "id": 36,
+   "unit": 2,
+   "question": "In the Net Income (NI) approach, as debt increases the overall cost of capital",
+   "options": [
+    "Falls and firm value rises",
+    "Rises",
+    "Stays constant",
+    "Becomes zero"
+   ],
+   "answer": 0,
+   "explanation": "Debt is cheaper and the cost of equity is assumed constant."
+  },
+  {
+   "id": 37,
+   "unit": 2,
+   "question": "In the Net Operating Income (NOI) approach, capital structure is",
+   "options": [
+    "The only determinant of value",
+    "Irrelevant to the value of the firm",
+    "Optimal at maximum debt",
+    "Optimal at zero debt"
+   ],
+   "answer": 1,
+   "explanation": "Overall cost of capital stays constant."
+  },
+  {
+   "id": 38,
+   "unit": 2,
+   "question": "The NI and NOI approaches were given by",
+   "options": [
+    "Modigliani and Miller",
+    "Walter",
+    "David Durand",
+    "Gordon"
+   ],
+   "answer": 2,
+   "explanation": "Durand described both approaches."
+  },
+  {
+   "id": 39,
+   "unit": 2,
+   "question": "The traditional approach says that",
+   "options": [
+    "Debt never matters",
+    "Maximum debt is always best",
+    "Equity is always best",
+    "An optimum capital structure exists at a moderate level of debt"
+   ],
+   "answer": 3,
+   "explanation": "Cost falls first, reaches a minimum, then rises."
+  },
+  {
+   "id": 40,
+   "unit": 2,
+   "question": "Modigliani-Miller (without taxes) states that value of a firm",
+   "options": [
+    "Is independent of its capital structure",
+    "Rises with debt",
+    "Falls with debt",
+    "Depends on dividends only"
+   ],
+   "answer": 0,
+   "explanation": "It is supported by the arbitrage process."
+  },
+  {
+   "id": 41,
+   "unit": 2,
+   "question": "With corporate taxes, MM says value of levered firm equals",
+   "options": [
+    "Value of unlevered firm - t x D",
+    "Value of unlevered firm + tax shield (t x D)",
+    "Equity value only",
+    "Debt value only"
+   ],
+   "answer": 1,
+   "explanation": "Debt adds value through interest tax shield."
+  },
+  {
+   "id": 42,
+   "unit": 2,
+   "question": "The MM theory depends on the process of",
+   "options": [
+    "Diversification",
+    "Hedging only",
+    "Arbitrage",
+    "Inflation"
+   ],
+   "answer": 2,
+   "explanation": "Investors switch between firms to remove value differences."
+  },
+  {
+   "id": 43,
+   "unit": 2,
+   "question": "Using debt to increase the return to equity shareholders is called",
+   "options": [
+    "Over-trading",
+    "Dilution",
+    "Capital rationing",
+    "Trading on equity"
+   ],
+   "answer": 3,
+   "explanation": "It is also called financial leverage."
+  },
+  {
+   "id": 44,
+   "unit": 2,
+   "question": "A firm with stable earnings can generally use",
+   "options": [
+    "More debt in its capital structure",
+    "Less debt",
+    "No debt",
+    "Only preference shares"
+   ],
+   "answer": 0,
+   "explanation": "Stable earnings can cover fixed interest."
+  },
+  {
+   "id": 45,
+   "unit": 2,
+   "question": "The risk arising from the use of debt is called",
+   "options": [
+    "Business risk",
+    "Financial risk",
+    "Market risk",
+    "Political risk"
+   ],
+   "answer": 1,
+   "explanation": "Fixed interest increases risk to equity holders."
+  },
+  {
+   "id": 46,
+   "unit": 2,
+   "question": "According to the NI approach, the optimum capital structure is",
+   "options": [
+    "Zero debt",
+    "50:50 debt equity",
+    "Maximum debt",
+    "Only preference shares"
+   ],
+   "answer": 2,
+   "explanation": "Cost of capital is lowest at highest debt."
+  },
+  {
+   "id": 47,
+   "unit": 2,
+   "question": "MM theory assumes",
+   "options": [
+    "High transaction costs",
+    "Imperfect information",
+    "Restricted borrowing",
+    "Perfect capital markets"
+   ],
+   "answer": 3,
+   "explanation": "No taxes, no transaction cost, same borrowing rates."
+  },
+  {
+   "id": 48,
+   "unit": 3,
+   "question": "Cost of capital is",
+   "options": [
+    "The minimum rate of return a firm must earn to satisfy investors",
+    "The maximum profit",
+    "The interest on loans only",
+    "Dividend paid last year"
+   ],
+   "answer": 0,
+   "explanation": "It is the discount rate for projects."
+  },
+  {
+   "id": 49,
+   "unit": 3,
+   "question": "After-tax cost of debt is",
+   "options": [
+    "I x (1 + t)",
+    "I x (1 - t)",
+    "I / t",
+    "I + t"
+   ],
+   "answer": 1,
+   "explanation": "Interest saves tax."
+  },
+  {
+   "id": 50,
+   "unit": 3,
+   "question": "The after-tax cost of 10% debentures with 30% tax rate is",
+   "options": [
+    "10%",
+    "3%",
+    "7%",
+    "13%"
+   ],
+   "answer": 2,
+   "explanation": "10 x (1 - 0.30) = 7."
+  },
+  {
+   "id": 51,
+   "unit": 3,
+   "question": "The after-tax cost of 12% debentures issued at par with 40% tax rate is",
+   "options": [
+    "12%",
+    "4.8%",
+    "8%",
+    "7.2%"
+   ],
+   "answer": 3,
+   "explanation": "12 x 0.6 = 7.2."
+  },
+  {
+   "id": 52,
+   "unit": 3,
+   "question": "The cost of 12% preference shares issued at par is",
+   "options": [
+    "12%",
+    "8%",
+    "7.2%",
+    "Zero"
+   ],
+   "answer": 0,
+   "explanation": "Preference dividend is not tax-deductible, so cost = Dp / NP."
+  },
+  {
+   "id": 53,
+   "unit": 3,
+   "question": "Cost of equity by the dividend growth model is",
+   "options": [
+    "D0 / P0 - g",
+    "D1 / P0 + g",
+    "E / P0 x g",
+    "D1 x g"
+   ],
+   "answer": 1,
+   "explanation": "Dividend yield plus growth."
+  },
+  {
+   "id": 54,
+   "unit": 3,
+   "question": "If D1 = Rs 5, P0 = Rs 100 and g = 5%, the cost of equity is",
+   "options": [
+    "5%",
+    "15%",
+    "10%",
+    "25%"
+   ],
+   "answer": 2,
+   "explanation": "5/100 + 5% = 10%."
+  },
+  {
+   "id": 55,
+   "unit": 3,
+   "question": "Normally the cheapest source of long-term finance is",
+   "options": [
+    "Equity shares",
+    "Retained earnings",
+    "Preference shares",
+    "Debt (after tax)"
+   ],
+   "answer": 3,
+   "explanation": "Interest is tax deductible and lenders bear less risk."
+  },
+  {
+   "id": 56,
+   "unit": 3,
+   "question": "Weighted average cost of capital with equity 50% at 14%, preference 10% at 12% and debt 40% at 7% is",
+   "options": [
+    "11%",
+    "12%",
+    "9%",
+    "13.5%"
+   ],
+   "answer": 0,
+   "explanation": "7 + 1.2 + 2.8 = 11."
+  },
+  {
+   "id": 57,
+   "unit": 3,
+   "question": "The cost of retained earnings is generally taken as",
+   "options": [
+    "Zero",
+    "Equal to the cost of equity",
+    "Equal to cost of debt",
+    "Equal to the preference rate"
+   ],
+   "answer": 1,
+   "explanation": "It is the opportunity cost for shareholders."
+  },
+  {
+   "id": 58,
+   "unit": 3,
+   "question": "Capital budgeting deals with",
+   "options": [
+    "Day-to-day cash",
+    "Short-term loans",
+    "Long-term investment in fixed assets",
+    "Payment of dividends"
+   ],
+   "answer": 2,
+   "explanation": "Decisions are large, long-term and hard to reverse."
+  },
+  {
+   "id": 59,
+   "unit": 3,
+   "question": "Payback period is",
+   "options": [
+    "Time to double the investment",
+    "Total life of the project",
+    "Time to pay taxes",
+    "Time needed to recover the initial investment from cash inflows"
+   ],
+   "answer": 3,
+   "explanation": "A shorter payback is preferred."
+  },
+  {
+   "id": 60,
+   "unit": 3,
+   "question": "A project costs Rs 1,00,000 and gives Rs 25,000 a year. Payback period is",
+   "options": [
+    "4 years",
+    "2.5 years",
+    "3 years",
+    "5 years"
+   ],
+   "answer": 0,
+   "explanation": "1,00,000 / 25,000 = 4."
+  },
+  {
+   "id": 61,
+   "unit": 3,
+   "question": "A drawback of payback period is that it",
+   "options": [
+    "Is complex",
+    "Ignores time value and cash flows after payback",
+    "Considers all cash flows",
+    "Uses discounting"
+   ],
+   "answer": 1,
+   "explanation": "It is simple but not accurate."
+  },
+  {
+   "id": 62,
+   "unit": 3,
+   "question": "Accounting Rate of Return (ARR) is",
+   "options": [
+    "Total cash / investment",
+    "NPV / investment",
+    "Average annual profit / average investment x 100",
+    "Profit / sales"
+   ],
+   "answer": 2,
+   "explanation": "It uses accounting profit, not cash flow."
+  },
+  {
+   "id": 63,
+   "unit": 3,
+   "question": "If average annual profit is Rs 12,500 and average investment is Rs 50,000, ARR is",
+   "options": [
+    "12.5%",
+    "4%",
+    "40%",
+    "25%"
+   ],
+   "answer": 3,
+   "explanation": "12,500 / 50,000 = 25%."
+  },
+  {
+   "id": 64,
+   "unit": 3,
+   "question": "The NPV rule says accept a project if",
+   "options": [
+    "NPV is greater than zero",
+    "NPV is less than zero",
+    "Payback is long",
+    "IRR is below cost of capital"
+   ],
+   "answer": 0,
+   "explanation": "A positive NPV adds to shareholder wealth."
+  },
+  {
+   "id": 65,
+   "unit": 3,
+   "question": "Net Present Value equals",
+   "options": [
+    "Total inflows - total outflows",
+    "PV of cash inflows - initial investment",
+    "Profit - depreciation",
+    "Investment / inflows"
+   ],
+   "answer": 1,
+   "explanation": "Inflows are discounted at the cost of capital."
+  },
+  {
+   "id": 66,
+   "unit": 3,
+   "question": "Which of the following is a discounted cash flow method?",
+   "options": [
+    "Payback period",
+    "Accounting rate of return",
+    "Net Present Value",
+    "Both payback and ARR"
+   ],
+   "answer": 2,
+   "explanation": "NPV, IRR and PI discount cash flows."
+  },
+  {
+   "id": 67,
+   "unit": 3,
+   "question": "Internal Rate of Return is the rate at which",
+   "options": [
+    "NPV is maximum",
+    "Payback is minimum",
+    "Profit is maximum",
+    "NPV equals zero"
+   ],
+   "answer": 3,
+   "explanation": "It is the project's own rate of return."
+  },
+  {
+   "id": 68,
+   "unit": 3,
+   "question": "A project is accepted under IRR if",
+   "options": [
+    "IRR is greater than the cost of capital",
+    "IRR is less than cost of capital",
+    "IRR is zero",
+    "IRR equals payback"
+   ],
+   "answer": 0,
+   "explanation": "The project earns more than it costs."
+  },
+  {
+   "id": 69,
+   "unit": 3,
+   "question": "Profitability Index is",
+   "options": [
+    "Initial investment / PV of inflows",
+    "PV of inflows / initial investment",
+    "NPV x investment",
+    "Profit / sales"
+   ],
+   "answer": 1,
+   "explanation": "Accept if PI is greater than 1."
+  },
+  {
+   "id": 70,
+   "unit": 3,
+   "question": "If PV of inflows is Rs 1,19,964 and investment is Rs 1,00,000, the PI is about",
+   "options": [
+    "0.83",
+    "1.50",
+    "1.20",
+    "2.00"
+   ],
+   "answer": 2,
+   "explanation": "1,19,964 / 1,00,000 = 1.20."
+  },
+  {
+   "id": 71,
+   "unit": 3,
+   "question": "For inflows of Rs 40,000, 40,000, 40,000 and 30,000 on a Rs 1,00,000 investment, payback is",
+   "options": [
+    "2 years",
+    "3 years",
+    "3.5 years",
+    "2.5 years"
+   ],
+   "answer": 3,
+   "explanation": "80,000 in 2 years; the balance 20,000 takes half of year 3."
+  },
+  {
+   "id": 72,
+   "unit": 3,
+   "question": "Capital budgeting decisions are characterised by",
+   "options": [
+    "Large amounts, long duration and irreversibility",
+    "Small amounts",
+    "Short duration",
+    "Easy reversal"
+   ],
+   "answer": 0,
+   "explanation": "Mistakes are costly."
+  },
+  {
+   "id": 73,
+   "unit": 3,
+   "question": "In capital budgeting, risk means",
+   "options": [
+    "Probabilities are unknown",
+    "Probabilities of outcomes are known",
+    "There is no variation",
+    "Cash flows are certain"
+   ],
+   "answer": 1,
+   "explanation": "With uncertainty, probabilities are not known."
+  },
+  {
+   "id": 74,
+   "unit": 3,
+   "question": "Sensitivity analysis studies the effect of",
+   "options": [
+    "Changing all variables together",
+    "Only tax changes",
+    "Changing one variable at a time on the project result",
+    "Only the discount rate"
+   ],
+   "answer": 2,
+   "explanation": "It shows which factor matters most."
+  },
+  {
+   "id": 75,
+   "unit": 3,
+   "question": "The risk-adjusted discount rate method",
+   "options": [
+    "Reduces the discount rate",
+    "Ignores risk",
+    "Uses payback only",
+    "Adds a risk premium to the discount rate"
+   ],
+   "answer": 3,
+   "explanation": "Riskier projects are discounted at a higher rate."
+  },
+  {
+   "id": 76,
+   "unit": 3,
+   "question": "A project has PV of inflows Rs 1,25,000 and investment Rs 1,00,000. Its NPV is",
+   "options": [
+    "Rs 25,000",
+    "Rs 1,25,000",
+    "Rs 1,00,000",
+    "Rs 2,25,000"
+   ],
+   "answer": 0,
+   "explanation": "1,25,000 - 1,00,000."
+  },
+  {
+   "id": 77,
+   "unit": 3,
+   "question": "If NPV at 15% is Rs 8,482 and at 20% is Rs -1,273, the IRR is about",
+   "options": [
+    "15%",
+    "19.35%",
+    "17.5%",
+    "20%"
+   ],
+   "answer": 1,
+   "explanation": "15 + 8,482 / (8,482 + 1,273) x 5 = 19.35."
+  },
+  {
+   "id": 78,
+   "unit": 3,
+   "question": "Which method ignores the time value of money?",
+   "options": [
+    "NPV",
+    "IRR",
+    "Payback period",
+    "Profitability index"
+   ],
+   "answer": 2,
+   "explanation": "It adds raw cash flows."
+  },
+  {
+   "id": 79,
+   "unit": 4,
+   "question": "Gross working capital means",
+   "options": [
+    "Current assets - current liabilities",
+    "Fixed assets",
+    "Total liabilities",
+    "Total current assets"
+   ],
+   "answer": 3,
+   "explanation": "It is the total investment in current assets."
+  },
+  {
+   "id": 80,
+   "unit": 4,
+   "question": "Net working capital is",
+   "options": [
+    "Current assets - current liabilities",
+    "Current assets + current liabilities",
+    "Fixed assets - liabilities",
+    "Total assets"
+   ],
+   "answer": 0,
+   "explanation": "It shows the liquidity position."
+  },
+  {
+   "id": 81,
+   "unit": 4,
+   "question": "Permanent working capital is",
+   "options": [
+    "Seasonal extra requirement",
+    "The minimum level of current assets always required",
+    "Cash only",
+    "Fixed assets"
+   ],
+   "answer": 1,
+   "explanation": "It is needed even in the slowest period."
+  },
+  {
+   "id": 82,
+   "unit": 4,
+   "question": "Operating cycle is calculated as",
+   "options": [
+    "R + W + F + D + C",
+    "R - W + F - D",
+    "R + W + F + D - C",
+    "D - C only"
+   ],
+   "answer": 2,
+   "explanation": "Raw material, WIP, finished goods and debtors periods less creditors period."
+  },
+  {
+   "id": 83,
+   "unit": 4,
+   "question": "If R = 30, W = 15, F = 20, D = 40 and C = 25 days, the operating cycle is",
+   "options": [
+    "130 days",
+    "60 days",
+    "90 days",
+    "80 days"
+   ],
+   "answer": 3,
+   "explanation": "30 + 15 + 20 + 40 - 25 = 80."
+  },
+  {
+   "id": 84,
+   "unit": 4,
+   "question": "If daily cash cost is Rs 2,000 and the operating cycle is 80 days, working capital needed is",
+   "options": [
+    "Rs 1,60,000",
+    "Rs 80,000",
+    "Rs 2,000",
+    "Rs 2,60,000"
+   ],
+   "answer": 0,
+   "explanation": "2,000 x 80."
+  },
+  {
+   "id": 85,
+   "unit": 4,
+   "question": "Excess working capital leads to",
+   "options": [
+    "Production stoppage",
+    "Idle funds and lower profit",
+    "Better liquidity only",
+    "Lower stock"
+   ],
+   "answer": 1,
+   "explanation": "Money is locked in unproductive assets."
+  },
+  {
+   "id": 86,
+   "unit": 4,
+   "question": "Inadequate working capital leads to",
+   "options": [
+    "Idle cash",
+    "High profit always",
+    "Production stoppage and loss of goodwill",
+    "More dividends"
+   ],
+   "answer": 2,
+   "explanation": "The firm cannot pay bills or buy stock."
+  },
+  {
+   "id": 87,
+   "unit": 4,
+   "question": "In the matching (hedging) approach, permanent current assets are financed by",
+   "options": [
+    "Short-term funds",
+    "Trade credit only",
+    "Bank overdraft only",
+    "Long-term funds"
+   ],
+   "answer": 3,
+   "explanation": "Temporary needs are met by short-term funds."
+  },
+  {
+   "id": 88,
+   "unit": 4,
+   "question": "The conservative approach to financing current assets uses",
+   "options": [
+    "More long-term funds, so it is safe but costly",
+    "More short-term funds",
+    "No funds",
+    "Only equity"
+   ],
+   "answer": 0,
+   "explanation": "Higher cost and idle funds in slack periods."
+  },
+  {
+   "id": 89,
+   "unit": 4,
+   "question": "The aggressive approach to financing current assets uses",
+   "options": [
+    "More long-term funds",
+    "More short-term funds, so it is cheap but risky",
+    "Only equity",
+    "No debt"
+   ],
+   "answer": 1,
+   "explanation": "Renewal and liquidity risk is higher."
+  },
+  {
+   "id": 90,
+   "unit": 4,
+   "question": "A longer production cycle requires",
+   "options": [
+    "Less working capital",
+    "No working capital",
+    "More working capital",
+    "Only cash"
+   ],
+   "answer": 2,
+   "explanation": "Funds stay locked in stock for longer."
+  },
+  {
+   "id": 91,
+   "unit": 4,
+   "question": "A liberal credit policy to customers results in",
+   "options": [
+    "Lower debtors",
+    "Less working capital",
+    "Zero bad debts",
+    "Higher receivables and more working capital"
+   ],
+   "answer": 3,
+   "explanation": "More sales on credit blocks more funds."
+  },
+  {
+   "id": 92,
+   "unit": 4,
+   "question": "The three motives for holding cash are",
+   "options": [
+    "Transaction, precautionary and speculative",
+    "Production, sales, profit",
+    "Fixed, variable, mixed",
+    "Debt, equity, reserves"
+   ],
+   "answer": 0,
+   "explanation": "Day-to-day needs, emergencies and opportunities."
+  },
+  {
+   "id": 93,
+   "unit": 4,
+   "question": "The 5 Cs of credit analysis include",
+   "options": [
+    "Cost, cash, credit, control, capital",
+    "Character, capacity, capital, collateral and conditions",
+    "Cash, cheque, card, coin, credit",
+    "Capital, cost, customer, contract, control"
+   ],
+   "answer": 1,
+   "explanation": "Used to judge a customer's creditworthiness."
+  },
+  {
+   "id": 94,
+   "unit": 4,
+   "question": "An ageing schedule classifies",
+   "options": [
+    "Inventory by value",
+    "Creditors by name",
+    "Receivables by the time they have been outstanding",
+    "Cash by source"
+   ],
+   "answer": 2,
+   "explanation": "It helps in collection follow-up."
+  },
+  {
+   "id": 95,
+   "unit": 4,
+   "question": "Which of the following is NOT a current asset?",
+   "options": [
+    "Debtors",
+    "Cash in hand",
+    "Stock",
+    "Plant and machinery"
+   ],
+   "answer": 3,
+   "explanation": "It is a fixed asset."
+  },
+  {
+   "id": 96,
+   "unit": 4,
+   "question": "Seasonal increase in needs is met by",
+   "options": [
+    "Temporary (variable) working capital",
+    "Permanent working capital",
+    "Fixed capital",
+    "Share capital"
+   ],
+   "answer": 0,
+   "explanation": "It rises and falls with the season."
+  },
+  {
+   "id": 97,
+   "unit": 4,
+   "question": "Which of the following is a current liability?",
+   "options": [
+    "Debentures",
+    "Bills payable",
+    "Share capital",
+    "Land"
+   ],
+   "answer": 1,
+   "explanation": "Payable within one year."
+  },
+  {
+   "id": 98,
+   "unit": 4,
+   "question": "A shorter operating cycle means",
+   "options": [
+    "More working capital is needed",
+    "Lower sales",
+    "Less working capital is needed",
+    "Higher stock"
+   ],
+   "answer": 2,
+   "explanation": "Funds are recovered quickly."
+  },
+  {
+   "id": 99,
+   "unit": 4,
+   "question": "A cash budget is used for",
+   "options": [
+    "Fixing share price",
+    "Valuing assets",
+    "Preparing balance sheet",
+    "Forecasting cash inflows and outflows"
+   ],
+   "answer": 3,
+   "explanation": "It helps plan shortages and surpluses."
+  },
+  {
+   "id": 100,
+   "unit": 4,
+   "question": "Trade credit is",
+   "options": [
+    "Short-term finance given by suppliers",
+    "Long-term debt",
+    "Share capital",
+    "Retained earnings"
+   ],
+   "answer": 0,
+   "explanation": "Purchases on credit act as spontaneous finance."
+  },
+  {
+   "id": 101,
+   "unit": 5,
+   "question": "Dividend decision is concerned with",
+   "options": [
+    "How to raise debt",
+    "How much profit to distribute and how much to retain",
+    "Which project to select",
+    "Cash handling only"
+   ],
+   "answer": 1,
+   "explanation": "It splits net profit between dividend and retained earnings."
+  },
+  {
+   "id": 102,
+   "unit": 5,
+   "question": "Retention ratio (b) equals",
+   "options": [
+    "Payout ratio",
+    "Dividend / price",
+    "1 - payout ratio",
+    "Profit / sales"
+   ],
+   "answer": 2,
+   "explanation": "The share of earnings kept in the business."
+  },
+  {
+   "id": 103,
+   "unit": 5,
+   "question": "Walter's model formula is",
+   "options": [
+    "P = D / (Ke - g)",
+    "P = E(1 - b)/(Ke - br)",
+    "P = (D1 + P1)/(1 + Ke)",
+    "P = [D + (r/Ke)(E - D)] / Ke"
+   ],
+   "answer": 3,
+   "explanation": "Walter links price to dividend, retained earnings and r versus Ke."
+  },
+  {
+   "id": 104,
+   "unit": 5,
+   "question": "According to Walter, a growth firm (r > Ke) should",
+   "options": [
+    "Retain all earnings (zero payout)",
+    "Pay full dividend",
+    "Pay 50% dividend",
+    "Issue debt only"
+   ],
+   "answer": 0,
+   "explanation": "Retained funds earn more than shareholders could earn."
+  },
+  {
+   "id": 105,
+   "unit": 5,
+   "question": "According to Walter, if r < Ke the firm should",
+   "options": [
+    "Retain all earnings",
+    "Distribute all earnings as dividend",
+    "Issue shares",
+    "Stop dividends"
+   ],
+   "answer": 1,
+   "explanation": "Shareholders can earn more elsewhere."
+  },
+  {
+   "id": 106,
+   "unit": 5,
+   "question": "According to Walter, if r = Ke",
+   "options": [
+    "Retain all earnings",
+    "Pay all earnings",
+    "Dividend policy does not affect share value",
+    "Value is zero"
+   ],
+   "answer": 2,
+   "explanation": "Both choices give the same value."
+  },
+  {
+   "id": 107,
+   "unit": 5,
+   "question": "Using Walter: E = Rs 10, D = Rs 4, r = 15%, Ke = 10%. Price per share is",
+   "options": [
+    "Rs 100",
+    "Rs 150",
+    "Rs 40",
+    "Rs 130"
+   ],
+   "answer": 3,
+   "explanation": "[4 + 1.5 x 6] / 0.10 = 130."
+  },
+  {
+   "id": 108,
+   "unit": 5,
+   "question": "In the same case with D = 0, Walter's price is",
+   "options": [
+    "Rs 150",
+    "Rs 130",
+    "Rs 100",
+    "Rs 10"
+   ],
+   "answer": 0,
+   "explanation": "[0 + 1.5 x 10] / 0.10 = 150."
+  },
+  {
+   "id": 109,
+   "unit": 5,
+   "question": "Gordon's model is also called the",
+   "options": [
+    "Arbitrage theory",
+    "Bird-in-hand theory",
+    "Residual theory",
+    "Irrelevance theory"
+   ],
+   "answer": 1,
+   "explanation": "Investors prefer a sure dividend to uncertain future gains."
+  },
+  {
+   "id": 110,
+   "unit": 5,
+   "question": "Gordon's model formula is",
+   "options": [
+    "P = [D + (r/Ke)(E - D)]/Ke",
+    "P = (D1 + P1)/(1 + Ke)",
+    "P = E(1 - b) / (Ke - b x r)",
+    "P = E / Ke"
+   ],
+   "answer": 2,
+   "explanation": "Dividend divided by (cost of equity - growth)."
+  },
+  {
+   "id": 111,
+   "unit": 5,
+   "question": "Using Gordon: E = Rs 10, b = 0.4, r = 15%, Ke = 10%. Price is",
+   "options": [
+    "Rs 100",
+    "Rs 130",
+    "Rs 60",
+    "Rs 150"
+   ],
+   "answer": 3,
+   "explanation": "6 / (0.10 - 0.06) = 150."
+  },
+  {
+   "id": 112,
+   "unit": 5,
+   "question": "Under Gordon's model with b = 0, E = Rs 10 and Ke = 10%, price is",
+   "options": [
+    "Rs 100",
+    "Rs 10",
+    "Rs 150",
+    "Rs 0"
+   ],
+   "answer": 0,
+   "explanation": "10 / 0.10 = 100."
+  },
+  {
+   "id": 113,
+   "unit": 5,
+   "question": "Modigliani-Miller (MM) hypothesis states that dividend policy is",
+   "options": [
+    "The main factor of value",
+    "Irrelevant to the value of the firm",
+    "Always increasing value",
+    "Always reducing value"
+   ],
+   "answer": 1,
+   "explanation": "Value depends on earning power and investment policy."
+  },
+  {
+   "id": 114,
+   "unit": 5,
+   "question": "MM dividend valuation formula is",
+   "options": [
+    "P0 = E(1 - b)/(Ke - br)",
+    "P0 = D + r(E - D)",
+    "P0 = (D1 + P1) / (1 + Ke)",
+    "P0 = E x Ke"
+   ],
+   "answer": 2,
+   "explanation": "Price today = discounted dividend plus year-end price."
+  },
+  {
+   "id": 115,
+   "unit": 5,
+   "question": "Using MM: D1 = Rs 4, P1 = Rs 106, Ke = 10%. Current price is",
+   "options": [
+    "Rs 110",
+    "Rs 96",
+    "Rs 106",
+    "Rs 100"
+   ],
+   "answer": 3,
+   "explanation": "110 / 1.10 = 100."
+  },
+  {
+   "id": 116,
+   "unit": 5,
+   "question": "The MM dividend theory assumes",
+   "options": [
+    "Perfect capital markets and no taxes",
+    "High taxes",
+    "Transaction costs",
+    "Uncertain investment policy"
+   ],
+   "answer": 0,
+   "explanation": "Under these, investors are indifferent between dividend and capital gain."
+  },
+  {
+   "id": 117,
+   "unit": 5,
+   "question": "A factor affecting dividend policy is",
+   "options": [
+    "Colour of the logo",
+    "Stability of earnings and liquidity position",
+    "Number of branches only",
+    "Age of the manager"
+   ],
+   "answer": 1,
+   "explanation": "Cash must be available to pay dividends."
+  },
+  {
+   "id": 118,
+   "unit": 5,
+   "question": "Bonus shares are issued by",
+   "options": [
+    "Paying cash",
+    "Issuing debentures",
+    "Capitalising reserves, with no cash outflow",
+    "Selling assets"
+   ],
+   "answer": 2,
+   "explanation": "They increase the number of shares, not cash."
+  },
+  {
+   "id": 119,
+   "unit": 5,
+   "question": "A cash dividend",
+   "options": [
+    "Increases cash",
+    "Increases reserves",
+    "Has no effect",
+    "Reduces the cash balance of the firm"
+   ],
+   "answer": 3,
+   "explanation": "Cash leaves the company."
+  },
+  {
+   "id": 120,
+   "unit": 5,
+   "question": "A stable dividend policy means",
+   "options": [
+    "Paying a steady dividend per share regularly",
+    "Paying no dividend",
+    "Paying different amounts yearly",
+    "Paying only bonus"
+   ],
+   "answer": 0,
+   "explanation": "It builds investor confidence."
+  },
+  {
+   "id": 121,
+   "unit": 5,
+   "question": "Under the residual dividend policy, dividends are paid from",
+   "options": [
+    "Total profit",
+    "Earnings left after financing profitable projects",
+    "Borrowed funds",
+    "Share capital"
+   ],
+   "answer": 1,
+   "explanation": "Investment needs are met first."
+  },
+  {
+   "id": 122,
+   "unit": 5,
+   "question": "An interim dividend is declared",
+   "options": [
+    "After the AGM only",
+    "After liquidation",
+    "During the financial year, before the final accounts",
+    "Only on bonus shares"
+   ],
+   "answer": 2,
+   "explanation": "It is paid between two annual general meetings."
+  },
+  {
+   "id": 123,
+   "unit": 5,
+   "question": "A major advantage of retained earnings is that they are",
+   "options": [
+    "Costly",
+    "Borrowed",
+    "Refundable",
+    "A cheap internal source of finance"
+   ],
+   "answer": 3,
+   "explanation": "No issue cost and no new shareholders."
+  },
+  {
+   "id": 124,
+   "unit": 5,
+   "question": "Which model says dividend relevance depends on the relation between r and Ke?",
+   "options": [
+    "Walter's model",
+    "MM hypothesis",
+    "Gordon's model",
+    "NOI approach"
+   ],
+   "answer": 0,
+   "explanation": "Walter compares return on investment with cost of capital."
+  }
+ ]
+}

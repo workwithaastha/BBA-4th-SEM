@@ -41,6 +41,6 @@ From repo root: `npm run setup` once, then `npm run dev` (both forward to `web/`
 - [x] CSJMU BBA 4th sem syllabus: 4 subjects (BBA N 401 Consumer Behaviour, 402 Financial Management, 403 Production Management, 404 Sales Management) saved in `content/syllabus.json`
 - [ ] Subject content (notes, MCQs, Q&A) per subject
   - Production Management: DONE. [x] notes (content/subjects/production-management/notes.md), [x] MCQs (108, content/subjects/production-management/mcqs.json, built by tools/build_pm_mcqs.py), [x] Q&A (content/subjects/production-management/qa.md; unit-wise short and long answers plus 4 numericals)
-  - Financial Management: [x] notes (content/subjects/financial-management/notes.md), [ ] MCQs, [ ] Q&A
+  - Financial Management: [x] notes (content/subjects/financial-management/notes.md), [x] MCQs (124, mcqs.json, built by tools/build_fm_mcqs.py), [ ] Q&A
   - Consumer Behaviour, Sales Management: not started
 - [ ] Mobile app (Expo)
