@@ -8,9 +8,8 @@ type Opts = { type?: OscillatorType; vol?: number; to?: number; at?: number; att
 let ctx: AudioContext | null = null
 let master: GainNode | null = null
 let muted = typeof localStorage !== 'undefined' && localStorage.getItem('muted') === '1'
-let ambientOn = false
-let night = false
-export const setNightAudio = (n: boolean) => { night = n }
+let _night = false
+export const setNightAudio = (n: boolean) => { _night = n; void _night }
 
 export const isMuted = () => muted
 
@@ -302,23 +301,9 @@ export function startWind() {
   gustStep()
 }
 
-/** Soft music-box lullaby (random C-major pentatonic notes), starts after the first click. */
+/** Starts the quiet room ambience (soft wind only, no music) after the first click. */
 export function startAmbient() {
   startWind()
-  if (ambientOn) return
-  ambientOn = true
-  const scale = [523.25, 587.33, 659.25, 783.99, 880, 1046.5]
-  const bass = [130.81, 164.81, 196]
-  let n = 0
-  const step = () => {
-    if (!ambientOn) return
-    const f = scale[Math.floor(Math.random() * scale.length)] * (night ? 0.5 : 1)
-    tone(f, 1.6, { type: 'triangle', vol: 0.05 })
-    tone(f * 2, 0.8, { type: 'sine', vol: 0.015 })
-    if (n++ % 4 === 0) tone(bass[Math.floor(Math.random() * bass.length)], 2.2, { type: 'sine', vol: 0.06 })
-    setTimeout(step, (450 + Math.random() * 450) * (night ? 1.7 : 1))
-  }
-  step()
 }
 
 /** Upbeat synth loop for the dance party: kick, clap, hats, bass and a cheerful pentatonic tune (16 beats). */
