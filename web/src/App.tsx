@@ -27,26 +27,13 @@ export default function App() {
         <div className="blob b1" />
         <div className="blob b2" />
         <div className="blob b3" />
-        <div className="wrap">
-          <section className="copy">
-            <p className="tag">Allen House Business School, Kanpur · CSJMU</p>
-            <h1>
-              Astha&apos;s <span>BBA</span>
-              <br />
-              4th Semester
-            </h1>
-            <p className="sub">Notes, MCQs and Q&amp;A for every subject. Tap the cuties on the desk!</p>
-            <a className="cta" href="#subjects">
-              Start studying ↓
-            </a>
-          </section>
-          <div className="stage">
-            <Canvas camera={{ fov: 40, position: [0, 3, 8] }} dpr={[1, 2]} style={{ touchAction: 'pan-y' }}>
-              <CameraFit />
-              <Desk mouse={mouse} />
-            </Canvas>
-          </div>
+        <div className="stage">
+          <Canvas camera={{ fov: 40, position: [0, 3, 8] }} dpr={[1, 2]} style={{ touchAction: 'pan-y' }}>
+            <CameraFit />
+            <Desk mouse={mouse} />
+          </Canvas>
         </div>
+        <a className="down" href="#subjects" aria-label="Scroll to subjects">↓</a>
       </main>
       <section id="subjects" className="subjects">
         <div className="wrap col">

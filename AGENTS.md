@@ -24,7 +24,7 @@ From repo root: `npm run setup` once, then `npm run dev` (both forward to `web/`
 - `content/` shared syllabus, notes, MCQs, Q&A (later).
 
 ## Decisions
-- Layout: content max-width 1450px, camera auto-fits viewport (phones to Mac displays), 4 subject cards below hero.
+- Layout: hero is a full-page 3D scene (no text overlay), camera auto-fits any viewport; below it, 4 subject cards in a 1450px max-width container.
 - Platform: website first, mobile app later, monorepo with shared content.
 - Landing page: cute 3D isometric student desk.
 
