@@ -25,6 +25,7 @@ From repo root: `npm run setup` once, then `npm run dev` (both forward to `web/`
 
 ## Decisions
 - Flow: goo splash (3D distorted blob + orbiters, gooey "Click to start" button) -> goo wipe transition -> full-page 3D desk scene -> 4 subject cards (1450px max-width container).
+- Pet names: bunny Mochi, teddy Honey, penguin Pebble, dino Rexy, cat Biscuit; butterflies Petal, Misty, Sunny (DOM name tags via drei Html).
 - Desk scene: cinematic dolly-in intro, staggered pop-in, soft shadows, in-scene Environment lighting, plush sheen materials, animated video loop on the laptop screen, waving/flapping/blinking critters, sleeping cat, balloons, rainbow, smiling sun and clouds, confetti on tap.
 - @react-three/postprocessing NOT used: its peer range stops at three 0.187 but project uses three 0.188.
 - Platform: website first, mobile app later, monorepo with shared content.

@@ -1,3 +1,4 @@
+import { Html } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { useRef } from 'react'
 import type { ReactNode } from 'react'
@@ -54,8 +55,19 @@ function Arm({ p, side, c, r = 0.08, len = 1.7, mode = 'rest', off = 0 }: { p: V
   )
 }
 
+/** Floating name tag (DOM label, no font download). Fades in after the pet pops in. */
+function NameTag({ name, y, delay, emoji = '♥' }: { name: string; y: number; delay: number; emoji?: string }) {
+  return (
+    <Html position={[0, y, 0]} center zIndexRange={[5, 0]} style={{ pointerEvents: 'none' }}>
+      <div className="pet-tag" style={{ ['--d' as string]: `${delay}s` }}>
+        <span>{emoji}</span> {name}
+      </div>
+    </Html>
+  )
+}
+
 /** Pop-in, hop, wobble; tap for a spin-jump and confetti. */
-function Hop({ children, position, speed = 2, delay = 0, height = 0.12, intro = 1.2 }: { children: ReactNode; position: V3; speed?: number; delay?: number; height?: number; intro?: number }) {
+function Hop({ children, position, speed = 2, delay = 0, height = 0.12, intro = 1.2, name, tagY = 1.1, emoji }: { children: ReactNode; position: V3; speed?: number; delay?: number; height?: number; intro?: number; name: string; tagY?: number; emoji?: string }) {
   const g = useRef<Group>(null)
   const jump = useRef(0)
   useFrame(({ clock }) => {
@@ -82,13 +94,14 @@ function Hop({ children, position, speed = 2, delay = 0, height = 0.12, intro = 
       onPointerOut={() => { document.body.style.cursor = '' }}
     >
       {children}
+      <NameTag name={name} y={tagY} delay={intro + 0.6} emoji={emoji} />
     </group>
   )
 }
 
 function Bunny() {
   return (
-    <Hop position={[-2.4, 0.07, 0.8]} speed={2.5} delay={0} intro={1.2}>
+    <Hop position={[-2.4, 0.07, 0.8]} speed={2.5} delay={0} intro={1.2} name="Mochi" tagY={1.25} emoji="🐰">
       <Ball p={[0, 0.22, 0]} r={0.22} c="#ffffff" s={[1, 0.95, 1]} />
       <Ball p={[0, 0.58, 0.02]} r={0.18} c="#ffffff" />
       <Ball p={[-0.08, 0.88, 0]} r={0.06} c="#ffffff" s={[0.7, 3, 0.5]} />
@@ -109,7 +122,7 @@ function Bunny() {
 function Teddy() {
   const brown = '#c68b59'
   return (
-    <Hop position={[-1.2, 0.07, 1.0]} speed={1.6} delay={1} height={0.06} intro={1.5}>
+    <Hop position={[-1.2, 0.07, 1.0]} speed={1.6} delay={1} height={0.06} intro={1.5} name="Honey" tagY={1.1} emoji="🧸">
       <Ball p={[0, 0.25, 0]} r={0.25} c={brown} s={[1, 1.05, 0.9]} />
       <Ball p={[0, 0.25, 0.18]} r={0.14} c="#f1d3b3" s={[1, 1.1, 0.5]} />
       <Ball p={[0, 0.66, 0]} r={0.21} c={brown} />
@@ -134,7 +147,7 @@ function Teddy() {
 
 function Penguin() {
   return (
-    <Hop position={[0.3, 0.07, 1.15]} speed={2} delay={2} height={0.08} intro={1.8}>
+    <Hop position={[0.3, 0.07, 1.15]} speed={2} delay={2} height={0.08} intro={1.8} name="Pebble" tagY={1.0} emoji="🐧">
       <Ball p={[0, 0.28, 0]} r={0.28} c="#2b2d42" s={[1, 1.15, 0.9]} />
       <Ball p={[0, 0.25, 0.1]} r={0.2} c="#ffffff" s={[1, 1.1, 0.7]} />
       <Ball p={[0, 0.66, 0]} r={0.18} c="#2b2d42" />
@@ -162,7 +175,7 @@ function Dino() {
     if (head.current) head.current.rotation.x = (t % 5 < 0.7 ? -0.35 : 0) + Math.sin(t * 2) * 0.05
   })
   return (
-    <Hop position={[1.3, 0.07, 1.1]} speed={2.2} delay={3} height={0.1} intro={2.1}>
+    <Hop position={[1.3, 0.07, 1.1]} speed={2.2} delay={3} height={0.1} intro={2.1} name="Rexy" tagY={1.3} emoji="🦖">
       <Ball p={[0, 0.28, 0]} r={0.28} c={green} s={[1, 0.95, 1.2]} />
       <Ball p={[0, 0.2, 0.1]} r={0.2} c="#d8f9e8" s={[0.9, 0.9, 1]} />
       <group ref={head} position={[0, 0.5, 0.2]}>
@@ -215,7 +228,7 @@ function Cat() {
     })
   })
   return (
-    <Hop position={[2.55, 0.07, 1.0]} speed={0.001} delay={0} height={0} intro={2.4}>
+    <Hop position={[2.55, 0.07, 1.0]} speed={0.001} delay={0} height={0} intro={2.4} name="Biscuit" tagY={0.62} emoji="🐱">
       <group ref={body}>
         <Ball p={[0, 0.2, 0]} r={0.32} c={fur} s={[1.3, 0.75, 1]} />
         <Ball p={[0, 0.22, 0.38]} r={0.19} c={fur} />
@@ -240,7 +253,7 @@ function Cat() {
   )
 }
 
-function Butterfly({ color, radius, speed, offset, y }: { color: string; radius: number; speed: number; offset: number; y: number }) {
+function Butterfly({ color, radius, speed, offset, y, name }: { color: string; radius: number; speed: number; offset: number; y: number; name: string }) {
   const g = useRef<Group>(null)
   const l = useRef<Group>(null)
   const r = useRef<Group>(null)
@@ -266,6 +279,7 @@ function Butterfly({ color, radius, speed, offset, y }: { color: string; radius:
         <Ball glossy p={[0.08, 0.02, 0.09]} r={0.06} c="#ffffff" s={[1, 0.15, 1]} />
       </group>
       <Ball glossy p={[0, 0, 0]} r={0.035} c="#22223b" s={[1, 1, 2.5]} />
+      <NameTag name={name} y={0.32} delay={3.4 + offset * 0.1} emoji="🦋" />
     </group>
   )
 }
@@ -278,9 +292,9 @@ export default function Critters() {
       <Penguin />
       <Dino />
       <Cat />
-      <Butterfly color="#ff7aa2" radius={2.6} speed={0.7} offset={0} y={1.6} />
-      <Butterfly color="#7aa2ff" radius={2.2} speed={0.9} offset={2} y={1.9} />
-      <Butterfly color="#ffd166" radius={3} speed={0.6} offset={4} y={1.3} />
+      <Butterfly color="#ff7aa2" radius={2.6} speed={0.7} offset={0} y={1.6} name="Petal" />
+      <Butterfly color="#7aa2ff" radius={2.2} speed={0.9} offset={2} y={1.9} name="Misty" />
+      <Butterfly color="#ffd166" radius={3} speed={0.6} offset={4} y={1.3} name="Sunny" />
     </group>
   )
 }

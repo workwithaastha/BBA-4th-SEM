@@ -138,3 +138,21 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .goo-layer .pill, .goo-layer .drop { animation: none; }
 }
+
+/* ---- Pet name tags ---- */
+.pet-tag {
+  white-space: nowrap;
+  padding: 3px 11px 3px 8px;
+  border-radius: 999px;
+  background: #ffffffee;
+  color: #2d2250;
+  font-weight: 700;
+  font-size: clamp(0.68rem, 1.05vw, 0.9rem);
+  box-shadow: 0 4px 12px #6c5ce733;
+  opacity: 0;
+  animation: tag-in 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) var(--d, 0s) forwards, tag-bob 2.6s ease-in-out calc(var(--d, 0s) + 0.5s) infinite;
+}
+.pet-tag span { color: #ff4d8d; }
+@keyframes tag-in { from { opacity: 0; transform: translateY(8px) scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes tag-bob { 50% { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .pet-tag { animation: tag-in 0.01s var(--d, 0s) forwards; } }
