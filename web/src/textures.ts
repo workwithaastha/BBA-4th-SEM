@@ -198,16 +198,17 @@ export function streakTexture() {
 
 /** Painted view outside the window: sky gradient, stars, glow on the horizon and rolling hills. */
 export function skyTexture(night: boolean) {
-  const W = 1024
-  const H = 342
+  const W = night ? 2048 : 1024
+  const H = night ? 683 : 342
   const { c, g } = canvas(W, H)
   const r = rng(night ? 42 : 17)
-  const sky = g.createLinearGradient(0, 0, 0, H * 0.74)
+  const sky = g.createLinearGradient(0, 0, 0, H * 0.78)
   if (night) {
-    sky.addColorStop(0, '#060a2c')
-    sky.addColorStop(0.5, '#1d1f66')
-    sky.addColorStop(0.85, '#5a46a8')
-    sky.addColorStop(1, '#ff9ccb')
+    sky.addColorStop(0, '#04062a')
+    sky.addColorStop(0.25, '#0c1668')
+    sky.addColorStop(0.5, '#2c2a9c')
+    sky.addColorStop(0.75, '#7b3fc4')
+    sky.addColorStop(1, '#ff8fc6')
   } else {
     sky.addColorStop(0, '#8fd3ff')
     sky.addColorStop(0.6, '#c7e8ff')
@@ -216,13 +217,60 @@ export function skyTexture(night: boolean) {
   g.fillStyle = sky
   g.fillRect(0, 0, W, H)
   if (night) {
-    for (let i = 0; i < 260; i++) {
-      const y = r() * H * 0.62
-      const a = 0.3 + r() * 0.7
-      g.fillStyle = `rgba(255,248,220,${a})`
+    const blob = (x: number, y: number, rad: number, col: string) => {
+      const gr = g.createRadialGradient(x, y, 0, x, y, rad)
+      gr.addColorStop(0, col)
+      gr.addColorStop(1, 'rgba(0,0,0,0)')
+      g.fillStyle = gr
+      g.fillRect(x - rad, y - rad, rad * 2, rad * 2)
+    }
+    // soft nebula clouds in purple, blue and pink
+    for (let i = 0; i < 14; i++) {
+      const col = ['rgba(176,92,255,0.22)', 'rgba(70,140,255,0.2)', 'rgba(255,120,200,0.14)'][i % 3]
+      blob(r() * W, r() * H * 0.6, 160 + r() * 260, col)
+    }
+    // the Milky Way: a diagonal band of glow and dense tiny stars
+    const mw = (u: number) => ({ x: W * (0.05 + u * 0.9), y: H * (0.5 - u * 0.4) })
+    for (let i = 0; i < 26; i++) {
+      const p = mw(i / 25)
+      blob(p.x, p.y, 120 + r() * 70, 'rgba(190,175,255,0.10)')
+    }
+    for (let i = 0; i < 700; i++) {
+      const p = mw(r())
+      const x = p.x + (r() + r() + r() - 1.5) * 90
+      const y = p.y + (r() + r() + r() - 1.5) * 70
+      g.fillStyle = `rgba(240,235,255,${0.2 + r() * 0.5})`
+      g.fillRect(x, y, 1.2, 1.2)
+    }
+    // stars: many small ones with a tint, some bigger with a glow, a few with sparkle crosses
+    const tints = ['255,255,255', '200,220,255', '255,240,200', '255,200,230']
+    for (let i = 0; i < 900; i++) {
+      const y = r() * H * 0.66
+      const a = 0.25 + r() * 0.75
+      g.fillStyle = `rgba(${tints[i % 4]},${a})`
       g.beginPath()
-      g.arc(r() * W, y, 0.5 + r() * 1.5, 0, Math.PI * 2)
+      g.arc(r() * W, y, 0.5 + r() * 1.3, 0, Math.PI * 2)
       g.fill()
+    }
+    for (let i = 0; i < 48; i++) {
+      const x = r() * W
+      const y = r() * H * 0.6
+      blob(x, y, 8 + r() * 8, `rgba(${tints[i % 4]},0.85)`)
+      g.fillStyle = 'rgba(255,255,255,0.95)'
+      g.beginPath()
+      g.arc(x, y, 1.4 + r() * 0.8, 0, Math.PI * 2)
+      g.fill()
+      if (i % 4 === 0) {
+        g.strokeStyle = 'rgba(255,255,255,0.7)'
+        g.lineWidth = 1
+        const l = 9 + r() * 9
+        g.beginPath()
+        g.moveTo(x - l, y)
+        g.lineTo(x + l, y)
+        g.moveTo(x, y - l)
+        g.lineTo(x, y + l)
+        g.stroke()
+      }
     }
   }
   const hills = (base: number, amp: number, f: number, col: string, ph: number) => {

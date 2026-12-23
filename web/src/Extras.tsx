@@ -5,6 +5,7 @@ import * as THREE from 'three'
 import { easeOutCubic, Pop } from './anim'
 import { sfx } from './audio'
 import { useLite } from './perf'
+import { glowTexture } from './textures'
 
 function heartShape() {
   const s = new THREE.Shape()
@@ -168,24 +169,39 @@ export function Rainbow() {
 }
 
 export function Moon({ position = [3.7, 3.0, -3.5], scale = 1 }: { position?: [number, number, number]; scale?: number }) {
+  const glow = useMemo(() => glowTexture(), [])
+  const halo = useRef<THREE.Sprite>(null)
+  const core = useRef<THREE.MeshStandardMaterial>(null)
+  useFrame(({ clock }) => {
+    const k = 1 + Math.sin(clock.elapsedTime * 0.9) * 0.05
+    if (halo.current) halo.current.scale.setScalar(6.2 * k)
+    if (core.current) core.current.emissiveIntensity = 1.05 + Math.sin(clock.elapsedTime * 0.9) * 0.1
+  })
   return (
     <group position={position} scale={scale}>
       <mesh>
         <sphereGeometry args={[0.6, 32, 32]} />
-        <meshStandardMaterial color="#fff6d6" emissive="#ffe9a8" emissiveIntensity={0.7} />
+        <meshStandardMaterial ref={core} color="#fff8dc" emissive="#ffeeb0" emissiveIntensity={1.05} />
       </mesh>
       <mesh>
         <sphereGeometry args={[0.95, 24, 24]} />
-        <meshBasicMaterial color="#fff2b8" transparent opacity={0.16} depthWrite={false} />
+        <meshBasicMaterial color="#fff2b8" transparent opacity={0.2} depthWrite={false} />
       </mesh>
       <mesh>
         <sphereGeometry args={[1.5, 24, 24]} />
-        <meshBasicMaterial color="#c9d4ff" transparent opacity={0.07} depthWrite={false} />
+        <meshBasicMaterial color="#d6ddff" transparent opacity={0.09} depthWrite={false} />
       </mesh>
       <mesh>
         <sphereGeometry args={[2.3, 24, 24]} />
-        <meshBasicMaterial color="#9fb0ff" transparent opacity={0.035} depthWrite={false} />
+        <meshBasicMaterial color="#a9b8ff" transparent opacity={0.045} depthWrite={false} />
       </mesh>
+      {/* wide bright bloom, so the moon seems to glow into the purple sky */}
+      <sprite ref={halo} position={[0, 0, -0.1]} scale={[6.2, 6.2, 1]}>
+        <spriteMaterial map={glow} color="#cdd6ff" transparent opacity={0.6} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+      </sprite>
+      <sprite position={[0, 0, -0.05]} scale={[3.2, 3.2, 1]}>
+        <spriteMaterial map={glow} color="#fff3c4" transparent opacity={0.55} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+      </sprite>
       {/* cool moonlight falling on the desk */}
       <pointLight position={[-1.2, -0.6, 2.4]} color="#b9c6ff" intensity={14} distance={14} decay={1.6} />
       <Face z={0.56} eye={0.2} r={0.055} />
