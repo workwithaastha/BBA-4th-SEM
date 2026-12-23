@@ -2,7 +2,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { OrbitControls, PerformanceMonitor, Sparkles, Stars } from '@react-three/drei'
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
-import { sfx } from './audio'
+import { sfx, startXmasTune } from './audio'
 import { setLite, useLite } from './perf'
 import { gust } from './Window'
 import GardenExtras from './GardenExtras'
@@ -596,6 +596,11 @@ function World() {
 
 export default function Garden({ onBack }: { onBack: () => void }) {
   const lite = useLite()
+  // Christmas carols while the garden is dressed for Christmas; the speaker button mutes them like every other sound
+  useEffect(() => {
+    if (!XMAS) return undefined
+    return startXmasTune()
+  }, [])
   useEffect(() => {
     const k = (e: KeyboardEvent) => e.key === 'Escape' && onBack()
     window.addEventListener('keydown', k)

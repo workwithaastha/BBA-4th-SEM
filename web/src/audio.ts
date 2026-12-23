@@ -348,3 +348,85 @@ export function startDanceTune(bpm: number): () => void {
   }, 60)
   return () => window.clearInterval(id)
 }
+
+/** Christmas instrumental for the garden: music-box carols (Jingle Bells, then We Wish You a Merry Christmas) with soft bass
+ *  and sleigh bells, looping gently. Both tunes are traditional and in the public domain; they are played by synthesis only.
+ *  It follows the speaker button like every other sound. Returns a stop function. */
+export function startXmasTune(): () => void {
+  unlock()
+  if (!ctx) return () => {}
+  const c = ctx
+  const N = (semi: number) => 523.25 * Math.pow(2, semi / 12) // semitones above C5
+  const K: Record<string, number> = { G3: -17, C4: -12, D4: -10, E4: -8, F4: -7, G4: -5, A4: -3, B4: -1, C5: 0, D5: 2, E5: 4, F5: 5, G5: 7, C: 0, D: 2, E: 4, F: 5, G: 7 }
+  type Ev = { t: number; kind: 'm' | 'b' | 'bell'; f: number; d: number }
+  const song = (bpm: number, mel: [string, number][], chords: number[], beatsPerBar: number, bells: boolean) => {
+    const spb = 60 / bpm
+    const ev: Ev[] = []
+    let b = 0
+    for (const [n, d] of mel) {
+      if (n !== '-') ev.push({ t: b * spb, kind: 'm', f: N(K[n]), d: d * spb * 1.15 })
+      b += d
+    }
+    const total = b
+    chords.forEach((root, i) => {
+      const f = 130.81 * Math.pow(2, root / 12) // C3-based root
+      ev.push({ t: i * beatsPerBar * spb, kind: 'b', f, d: beatsPerBar * spb * 0.9 })
+      if (beatsPerBar === 4) ev.push({ t: (i * beatsPerBar + 2) * spb, kind: 'b', f: f * 1.5, d: spb * 1.6 })
+    })
+    if (bells) for (let k = 0; k < total * 2; k++) ev.push({ t: (k / 2) * spb, kind: 'bell', f: k % 2 ? 0.6 : 1, d: 0 })
+    return { ev, len: (total + 2) * spb }
+  }
+  // Jingle Bells (chorus twice), key of C
+  const jb: [string, number][] = []
+  const A = (s: string, d: number) => jb.push([s, d])
+  for (let rep = 0; rep < 2; rep++) {
+    A('E', 1); A('E', 1); A('E', 2); A('E', 1); A('E', 1); A('E', 2)
+    A('E', 1); A('G', 1); A('C', 1.5); A('D', 0.5); A('E', 4)
+    A('F', 1); A('F', 1); A('F', 1.5); A('F', 0.5)
+    A('F', 1); A('E', 1); A('E', 1); A('E', 0.5); A('E', 0.5)
+    if (rep === 0) { A('E', 1); A('D', 1); A('D', 1); A('E', 1); A('D', 2); A('G', 2) }
+    else { A('G', 1); A('G', 1); A('F', 1); A('D', 1); A('C', 4) }
+  }
+  const jbChords = [0, 0, 0, 0, 5, 0, 0, 7, 0, 0, 0, 0, 5, 0, 7, 0].map((r) => (r === 5 ? -7 : r === 7 ? -5 : 0))
+  // We Wish You a Merry Christmas, 3/4
+  const ww: [string, number][] = [
+    ['G4', 1],
+    ['C5', 1], ['C5', 0.5], ['D5', 0.5], ['C5', 0.5], ['B4', 0.5],
+    ['A4', 1], ['A4', 1], ['A4', 1],
+    ['D5', 1], ['D5', 0.5], ['E5', 0.5], ['D5', 0.5], ['C5', 0.5],
+    ['B4', 1], ['G4', 1], ['G4', 1],
+    ['E5', 1], ['E5', 0.5], ['F5', 0.5], ['E5', 0.5], ['D5', 0.5],
+    ['C5', 1], ['A4', 1], ['G4', 0.5], ['G4', 0.5],
+    ['A4', 1], ['D5', 1], ['B4', 1],
+    ['C5', 3],
+  ]
+  const wwChords = [0, -7, -3, -5, 0, -7, -5, 0].map((r) => r) // C, F, A-ish, G... kept simple and soft
+  const s1 = song(104, jb, jbChords, 4, true)
+  const s2 = song(96, ww, wwChords, 3, false)
+  const events: Ev[] = [...s1.ev, ...s2.ev.map((e) => ({ ...e, t: e.t + s1.len }))].sort((a, b) => a.t - b.t)
+  const loop = s1.len + s2.len + 3
+  let t0 = c.currentTime + 0.3
+  let i = 0
+  const play = (e: Ev, at: number) => {
+    if (e.kind === 'm') {
+      tone(e.f, Math.min(1.4, Math.max(0.35, e.d + 0.5)), { at, type: 'triangle', vol: 0.12, attack: 0.004 })
+      tone(e.f * 2, 0.5, { at, type: 'sine', vol: 0.04 })
+      tone(e.f * 3, 0.25, { at, type: 'sine', vol: 0.012 })
+    } else if (e.kind === 'b') {
+      tone(e.f, Math.min(2.2, e.d + 0.3), { at, type: 'sine', vol: 0.09, attack: 0.02 })
+    } else {
+      noise(0.07, 0.03 * e.f, ['highpass', 6500, 7500], at)
+    }
+  }
+  const id = window.setInterval(() => {
+    while (i < events.length && t0 + events[i].t < c.currentTime + 0.35) {
+      play(events[i], Math.max(0, t0 + events[i].t - c.currentTime))
+      i++
+    }
+    if (i >= events.length) {
+      i = 0
+      t0 += loop
+    }
+  }, 70)
+  return () => window.clearInterval(id)
+}
