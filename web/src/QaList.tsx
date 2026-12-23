@@ -41,7 +41,7 @@ export default function QaList({ body, slug, unit, onSave }: { body: string; slu
           {g.items.map((it) => {
             const marks = it.q.match(/\((\d+)\s*marks?\)/i)?.[1]
             return (
-              <details key={it.id} className="qa-item">
+              <details key={it.id} id={`qa-${it.id}`} className="qa-item">
                 <summary>
                   <span className="qid">{it.id}</span>
                   <span className="qtext">{it.q.replace(/\s*\(\d+\s*marks?\)/i, '')}</span>

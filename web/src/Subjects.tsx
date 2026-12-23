@@ -4,7 +4,7 @@ import type { Last } from './store'
 
 const TAB = { notes: 'Notes', quiz: 'MCQs', qa: 'Q&A' } as const
 
-export default function Subjects({ onBack, onOpen, onProgress, greeting }: { onBack: () => void; onProgress: () => void; onOpen: (slug: string, resume?: Last) => void; greeting: { text: string; emoji: string } }) {
+export default function Subjects({ onBack, onOpen, onProgress, onSearch, greeting }: { onBack: () => void; onProgress: () => void; onSearch: () => void; onOpen: (slug: string, resume?: Last) => void; greeting: { text: string; emoji: string } }) {
   const last = getLast()
   const lastSub = last && getSubject(last.slug)
   const lastUnit = lastSub?.units.find((u) => u.no === last?.no)
@@ -32,6 +32,14 @@ export default function Subjects({ onBack, onOpen, onProgress, greeting }: { onB
             <span className="resume-go">Resume →</span>
           </button>
         )}
+        <button className="resume prog-link" onClick={onSearch}>
+          <span className="resume-ic">🔎</span>
+          <span>
+            <small>Syllabus topics, notes, Q&A and MCQs</small>
+            <b>Search everything</b>
+          </span>
+          <span className="resume-go">Search →</span>
+        </button>
         <button className="resume prog-link" onClick={onProgress}>
           <span className="resume-ic">📊</span>
           <span>

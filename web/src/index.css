@@ -704,3 +704,25 @@ body.focus-mode { --stick: 0px; }
 .recent li { grid-template-columns: minmax(150px, 1.4fr) 1fr 52px; padding: 11px 14px; border-radius: 14px; background: var(--card); border: 1px solid #ffffff14; }
 .recent small { display: block; color: var(--muted); }
 @media (max-width: 560px) { .days { gap: 3px; padding-inline: 6px; } .recent li { grid-template-columns: 1fr 52px; } .recent li .pbar { display: none; } .tile b { font-size: 1.6rem; } }
+
+/* ===== search ===== */
+.search-bar { display: flex; gap: 10px; align-items: center; margin: 14px 0 6px; }
+.search-bar input { flex: 1; min-width: 0; padding: 15px 18px; border-radius: 16px; border: 1.5px solid #ffffff44; background: #101114; color: var(--text); font: inherit; font-size: 1.05rem; }
+.search-bar input:focus { outline: 3px solid #ffffff66; outline-offset: 2px; }
+mark { background: #fde68a; color: #1a1500; border-radius: 4px; padding: 0 2px; }
+.sr-list { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; }
+.sr { border-radius: 16px; background: var(--card); border: 1px solid #ffffff1a; overflow: hidden; }
+.sr-main { display: grid; gap: 5px; width: 100%; text-align: left; border: 0; background: none; color: var(--text); font: inherit; padding: 14px 16px; cursor: pointer; }
+.sr-main:hover { background: #ffffff0d; }
+.sr-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); font-size: 0.82rem; }
+.sr-kind { padding: 2px 9px; border-radius: 999px; background: #ffffff1f; color: var(--text); font-weight: 800; }
+.sr-title { font-size: 1.05rem; overflow-wrap: anywhere; }
+.sr-snip { color: var(--muted); font-size: 0.92rem; overflow-wrap: anywhere; }
+.sr-cov { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 16px 12px; color: var(--muted); font-size: 0.85rem; }
+.syl { margin: 10px 0; border-radius: 16px; background: var(--card); border: 1px solid #ffffff1a; padding: 4px 16px 10px; }
+.syl summary { cursor: pointer; padding: 12px 0; list-style: none; }
+.syl summary::-webkit-details-marker { display: none; }
+.syl-unit h3 { margin: 14px 0 0; font-size: 1rem; }
+.chip.topic.ok { border-color: #22c55e88; }
+.flash-hit { animation: flash-hit 2.4s ease; }
+@keyframes flash-hit { 0%, 60% { box-shadow: 0 0 0 4px #fde68a, 0 0 30px #fde68a88; } }

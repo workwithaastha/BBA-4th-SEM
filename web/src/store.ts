@@ -29,9 +29,9 @@ export const saveBest = (slug: string, unit: number | 'all', score: number, tota
 }
 
 /** Where she stopped: the last unit and tab opened (for "continue where you left off"). */
-export type Last = { slug: string; no: number; tab: 'notes' | 'quiz' | 'qa' }
+export type Last = { slug: string; no: number; tab: 'notes' | 'quiz' | 'qa'; anchor?: string }
 export const getLast = () => get<Last | null>('last', null)
-export const saveLast = (l: Last) => set('last', l)
+export const saveLast = (l: Last) => set('last', { slug: l.slug, no: l.no, tab: l.tab })
 
 /** Bookmarked MCQ ids per subject. */
 export const getBm = (slug: string) => get<number[]>(`bm:${slug}`, [])

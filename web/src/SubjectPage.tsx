@@ -65,6 +65,20 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
       touchDay()
     }
   }, [view, slug])
+  // Jump to a section or answer picked from search.
+  useEffect(() => {
+    const a = resume?.anchor
+    if (!a || view.k !== 'unit') return
+    const id = setTimeout(() => {
+      const el = document.getElementById(a)
+      if (!el) return
+      if (el instanceof HTMLDetailsElement) el.open = true
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      el.classList.add('flash-hit')
+      setTimeout(() => el.classList.remove('flash-hit'), 2600)
+    }, 350)
+    return () => clearTimeout(id)
+  }, [resume, view.k]) // eslint-disable-line react-hooks/exhaustive-deps
   if (!s) return null
 
   const done = getDone(slug)
