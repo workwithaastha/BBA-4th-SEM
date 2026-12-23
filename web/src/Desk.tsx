@@ -1,10 +1,12 @@
-import { ContactShadows, Environment, Html, Lightformer, RoundedBox, Stars as SkyStars } from '@react-three/drei'
+import { ContactShadows, Environment, Html, Lightformer, RoundedBox } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { Pop } from './anim'
 import Critters from './Critters'
-import { Balloons, Confetti, Hearts, Moon, Rainbow, Sky, Stars, Sun } from './Extras'
+import { Balloons, Confetti, Hearts, Rainbow, Sky, Stars } from './Extras'
+import { glowTexture, weaveTextures, woodTextures } from './textures'
+import Window from './Window'
 
 const bookColors = ['#ff7aa2', '#7aa2ff', '#ffd166', '#6ee7b7']
 
@@ -196,31 +198,58 @@ function Plant() {
   )
 }
 
+/** Desk lamp that really glows: bright bulb, soft halo, and a warm pool of light on the desk. It breathes a little. */
 function Lamp({ night }: { night: boolean }) {
+  const halo = useRef<THREE.Sprite>(null)
+  const light = useRef<THREE.PointLight>(null)
+  const pool = useRef<THREE.MeshBasicMaterial>(null)
+  const glow = useMemo(() => glowTexture(), [])
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime
+    const k = 1 + Math.sin(t * 1.3) * 0.04 + Math.sin(t * 7.1) * Math.sin(t * 2.3) * 0.02
+    if (halo.current) halo.current.scale.setScalar((night ? 2.6 : 1.3) * k)
+    if (light.current) light.current.intensity = (night ? 16 : 2.5) * k
+    if (pool.current) pool.current.opacity = (night ? 0.75 : 0.2) * k
+  })
   return (
     <Pop position={[-2.3, 0.07, -0.8]} delay={1.2}>
       <mesh castShadow>
         <cylinderGeometry args={[0.3, 0.3, 0.06, 24]} />
-        <meshStandardMaterial color="#2d3436" roughness={0.4} metalness={0.4} />
+        <meshPhysicalMaterial color="#2d3436" roughness={0.35} metalness={0.6} clearcoat={0.6} />
       </mesh>
       <mesh position={[0, 0.7, 0]} castShadow>
         <cylinderGeometry args={[0.03, 0.03, 1.4, 8]} />
-        <meshStandardMaterial color="#2d3436" roughness={0.4} metalness={0.4} />
+        <meshPhysicalMaterial color="#2d3436" roughness={0.35} metalness={0.6} clearcoat={0.6} />
       </mesh>
       <mesh position={[0.15, 1.4, 0]} rotation={[0, 0, -0.5]}>
-        <coneGeometry args={[0.3, 0.4, 24, 1, true]} />
-        <meshStandardMaterial color="#ffd166" side={2} emissive="#ffb703" emissiveIntensity={0.7} />
+        <coneGeometry args={[0.3, 0.4, 28, 1, true]} />
+        <meshStandardMaterial color="#ffd166" side={2} emissive="#ffb703" emissiveIntensity={night ? 1.1 : 0.6} roughness={0.6} />
       </mesh>
-      <pointLight position={[0.2, 1.3, 0.1]} intensity={night ? 9 : 2.5} color="#ffd9a0" distance={night ? 8 : 5} />
+      {/* the bulb */}
+      <mesh position={[0.2, 1.3, 0]}>
+        <sphereGeometry args={[0.08, 16, 16]} />
+        <meshBasicMaterial color="#fff6d8" toneMapped={false} />
+      </mesh>
+      <sprite ref={halo} position={[0.2, 1.3, 0.02]}>
+        <spriteMaterial map={glow} color="#ffd9a0" transparent depthWrite={false} blending={THREE.AdditiveBlending} opacity={night ? 0.95 : 0.5} toneMapped={false} />
+      </sprite>
+      <pointLight ref={light} position={[0.25, 1.25, 0.15]} intensity={night ? 16 : 2.5} color="#ffd9a0" distance={night ? 9 : 5} decay={1.6} />
+      {/* pool of warm light on the desk */}
+      <mesh position={[0.5, 0.025, 0.1]} rotation={[-Math.PI / 2, 0, 0]}>
+        <circleGeometry args={[1.5, 40]} />
+        <meshBasicMaterial ref={pool} map={glow} color="#ffcf8a" transparent opacity={0.7} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+      </mesh>
     </Pop>
   )
 }
 
 function DeskTop() {
+  const wood = useMemo(() => woodTextures(), [])
+  const weave = useMemo(() => weaveTextures(), [])
   return (
     <Pop delay={0.1}>
       <RoundedBox args={[11, 0.16, 4.6]} radius={0.07} receiveShadow castShadow>
-        <meshPhysicalMaterial color="#e8b894" roughness={0.55} clearcoat={0.25} />
+        <meshPhysicalMaterial color="#ffffff" map={wood.map} bumpMap={wood.bump} bumpScale={1.2} roughness={0.5} clearcoat={0.3} clearcoatRoughness={0.35} />
       </RoundedBox>
       {[[-5, -2], [5, -2], [-5, 2], [5, 2]].map(([x, z]) => (
         <mesh key={`${x}${z}`} position={[x, -0.75, z]} castShadow>
@@ -230,7 +259,7 @@ function DeskTop() {
       ))}
       <mesh position={[0.2, 0.075, 1.0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <circleGeometry args={[1.9, 64]} />
-        <meshStandardMaterial color="#ffc2dc" roughness={1} />
+        <meshStandardMaterial color="#ffc2dc" map={weave.map} bumpMap={weave.bump} bumpScale={1.5} roughness={1} />
       </mesh>
     </Pop>
   )
@@ -244,6 +273,8 @@ export default function Desk({ onOpen, night, greeting }: { onOpen: () => void; 
         <Lightformer form="rect" intensity={1.6} position={[-5, 2, -2]} scale={[4, 6, 1]} color="#cdb8ff" rotation-y={Math.PI / 2} />
         <Lightformer form="ring" intensity={1.2} position={[4, 3, -3]} scale={3} color="#ffd9a0" />
       </Environment>
+      <hemisphereLight args={[night ? '#8ea0ff' : '#ffffff', night ? '#2a1f55' : '#ffd9ec', night ? 0.35 : 0.5]} />
+      <directionalLight position={[5, 3, -4]} intensity={night ? 0.5 : 0.6} color={night ? '#c0b0ff' : '#ffe9f5'} />
       <ambientLight intensity={night ? 0.18 : 0.35} color={night ? '#7480d8' : '#ffffff'} />
       <directionalLight
         position={night ? [-4, 6, 3] : [4, 6, 3]}
@@ -258,21 +289,15 @@ export default function Desk({ onOpen, night, greeting }: { onOpen: () => void; 
         shadow-camera-near={0.5}
         shadow-camera-far={20}
         shadow-bias={-0.0005}
+        shadow-radius={4}
       />
       <Sky night={night} />
       <Stars />
-      {night ? (
-        <>
-          <SkyStars radius={30} depth={20} count={1500} factor={4} saturation={0} fade speed={1} />
-          <Moon />
-        </>
-      ) : (
-        <>
-          <Pop position={[0, -0.6, -4.2]} delay={0.4}>
-            <Rainbow />
-          </Pop>
-          <Sun />
-        </>
+      <Window night={night} />
+      {!night && (
+        <Pop position={[1.4, -1.2, -7.6]} delay={0.4}>
+          <Rainbow />
+        </Pop>
       )}
       <group>
         <group>

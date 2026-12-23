@@ -167,6 +167,42 @@ export const sfx = {
   },
 }
 
+type Babble = { type: OscillatorType; base: number; semis: number[]; dur: number; gap: number; glide: number; vol: number; filter?: Filter; vib?: number }
+/** Every friend has its own "voice": the pitch, timbre, speed and glide of its little babble. */
+const BABBLE: Record<string, Babble> = {
+  Mochi: { type: 'triangle', base: 980, semis: [0, 2, 4, 7, 9, 12], dur: 0.07, gap: 0.075, glide: 1.25, vol: 0.13 },
+  Honey: { type: 'triangle', base: 330, semis: [0, 2, 4, 5, 7], dur: 0.16, gap: 0.17, glide: 0.92, vol: 0.2, vib: 6 },
+  Pebble: { type: 'square', base: 720, semis: [0, 3, 5, 7, 10, 12], dur: 0.06, gap: 0.07, glide: 1.1, vol: 0.06, filter: ['bandpass', 1400, 2] },
+  Rexy: { type: 'sawtooth', base: 150, semis: [0, 2, 3, 5, 7], dur: 0.2, gap: 0.2, glide: 0.88, vol: 0.2, filter: ['lowpass', 520], vib: 14 },
+  Bao: { type: 'sine', base: 430, semis: [0, 2, 4, 7, 9], dur: 0.12, gap: 0.13, glide: 0.8, vol: 0.24 },
+  Biscuit: { type: 'sawtooth', base: 520, semis: [0, 2, 5, 7, 9], dur: 0.17, gap: 0.19, glide: 1.45, vol: 0.09, filter: ['bandpass', 1500, 2.5] },
+  Petal: { type: 'sine', base: 2000, semis: [0, 2, 4, 7, 9, 12], dur: 0.045, gap: 0.055, glide: 1.1, vol: 0.09 },
+  Misty: { type: 'sine', base: 1250, semis: [0, 2, 5, 7, 9], dur: 0.11, gap: 0.12, glide: 0.97, vol: 0.11, vib: 4 },
+  Sunny: { type: 'square', base: 1050, semis: [0, 4, 7, 12, 7, 4], dur: 0.065, gap: 0.085, glide: 1.0, vol: 0.045 },
+}
+
+/** Animal-Crossing style babble: one blip per couple of letters, so every animal "says" its line in its own voice. */
+export function babble(name: string, text: string) {
+  const v = BABBLE[name]
+  if (!v || muted) return
+  unlock()
+  const clean = text.replace(/[\p{Extended_Pictographic}\u200d\ufe0f~]/gu, '').trim()
+  const letters = clean.replace(/[^a-zA-Z?!]/g, '')
+  if (!letters) return
+  const count = Math.min(Math.max(Math.round(letters.length / 2.2), 4), 26)
+  const gap = Math.min(v.gap, 3 / count)
+  for (let i = 0; i < count; i++) {
+    const ch = letters.charCodeAt(Math.floor((i / count) * letters.length))
+    const semi = v.semis[ch % v.semis.length]
+    let f = v.base * Math.pow(2, semi / 12)
+    const last = i >= count - 2
+    if (last && clean.endsWith('?')) f *= 1.35
+    if (last && clean.endsWith('!')) f *= 1.15
+    const accent = i % 4 === 0 ? 1.25 : 1
+    tone(f, v.dur, { type: v.type, vol: v.vol * accent, to: f * v.glide, at: i * gap, attack: 0.012, filter: v.filter, vib: v.vib })
+  }
+}
+
 /** Pets "talk": a squeaky cartoon voice from the browser's speech engine. Honours the mute button. */
 export function speak(text: string, pitch = 1.6, rate = 1.05) {
   if (muted || typeof window === 'undefined' || !('speechSynthesis' in window)) return
@@ -183,8 +219,50 @@ export function speak(text: string, pitch = 1.6, rate = 1.05) {
   window.speechSynthesis.speak(u)
 }
 
+let windOn = false
+/** Soft looping wind outside the window; it swells and fades in slow gusts (same rhythm idea as the curtains). */
+export function startWind() {
+  if (windOn || !ctx || !master) return
+  windOn = true
+  const len = ctx.sampleRate * 3
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate)
+  const d = buf.getChannelData(0)
+  let last = 0
+  for (let i = 0; i < len; i++) {
+    last = last * 0.97 + (Math.random() * 2 - 1) * 0.03 // brown-ish noise, soft and low
+    d[i] = last * 6
+  }
+  const src = ctx.createBufferSource()
+  src.buffer = buf
+  src.loop = true
+  const f = ctx.createBiquadFilter()
+  f.type = 'bandpass'
+  f.frequency.value = 450
+  f.Q.value = 0.6
+  const g = ctx.createGain()
+  g.gain.value = 0.0001
+  src.connect(f)
+  f.connect(g)
+  g.connect(master)
+  src.start()
+  const gustStep = () => {
+    if (!ctx) return
+    const now = ctx.currentTime
+    const peak = 0.02 + Math.random() * 0.05
+    const up = 1.5 + Math.random() * 1.5
+    g.gain.cancelScheduledValues(now)
+    g.gain.setTargetAtTime(peak, now, up / 3)
+    f.frequency.setTargetAtTime(350 + peak * 8000, now, up / 3)
+    g.gain.setTargetAtTime(0.006, now + up, 1.2)
+    f.frequency.setTargetAtTime(300, now + up, 1.2)
+    window.setTimeout(gustStep, (up + 2.5 + Math.random() * 3) * 1000)
+  }
+  gustStep()
+}
+
 /** Soft music-box lullaby (random C-major pentatonic notes), starts after the first click. */
 export function startAmbient() {
+  startWind()
   if (ambientOn) return
   ambientOn = true
   const scale = [523.25, 587.33, 659.25, 783.99, 880, 1046.5]

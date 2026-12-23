@@ -1,14 +1,16 @@
 import { Html } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
 import type { ThreeEvent } from '@react-three/fiber'
-import { createContext, useContext, useEffect, useRef, useState } from 'react'
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { Plane, Raycaster, Vector2, Vector3 } from 'three'
+import { Color, Plane, Raycaster, SphereGeometry, Vector2, Vector3 } from 'three'
+import type { MeshBasicMaterial } from 'three'
 import type { Group, Mesh } from 'three'
 import { popCurve } from './anim'
-import { sfx, speak } from './audio'
+import { babble, sfx } from './audio'
 import type { V3 } from './anim'
 import { burst } from './Extras'
+import { blobTexture, fuzzTextures } from './textures'
 
 // ---------- helpers
 type Pose = { x?: number; y?: number; z?: number; rx?: number; ry?: number; rz?: number; sx?: number; sy?: number; sz?: number }
@@ -28,16 +30,34 @@ const smooth = (a: number, b: number, x: number) => {
 /** Seconds-timestamp of the last tap, shared with a pet's arms/head so they can cheer. */
 const TapCtx = createContext<{ current: number }>({ current: -99 })
 
+const GEO = new SphereGeometry(1, 28, 28)
+const GEO_LO = new SphereGeometry(1, 14, 14)
+
+/** Plush ball: soft sheen + fuzzy bump, and two thin cut-out "hair" shells on bigger parts so edges look furry. */
 function Ball({ p, r, c, s = [1, 1, 1], glossy = false }: { p: V3; r: number; c: string; s?: V3; glossy?: boolean }) {
+  const fuzzy = !glossy && r >= 0.055
+  const tip = useMemo(() => new Color(c).offsetHSL(0, 0, 0.05), [c])
+  const F = fuzzy ? fuzzTextures() : null
   return (
-    <mesh position={p} scale={s} castShadow>
-      <sphereGeometry args={[r, 24, 24]} />
-      {glossy ? (
-        <meshStandardMaterial color={c} roughness={0.25} />
-      ) : (
-        <meshPhysicalMaterial color={c} roughness={0.85} sheen={1} sheenRoughness={0.6} sheenColor="#ffffff" />
+    <group position={p} scale={[s[0] * r, s[1] * r, s[2] * r]}>
+      <mesh geometry={GEO} castShadow>
+        {glossy ? (
+          <meshPhysicalMaterial color={c} roughness={0.12} clearcoat={1} clearcoatRoughness={0.08} />
+        ) : (
+          <meshPhysicalMaterial color={c} roughness={0.92} sheen={1} sheenRoughness={0.45} sheenColor="#ffffff" bumpMap={F?.bump ?? null} bumpScale={F ? 2 : 0} />
+        )}
+      </mesh>
+      {F && (
+        <>
+          <mesh geometry={GEO_LO} scale={1.035}>
+            <meshStandardMaterial color={c} roughness={1} alphaMap={F.a1} alphaTest={0.5} />
+          </mesh>
+          <mesh geometry={GEO_LO} scale={1.07}>
+            <meshStandardMaterial color={tip} roughness={1} alphaMap={F.a2} alphaTest={0.5} />
+          </mesh>
+        </>
       )}
-    </mesh>
+    </group>
   )
 }
 
@@ -111,7 +131,7 @@ function useTalk(name: string) {
     const v = VOICES[name]
     const text = v.lines[n.current++ % v.lines.length]
     setLine(text)
-    speak(text, v.pitch, v.rate)
+    babble(name, text)
     window.clearTimeout(timer.current)
     timer.current = window.setTimeout(() => setLine(null), 4800)
   }
@@ -143,6 +163,8 @@ function Pet({ children, position, pose, intro, name, tagY, emoji, sound }: { ch
   const off = useRef({ x: 0, z: 0 })
   const lift = useRef(0)
   const dragging = useRef(false)
+  const blob = useRef<Group>(null)
+  const blobMat = useRef<MeshBasicMaterial>(null)
   const clock = useThree((s) => s.clock)
   const camera = useThree((s) => s.camera)
   const gl = useThree((s) => s.gl)
@@ -159,6 +181,12 @@ function Pet({ children, position, pose, intro, name, tagY, emoji, sound }: { ch
     const wiggle = dragging.current ? Math.sin(T * 12) * 0.14 : 0
     g.current.position.set(position[0] + off.current.x + (p.x ?? 0), position[1] + lift.current + (p.y ?? 0), position[2] + off.current.z + (p.z ?? 0))
     g.current.rotation.set(p.rx ?? 0, p.ry ?? 0, (p.rz ?? 0) + wiggle, 'YXZ')
+    if (blob.current && blobMat.current) {
+      const h = Math.max(g.current.position.y - position[1], 0)
+      blob.current.position.set(g.current.position.x, position[1] + 0.014, g.current.position.z)
+      blob.current.scale.setScalar(s * (1 + h * 0.35))
+      blobMat.current.opacity = 0.85 * Math.max(1 - h * 0.9, 0.2)
+    }
     g.current.scale.set(s * (p.sx ?? 1) * (1 + squish), s * (p.sy ?? 1) * (1 - squish), s * (p.sz ?? 1) * (1 + squish))
   })
 
@@ -216,6 +244,12 @@ function Pet({ children, position, pose, intro, name, tagY, emoji, sound }: { ch
 
   return (
     <TapCtx.Provider value={tapAt}>
+      <group ref={blob} position={position} scale={0.0001}>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} renderOrder={1} raycast={() => null}>
+          <planeGeometry args={[1.1, 1.1]} />
+          <meshBasicMaterial ref={blobMat} map={blobTexture()} transparent depthWrite={false} polygonOffset polygonOffsetFactor={-2} />
+        </mesh>
+      </group>
       <group
         ref={g}
         position={position}

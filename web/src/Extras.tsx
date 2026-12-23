@@ -126,13 +126,13 @@ function Cloud({ y, z, speed, offset, scale, night }: { y: number; z: number; sp
   )
 }
 
-export function Sun() {
+export function Sun({ position = [-3.7, 3.0, -3.5], scale = 1 }: { position?: [number, number, number]; scale?: number }) {
   const rays = useRef<THREE.Group>(null)
   useFrame(({ clock }) => {
     if (rays.current) rays.current.rotation.z = clock.elapsedTime * 0.3
   })
   return (
-    <group position={[-3.7, 3.0, -3.5]}>
+    <group position={position} scale={scale}>
       <mesh>
         <sphereGeometry args={[0.6, 32, 32]} />
         <meshStandardMaterial color="#ffd166" emissive="#ffb703" emissiveIntensity={0.6} />
@@ -166,9 +166,9 @@ export function Rainbow() {
   )
 }
 
-export function Moon() {
+export function Moon({ position = [3.7, 3.0, -3.5], scale = 1 }: { position?: [number, number, number]; scale?: number }) {
   return (
-    <group position={[3.7, 3.0, -3.5]}>
+    <group position={position} scale={scale}>
       <mesh>
         <sphereGeometry args={[0.6, 32, 32]} />
         <meshStandardMaterial color="#fff6d6" emissive="#ffe9a8" emissiveIntensity={0.7} />
@@ -195,9 +195,9 @@ export function Moon() {
 export function Sky({ night = false }: { night?: boolean }) {
   return (
     <>
-      <Cloud y={2.6} z={-3} speed={0.12} offset={0} scale={1.2} night={night} />
-      <Cloud y={1.4} z={-4} speed={0.08} offset={5} scale={1.6} night={night} />
-      <Cloud y={3.4} z={-3.5} speed={0.1} offset={9} scale={0.9} night={night} />
+      <Cloud y={2.6} z={-5.3} speed={0.12} offset={0} scale={1.2} night={night} />
+      <Cloud y={1.4} z={-6} speed={0.08} offset={5} scale={1.6} night={night} />
+      <Cloud y={3.4} z={-5.6} speed={0.1} offset={9} scale={0.9} night={night} />
       <Sparkles
         count={night ? 100 : 50}
         scale={[8, 4.5, 4]}
