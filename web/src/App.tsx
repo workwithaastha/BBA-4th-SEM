@@ -25,7 +25,7 @@ export default function App() {
   const targetSlug = useRef('')
   const targetResume = useRef<Last | undefined>(undefined)
   const [resume, setResume] = useState<Last | undefined>()
-  const { night, greeting, time, toggle } = useKolkata()
+  const { night, greeting, time } = useKolkata()
   const special = useSpecial()
 
   useEffect(() => {
@@ -97,9 +97,7 @@ export default function App() {
       )}
       {page === 'subjects' && <Subjects onBack={() => go('home')} onOpen={(sl, from) => go('subject', sl, from)} greeting={greeting} />}
       {page === 'subject' && <SubjectPage key={slug + (resume ? 'r' : '')} slug={slug} resume={resume} onBack={() => go('subjects')} />}
-      <button className="mode-chip" onClick={() => { sfx.tick(); toggle() }} title="Switch day / night">
-        {night ? '🌙 Moonlight mode' : '☀️ Morning mode'} · {time} IST
-      </button>
+      <div className="mode-chip">🕒 {time} IST</div>
       <Surprise active={special} ready={page !== 'splash'} />
       {wipe && <GooWipe phase={wipe} />}
     </>

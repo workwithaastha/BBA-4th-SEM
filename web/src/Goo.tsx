@@ -35,7 +35,13 @@ export function GooButton({ onClick, disabled, children }: { onClick: () => void
   )
 }
 
-const WIPE_COLORS = ['#ff4d8d', '#6c5ce7', '#ff8fb8', '#8f7bff']
+/** Blackish-gray storm clouds: [light core, dark edge]. */
+const WIPE_COLORS: [string, string][] = [
+  ['#3a3d45', '#0b0b0e'],
+  ['#2b2d33', '#050506'],
+  ['#4a4d56', '#101114'],
+  ['#23252b', '#030304'],
+]
 
 /** Full-screen goo wipe: blobs grow to cover the page ("in"), then shrink away ("out"). */
 export function GooWipe({ phase }: { phase: 'in' | 'out' }) {
@@ -56,8 +62,9 @@ export function GooWipe({ phase }: { phase: 'in' | 'out' }) {
   )
   return (
     <div className={`goo-wipe ${phase}`} aria-hidden>
+      <span className="wipe-fill" />
       {blobs.map((b, i) => (
-        <span key={i} className="wb" style={{ left: `${b.x}%`, top: `${b.y}%`, animationDelay: `${b.d}s`, background: b.color }} />
+        <span key={i} className="wb" style={{ left: `${b.x}%`, top: `${b.y}%`, animationDelay: `${b.d}s`, background: `radial-gradient(circle at 38% 34%, ${b.color[0]} 0%, ${b.color[1]} 72%)` }} />
       ))}
     </div>
   )

@@ -22,7 +22,7 @@ export function greetingForHour(h: number): { text: string; emoji: string } {
 }
 
 /** Astha prefers the moonlit dark theme, so night is the default; the chip lets her switch (saved). */
-const saved = (): Theme => (localStorage.getItem('theme') === 'day' ? 'day' : 'night')
+const saved = (): Theme => 'night' // dark only
 
 /** Live Kolkata clock (for the greeting); also sets <html data-theme="day|night"> for CSS. */
 export function useKolkata() {
