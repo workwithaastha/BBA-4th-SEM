@@ -355,6 +355,7 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
                 <div className="panel">
                   <Quiz
                     slug={slug}
+                    mock
                     onBookmark={() => bump((n) => n + 1)}
                     mcqs={s.mcqs}
                     onDone={(u, score, total) => {

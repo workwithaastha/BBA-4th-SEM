@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { sfx } from './audio'
 import Icon from './Icon'
 import type { Mcq } from './content'
-import { getBm, logQuiz, toggleBm } from './store'
+import { getBm, getHist, learnedStats, logQuiz, toggleBm, weakIds } from './store'
 import { praise } from './toast'
 
 const shuffle = <T,>(a: T[]) => {
@@ -17,7 +17,7 @@ const L = (n: number) => String.fromCharCode(65 + n)
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 
 type Mode = 'practice' | 'exam'
-type Run = { list: Mcq[]; ans: (number | null)[]; seen: boolean[]; i: number; mode: Mode; submitted: boolean; limit: number; used: number }
+type Run = { list: Mcq[]; ans: (number | null)[]; seen: boolean[]; i: number; mode: Mode; submitted: boolean; limit: number; used: number; learnBefore?: number; learnAfter?: number; prevPct?: number | null }
 type Filter = 'all' | 'wrong' | 'skipped' | 'right' | 'marked'
 
 type Props = {
@@ -30,9 +30,28 @@ type Props = {
   /** Called when a bookmark is added or removed. */
   onBookmark?: () => void
   onDone?: (unit: number, score: number, total: number) => void
+  /** The all-units mock test: richer setup and past-exam history. */
+  mock?: boolean
 }
 
-export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, onDone }: Props) {
+/** Round progress dial. */
+function Ring({ pct, label, size = 104, tone }: { pct: number; label: string; size?: number; tone?: 'ok' | 'mid' | 'low' }) {
+  const r = 42
+  const c = 2 * Math.PI * r
+  const t = tone ?? (pct >= 75 ? 'ok' : pct >= 40 ? 'mid' : 'low')
+  return (
+    <div className={`ring ${t}`} style={{ width: size, height: size }} role="img" aria-label={`${pct}% ${label}`}>
+      <svg viewBox="0 0 100 100">
+        <circle className="ring-bg" cx="50" cy="50" r={r} />
+        <circle className="ring-fg" cx="50" cy="50" r={r} strokeDasharray={`${(c * Math.max(0, Math.min(100, pct))) / 100} ${c}`} transform="rotate(-90 50 50)" />
+      </svg>
+      <b>{pct}%</b>
+      <small>{label}</small>
+    </div>
+  )
+}
+
+export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, onDone, mock = false }: Props) {
   const units = [...new Set(mcqs.map((m) => m.unit))].sort()
   const [unit, setUnit] = useState(0) // 0 = all units
   const [count, setCount] = useState(0) // 0 = all
@@ -66,12 +85,17 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
     if (!r || r.submitted) return
     const score = r.list.reduce((n, q, k) => n + (r.ans[k] === q.answer ? 1 : 0), 0)
     const u = locked ? r.list[0].unit : unit
+    const ids = mcqs.map((m) => m.id)
+    const learnBefore = learnedStats(slug, ids).pct
+    const last = [...getHist()].reverse().find((a) => a.slug === slug && a.unit === u)
+    const prevPct = last ? Math.round((last.score / last.total) * 100) : null
     logQuiz(slug, u, r.list, r.ans)
+    const learnAfter = learnedStats(slug, ids).pct
     onDone?.(u, score, r.list.length)
     sfx.chime()
     setConfirm(false)
-    setRun({ ...r, submitted: true })
-  }, [locked, onDone, unit, slug])
+    setRun({ ...r, submitted: true, learnBefore, learnAfter, prevPct })
+  }, [locked, onDone, unit, slug, mcqs])
 
   // exam timer
   useEffect(() => {
@@ -156,27 +180,70 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
         </div>
       )
     const sizes = [10, 25, 50].filter((n) => n < pool.length)
+    const L0 = learnedStats(slug, mcqs.map((m) => m.id))
+    const weak = weakIds(slug)
+    const weakList = mcqs.filter((m) => weak.includes(m.id))
+    const scopeUnit = locked ? mcqs[0]?.unit ?? 0 : 0
+    const past = getHist()
+      .filter((a) => a.slug === slug && a.unit === scopeUnit)
+      .slice(-5)
+      .reverse()
+    const presets = [
+      { n: 10, t: 'Quick check', d: 'About 10 minutes' },
+      { n: 25, t: 'Half test', d: 'About 25 minutes' },
+      { n: 50, t: 'Full test', d: 'About 50 minutes' },
+      { n: 0, t: 'Everything', d: `All ${pool.length} questions` },
+    ].filter((x) => x.n === 0 || x.n < pool.length)
     return (
-      <div className="quiz-setup qz-setup">
-        <h2>{locked ? 'Unit MCQs' : 'Test setup'}</h2>
-        <p className="muted">
-          {pool.length} questions available. Bookmark any question with the star and find it again under <b>Saved</b>.
-        </p>
+      <div className={mock ? 'quiz-setup qz-setup qz-mockup' : 'quiz-setup qz-setup'}>
+        <div className="qz-hero">
+          <Ring pct={L0.pct} label="learned" size={mock ? 124 : 104} />
+          <div className="qz-hero-t">
+            <h2>{mock ? 'Mock test' : locked ? 'Unit MCQs' : 'Test setup'}</h2>
+            <p className="muted">
+              {mock ? 'Questions from every unit, like the real paper. ' : ''}
+              {pool.length} questions available. Star a question to find it again under <b>Saved</b>.
+            </p>
+            <div className="qz-learn">
+              <span className="s ok">
+                <Icon name="check" size={15} /> {L0.ok} learned
+              </span>
+              <span className="s bad">
+                <Icon name="redo" size={15} /> {L0.weak} to solve again
+              </span>
+              <span className="s">
+                <Icon name="layers" size={15} /> {L0.fresh} not tried
+              </span>
+            </div>
+          </div>
+        </div>
 
-        <div className="qz-modes">
-          <button className={mode === 'practice' ? 'qz-mode on' : 'qz-mode'} onClick={() => setMode('practice')}>
-            <b className="i-row"><Icon name="book" size={18} /> Practice</b>
-            <small>See the answer and explanation right after each question.</small>
+        {weakList.length > 0 && (
+          <button className="qz-weak" onClick={() => { streak.current = 0; setFilter('all'); begin(shuffle(weakList), 'practice', false) }}>
+            <Icon name="redo" size={22} />
+            <span>
+              <b>Solve your {weakList.length} weak question{weakList.length === 1 ? '' : 's'} again</b>
+              <small>These are questions you got wrong last time. Practice mode shows each answer at once.</small>
+            </span>
+            <i>Start</i>
           </button>
+        )}
+
+        <p className="qz-lbl">How do you want to take it?</p>
+        <div className="qz-modes">
           <button className={mode === 'exam' ? 'qz-mode on' : 'qz-mode'} onClick={() => setMode('exam')}>
             <b className="i-row"><Icon name="note" size={18} /> Exam</b>
             <small>Answers stay hidden. Change answers, mark for review, submit at the end.</small>
+          </button>
+          <button className={mode === 'practice' ? 'qz-mode on' : 'qz-mode'} onClick={() => setMode('practice')}>
+            <b className="i-row"><Icon name="book" size={18} /> Practice</b>
+            <small>See the answer and explanation right after each question.</small>
           </button>
         </div>
 
         {!locked && units.length > 1 && (
           <>
-            <p className="qz-lbl">Unit</p>
+            <p className="qz-lbl">Which units</p>
             <div className="chips qz-chips">
               <button className={unit === 0 ? 'chip on' : 'chip'} onClick={() => setUnit(0)}>
                 All units
@@ -191,14 +258,26 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
         )}
         {sizes.length > 0 && (
           <>
-            <p className="qz-lbl">Number of questions</p>
-            <div className="chips qz-chips">
-              {[...sizes, 0].map((n) => (
-                <button key={n} className={count === n ? 'chip on' : 'chip'} onClick={() => setCount(n)}>
-                  {n === 0 ? `All (${pool.length})` : n}
-                </button>
-              ))}
-            </div>
+            <p className="qz-lbl">How many questions</p>
+            {mock ? (
+              <div className="qz-presets">
+                {presets.map((x) => (
+                  <button key={x.n} className={count === x.n ? 'preset on' : 'preset'} onClick={() => setCount(x.n)}>
+                    <b>{x.n === 0 ? pool.length : x.n}</b>
+                    <span>{x.t}</span>
+                    <small>{x.d}</small>
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <div className="chips qz-chips">
+                {[...sizes, 0].map((n) => (
+                  <button key={n} className={count === n ? 'chip on' : 'chip'} onClick={() => setCount(n)}>
+                    {n === 0 ? `All (${pool.length})` : n}
+                  </button>
+                ))}
+              </div>
+            )}
           </>
         )}
         <div className="qz-checks">
@@ -211,10 +290,32 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
             </label>
           )}
         </div>
-        <button className="primary" onClick={start}>
+        <button className="primary qz-go" onClick={start}>
           Start {mode === 'exam' ? 'exam' : 'practice'} ({take} questions)
         </button>
         <p className="muted qz-keys">Keys: A-D choose · ← → move · M bookmark</p>
+
+        {past.length > 0 && (
+          <div className="qz-past">
+            <h3>{mock ? 'Your past mock tests' : 'Your past attempts'}</h3>
+            <ol>
+              {past.map((a) => {
+                const pc = Math.round((a.score / a.total) * 100)
+                return (
+                  <li key={a.t}>
+                    <span>{new Date(a.t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span>
+                    <div className="pbar" role="img" aria-label={`${pc}%`}>
+                      <span style={{ width: `${pc}%` }} />
+                    </div>
+                    <b>
+                      {pc}% <small>({a.score}/{a.total})</small>
+                    </b>
+                  </li>
+                )
+              })}
+            </ol>
+          </div>
+        )}
       </div>
     )
   }
@@ -238,26 +339,87 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
     const redo = list.filter((q, k) => ans[k] !== q.answer)
     return (
       <div className="qz-result">
-        <div className="quiz-setup">
-          <h2>{pct >= 80 ? 'Superb!' : pct >= 50 ? 'Good job!' : 'Keep practising'}</h2>
-          <p className="score">
-            {correctN} / {list.length} <span>({pct}%)</span>
-          </p>
-          <div className="qz-stats">
-            <span className="s ok"><Icon name="check" size={16} /> {correctN} correct</span>
-            <span className="s bad"><Icon name="cross" size={16} /> {wrongN} wrong</span>
-            <span className="s skip"><Icon name="skip" size={16} /> {skipN} not answered</span>
-            <span className="s"><Icon name="clock" size={16} /> {mmss(run.used)}</span>
+        <div className="quiz-setup qz-score">
+          <div className="qz-hero">
+            <Ring pct={pct} label="this test" size={132} />
+            <div className="qz-hero-t">
+              <h2>{pct >= 80 ? 'Superb work!' : pct >= 50 ? 'Good job, keep going' : 'Not there yet, and that is fine'}</h2>
+              <p className="score">
+                {correctN} / {list.length} <span>({pct}%)</span>
+              </p>
+              <div className="qz-stats">
+                <span className="s ok"><Icon name="check" size={16} /> {correctN} correct</span>
+                <span className="s bad"><Icon name="cross" size={16} /> {wrongN} wrong</span>
+                <span className="s skip"><Icon name="skip" size={16} /> {skipN} not answered</span>
+                <span className="s"><Icon name="clock" size={16} /> {mmss(run.used)}</span>
+              </div>
+              {run.prevPct != null && (
+                <p className={pct >= run.prevPct ? 'qz-delta up' : 'qz-delta down'}>
+                  {pct === run.prevPct ? 'Same as your last attempt' : `${pct > run.prevPct ? '+' : ''}${pct - run.prevPct}% compared with your last attempt (${run.prevPct}%)`}
+                </p>
+              )}
+            </div>
           </div>
+
+          <div className="qz-learned">
+            <div>
+              <small>How much you have learned from this question set</small>
+              <b>{run.learnAfter ?? 0}%</b>
+              {run.learnBefore != null && run.learnAfter != null && run.learnAfter !== run.learnBefore && (
+                <em className={run.learnAfter > run.learnBefore ? 'up' : 'down'}>
+                  {run.learnAfter > run.learnBefore ? '+' : ''}
+                  {run.learnAfter - run.learnBefore}% since before this test
+                </em>
+              )}
+            </div>
+            <div className="pbar big" role="img" aria-label={`${run.learnAfter ?? 0}% learned`}>
+              <span style={{ width: `${run.learnAfter ?? 0}%` }} />
+            </div>
+            <small className="muted">A question counts as learned when your latest answer to it was right.</small>
+          </div>
+
+          {redo.length > 0 ? (
+            <div className="qz-redo">
+              <h3>
+                <Icon name="warn" size={20} /> {redo.length} question{redo.length === 1 ? '' : 's'} to solve again
+              </h3>
+              <p>
+                {wrongN > 0 && <>You answered <b>{wrongN}</b> wrong. </>}
+                {skipN > 0 && <>You left <b>{skipN}</b> unanswered. </>}
+                These are the questions you still have to learn. Solve them again now, with the answer shown after each one.
+              </p>
+              <ol className="qz-redo-list">
+                {list
+                  .map((q, k) => ({ q, k }))
+                  .filter(({ q, k }) => ans[k] !== q.answer)
+                  .map(({ q, k }) => (
+                    <li key={q.id}>
+                      <span className="q">{q.question}</span>
+                      <span className="a">
+                        {ans[k] === null ? 'Not answered' : `You chose ${L(ans[k] as number)}`} · Correct: <b>{L(q.answer)}. {q.options[q.answer]}</b>
+                      </span>
+                    </li>
+                  ))}
+              </ol>
+              <div className="row">
+                <button className="primary" onClick={() => { streak.current = 0; setFilter('all'); begin(redo, 'practice', false) }}>
+                  Solve these {redo.length} again
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="qz-redo clean">
+              <h3>
+                <Icon name="trophy" size={20} /> Every question right
+              </h3>
+              <p>Nothing to solve again. Try a longer test or another unit.</p>
+            </div>
+          )}
+
           <div className="row">
-            <button className="primary" onClick={start}>
-              Try again
+            <button className="ghost" onClick={start}>
+              Take it again
             </button>
-            {redo.length > 0 && (
-              <button className="ghost" onClick={() => begin(redo, m, false)}>
-                Redo {redo.length} missed
-              </button>
-            )}
             <button className="ghost" onClick={() => setRun(null)}>
               Change setup
             </button>

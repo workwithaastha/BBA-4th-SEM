@@ -269,7 +269,7 @@ function Pet({ children, position, pose, intro, name, tagY, sound, hat, look = 0
     if (dance.on && dance.t0 === null) dance.t0 = T
     mix.current += ((dance.on ? 1 : 0) - mix.current) * Math.min(1, dt * 5)
     const p0 = pose(T, T - tapAt.current)
-    const p = mix.current > 0.01 ? mixPose(p0, dancePose(T - (dance.t0 ?? T)), mix.current) : p0
+    const p = mix.current > 0.01 ? mixPose(p0, dancePose(T - (dance.t0 ?? T), look), mix.current) : p0
     lift.current += ((dragging.current ? 0.5 : 0) - lift.current) * 0.25
     const drop = T - dropAt.current
     const squish = drop < 0.5 ? Math.sin(drop * Math.PI * 6) * 0.18 * (1 - drop * 2) : 0

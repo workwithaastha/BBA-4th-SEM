@@ -26,7 +26,7 @@ export default function Home(props: { onOpen: () => void; onGarden: () => void; 
           <Desk {...desk} />
         </Canvas>
       </div>
-      <button className={dancing ? 'dance-btn on' : 'dance-btn'} onClick={toggleDance} title="Everyone dances together">
+      <button className={dancing ? 'dance-btn on' : 'dance-btn'} onClick={toggleDance} title="Start a dance show">
         <span className="i-row">{dancing ? <><Icon name="stop" size={17} /> Stop the party</> : <><Icon name="music" size={17} /> Dance party</>}</span>
       </button>
       <div className="vignette" aria-hidden />

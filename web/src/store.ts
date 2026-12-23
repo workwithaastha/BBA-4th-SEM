@@ -91,7 +91,8 @@ export type Attempt = { t: number; slug: string; unit: number; score: number; to
 export const getHist = () => get<Attempt[]>('hist', [])
 
 /** Right/wrong counts per MCQ id, to find weak questions and weak units. */
-export type QStat = { r: number; w: number }
+/** r / w: times right / wrong. ok: was the most recent answer right (so the question counts as learned). */
+export type QStat = { r: number; w: number; ok?: boolean }
 export const getStats = (slug: string) => get<Record<number, QStat>>(`stats:${slug}`, {})
 export const logQuiz = (slug: string, unit: number, list: { id: number; answer: number }[], ans: (number | null)[]) => {
   const st = getStats(slug)
@@ -101,8 +102,12 @@ export const logQuiz = (slug: string, unit: number, list: { id: number; answer: 
     const s = st[q.id] ?? { r: 0, w: 0 }
     if (ans[k] === q.answer) {
       s.r++
+      s.ok = true
       score++
-    } else s.w++
+    } else {
+      s.w++
+      s.ok = false
+    }
     st[q.id] = s
   })
   set(`stats:${slug}`, st)
@@ -126,4 +131,17 @@ export const setFc = (slug: string, id: string, v: 0 | 1 | null) => {
   if (v === null) delete f[id]
   else f[id] = v
   set(`fc:${slug}`, f)
+}
+
+/** How much of a question set has been learned: its latest answer was right. */
+export const learnedStats = (slug: string, ids: number[]) => {
+  const st = getStats(slug)
+  const ok = ids.filter((id) => st[id]?.ok === true).length
+  const weak = ids.filter((id) => st[id]?.ok === false).length
+  return { ok, weak, fresh: ids.length - ok - weak, total: ids.length, pct: ids.length ? Math.round((ok / ids.length) * 100) : 0 }
+}
+/** Questions whose latest answer was wrong. */
+export const weakIds = (slug: string) => {
+  const st = getStats(slug)
+  return Object.keys(st).map(Number).filter((id) => st[id].ok === false)
 }

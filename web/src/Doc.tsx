@@ -1,8 +1,32 @@
 import Markdown from 'react-markdown'
-import { useState } from 'react'
+import { Children, isValidElement, useState } from 'react'
+import type { ReactNode } from 'react'
 import remarkGfm from 'remark-gfm'
 import { getNb, toggleNb } from './store'
 import Icon from './Icon'
+
+/** Text of the first bold word of a block quote ("> **Example:** ..."), which decides its colour. */
+function firstStrong(node: ReactNode): string {
+  for (const c of Children.toArray(node)) {
+    if (!isValidElement(c)) continue
+    const props = c.props as { children?: ReactNode }
+    if (c.type === 'strong') return Children.toArray(props.children).join('')
+    const inner = firstStrong(props.children)
+    if (inner) return inner
+    return ''
+  }
+  return ''
+}
+const kindOf = (label: string) => {
+  const l = label.toLowerCase()
+  if (/example|case|real life|live/.test(l)) return 'ex'
+  if (/fact|did you know|data/.test(l)) return 'fact'
+  if (/remember|trick|pattern|memory|mnemonic/.test(l)) return 'mem'
+  if (/exam|answer|write/.test(l)) return 'exam'
+  if (/mistake|careful|trap|avoid/.test(l)) return 'warn'
+  if (/why|logic|reason/.test(l)) return 'why'
+  return 'note'
+}
 
 export const idOf = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
@@ -34,6 +58,7 @@ export default function Doc({ text, toc = false, save }: { text: string; toc?: b
         <Markdown
           remarkPlugins={[remarkGfm]}
           components={{
+            blockquote: ({ children }) => <aside className={`callout ${kindOf(firstStrong(children))}`}>{children}</aside>,
             h3: ({ children }) => {
               const id = idOf(String(children))
               const key = save ? `n:${save.unit}:${id}` : ''
