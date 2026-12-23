@@ -2,8 +2,19 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { sfx } from './audio'
 import Icon from './Icon'
 import type { Mcq } from './content'
-import { getBm, getHist, learnedStats, logQuiz, toggleBm, weakIds } from './store'
+import { getBm, getHist, getSetBest, learnedStats, logQuiz, saveSetBest, toggleBm, weakIds } from './store'
 import { praise } from './toast'
+
+/** Fixed practice sets of about 20 questions. Every set has questions from every unit, and the sets never change. */
+const SET_SIZE = 20
+function makeSets(mcqs: Mcq[]): Mcq[][] {
+  const n = Math.max(1, Math.round(mcqs.length / SET_SIZE))
+  if (n < 2) return []
+  const sets: Mcq[][] = Array.from({ length: n }, () => [])
+  const sorted = [...mcqs].sort((a, b) => a.unit - b.unit || a.id - b.id)
+  sorted.forEach((q, i) => sets[i % n].push(q))
+  return sets.map((l) => l.sort((a, b) => a.unit - b.unit || a.id - b.id))
+}
 
 const shuffle = <T,>(a: T[]) => {
   const b = [...a]
@@ -17,7 +28,7 @@ const L = (n: number) => String.fromCharCode(65 + n)
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 
 type Mode = 'practice' | 'exam'
-type Run = { list: Mcq[]; ans: (number | null)[]; seen: boolean[]; i: number; mode: Mode; submitted: boolean; limit: number; used: number; learnBefore?: number; learnAfter?: number; prevPct?: number | null }
+type Run = { list: Mcq[]; ans: (number | null)[]; seen: boolean[]; i: number; mode: Mode; submitted: boolean; limit: number; used: number; setKey?: string; learnBefore?: number; learnAfter?: number; prevPct?: number | null }
 type Filter = 'all' | 'wrong' | 'skipped' | 'right' | 'marked'
 
 type Props = {
@@ -70,8 +81,8 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
   const pool = unit && !locked ? mcqs.filter((m) => m.unit === unit) : mcqs
   const take = count && count < pool.length ? count : pool.length
 
-  const begin = (list: Mcq[], m: Mode, limitMin: boolean) =>
-    setRun({ list, ans: list.map(() => null), seen: list.map((_, i) => i === 0), i: 0, mode: m, submitted: false, limit: m === 'exam' && limitMin ? list.length * 60 : 0, used: 0 })
+  const begin = (list: Mcq[], m: Mode, limitMin: boolean, setKey?: string) =>
+    setRun({ setKey, list, ans: list.map(() => null), seen: list.map((_, i) => i === 0), i: 0, mode: m, submitted: false, limit: m === 'exam' && limitMin ? list.length * 60 : 0, used: 0 })
   const start = () => {
     const base = shuf || count ? shuffle(pool) : pool
     setConfirm(false)
@@ -90,6 +101,7 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
     const last = [...getHist()].reverse().find((a) => a.slug === slug && a.unit === u)
     const prevPct = last ? Math.round((last.score / last.total) * 100) : null
     logQuiz(slug, u, r.list, r.ans)
+    if (r.setKey) saveSetBest(slug, r.setKey, Math.round((score / r.list.length) * 100))
     const learnAfter = learnedStats(slug, ids).pct
     onDone?.(u, score, r.list.length)
     sfx.chime()
@@ -183,6 +195,8 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
     const L0 = learnedStats(slug, mcqs.map((m) => m.id))
     const weak = weakIds(slug)
     const weakList = mcqs.filter((m) => weak.includes(m.id))
+    const sets = makeSets(mcqs)
+    const setBest = getSetBest(slug)
     const scopeUnit = locked ? mcqs[0]?.unit ?? 0 : 0
     const past = getHist()
       .filter((a) => a.slug === slug && a.unit === scopeUnit)
@@ -294,6 +308,27 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
           Start {mode === 'exam' ? 'exam' : 'practice'} ({take} questions)
         </button>
         <p className="muted qz-keys">Keys: A-D choose · ← → move · M bookmark</p>
+
+        {sets.length > 0 && (
+          <div className="qz-sets">
+            <h3>Practice sets</h3>
+            <p className="muted">Fixed sets of about {SET_SIZE} questions{locked ? ' from this unit' : ', each with questions from every unit'}. Finish them all, then beat your best score.</p>
+            <div className="qz-set-grid">
+              {sets.map((l, i) => {
+                const key = `${locked ? 'u' + (l[0]?.unit ?? 0) : 'm'}${i + 1}`
+                const best = setBest[key]
+                return (
+                  <button key={key} className={best != null ? (best >= 80 ? 'qz-set done' : 'qz-set tried') : 'qz-set'} onClick={() => { streak.current = 0; setFilter('all'); begin(l, mode, timed, key) }}>
+                    <b>Set {i + 1}</b>
+                    <span>{l.length} questions</span>
+                    <small>{best != null ? `Best ${best}%` : 'Not tried yet'}</small>
+                    <i className="pbar" aria-hidden><span style={{ width: `${best ?? 0}%` }} /></i>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        )}
 
         {past.length > 0 && (
           <div className="qz-past">

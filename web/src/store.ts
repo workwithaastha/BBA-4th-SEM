@@ -145,3 +145,10 @@ export const weakIds = (slug: string) => {
   const st = getStats(slug)
   return Object.keys(st).map(Number).filter((id) => st[id].ok === false)
 }
+
+/** Best score (percent) for each fixed practice set of a subject. */
+export const getSetBest = (slug: string) => get<Record<string, number>>(`ps:${slug}`, {})
+export const saveSetBest = (slug: string, key: string, pct: number) => {
+  const all = getSetBest(slug)
+  if (pct > (all[key] ?? -1)) set(`ps:${slug}`, { ...all, [key]: pct })
+}
