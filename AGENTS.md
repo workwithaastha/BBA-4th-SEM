@@ -59,3 +59,4 @@ From repo root: `npm run setup` once, then `npm run dev` (both forward to `web/`
 - Pebble tap trick changed from belly slide to a fast sprint right, spin, and run back (sfx.run).
 - Pets keep personal space (BODIES registry in Critters.tsx): whoever is moving/dragged pushes others aside (sidestep in depth), they glide back after.
 - Bao the panda: removed the sideways roll (it sank into the desk). New routine: munch, kung-fu stance with alternating punches, spin kick, bow, big sneeze, wave. Tap = Hi-yah flying spin jump with arms thrust.
+- Fix blank page after opening a subject: SubjectPage no longer lazy-loaded (stale-tab chunk 404 blanked app); ErrorBoundary shows reload screen instead of blank.

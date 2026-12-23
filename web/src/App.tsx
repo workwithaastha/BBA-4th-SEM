@@ -1,5 +1,5 @@
 import { Canvas } from '@react-three/fiber'
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Desk from './Desk'
 import { CameraFit } from './Extras'
 import { GooDefs, GooWipe } from './Goo'
@@ -9,9 +9,9 @@ import SoundToggle from './SoundToggle'
 import Surprise from './Surprise'
 import Splash from './Splash'
 import Subjects from './Subjects'
+import SubjectPage from './SubjectPage'
 import { useKolkata } from './theme'
 
-const SubjectPage = lazy(() => import('./SubjectPage'))
 import './index.css'
 
 type Page = 'splash' | 'home' | 'subjects' | 'subject'
@@ -90,11 +90,7 @@ export default function App() {
         </main>
       )}
       {page === 'subjects' && <Subjects onBack={() => go('home')} onOpen={(sl) => go('subject', sl)} greeting={greeting} />}
-      {page === 'subject' && (
-        <Suspense fallback={null}>
-          <SubjectPage slug={slug} onBack={() => go('subjects')} />
-        </Suspense>
-      )}
+      {page === 'subject' && <SubjectPage slug={slug} onBack={() => go('subjects')} />}
       <button className="mode-chip" onClick={() => { sfx.tick(); toggle() }} title="Switch day / night">
         {night ? '🌙 Moonlight mode' : '☀️ Morning mode'} · {time} IST
       </button>
