@@ -175,8 +175,18 @@ export function Moon() {
       </mesh>
       <mesh>
         <sphereGeometry args={[0.95, 24, 24]} />
-        <meshBasicMaterial color="#fff2b8" transparent opacity={0.14} depthWrite={false} />
+        <meshBasicMaterial color="#fff2b8" transparent opacity={0.16} depthWrite={false} />
       </mesh>
+      <mesh>
+        <sphereGeometry args={[1.5, 24, 24]} />
+        <meshBasicMaterial color="#c9d4ff" transparent opacity={0.07} depthWrite={false} />
+      </mesh>
+      <mesh>
+        <sphereGeometry args={[2.3, 24, 24]} />
+        <meshBasicMaterial color="#9fb0ff" transparent opacity={0.035} depthWrite={false} />
+      </mesh>
+      {/* cool moonlight falling on the desk */}
+      <pointLight position={[-1.2, -0.6, 2.4]} color="#b9c6ff" intensity={14} distance={14} decay={1.6} />
       <Face z={0.56} eye={0.2} r={0.055} />
     </group>
   )

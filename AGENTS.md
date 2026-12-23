@@ -47,3 +47,4 @@ From repo root: `npm run setup` once, then `npm run dev` (both forward to `web/`
 - [ ] Mobile app (Expo)
 
 - Pets talk: tap a pet/butterfly -> speech bubble with a cute line about Astha's day (VOICES in web/src/Critters.tsx, lines cycle) + squeaky speechSynthesis voice (speak() in audio.ts, honours mute, per-pet pitch). Every friend has its own sound; butterflies Petal/Misty/Sunny each have their own tune.
+- Theme: Astha likes dark/moonlight, so NIGHT is now the default always (not by clock). Bottom-left chip toggles Moonlight/Morning, saved in localStorage 'theme'. Greeting still follows Kolkata time. Moon has bigger glow + cool light on desk.

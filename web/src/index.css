@@ -236,7 +236,8 @@ body.no-scroll { overflow: hidden; height: 100svh; }
 .sound-toggle { position: fixed; top: 14px; right: 14px; z-index: 200; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--pill); font-size: 1.25rem; cursor: pointer; box-shadow: 0 6px 16px #6c5ce733; transition: transform 0.2s; }
 .sound-toggle:hover { transform: scale(1.1); }
 
-.mode-chip { position: fixed; left: 14px; bottom: 14px; z-index: 150; padding: 7px 14px; border-radius: 999px; background: var(--pill); color: var(--text); font-weight: 700; font-size: 0.85rem; box-shadow: 0 6px 16px #6c5ce733; pointer-events: none; }
+.mode-chip { position: fixed; left: 14px; bottom: 14px; z-index: 150; padding: 7px 14px; border-radius: 999px; background: var(--pill); color: var(--text); font-weight: 700; font-size: 0.85rem; box-shadow: 0 6px 16px #6c5ce733; border: 0; cursor: pointer; font-family: inherit; transition: transform 0.2s; }
+.mode-chip:hover { transform: translateY(-2px); }
 [data-theme='night'] .hint { background: #a78bfa; color: #14103a; }
 
 /* ---- Subject cards as buttons ---- */

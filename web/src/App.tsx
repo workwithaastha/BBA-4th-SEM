@@ -20,7 +20,7 @@ export default function App() {
   const [slug, setSlug] = useState('')
   const target = useRef<Page>('home')
   const targetSlug = useRef('')
-  const { night, greeting, time } = useKolkata()
+  const { night, greeting, time, toggle } = useKolkata()
 
   useEffect(() => {
     setNightAudio(night)
@@ -92,9 +92,9 @@ export default function App() {
           <SubjectPage slug={slug} onBack={() => go('subjects')} />
         </Suspense>
       )}
-      <div className="mode-chip">
-        {night ? '🌙 Night mode' : '☀️ Morning mode'} · {time} IST
-      </div>
+      <button className="mode-chip" onClick={() => { sfx.tick(); toggle() }} title="Switch day / night">
+        {night ? '🌙 Moonlight mode' : '☀️ Morning mode'} · {time} IST
+      </button>
       {wipe && <GooWipe phase={wipe} />}
     </>
   )

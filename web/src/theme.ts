@@ -21,17 +21,26 @@ export function greetingForHour(h: number): { text: string; emoji: string } {
   return { text: 'Hey night owl', emoji: '🌙' }
 }
 
-/** Live Kolkata clock; also sets <html data-theme="day|night"> for CSS. */
+/** Astha prefers the moonlit dark theme, so night is the default; the chip lets her switch (saved). */
+const saved = (): Theme => (localStorage.getItem('theme') === 'day' ? 'day' : 'night')
+
+/** Live Kolkata clock (for the greeting); also sets <html data-theme="day|night"> for CSS. */
 export function useKolkata() {
   const [now, setNow] = useState(() => new Date())
+  const [theme, setTheme] = useState<Theme>(saved)
+  const toggle = () =>
+    setTheme((t) => {
+      const n: Theme = t === 'night' ? 'day' : 'night'
+      localStorage.setItem('theme', n)
+      return n
+    })
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 30000)
     return () => clearInterval(id)
   }, [])
   const hour = kolkataHour(now)
-  const theme = themeForHour(hour)
   useEffect(() => {
     document.documentElement.dataset.theme = theme
   }, [theme])
-  return { theme, night: theme === 'night', greeting: greetingForHour(hour), time: kolkataTime(now) }
+  return { theme, night: theme === 'night', greeting: greetingForHour(hour), time: kolkataTime(now), toggle }
 }
