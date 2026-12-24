@@ -2250,6 +2250,422 @@
    ],
    "answer": 1,
    "explanation": "It was developed at Motorola in the 1980s."
+  },
+  {
+   "id": 174,
+   "unit": 1,
+   "question": "Which of the following is NOT one of the 5 Ms of production?",
+   "options": [
+    "Marketing",
+    "Men",
+    "Machines",
+    "Money"
+   ],
+   "answer": 0,
+   "explanation": "The 5 Ms are men, materials, machines, money and methods. Marketing is a separate business function."
+  },
+  {
+   "id": 175,
+   "unit": 1,
+   "question": "A bakery bakes 200 loaves of the same recipe each morning. This is mainly an example of:",
+   "options": [
+    "Job production",
+    "Project production",
+    "Process production",
+    "Batch production"
+   ],
+   "answer": 3,
+   "explanation": "A fixed lot of one product is made at a time, then the line is changed for the next lot: batch production."
+  },
+  {
+   "id": 176,
+   "unit": 1,
+   "question": "Which production system suits a product with continuous, non-stop flow such as petrol refining?",
+   "options": [
+    "Job production",
+    "Batch production",
+    "Process (continuous) production",
+    "Fixed position production"
+   ],
+   "answer": 2,
+   "explanation": "Refining, chemicals and cement run continuously 24 hours with a fixed sequence of operations."
+  },
+  {
+   "id": 177,
+   "unit": 1,
+   "question": "The ratio of output to input is called:",
+   "options": [
+    "Profitability",
+    "Productivity",
+    "Efficiency of sales",
+    "Utilisation"
+   ],
+   "answer": 1,
+   "explanation": "Productivity = output / input, for example units produced per labour hour."
+  },
+  {
+   "id": 178,
+   "unit": 1,
+   "question": "Which activity belongs to the \"before production\" stage?",
+   "options": [
+    "Plant location and layout planning",
+    "Quality inspection of finished goods",
+    "Dispatching",
+    "Cost reduction after launch"
+   ],
+   "answer": 0,
+   "explanation": "Location, layout, product design and forecasting are planned before production begins."
+  },
+  {
+   "id": 179,
+   "unit": 1,
+   "question": "A service firm such as a hospital differs from a factory mainly because its output is:",
+   "options": [
+    "Always stored in stock",
+    "Always standardised",
+    "Free of customer contact",
+    "Intangible and consumed when produced"
+   ],
+   "answer": 3,
+   "explanation": "Services are intangible, cannot be stocked and need the customer to take part."
+  },
+  {
+   "id": 180,
+   "unit": 2,
+   "question": "Which PPC function decides the sequence of operations and the path of work through the shop?",
+   "options": [
+    "Scheduling",
+    "Dispatching",
+    "Routing",
+    "Follow-up"
+   ],
+   "answer": 2,
+   "explanation": "Routing fixes what operations are done, in what order and where."
+  },
+  {
+   "id": 181,
+   "unit": 2,
+   "question": "Fixing the start and finish time of every operation is called:",
+   "options": [
+    "Routing",
+    "Scheduling",
+    "Loading",
+    "Expediting"
+   ],
+   "answer": 1,
+   "explanation": "Scheduling answers \"when\": it puts time to each operation."
+  },
+  {
+   "id": 182,
+   "unit": 2,
+   "question": "Issuing work orders and releasing material to start production is known as:",
+   "options": [
+    "Dispatching",
+    "Routing",
+    "Scheduling",
+    "Standardisation"
+   ],
+   "answer": 0,
+   "explanation": "Dispatching gives the go-ahead: orders, tools, drawings and material are released to the shop."
+  },
+  {
+   "id": 183,
+   "unit": 2,
+   "question": "Which chart is most used to show a production schedule against time?",
+   "options": [
+    "Pie chart",
+    "Histogram",
+    "Control chart",
+    "Gantt chart"
+   ],
+   "answer": 3,
+   "explanation": "A Gantt chart shows each job as a bar along a time axis, planned versus actual."
+  },
+  {
+   "id": 184,
+   "unit": 2,
+   "question": "Reducing the number of varieties of a product to the most useful few is:",
+   "options": [
+    "Standardisation",
+    "Specialisation",
+    "Simplification",
+    "Diversification"
+   ],
+   "answer": 2,
+   "explanation": "Simplification cuts varieties; standardisation fixes uniform size and quality; specialisation concentrates on a few tasks."
+  },
+  {
+   "id": 185,
+   "unit": 2,
+   "question": "Fixing uniform sizes, shapes and quality norms for products or parts is called:",
+   "options": [
+    "Simplification",
+    "Standardisation",
+    "Value engineering",
+    "Routing"
+   ],
+   "answer": 1,
+   "explanation": "Standard parts are interchangeable, cheaper and easier to stock."
+  },
+  {
+   "id": 186,
+   "unit": 3,
+   "question": "Which layout groups machines by the type of operation, e.g. all lathes together?",
+   "options": [
+    "Process layout",
+    "Product layout",
+    "Fixed position layout",
+    "Cellular layout of one product"
+   ],
+   "answer": 0,
+   "explanation": "Process (functional) layout suits job and batch production with varied products."
+  },
+  {
+   "id": 187,
+   "unit": 3,
+   "question": "A shipyard builds a ship at one place and brings workers and equipment to it. This is:",
+   "options": [
+    "Product layout",
+    "Process layout",
+    "Group layout",
+    "Fixed position layout"
+   ],
+   "answer": 3,
+   "explanation": "In a fixed position layout the product stays put because it is too big or heavy to move."
+  },
+  {
+   "id": 188,
+   "unit": 3,
+   "question": "Which of the following is a feature of a product layout?",
+   "options": [
+    "Machines grouped by function",
+    "Very high flexibility",
+    "Machines arranged in the order of operations",
+    "Highest material-handling cost"
+   ],
+   "answer": 2,
+   "explanation": "Product (line) layout follows the sequence of operations, as on an assembly line."
+  },
+  {
+   "id": 189,
+   "unit": 3,
+   "question": "Locating a plant near raw material is most important for industries that:",
+   "options": [
+    "Make light, high-value goods",
+    "Use bulky, weight-losing raw material, like sugar and cement",
+    "Provide pure services",
+    "Assemble electronics from small parts"
+   ],
+   "answer": 1,
+   "explanation": "When the raw material loses weight in processing, moving it is costly, so the plant goes near the source."
+  },
+  {
+   "id": 190,
+   "unit": 3,
+   "question": "A good plant layout mainly aims to:",
+   "options": [
+    "Minimise material handling and use space well",
+    "Maximise the number of buildings",
+    "Increase idle time",
+    "Keep machines far apart"
+   ],
+   "answer": 0,
+   "explanation": "Short, smooth flow of material and fuller use of floor space lower cost."
+  },
+  {
+   "id": 191,
+   "unit": 4,
+   "question": "In ABC analysis, \"A\" items are:",
+   "options": [
+    "Many in number and low in value",
+    "Equal in number and value",
+    "Slow-moving items",
+    "Few in number but high in value"
+   ],
+   "answer": 3,
+   "explanation": "A items are typically about 10% of items and 70% of value, so they get the tightest control."
+  },
+  {
+   "id": 192,
+   "unit": 4,
+   "question": "The Economic Order Quantity is the order size that:",
+   "options": [
+    "Maximises purchase discount",
+    "Equals monthly demand",
+    "Minimises total of ordering and carrying cost",
+    "Eliminates safety stock"
+   ],
+   "answer": 2,
+   "explanation": "At EOQ, ordering cost equals carrying cost and total inventory cost is lowest."
+  },
+  {
+   "id": 193,
+   "unit": 4,
+   "question": "If annual demand is 1,600 units, ordering cost is Rs 100 per order and carrying cost is Rs 8 per unit per year, EOQ is:",
+   "options": [
+    "100 units",
+    "200 units",
+    "400 units",
+    "160 units"
+   ],
+   "answer": 1,
+   "explanation": "EOQ = sqrt(2 x 1600 x 100 / 8) = sqrt(40,000) = 200."
+  },
+  {
+   "id": 194,
+   "unit": 4,
+   "question": "Reorder level is normally set as:",
+   "options": [
+    "Maximum usage x maximum lead time",
+    "Average usage x minimum lead time",
+    "Minimum usage x minimum lead time",
+    "EOQ divided by lead time"
+   ],
+   "answer": 0,
+   "explanation": "Reorder level = maximum consumption x maximum re-order period (one standard formula)."
+  },
+  {
+   "id": 195,
+   "unit": 4,
+   "question": "VED analysis classifies items by:",
+   "options": [
+    "Value of usage",
+    "Speed of movement",
+    "Price per unit",
+    "Criticality: vital, essential, desirable"
+   ],
+   "answer": 3,
+   "explanation": "VED is about how badly the plant would suffer if the item were short."
+  },
+  {
+   "id": 196,
+   "unit": 4,
+   "question": "FSN analysis classifies items by:",
+   "options": [
+    "Cost",
+    "Criticality",
+    "Movement: fast, slow, non-moving",
+    "Source of supply"
+   ],
+   "answer": 2,
+   "explanation": "FSN helps spot dead stock that ties up money."
+  },
+  {
+   "id": 197,
+   "unit": 4,
+   "question": "Which record shows the running balance of one item in the store?",
+   "options": [
+    "Purchase order",
+    "Bin card",
+    "Gate pass",
+    "Job card"
+   ],
+   "answer": 1,
+   "explanation": "A bin card is kept at the stock location and updated at every receipt and issue."
+  },
+  {
+   "id": 198,
+   "unit": 5,
+   "question": "The \"Plan-Do-Check-Act\" cycle is associated with:",
+   "options": [
+    "Deming",
+    "Taylor",
+    "Fayol",
+    "Gilbreth"
+   ],
+   "answer": 0,
+   "explanation": "The PDCA cycle (Deming or Shewhart cycle) drives continuous improvement."
+  },
+  {
+   "id": 199,
+   "unit": 5,
+   "question": "Which control chart is used for the number of defects per unit?",
+   "options": [
+    "X-bar chart",
+    "R chart",
+    "p chart",
+    "c chart"
+   ],
+   "answer": 3,
+   "explanation": "c charts count defects per unit; p charts track the proportion defective."
+  },
+  {
+   "id": 200,
+   "unit": 5,
+   "question": "Six Sigma aims at roughly how many defects per million opportunities?",
+   "options": [
+    "34",
+    "340",
+    "3.4",
+    "3,400"
+   ],
+   "answer": 2,
+   "explanation": "Six Sigma quality means about 3.4 defects per million opportunities."
+  },
+  {
+   "id": 201,
+   "unit": 5,
+   "question": "ISO 9000 is a family of standards for:",
+   "options": [
+    "Environmental management",
+    "Quality management systems",
+    "Financial reporting",
+    "Occupational safety only"
+   ],
+   "answer": 1,
+   "explanation": "ISO 9001 certifies a documented quality management system; ISO 14000 covers the environment."
+  },
+  {
+   "id": 202,
+   "unit": 5,
+   "question": "Kaizen means:",
+   "options": [
+    "Continuous small improvement",
+    "One-time big innovation",
+    "Zero inventory",
+    "Statistical sampling"
+   ],
+   "answer": 0,
+   "explanation": "Kaizen (Japanese) is ongoing, small, everyone-involved improvement."
+  },
+  {
+   "id": 203,
+   "unit": 5,
+   "question": "In acceptance sampling, a lot is accepted or rejected on the basis of:",
+   "options": [
+    "The price of the lot",
+    "100% inspection results",
+    "The supplier name",
+    "The number of defectives found in a sample"
+   ],
+   "answer": 3,
+   "explanation": "A sample is inspected; if defectives are within the acceptance number, the whole lot is accepted."
+  },
+  {
+   "id": 204,
+   "unit": 5,
+   "question": "Which tool is called the \"cause and effect\" diagram?",
+   "options": [
+    "Pareto chart",
+    "Scatter diagram",
+    "Ishikawa (fishbone) diagram",
+    "Histogram"
+   ],
+   "answer": 2,
+   "explanation": "The fishbone diagram traces a problem back to its causes: men, machine, material, method."
+  },
+  {
+   "id": 205,
+   "unit": 5,
+   "question": "The Pareto principle in quality says that:",
+   "options": [
+    "All defects are equally likely",
+    "About 80% of problems come from 20% of causes",
+    "Defects fall as output rises",
+    "Every cause needs equal effort"
+   ],
+   "answer": 1,
+   "explanation": "A Pareto chart ranks causes so effort goes to the vital few."
   }
  ]
 }

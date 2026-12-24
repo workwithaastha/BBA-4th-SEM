@@ -103,6 +103,43 @@ Together these functions ensure smooth, economical production.
 
 **Modern scope**: services, supply chain management, lean and JIT, TQM, automation and green production.
 
+### Detailed answers
+
+**Q101. Explain the importance of production management in a modern business. (10 marks)**
+*Meaning*: production management plans, organises, directs and controls the conversion of inputs into goods and services of the right quality, quantity, cost and time.
+
+*Why it matters*
+1. **Heart of the business**: no product or service is delivered without production, so it decides whether customers are served at all.
+2. **Cost control**: good planning of materials, machines and labour lowers the cost per unit, which lifts profit or allows a lower price.
+3. **Quality and reputation**: steady quality builds trust and repeat buying.
+4. **Meeting delivery promises**: right quantity at the right time avoids lost orders and penalties.
+5. **Best use of resources**: machines, space and people are kept busy and waste is cut.
+6. **Competitive edge**: low cost, high quality and flexibility are how firms beat rivals.
+7. **Links other functions**: marketing sells what production can make; finance funds the plan; HR supplies skilled workers.
+8. **Supports innovation**: new products and better methods start in design and process improvement.
+
+*Example*: Maruti Suzuki uses lean production and strong supplier planning to keep cost low and quality high, which supports its price position.
+
+*Conclusion*: production management turns plans into products, so it directly decides cost, quality, delivery and customer satisfaction.
+
+**Q102. Compare manufacturing and service operations. (8 marks)**
+Both transform inputs into outputs, but the nature of the output differs.
+
+| Basis | Manufacturing | Service |
+|-------|---------------|---------|
+| Output | Tangible goods | Intangible performance |
+| Stock | Can be stored | Cannot be stored |
+| Customer contact | Low, customer is away from the factory | High, customer takes part |
+| Quality check | Before delivery, by inspection | While the service is delivered |
+| Demand | Smoothed with inventory | Peaks need extra capacity or queues |
+| Capital | Machines and plant | People and skills, often less equipment |
+| Example | Car, shirt | Bank, hospital, hotel |
+
+*Points to add*
+- Service quality depends on the person delivering it, so it varies.
+- Many firms now mix both: a car maker also sells finance and servicing.
+- Production management ideas such as layout, scheduling, quality and capacity apply to both.
+
 ---
 
 ## UNIT II: PPC, Manufacturing Systems, Product Design
@@ -169,6 +206,46 @@ Factors: customer needs, cost, quality level, availability of material, ease of 
 6. Test marketing in a small area.
 7. Commercial production and launch.
 
+### Detailed answers
+
+**Q103. Explain routing, scheduling, dispatching and follow-up with examples. (10 marks)**
+These four steps carry out production planning and control.
+
+1. **Routing** decides the path: which operations, in what order, on which machines.
+   - *Example*: a wooden chair goes cutting, planing, joining, polishing.
+   - Gives a route sheet showing operations, machines, tools and time.
+2. **Scheduling** decides the timing: when each operation starts and ends.
+   - Tools: Gantt chart, milestone chart, network (PERT/CPM).
+   - Types: master schedule (whole plant), operation schedule (each job), detailed schedule (each machine).
+   - Aim: meet the delivery date with minimum idle time.
+3. **Dispatching** gives the go-ahead.
+   - Issues work orders, drawings, tools and material to the shop.
+   - Records the start time and keeps stores and the shop in step.
+4. **Follow-up (expediting)** checks progress.
+   - Compares actual against plan, finds delays, and takes action: extra shift, re-routing, faster supply.
+   - Gives feedback to correct the next plan.
+
+*Link*: routing (how) then scheduling (when) then dispatching (start) then follow-up (check). Together they keep production on time and at low cost.
+
+**Q104. Explain standardisation, simplification and specialisation (the 3 S). (8 marks)**
+| Term | Meaning | Main gain |
+|------|---------|-----------|
+| Standardisation | Fixed norms for size, shape, quality and method | Interchangeable parts, easy repair, bulk buying |
+| Simplification | Reducing the variety of products, sizes and models | Lower stock, longer runs, lower cost |
+| Specialisation | Each person or machine does a narrow task | Skill, speed and higher output |
+
+*Merits*
+- Lower unit cost from long production runs.
+- Less inventory and simpler purchasing and quality checks.
+- Easier training and better quality.
+
+*Demerits*
+- Less choice for customers.
+- Monotony for workers in a narrow job.
+- Standard products may not suit changing taste; risk if demand shifts.
+
+*Example*: a company cuts 40 shirt designs to 12 best sellers (simplification), uses standard collar sizes (standardisation) and has one team only stitch collars (specialisation).
+
 ---
 
 ## UNIT III: Plant Location and Layout
@@ -233,6 +310,51 @@ Principle of minimum movement; straight-line flow; use of cubic (vertical) space
 | Time | Decided first | Decided after location |
 | Nature | Long term, hard to change | Can be revised more easily |
 | Scope | Outside, geographic factors | Inside, flow and space |
+
+### Detailed answers
+
+**Q105. Describe the steps in selecting a plant site. (10 marks)**
+Location is a long-term, costly decision, so it follows steps.
+
+1. **Decide the region** by market, raw material, labour, power and government policy.
+2. **List the factors** and give each a weight: cost of land, transport, water, power, labour, climate, taxes and incentives, living conditions.
+3. **Shortlist sites** (urban, semi-urban or rural, industrial estates or SEZs).
+4. **Compare costs**: land, building, transport in and out, labour and power cost per year for each site.
+5. **Weigh the qualitative points**: community attitude, expansion room, safety, availability of services.
+6. **Use a rating method**: factor rating or break-even analysis gives a score or cost per site.
+7. **Take the decision** and check legal approvals, pollution norms and licences.
+8. **Review later** as markets and costs change.
+
+*Example*: a cement plant picks a site near limestone and coal with rail access; a software firm picks a city with skilled people.
+
+*Conclusion*: a careful, weighted comparison prevents a costly wrong choice that cannot be undone easily.
+
+**Q106. Explain material handling: objectives, principles and common equipment. (8 marks)**
+*Meaning*: moving, storing and controlling material within the plant, from receipt to dispatch.
+
+*Objectives*
+- Reduce handling cost and time.
+- Reduce damage and waste.
+- Improve safety and use of space.
+- Keep a smooth flow between operations.
+
+*Principles*
+1. **Planning**: plan all moves in advance.
+2. **Straight-line flow**: avoid back-tracking.
+3. **Gravity**: let material move down where possible.
+4. **Unit load**: move many items together on pallets or in containers.
+5. **Mechanisation**: use equipment for heavy or repeated moves.
+6. **Safety and flexibility**: equipment that can adapt to changes.
+
+*Equipment*
+| Type | Examples |
+|------|----------|
+| Conveyors | Belt, roller and chain conveyors |
+| Cranes and hoists | Overhead crane, gantry crane |
+| Trucks | Forklift, hand trolley |
+| Others | Pallets, AGVs (automated guided vehicles), chutes |
+
+*Note*: material handling adds cost but no value, so the aim is the least handling that does the job.
 
 ---
 
@@ -340,6 +462,46 @@ Total = Rs 1,00,000.
 - Q and R: 28% of value, 2 items (33%) -> **Class B**
 - S, T and U: 12% of value, 3 items (50%) -> **Class C**
 
+### Detailed answers
+
+**Q107. Explain the selective inventory control techniques: ABC, VED, FSN, HML. (10 marks)**
+Different items deserve different attention, so stock is grouped.
+
+| Technique | Basis | Classes | Control |
+|-----------|-------|---------|---------|
+| ABC | Annual usage value | A (few, high value), B (medium), C (many, low value) | A: tight control and frequent review; C: simple, bulk buying |
+| VED | Criticality | Vital, Essential, Desirable | Vital: keep safety stock always |
+| FSN | Rate of movement | Fast, Slow, Non-moving | Dispose of non-moving, push fast moving |
+| HML | Unit price | High, Medium, Low | High-priced items: strict approval |
+
+*ABC illustration*: 10% of items = 70% of value (A); 20% of items = 20% of value (B); 70% of items = 10% of value (C).
+
+*Benefits*
+- Money and effort go to the items that matter most.
+- Lower stock carrying cost and fewer stock-outs of critical parts.
+- Easy to find dead stock.
+
+*Limitation*: needs regular updating; a cheap C item can still stop production if it is vital, so ABC is often used with VED.
+
+**Q108. Explain the functions of stores and the principles of good store-keeping. (8 marks)**
+*Functions of stores*
+1. Receive and check incoming material against the purchase order.
+2. Store it safely, in the right place, with the right condition.
+3. Keep records: bin card, stores ledger.
+4. Issue material against proper requisition.
+5. Keep the stock level between minimum and maximum and warn when to reorder.
+6. Check physical stock with records (stock verification) and report obsolete items.
+
+*Principles of good store-keeping*
+- A place for everything and everything in its place (easy to find).
+- First in, first out for perishable and ageing items.
+- Protection from damage, theft, fire and weather.
+- Heavy items low, frequently used items near the door.
+- Clear labelling and codes for every item.
+- Only authorised people enter; every movement is documented.
+
+*Result*: lower losses, quicker issue and accurate stock figures for planning.
+
 ---
 
 ## UNIT V: Quality Control
@@ -417,6 +579,51 @@ SQC has two parts:
 | Focus | Customer and quality | Flow and timing |
 | Tool | PDCA, quality circles, Kaizen | Kanban, small lots |
 | Origin | Japan (Deming, Juran influence) | Toyota, Japan |
+
+### Detailed answers
+
+**Q109. Explain Deming's 14 points and the PDCA cycle. (10 marks)**
+W. Edwards Deming taught that quality is the responsibility of management and comes from improving the system, not blaming workers.
+
+*PDCA cycle*
+1. **Plan**: find the problem and plan a change.
+2. **Do**: try the change on a small scale.
+3. **Check**: measure the result against the plan.
+4. **Act**: adopt it if it works, otherwise start again.
+
+*Key ideas from the 14 points (grouped)*
+- **Purpose**: create constant purpose for improvement; adopt the new philosophy.
+- **Prevention over inspection**: stop depending on mass inspection; build quality in.
+- **Suppliers**: end the practice of choosing suppliers on price alone.
+- **Continuous improvement**: improve production and service constantly.
+- **People**: train on the job, institute leadership, drive out fear, break barriers between departments.
+- **Slogans and quotas**: drop empty slogans and numerical quotas for workers.
+- **Pride**: remove barriers to pride of workmanship.
+- **Education**: encourage self-improvement and learning.
+- **Action**: put everyone in the company to work on the transformation.
+
+*Importance*: it shaped Japanese quality and today's TQM.
+
+**Q110. Explain ISO 9000 and Six Sigma. (8 marks)**
+*ISO 9000 family* (International Organization for Standardization)
+- A set of standards for a **quality management system**; ISO 9001 is the one a company is certified against.
+- The firm documents its processes, trains people, audits itself and improves.
+- Benefits: customer trust, better processes, easier exports, fewer errors.
+- Limit: it certifies the system, not the product itself.
+
+*Six Sigma*
+- A data-driven method to cut defects to about **3.4 per million opportunities**.
+- Uses the **DMAIC** steps: Define, Measure, Analyse, Improve, Control.
+- Trained experts are called Green Belts and Black Belts.
+- Started at Motorola and became famous through General Electric.
+
+| Basis | ISO 9000 | Six Sigma |
+|-------|----------|-----------|
+| Focus | Meeting a documented system | Reducing defects and variation |
+| Approach | Standards and audits | Statistics and projects |
+| Result | Certificate | Measured savings |
+
+Many firms use both together.
 
 ---
 
