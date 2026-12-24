@@ -174,7 +174,11 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
       const k = e.key.toLowerCase()
       const q = run.list[run.i]
       if (['a', 'b', 'c', 'd', '1', '2', '3', '4'].includes(k)) pick(/\d/.test(k) ? Number(k) - 1 : k.charCodeAt(0) - 97)
-      else if (k === 'm') mark(q.id)
+      else if ((k === 'enter' || k === ' ') && run.mode === 'practice' && run.ans[run.i] !== null && !(e.target as HTMLElement).closest('button,input,select,textarea,a')) {
+        e.preventDefault()
+        if (run.i + 1 < run.list.length) go(run.i + 1)
+        else submit()
+      } else if (k === 'm') mark(q.id)
       else if (k === 'arrowright') go(run.i + 1)
       else if (k === 'arrowleft') go(run.i - 1)
     }
@@ -514,6 +518,14 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
   const reveal = m === 'practice' && picked !== null
   const status = (k: number) => (k === i ? 'cur' : ans[k] !== null ? 'ans' : seen[k] ? 'seen' : 'new')
   const last = i + 1 >= list.length
+  // how many right answers in a row she has just given (practice mode)
+  let row = 0
+  for (let k = list.length - 1; k >= 0; k--) {
+    if (ans[k] === null) continue
+    if (ans[k] === list[k].answer) row++
+    else break
+  }
+  const segs = list.length <= 60
 
   return (
     <div className="qz">
@@ -532,17 +544,36 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
         <span className="qz-pill muted-pill">Unit {q.unit}</span>
         {left !== null && <span className={left < 60 ? 'qz-pill time low' : 'qz-pill time'}><Icon name="clock" size={14} /> {mmss(left)}</span>}
         {m === 'practice' && <span className="qz-pill">Score {correctN}</span>}
+        {m === 'practice' && row >= 2 && (
+          <span className="qz-pill streak">
+            <Icon name="flame" size={14} /> {row} in a row
+          </span>
+        )}
         <button className="qz-palbtn ghost" onClick={() => setPal((p) => !p)}>
           <Icon name="grid" size={16} /> Questions
         </button>
       </div>
 
       <div className="qz-grid">
-        <section className="qz-main">
-          <div className="progress" aria-hidden>
-            <span style={{ width: `${(answeredN / list.length) * 100}%` }} />
-          </div>
+        <section className="qz-main qz-card">
+          {segs ? (
+            <div className="qz-seg" role="group" aria-label="Progress">
+              {list.map((qq, k) => (
+                <button
+                  key={qq.id}
+                  aria-label={`Question ${k + 1}`}
+                  className={`${k === i ? 'cur ' : ''}${ans[k] === null ? '' : m === 'practice' ? (ans[k] === qq.answer ? 'right' : 'wrong') : 'ans'}`}
+                  onClick={() => go(k)}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="progress" aria-hidden>
+              <span style={{ width: `${(answeredN / list.length) * 100}%` }} />
+            </div>
+          )}
           <div className="qz-qhead">
+            <span className="qz-qn">{i + 1}</span>
             <h3 className="q">{q.question}</h3>
             <button className={bm.includes(q.id) ? 'star big on' : 'star big'} onClick={() => mark(q.id)} aria-label="Bookmark question" title="Bookmark (M)">
               <Icon name="star" size={18} />
@@ -553,15 +584,19 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
               const cls = reveal ? (n === q.answer ? 'opt right' : n === picked ? 'opt wrong' : 'opt dim') : n === picked ? 'opt chosen' : 'opt'
               return (
                 <button key={n} className={cls} onClick={() => pick(n)} disabled={reveal}>
-                  <b>{L(n)}</b> {o}
+                  <b>{L(n)}</b>
+                  <span className="opt-t">{o}</span>
+                  {reveal && n === q.answer && <Icon name="check" size={20} className="opt-ic" />}
+                  {reveal && n === picked && n !== q.answer && <Icon name="cross" size={20} className="opt-ic" />}
                 </button>
               )
             })}
           </div>
           {reveal && (
             <div className={picked === q.answer ? 'explain ok' : 'explain bad'}>
-              <b>{picked === q.answer ? 'Correct! ' : `Not quite. Answer: ${L(q.answer)}. `}</b>
-              {q.explanation}
+              <b className="ex-h">{picked === q.answer ? 'Correct!' : `Not quite. The answer is ${L(q.answer)}.`}</b>
+              <span>{q.explanation}</span>
+              {!last && <small className="ex-k">Press Enter for the next question</small>}
             </div>
           )}
 
