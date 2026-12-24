@@ -89,3 +89,4 @@ From repo root: `npm run setup` once, then `npm run dev` (both forward to `web/`
 - Snowmen 1.7x bigger.
 - Garden gifts 1.7x bigger (room gifts unchanged).
 - Room gifts 1.6x bigger.
+- Room trees bigger (desk trees about 1.75x, sill trees 1.6x).

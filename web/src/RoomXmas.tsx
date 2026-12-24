@@ -57,11 +57,11 @@ export default function RoomXmas() {
       <Strand pts={wallR} n={30} sag={0.35} offset={3} />
       <Strand pts={frame} n={40} offset={5} scale={1.0} />
       {/* tabletop trees */}
-      <XmasTree x={3.95} z={-1.7} y={0.07} s={0.4} glow={!lite} />
-      <XmasTree x={-3.55} z={-1.9} y={0.07} s={0.3} />
+      <XmasTree x={3.95} z={-2.0} y={0.07} s={0.7} glow={!lite} />
+      <XmasTree x={-3.55} z={-2.0} y={0.07} s={0.55} />
       {/* tiny trees on the window sill */}
-      <XmasTree x={-0.3} z={-2.72} y={0.63} s={0.17} />
-      <XmasTree x={3.0} z={-2.72} y={0.63} s={0.17} />
+      <XmasTree x={-0.3} z={-2.72} y={0.63} s={0.28} />
+      <XmasTree x={3.0} z={-2.72} y={0.63} s={0.28} />
       {/* gift spots: a pile by the big tree, one at the front of the desk, one on the left */}
       {[
         { x: 3.5, z: -1.2, w: 0.34, h: 0.28, d: 0.34, c: '#d62839', rib: '#ffd23f', ry: 0.3 },
