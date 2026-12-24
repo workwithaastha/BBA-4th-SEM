@@ -93,3 +93,4 @@ From repo root: `npm run setup` once, then `npm run dev` (both forward to `web/`
 - Room lights: bigger bulbs, more point lights (window, both curtains, left tree, pink heart), red/pink twinkling heart of bulbs on the wall right of the window; right desk tree moved left.
 - Wall heart of lights bigger (1.4x size, 62 larger bulbs).
 - Star decorations on the desk half size. All string-light bulbs now real bulb shape (pear glass plus metal cap), heart bulbs have soft halos.
+- Twinkle stronger: bulbs fade low and flare per colour.

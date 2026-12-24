@@ -93,8 +93,9 @@ export function Twinkle() {
   useFrame(({ clock }) => {
     const t = clock.elapsedTime
     getBulbMats().forEach((m, i) => {
-      const k = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(t * (1.6 + i * 0.35) + i * 1.7))
-      m.color.set(BULBS[i]).multiplyScalar(k + 0.25)
+      // each colour fades right down and flares back up at its own pace, so a string visibly chases and blinks
+      const w = 0.5 + 0.5 * Math.sin(t * (2.2 + i * 0.55) + i * 1.7)
+      m.color.set(BULBS[i]).multiplyScalar(0.1 + 1.5 * w * w)
     })
   })
   return null
