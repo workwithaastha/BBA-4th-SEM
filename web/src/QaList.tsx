@@ -38,34 +38,36 @@ export default function QaList({ body, slug, unit, onSave }: { body: string; slu
       </div>
       {shown.map((g) => (
         <section key={g.title} className="qa-group">
-          <h3>{g.title}</h3>
+          <h3 aria-level={2}>{g.title}</h3>
           {g.items.map((it) => {
             const marks = it.q.match(/\((\d+)\s*marks?\)/i)?.[1]
             return (
-              <details key={it.id} id={`qa-${it.id}`} className="qa-item">
+              <div key={it.id} className="qa-row">
+              <details id={`qa-${it.id}`} className="qa-item">
                 <summary>
                   <span className="qid">{it.id}</span>
                   <span className="qtext">{it.q.replace(/\s*\(\d+\s*marks?\)/i, '')}</span>
                   {marks && <span className="marks">{marks} marks</span>}
-                  <button
-                    type="button"
-                    className={nb.includes(`q:${unit}:${it.id}`) ? 'star on' : 'star'}
-                    aria-label="Save this answer"
-                    title="Save this answer"
-                    onClick={(e) => {
-                      e.preventDefault()
-                      e.stopPropagation()
-                      setNb(toggleNb(slug, `q:${unit}:${it.id}`))
-                      onSave?.()
-                    }}
-                  >
-                    <Icon name="star" size={18} />
-                  </button>
                 </summary>
                 <div className="md qa-ans">
                   <Markdown remarkPlugins={[remarkGfm]}>{it.a.join('\n').trim()}</Markdown>
                 </div>
               </details>
+                <button
+                  type="button"
+                  className={nb.includes(`q:${unit}:${it.id}`) ? 'star on' : 'star'}
+                  aria-label="Save this answer"
+                  title="Save this answer"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    e.stopPropagation()
+                    setNb(toggleNb(slug, `q:${unit}:${it.id}`))
+                    onSave?.()
+                  }}
+                >
+                  <Icon name="star" size={18} />
+                </button>
+              </div>
             )
           })}
         </section>

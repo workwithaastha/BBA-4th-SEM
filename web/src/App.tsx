@@ -4,7 +4,6 @@ import { isMuted, setMuted, setNightAudio, sfx, startAmbient, unlock } from './a
 import { useSpecial } from './special'
 import SoundToggle from './SoundToggle'
 import Toasts from './Toasts'
-import { startBadges } from './badges'
 import { lazyPage } from './perf'
 import { useKolkata } from './theme'
 import type { Last } from './store'
@@ -42,8 +41,11 @@ export default function App() {
     setNightAudio(night)
   }, [night])
 
+  // badges pull in all the study content, so they load later and never delay the first screen
   useEffect(() => {
-    startBadges()
+    const go = () => void import('./badges').then((m) => m.startBadges())
+    const id = window.setTimeout(go, 4000)
+    return () => clearTimeout(id)
   }, [])
 
   // The home (desk) screen never scrolls; the subjects page may.
@@ -105,10 +107,15 @@ export default function App() {
   // warm up the heavy chunks while she is still on the splash screen
   useEffect(() => {
     const idle = (window as unknown as { requestIdleCallback?: (f: () => void) => number }).requestIdleCallback ?? ((f: () => void) => window.setTimeout(f, 1200))
+    let t = 0
     idle(() => {
-      void import('./Home')
-      void import('./Subjects')
+      // wait a few seconds so the first screen stays smooth, then fetch the heavy pages
+      t = window.setTimeout(() => {
+        void import('./Home')
+        void import('./Subjects')
+      }, 5000)
     })
+    return () => clearTimeout(t)
   }, [])
 
   return (
@@ -126,7 +133,7 @@ export default function App() {
         {special && <Surprise active ready={page !== 'splash'} />}
       </Suspense>
       <Toasts />
-      <div className="mode-chip"><Icon name="clock" size={15} /> {time} IST</div>
+      <aside className="mode-chip" aria-label="Current time"><Icon name="clock" size={15} /> {time} IST</aside>
       {wipe && <GooWipe phase={wipe} />}
     </>
   )

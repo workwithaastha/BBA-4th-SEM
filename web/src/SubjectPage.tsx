@@ -183,7 +183,7 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
                   <div>
                     <h1>{s.name}</h1>
                     <p className="lead">{s.code} · Semester 4 · BBA · CSJMU</p>
-                    <div className="progress" aria-label={`${pct}% of units completed`}>
+                    <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label="Units completed">
                       <span style={{ width: `${pct}%` }} />
                     </div>
                     <p className="muted">

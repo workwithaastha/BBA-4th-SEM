@@ -105,7 +105,7 @@ export default function Subjects({ onBack, onOpen, onProgress, onSearch, greetin
               <button key={s.slug} className="card" disabled={!ready} onClick={() => onOpen(s.slug)}>
                 <span className="emoji"><Emblem slug={s.slug} size={64} /></span>
                 <small>{s.code}</small>
-                <h3>{s.name}</h3>
+                <h3 aria-level={2}>{s.name}</h3>
                 <span className={ready ? 'badge ok' : 'badge'}>{ready ? parts.join(' · ') : 'Coming soon'}</span>
                 {ready && <span className="open">Open →</span>}
               </button>

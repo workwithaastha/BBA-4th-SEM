@@ -219,10 +219,10 @@ export default function Doc({ text, toc = false, save }: { text: string; toc?: b
             <i style={{ width: `${(readN / parts.secs.length) * 100}%` }} />
           </span>
           <span className="rb-ctl" role="group" aria-label="Text size">
-            <button onClick={() => changeSize(-1)} disabled={size === 0} aria-label="Smaller text">
+            <button onClick={() => changeSize(-1)} disabled={size === 0} aria-label="A− smaller text">
               A−
             </button>
-            <button onClick={() => changeSize(1)} disabled={size === SIZES.length - 1} aria-label="Bigger text">
+            <button onClick={() => changeSize(1)} disabled={size === SIZES.length - 1} aria-label="A+ bigger text">
               A+
             </button>
             <button onClick={() => mark(parts.secs.map((x) => x.id), readN < parts.secs.length)}>{readN < parts.secs.length ? 'Mark all read' : 'Clear ticks'}</button>
@@ -272,7 +272,7 @@ export default function Doc({ text, toc = false, save }: { text: string; toc?: b
                 <section key={x.id} data-id={x.id} className={done ? 'nsec done' : 'nsec'}>
                   <header className="nsec-h">
                     <span className="nsec-n">{n + 1}</span>
-                    <h3 id={x.id}>{x.title}</h3>
+                    <h3 id={x.id} aria-level={2}>{x.title}</h3>
                     <button
                       type="button"
                       className={nb.includes(key) ? 'star on' : 'star'}

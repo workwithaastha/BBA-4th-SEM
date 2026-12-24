@@ -627,7 +627,7 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
           )}
           <div className="qz-qhead">
             <span className="qz-qn">{i + 1}</span>
-            <h3 className="q">{q.question}</h3>
+            <h3 className="q" aria-level={2}>{q.question}</h3>
             <button className={bm.includes(q.id) ? 'star big on' : 'star big'} onClick={() => mark(q.id)} aria-label="Bookmark question" title="Bookmark (M)">
               <Icon name="star" size={18} />
             </button>
@@ -675,7 +675,7 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
         </section>
 
         <aside className={pal ? 'qz-pal open' : 'qz-pal'} aria-label="Question palette">
-          <h4>Question palette</h4>
+          <h4 aria-level={2}>Question palette</h4>
           <div className="qz-nums">
             {list.map((qq, k) => (
               <button key={qq.id} className={`n ${status(k)}${bm.includes(qq.id) ? ' bm' : ''}`} onClick={() => { go(k); setPal(false) }} aria-label={`Question ${k + 1}`}>
