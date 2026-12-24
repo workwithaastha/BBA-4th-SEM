@@ -220,3 +220,65 @@ export const restoreSr = (slug: string, id: string, e: Sr | undefined) => {
   else delete m[id]
   set(`sr:${slug}`, m)
 }
+
+/** "Did you understand this?" answers for note sections and whole units, keyed "<unit>:<section id>" or "<unit>:*" for a unit. */
+export type Und = 'got' | 'unsure'
+export const getUnd = (slug: string) => get<Record<string, Und>>(`und:${slug}`, {})
+export const setUnd = (slug: string, key: string, v: Und | null) => {
+  const m = getUnd(slug)
+  if (v) m[key] = v
+  else delete m[key]
+  set(`und:${slug}`, m)
+  if (v) touchDay()
+  ping()
+  return { ...m }
+}
+
+/** Revision reminders: the day number (see dayNum) when a section or unit should be revised again. They show inside the site. */
+export type Rem = { due: number }
+export const getRem = (slug: string) => get<Record<string, Rem>>(`rem:${slug}`, {})
+export const setRem = (slug: string, key: string, days: number | null) => {
+  const m = getRem(slug)
+  if (days === null) delete m[key]
+  else m[key] = { due: dayNum() + days }
+  set(`rem:${slug}`, m)
+  return { ...m }
+}
+export type DueItem = { slug: string; key: string; due: number }
+/** Every reminder that has come due, across all subjects, oldest first. */
+export function dueReminders(): DueItem[] {
+  const out: DueItem[] = []
+  const today = dayNum()
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i) ?? ''
+      if (!k.startsWith('rem:')) continue
+      const slug = k.slice(4)
+      for (const [key, r] of Object.entries(getRem(slug))) if (r.due <= today) out.push({ slug, key, due: r.due })
+    }
+  } catch {
+    /* ignore */
+  }
+  return out.sort((a, b) => a.due - b.due)
+}
+/** Sections she was not sure about, across all subjects. */
+export function unsureItems(): { slug: string; key: string }[] {
+  const out: { slug: string; key: string }[] = []
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i) ?? ''
+      if (!k.startsWith('und:')) continue
+      const slug = k.slice(4)
+      for (const [key, v] of Object.entries(getUnd(slug))) if (v === 'unsure') out.push({ slug, key })
+    }
+  } catch {
+    /* ignore */
+  }
+  return out
+}
+export const dueLabel = (due: number) => {
+  const d = due - dayNum()
+  if (d <= 0) return 'due today'
+  if (d === 1) return 'tomorrow'
+  return new Date(due * 86400000).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })
+}

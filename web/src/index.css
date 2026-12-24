@@ -1154,3 +1154,31 @@ body:not(.no-scroll) .crumbs { padding-right: 7rem; }
 /* the clock chip would cover buttons on small study screens */
 html[data-device='phone'] body:not(.no-scroll) .mode-chip, html[data-short='1'] body:not(.no-scroll) .mode-chip { display: none; }
 @media (max-width: 560px) { .qz-seg { gap: 2px; } }
+
+
+/* ---- "did you understand?" and revision reminders ---- */
+.und { margin: 18px 0 4px; padding: 14px 16px; border-radius: 18px; background: #ffffff0d; border: 1px dashed #ffffff33; display: grid; gap: 10px; }
+.und.unsure { border-color: #ffb454aa; background: #ffb45414; }
+.und.due { border: 1.5px solid #ffb454; background: #ffb45422; box-shadow: 0 0 0 3px #ffb45422; }
+.und-row, .und-rem { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.und-q { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 0.92rem; margin-right: 4px; }
+.und-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 999px; border: 1.5px solid #ffffff44; background: transparent; color: inherit; font: inherit; font-weight: 800; font-size: 0.9rem; cursor: pointer; transition: background 0.2s, transform 0.15s, border-color 0.2s; }
+.und-btn:hover { background: #ffffff1a; transform: translateY(-1px); }
+.und-btn.yes.on { background: #22c55e; border-color: #22c55e; color: #052e16; }
+.und-btn.no.on { background: #ffb454; border-color: #ffb454; color: #3a2200; }
+.und-rem .chip { padding: 6px 12px; font-size: 0.82rem; }
+.und-when { font-size: 0.85rem; font-weight: 700; opacity: 0.85; }
+.und-when.due { color: #ffb454; opacity: 1; }
+.und-due { margin: 0; display: flex; align-items: center; gap: 6px; font-weight: 800; color: #ffb454; }
+.und-tip { margin: 0; font-size: 0.88rem; opacity: 0.85; }
+.und-unit { margin-top: 26px; padding: 20px; border-radius: 22px; background: var(--pill); border: 1.5px solid #ffffff2e; display: grid; gap: 12px; }
+.und-unit h3 { margin: 0; display: flex; align-items: center; gap: 8px; color: #5eead4; font-size: 1.15rem; }
+.und-sum { margin: 0; }
+.warnc { color: #ffb454; }
+.rev-due { margin: 4px 0 14px; padding: 16px 18px; border-radius: 22px; background: #ffb4541c; border: 1.5px solid #ffb45488; }
+.rev-due h2 { margin: 0 0 10px; display: flex; align-items: center; gap: 8px; font-size: 1.15rem; color: #ffb454; }
+.rev-due ul { list-style: none; padding: 0; display: grid; gap: 8px; }
+.rev-due li button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; border: 0; background: #ffffff12; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.rev-due li button:hover { background: #ffffff22; }
+.rev-due li span:nth-child(2) { flex: 1; min-width: 0; display: grid; }
+.rev-due li small { opacity: 0.75; }

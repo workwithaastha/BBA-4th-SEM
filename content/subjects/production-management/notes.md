@@ -143,6 +143,43 @@ CSJMU BBA 4th Semester. Books: B.S. Goel, Buffa, S.N. Chary.
 
 > **Exam answer (5 marks):** list any five responsibilities with one explanatory line each and finish by saying that the manager must balance cost, quality, quantity and time.
 
+### Productivity and Efficiency
+**In one line:** Productivity is the ratio of output to input; it shows how well resources are turned into results.
+
+**Explained.** Two factories may both make 1,000 shirts a day, but if one uses 50 workers and the other 80, the first is more productive. Productivity does not say "how much was made". It says "how well the inputs were used". Raising productivity means more output from the same input, or the same output from less input, so cost per unit falls.
+
+**Key points**
+- **Formula**: Productivity = Output / Input.
+- **Partial productivity**: output per one input, such as units per labour hour or units per kg of material.
+- **Total productivity**: total output value divided by total input value (labour + material + capital + energy).
+- **Production vs productivity**: production is the quantity made; productivity is the quantity made per unit of input.
+- **Efficiency vs effectiveness**: efficiency is doing the job right (least waste); effectiveness is doing the right job (meeting the goal).
+- **Ways to raise it**: better methods (work study), training, better machines, less waste, good layout, motivated workers.
+
+> **Example:** A bakery makes 600 loaves with 3 workers in 8 hours. Productivity = 600 / 24 labour hours = 25 loaves per labour hour. After a better oven, it makes 720 loaves with the same hours: 30 loaves per hour. Productivity rose 20%.
+
+> **Mistake:** do not write "production = productivity". Production can rise just by hiring more people; productivity cannot.
+
+> **Exam answer (5 marks):** formula + meaning + difference from production + 3 ways to raise it.
+
+### Evolution of Production Management
+**In one line:** Production management grew from craft work to scientific management, mass production, the human relations view and today's lean and digital operations.
+
+**Explained.** Knowing the history helps you answer "who gave what" questions and see why today's methods exist.
+
+**Key points**
+1. **Craft era**: skilled workers made whole products by hand, one at a time.
+2. **Scientific management (F. W. Taylor, early 1900s)**: time and motion study, standard methods, selection and training, differential piece rate. Gilbreth added motion study; Gantt added the Gantt chart.
+3. **Mass production (Henry Ford)**: moving assembly line, interchangeable parts, standard product (the Model T).
+4. **Human relations (Elton Mayo, Hawthorne studies)**: workers are motivated by recognition and group feeling, not only pay.
+5. **Operations research era (after World War II)**: linear programming, queueing, simulation, PERT and CPM.
+6. **Japanese methods (1970s onwards)**: Toyota production system, JIT, kaizen, TQM.
+7. **Modern era**: automation, ERP, supply chain management, lean, Six Sigma and Industry 4.0.
+
+> **Remember:** Taylor = Time study. Ford = assembly line. Mayo = morale. Ohno (Toyota) = JIT.
+
+> **Fact:** the Ford Model T was built on a moving assembly line from 1913, cutting the build time of one car from over 12 hours to about 90 minutes.
+
 ---
 
 ## Unit II: PPC, Manufacturing Systems, Product Design
@@ -228,6 +265,45 @@ CSJMU BBA 4th Semester. Books: B.S. Goel, Buffa, S.N. Chary.
 
 > **Mistake:** standardisation is not simplification. Standardisation = same specification for parts; simplification = fewer varieties.
 
+### Gantt Chart, PERT and CPM
+**In one line:** A Gantt chart shows a schedule against time, while PERT and CPM are network methods used to plan and control large projects.
+
+**Explained.** For a small job a simple bar chart is enough. For a big project such as building a plant, many activities depend on each other, so we draw a network. The longest chain of dependent activities decides the finish date.
+
+**Key points**
+- **Gantt chart**: each job is a bar on a time scale; planned bars and actual progress are compared. Easy to read but does not show dependencies well.
+- **Network**: activities are arrows (or boxes), events are nodes.
+- **Critical path**: the longest path through the network. Activities on it have **zero float**, so a delay on them delays the project.
+- **Float (slack)**: the time an activity can be delayed without delaying the project.
+- **CPM** (Critical Path Method): uses a single, known time for each activity; good for repeat jobs such as construction. It also looks at time-cost trade-off (crashing).
+- **PERT**: uses three estimates: optimistic (a), most likely (m), pessimistic (b). Expected time = (a + 4m + b) / 6. Good for new projects with uncertain times.
+
+| Basis | PERT | CPM |
+|-------|------|-----|
+| Time estimate | Three (uncertain) | One (certain) |
+| Used for | New, research-type projects | Routine projects |
+| Focus | Time | Time and cost |
+
+> **Example:** a = 4, m = 6, b = 14 days gives expected time = (4 + 24 + 14) / 6 = **7 days**.
+
+> **Exam answer (8 marks):** define the network, explain critical path and float, give the PERT formula, and draw the PERT vs CPM table.
+
+### Break-even Analysis and Product Life Cycle
+**In one line:** Break-even analysis finds the output at which total cost equals total revenue, and the product life cycle shows how a product's sales and strategy change with time.
+
+**Explained.** Before deciding how much to make or whether to launch a product, a manager asks: "How many units must I sell just to avoid a loss?" That number is the break-even point (BEP).
+
+**Key points**
+- **BEP (units)** = Fixed cost / (Selling price - Variable cost per unit). The denominator is the **contribution per unit**.
+- **BEP (rupees)** = Fixed cost / P/V ratio, where P/V = Contribution / Sales.
+- **Margin of safety** = Actual sales - BEP sales. A bigger margin means a safer business.
+- **Product life cycle stages**: introduction (low sales, high cost), growth (sales and profit rise fast), maturity (sales peak, competition high), decline (sales fall; drop or revive the product).
+- **Production link**: at introduction, small batches and flexible layout; at growth, expand capacity; at maturity, cut cost; at decline, phase out.
+
+> **Example:** fixed cost Rs 1,00,000; price Rs 50; variable cost Rs 30 per unit. Contribution = Rs 20. BEP = 1,00,000 / 20 = **5,000 units**. If the firm sells 7,000 units, margin of safety = 2,000 units.
+
+> **Mistake:** students use total cost instead of fixed cost in the formula. Only fixed cost goes on top.
+
 ---
 
 ## Unit III: Plant Location and Plant Layout
@@ -294,6 +370,48 @@ CSJMU BBA 4th Semester. Books: B.S. Goel, Buffa, S.N. Chary.
 > **Remember:** Product layout = Production in a line (mass); Process layout = Processes grouped (job / batch).
 
 > **Mistake:** "location" and "layout" are different. Location is the site of the plant; layout is the arrangement inside it.
+
+### Material Handling
+**In one line:** Material handling is moving, storing and controlling materials inside the plant, from the time they arrive until the finished goods leave.
+
+**Explained.** Material handling adds cost but adds no value to the product, so the best system is one that moves the material the least distance, the fewest times, and without damage. It is linked to layout: a good layout reduces handling.
+
+**Key points**
+- **Objectives**: cut handling cost and time, reduce damage and waste, improve safety, use space well, keep a smooth flow between operations.
+- **Principles**: plan every move, use straight-line flow (no back-tracking), use gravity where possible, move many items together as a **unit load** (pallet or container), mechanise heavy or repeated moves, keep the system flexible and safe.
+- **Equipment**: conveyors (belt, roller, chain), cranes and hoists, forklift trucks, hand trolleys, pallets, chutes and AGVs (automated guided vehicles).
+- **Selecting equipment**: depends on the material (size, weight, fragility), the distance, the volume and the cost.
+
+| Equipment | Best for |
+|-----------|----------|
+| Belt conveyor | Continuous flow of light, even items |
+| Overhead crane | Heavy loads in a fixed bay |
+| Forklift | Pallets between store and shop |
+| AGV | Flexible, automatic movement in modern plants |
+
+> **Remember:** "Least distance, least times, least damage."
+
+### Site Selection Methods
+**In one line:** After a shortlist of locations is made, methods such as factor rating and break-even analysis help to compare them and choose the best site.
+
+**Explained.** Choosing a site by gut feeling is risky because the decision lasts for decades. A method turns many factors (cost, labour, transport, market) into one comparable number.
+
+**Key points**
+1. **Factor rating method**: list the important factors, give each a weight, score every site on each factor, multiply and add. The site with the highest total wins.
+2. **Break-even (cost) analysis**: for each site, find fixed and variable cost; draw the cost lines; the site with the lowest cost at the expected output is best.
+3. **Transportation (distance) method**: choose the site that minimises transport cost to markets and sources.
+4. **Qualitative factors** that numbers miss: community attitude, government help, expansion room, living conditions.
+
+| Factor | Weight | Site A score | Site B score |
+|--------|--------|--------------|--------------|
+| Labour | 0.30 | 8 | 6 |
+| Transport | 0.40 | 6 | 9 |
+| Power | 0.30 | 7 | 7 |
+| **Weighted total** | 1.00 | 6.9 | 7.5 |
+
+Site B wins (7.5 > 6.9).
+
+> **Exam answer (6 marks):** list the factors, explain the factor rating method with a small table, and mention one qualitative point.
 
 ---
 
@@ -432,6 +550,43 @@ Other tools
 
 > **Example:** Medicines and food are issued FIFO so that old stock is used before it expires.
 
+### VED, FSN and Other Selective Controls
+**In one line:** Selective inventory control groups items so that the tightest control goes to the items that matter most; ABC, VED, FSN and HML are the main techniques.
+
+**Explained.** A store may hold thousands of items. Controlling all of them equally is a waste of effort. Each technique sorts the items by a different yardstick.
+
+**Key points**
+
+| Technique | Yardstick | Groups |
+|-----------|-----------|--------|
+| ABC | Annual value of usage | A (few, high value), B, C (many, low value) |
+| VED | How critical the item is | Vital, Essential, Desirable |
+| FSN | Speed of movement | Fast, Slow, Non-moving |
+| HML | Unit price | High, Medium, Low |
+| SDE | Difficulty of buying | Scarce, Difficult, Easy |
+
+- **VED** matters because a cheap item (a Rs 5 fuse) can stop an expensive machine. Vital items need safety stock even if their value is low.
+- **FSN** helps find **dead stock**, items nobody uses, which can be sold off to free money and space.
+- Companies often combine two, for example **ABC-VED**, to decide the safety stock.
+
+> **Remember:** A-B-C is about money, V-E-D is about danger, F-S-N is about speed, H-M-L is about price.
+
+> **Exam answer (5 marks):** name the four techniques, give the yardstick of each, and explain one in detail (usually ABC).
+
+### Stores Management and Store-keeping
+**In one line:** Stores management is the receiving, safe keeping, recording and issuing of materials so that production never waits and stock is never lost.
+
+**Explained.** The store is the link between purchase and production. If it is poorly run, materials are lost, damaged or cannot be found when needed.
+
+**Key points**
+- **Functions**: receive and inspect goods against the purchase order; store them in the right place and condition; keep records; issue only on a proper requisition; verify stock regularly; report slow and obsolete items.
+- **Records**: **bin card** (quantity, kept at the stock location), **stores ledger** (quantity and value, kept in the office), goods received note (GRN), material requisition slip.
+- **Stock verification**: perpetual inventory (counting a few items every day through the year) or periodic (full count once or twice a year).
+- **Good store-keeping**: a place for everything, codes and labels, heavy items low, fast movers near the door, FIFO for ageing goods, protection from fire, damp and theft, and limited access.
+- **Pricing of issues**: FIFO, LIFO or weighted average (affects cost and profit).
+
+> **Mistake:** bin card and stores ledger are not the same. The bin card shows only quantities and is kept by the store-keeper; the ledger shows quantity and money and is kept by accounts.
+
 ---
 
 ## Unit V: Quality Control
@@ -525,3 +680,40 @@ Other tools
 **Advantages**: economical, quick detection of defects, less inspection, better quality.
 
 > **Exam answer (5 marks):** definition, two techniques (acceptance sampling and control charts), the chart types in a small table, and the plus or minus 3 sigma rule.
+
+### Seven Basic Tools of Quality Control
+**In one line:** The seven basic tools are simple charts and diagrams that workers use on the shop floor to find, measure and solve quality problems.
+
+**Explained.** Dr. Kaoru Ishikawa said that most quality problems can be solved with seven simple tools. They are used in quality circles and need no advanced statistics.
+
+**Key points**
+1. **Check sheet**: a simple form to tally how often each defect occurs.
+2. **Histogram**: a bar graph showing how measurements are spread.
+3. **Pareto chart**: ranks causes from the biggest to the smallest; about 80% of problems come from 20% of causes.
+4. **Cause and effect diagram (fishbone or Ishikawa)**: traces a problem to its causes under heads such as men, machine, material, method and environment.
+5. **Scatter diagram**: shows whether two variables are related (for example, temperature and defects).
+6. **Control chart**: plots results over time between upper and lower control limits to spot a process going out of control.
+7. **Stratification (or flow chart)**: splits data into groups (by shift, machine or supplier) to find where the problem comes from.
+
+> **Example:** A bottling plant sees many cracked bottles. The check sheet counts cracks per shift, the Pareto chart shows most cracks come from one filling machine, and the fishbone finds worn-out nozzles as the cause.
+
+> **Remember:** "Check, Histogram, Pareto, Fishbone, Scatter, Control, Stratify".
+
+### ISO 9000, Six Sigma and Kaizen
+**In one line:** ISO 9000 certifies a firm's quality system, Six Sigma cuts defects to almost zero with data, and Kaizen improves a little every day.
+
+**Explained.** These are three popular quality approaches. They work well together.
+
+**Key points**
+- **ISO 9000 family**: international standards for a quality management system; ISO 9001 is the one a firm is certified against. The firm documents its processes, trains people and is audited. It certifies the **system**, not the product.
+- **Six Sigma**: a data-driven method that aims at about **3.4 defects per million opportunities**. It uses the **DMAIC** steps: Define, Measure, Analyse, Improve, Control. Trained people are called Green Belts and Black Belts. Started at Motorola.
+- **Kaizen**: Japanese word for continuous small improvement by everyone, every day; low cost and steady.
+- **Cost of quality**: prevention cost, appraisal cost, internal failure cost, external failure cost. Spending more on prevention reduces the failure costs.
+
+| Basis | ISO 9001 | Six Sigma | Kaizen |
+|-------|----------|-----------|--------|
+| Aim | Reliable system | Near-zero defects | Steady improvement |
+| Method | Documents and audits | Statistics and projects | Small daily changes |
+| Result | Certificate | Measured savings | Culture of improvement |
+
+> **Exam answer (8 marks):** explain each with one line, give DMAIC, 3.4 DPMO and the comparison table.

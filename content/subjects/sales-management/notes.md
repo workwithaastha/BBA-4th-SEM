@@ -136,6 +136,43 @@ Typical hierarchy: **Chief Sales Executive / Vice-President (Sales)** -> **Gener
 
 > **Mistake:** do not write only "sales works with marketing". The syllabus expects at least production, finance, HR and logistics with the point of coordination for each.
 
+### Sales Forecasting and Sales Planning
+**In one line:** A sales forecast is an estimate of future sales, and a sales plan turns that estimate into targets, actions and a budget.
+
+**Explained.** Production, purchase, hiring and cash planning all depend on "how much will we sell?". The forecast answers this. The sales plan then says who will sell how much, where, how, and at what cost.
+
+**Key points**
+- **Why forecast**: to plan production and stock, set quotas, prepare budgets, decide the size of the sales force and judge performance.
+- **Methods**
+  - *Jury of executive opinion*: managers give estimates and the average is used.
+  - *Sales force composite*: each salesperson estimates his or her territory and the totals are added.
+  - *Survey of buyers' intentions*: ask customers what they plan to buy.
+  - *Trend (time-series) analysis*: extend past sales into the future.
+  - *Regression*: link sales to causes such as income or advertising.
+  - *Delphi*: experts give estimates in rounds without meeting.
+- **Steps in a sales plan**: set the objective, forecast, choose the strategy, fix territories and quotas, prepare the budget, assign people, then monitor and correct.
+
+> **Example:** A scooter company expects the market to grow 8% and its share to rise from 10% to 11%. It forecasts sales of 1.1 lakh units, sets area quotas that add up to this, and budgets for the extra salespeople.
+
+> **Remember:** forecast = "how much will the market buy"; quota = "how much must each person sell"; budget = "how much can we spend to get it".
+
+### Sales Quota, Budget and Analysis
+**In one line:** A quota is a target for a person or territory, a budget is a plan of sales and expenses, and sales analysis studies past sales to learn where to improve.
+
+**Explained.** These three tools control the sales effort. Quotas give direction, budgets keep spending in check, and analysis tells what is working.
+
+**Key points**
+- **Types of quota**: sales volume, sales value, profit (gross margin), activity (calls, demonstrations, new accounts) and combination quotas.
+- **Purposes**: motivate, control, measure and decide incentives.
+- **Good quota**: achievable but challenging, fair across territories, clear and set with the salesperson's input.
+- **Sales budget**: expected sales for the period and the selling expenses (salaries, travel, promotion) allowed.
+- **Sales analysis**: breaking sales down by product, area, customer, salesperson and time to find strong and weak spots. It uses sales reports and invoices.
+- **Cost analysis**: compares selling cost with sales, such as the selling expense ratio = selling cost / sales.
+
+> **Mistake:** a quota that is too high demotivates; one that is too low wastes potential. Say that it must be realistic.
+
+> **Exam answer (5 marks):** meaning + 3 types + 3 features of a good quota.
+
 ---
 
 ## Unit II: Sales Organisation and Relationship
@@ -224,6 +261,37 @@ Typical hierarchy: **Chief Sales Executive / Vice-President (Sales)** -> **Gener
 > **Example:** HUL's Project Shakti (started in 2000) trains rural women to sell its products in villages. It shows a company building a distribution network by supporting the people in it.
 
 > **Mistake:** many students treat the dealer as a mere buyer. The syllabus expects the "partner" view: support, fair margins and conflict handling.
+
+### Sales and Marketing Coordination
+**In one line:** Sales and marketing must work as one team, because marketing builds demand and sales converts it into orders.
+
+**Explained.** In many companies the two departments quarrel. Marketing says sales do not follow the plan; sales says marketing does not understand the field. Good coordination removes the friction and improves results.
+
+**Key points**
+- **Where they differ**: marketing is long term, strategic and market oriented; sales is short term, tactical and customer oriented.
+- **Common conflicts**: targets and pricing, product mix, lead quality, customer complaints, sharing of credit.
+- **Ways to coordinate**: shared goals and rewards, joint planning meetings, regular information sharing, a common customer database (CRM), rotating staff between the two roles and a clear process for handing over leads.
+- **Benefits**: better forecasts, faster feedback from customers, higher conversion of leads and lower cost.
+
+> **Example:** A company runs a festival ad campaign (marketing). Sales is told the dates and offers in advance and stocks dealers beforehand, so when the ad runs, customers find the product in the shop.
+
+> **Remember:** Marketing creates the leads; sales closes them; both measure the same revenue.
+
+### Designing a Sales Organisation
+**In one line:** A sales organisation should be designed according to the company's goals, products, customers, markets and resources.
+
+**Explained.** There is no single best structure. The right design depends on the firm's situation.
+
+**Key points**
+1. **Objectives**: growth or profit goals decide how big and strong the force must be.
+2. **Product range**: many technical products suggest product-based teams; one product suggests a territory-based force.
+3. **Customer types**: separate teams for retail, institutional and export customers if their needs differ.
+4. **Market spread**: a wide market needs regional and area offices.
+5. **Channels used**: heavy use of dealers reduces the field force needed.
+6. **Competition**: strong rivals may need specialist or key account teams.
+7. **Resources and flexibility**: money, trained people, and the ability to change when the market changes.
+
+> **Exam answer (6 marks):** list 5 factors, explain each in one line, and add a line that a good structure has clear authority, no overlap and low cost per call.
 
 ---
 
@@ -455,6 +523,44 @@ Other types: inside vs outside salespeople, key account managers, and retail, wh
 
 > **Remember:** an exhibition succeeds in the follow-up. Collect every visitor's details and contact them within days.
 
+### Salesmanship, Advertising and Publicity
+**In one line:** Salesmanship is personal selling, advertising is paid mass communication and publicity is free media coverage; the three together move a customer from awareness to purchase.
+
+**Explained.** Advertising makes people aware and interested, publicity builds image and trust, and salesmanship closes the sale and builds a relationship.
+
+| Basis | Salesmanship | Advertising | Publicity |
+|-------|--------------|-------------|-----------|
+| Type | Personal, face to face | Impersonal, mass | Impersonal, news-based |
+| Paid by | Firm pays the salesperson | Sponsor pays for space or time | Usually free |
+| Message control | Flexible, two-way | Fixed, one-way | None; the media decides |
+| Feedback | Immediate | Slow | Slow |
+| Cost per contact | High | Low | Very low |
+| Credibility | High with trust | Medium | High, as news |
+
+> **Remember:** AIDAS in a sale: advertising gives **A**ttention and **I**nterest; the salesperson builds **D**esire and gets **A**ction; service gives **S**atisfaction.
+
+### Understanding Different Types of Buyers
+**In one line:** Buyers differ in nature, and a good salesperson changes the style of selling to suit each type.
+
+**Explained.** Two customers asking for the same product may behave in different ways. Reading the type helps to respond well.
+
+**Key points**
+
+| Buyer type | Behaviour | How to handle |
+|------------|-----------|---------------|
+| Talkative | Chats a lot, goes off topic | Listen politely, guide back to the product |
+| Silent | Says little | Ask open questions, watch signals |
+| Indecisive | Cannot choose | Reduce choices, suggest the best option |
+| Aggressive | Argues, challenges | Stay calm, use facts, do not argue |
+| Price-conscious | Asks for a discount | Stress value, show total benefit, offer an EMI or pack |
+| Know-all | Claims to know everything | Respect his or her view, add new information gently |
+| Friendly | Open and warm | Build rapport, do not waste time |
+
+- **Buying signals**: asking about price, delivery or warranty; touching or trying the product; asking others for their opinion; nodding.
+- **Golden rule**: sell benefits, not just features.
+
+> **Exam answer (5 marks):** list 4 buyer types with one line each on how to handle them.
+
 ---
 
 ## Unit IV: Distribution Network Management
@@ -549,6 +655,38 @@ For **industrial goods**: Producer -> Industrial user (direct) or Producer -> In
 
 > **Why:** the total-cost idea matters because a cheaper, slower mode (rail) may save transport cost but raise inventory cost and lose sales; the cheapest part is not always the cheapest system.
 
+### Intensive, Selective and Exclusive Distribution
+**In one line:** These are three policies about how many outlets to use: as many as possible, a few chosen, or only one in an area.
+
+**Explained.** The right policy depends on the product, its price, the image the company wants and the buying habits of customers.
+
+| Basis | Intensive | Selective | Exclusive |
+|-------|-----------|-----------|-----------|
+| Number of outlets | Maximum | Some chosen | One per area |
+| Product type | Convenience goods | Shopping goods | Specialty and luxury |
+| Control by producer | Low | Medium | High |
+| Cost of distribution | High in total | Medium | Low per outlet |
+| Brand image | Mass | Balanced | Premium |
+| Example | Soap, biscuits, cold drinks | Clothes, electronics | Luxury cars, designer wear |
+
+> **Remember:** the more costly and special the product, the fewer the outlets.
+
+> **Exam answer (6 marks):** define the three, give the table and one example each.
+
+### Channel Conflict, Franchising and VMS
+**In one line:** Channel conflict is a quarrel among channel members; franchising and vertical marketing systems are ways to organise the channel so there is less conflict and more control.
+
+**Explained.** A channel has many members with different aims. A producer wants volume and low margins, a dealer wants high margins and exclusive rights.
+
+**Key points**
+- **Types of conflict**: *vertical* (between levels, such as the manufacturer and the dealer), *horizontal* (among members at the same level, such as two dealers), and *multi-channel* (online versus offline prices).
+- **Causes**: unclear territories, unfair margins, different goals, poor communication and direct selling by the producer.
+- **Remedies**: clear contracts, fair and well-known margins, dealer councils, joint planning, training and a neutral way to settle disputes.
+- **Franchising**: the owner (franchisor) allows another party (franchisee) to use its brand and system for a fee or royalty. Examples: McDonald's, Domino's, Titan World.
+- **Vertical marketing system (VMS)**: producer, wholesaler and retailer work as one unit. Types: corporate (one owner), contractual (franchise), administered (a strong leader).
+
+> **Example:** a company that sells a phone cheaper online than its dealers can sell it will anger dealers. Matching prices or giving them an online-only model reduces the conflict.
+
 ---
 
 ## Unit V: Sales Force Management
@@ -629,6 +767,39 @@ A good plan should be **simple, fair, flexible, economical, and linked to perfor
 > **Why:** most firms choose the combination because it balances the weakness of each pure method: the security of salary and the drive of commission.
 
 > **Exam answer (8 marks):** objectives, a table of the five methods with merits and demerits, non-financial motivation and the features of a good plan.
+
+### Motivation and Evaluation of the Sales Force
+**In one line:** Motivation gives salespeople the will to perform, and evaluation measures how well they have done so that rewards and help can be given fairly.
+
+**Explained.** Salespeople work alone, face rejection and have targets. They need both money and encouragement.
+
+**Key points**
+- **Financial motivators**: salary, commission, bonus, incentives, allowances, a drawing account and fringe benefits.
+- **Non-financial motivators**: recognition, praise, promotion and career growth, status titles, job security, a good boss, sales contests and meetings, training and trips.
+- **Needs link (Maslow)**: pay meets lower needs; recognition and growth meet higher ones.
+- **Evaluation steps**: set standards, gather data (reports, customer feedback), compare actual with standard, discuss it with the salesperson, take action (reward, train, transfer).
+- **Criteria**
+  - *Output*: sales volume and value, new accounts, market share, profit.
+  - *Input*: number of calls, demonstrations, reports, days worked.
+  - *Qualitative*: product knowledge, attitude, customer relations.
+  - *Cost*: selling expense ratio, cost per call.
+
+> **Mistake:** judging only by sales volume. A person in a weak territory may be doing very well compared with the potential.
+
+### Sales Territory and Expense Control
+**In one line:** A sales territory is the group of customers or area given to one salesperson, and expense control keeps travel and selling costs within limits.
+
+**Explained.** Good territories help with coverage, fair targets and lower travel cost.
+
+**Key points**
+- **Reasons for territories**: cover the market fully, cut overlapping, fix responsibility, reduce travel time and build local relations.
+- **Steps in designing**: choose the basic unit (city, district), estimate the potential of each unit, combine units into territories of **equal workload and potential**, assign people, and review each year.
+- **Routing**: planning the order of visits to cut travel (call frequency based on customer importance).
+- **Expense control**: budgets, fixed daily allowances, expense reports with proof, approval limits, and comparing expenses with sales.
+
+> **Example:** A city with 400 shops is split into 4 beats of 100 shops each, so every salesperson visits the same number of shops and travel is minimised.
+
+> **Exam answer (5 marks):** meaning + 4 reasons + design steps in a line each.
 
 ---
 

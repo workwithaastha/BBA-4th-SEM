@@ -110,6 +110,40 @@ Stages covered: **pre-purchase** (need, search, evaluation), **purchase** (choic
 
 > **Remember:** secondary first (cheap and fast), primary only for what is missing. Qualitative = WHY, quantitative = HOW MANY.
 
+### Market Segmentation and Consumer Behaviour
+**In one line:** Market segmentation divides a market into groups of buyers with similar needs, so a firm can serve each group better.
+
+**Explained.** No firm can please everyone. Studying consumer behaviour shows how buyers differ, and segmentation turns those differences into target groups.
+
+**Key points**
+- **Bases of segmentation**
+  - *Geographic*: region, city size, climate (woollens in the north).
+  - *Demographic*: age, gender, income, family size, occupation, education.
+  - *Psychographic*: lifestyle, personality, values.
+  - *Behavioural*: benefits sought, usage rate, loyalty, occasion.
+- **Requirements of a good segment**: measurable, big enough, reachable, different from other segments and stable.
+- **Targeting and positioning**: after segmenting, choose the segment(s) to serve and create a clear image for them.
+
+> **Example:** Parle sells Parle-G for mass, price-conscious buyers and Hide and Seek for those wanting a premium treat; same company, different segments.
+
+> **Remember:** Segment, Target, Position (STP).
+
+### Types of Buying Behaviour
+**In one line:** Buying behaviour differs according to how involved the buyer is and how different the brands are: complex, dissonance-reducing, habitual and variety-seeking.
+
+**Explained.** A person spends weeks choosing a car but seconds choosing salt. The marketing approach must match the behaviour.
+
+| Type | Involvement | Brand differences | Example | What the marketer does |
+|------|-------------|-------------------|---------|------------------------|
+| Complex buying | High | Large | Car, laptop | Give detailed information, demos, reviews |
+| Dissonance-reducing | High | Small | Mattress, tiles | After-sales reassurance, warranty |
+| Habitual buying | Low | Small | Salt, sugar | Repeat ads, price offers, good shelf space |
+| Variety-seeking | Low | Large | Snacks, soft drinks | Keep stock, give trial offers, many flavours |
+
+- **Involvement** depends on price, risk, personal importance and how often it is bought.
+
+> **Exam answer (6 marks):** the table plus one line of marketing action per type.
+
 ---
 
 ## Unit II: Consumer Models
@@ -209,6 +243,39 @@ Shows the firm and consumer as an interacting system.
 | EKB | Step-by-step decision process | Information processing |
 
 > **Mistake:** writing the models as plain paragraphs. Always draw the diagram: examiners award separate marks for the diagram.
+
+### The Learning (Pavlovian) Model
+**In one line:** The learning model says buying behaviour is learned through drive, cue, response and reinforcement.
+
+**Explained.** Ivan Pavlov showed that a dog learns to salivate at a bell if the bell is always followed by food. In the same way, buyers learn habits through repeated rewards.
+
+**Key points**
+1. **Drive**: a strong inner need that pushes action (hunger, thirst, need for status).
+2. **Cue**: a signal in the environment that tells when and where to act (an ad, a shop display, a jingle).
+3. **Response**: what the buyer does (buys the product).
+4. **Reinforcement**: the reward (taste, satisfaction) that makes the response likely to happen again.
+- **Repetition** strengthens learning, so ads are repeated.
+- **Marketing use**: jingles, loyalty points, free samples and brand reminders.
+- **Limitation**: treats the buyer as passive and ignores thinking, culture and social influence.
+
+> **Example:** A child sees an ice cream truck's music (cue), feels the urge for something cold (drive), buys a cone (response) and enjoys it (reinforcement). Next time the music alone makes the child want ice cream.
+
+### Which Model Explains What?
+**In one line:** Each consumer model explains a different side of buying, so marketers choose the one that fits the product and the situation.
+
+**Explained.** None of the models is complete on its own. A smart marketer uses them as lenses.
+
+| Model | Best at explaining | Example product |
+|-------|--------------------|-----------------|
+| Economic | Price-sensitive, planned buying | Petrol, groceries in bulk |
+| Learning | Habits and brand loyalty | Toothpaste, tea |
+| Psychoanalytic | Hidden motives and symbols | Perfume, luxury cars |
+| Sociological | Status and group influence | Fashion, smartphones |
+| Howard-Sheth | Repeat purchases and brand choice | Durable goods |
+| Nicosia | Effect of company messages | New product launches |
+| EKB | Step-by-step high-involvement decisions | House, laptop |
+
+> **Exam tip:** In a comparison question, write the one-line idea, the main thinker, the strength and the limitation of each model.
 
 ---
 
@@ -377,6 +444,41 @@ Marketing use: brands, clothes, cars and gadgets work as symbols; ads promise a 
 
 > **Remember:** Actual / Ideal / Social / Ideal-social / Extended. Two questions: "Who am I?" and "Who do I want to be, and who do I want others to think I am?"
 
+### Motivation: Process, Types and Conflicts
+**In one line:** Motivation is the inner force that moves a person to act so as to satisfy a need.
+
+**Explained.** Buying starts with an unsatisfied need. The need creates tension; the tension becomes a drive; the drive pushes the person toward a goal; reaching the goal reduces the tension. New needs then arise, so the cycle continues.
+
+**Key points**
+- **Process**: unmet need -> tension -> drive -> behaviour -> goal reached -> tension reduced.
+- **Types of motives**: rational (price, quality) and emotional (pride, fear, love); primary (hunger) and selective (brand choice); conscious and hidden.
+- **Maslow's hierarchy**: physiological, safety, social, esteem, self-actualisation. A higher need matters only after the lower ones are met.
+- **Motivational conflict**
+  - *Approach-approach*: choose between two good options (two good phones).
+  - *Approach-avoidance*: one option with a good and a bad side (tasty but costly).
+  - *Avoidance-avoidance*: choose between two bad options (pay for repair or buy a new product).
+- **Marketing use**: offers such as EMI, free trial and money-back reduce conflict.
+
+> **Example:** A bank advertises home loans by showing a happy family. The appeal is to the safety and social needs, not only to the interest rate.
+
+> **Remember:** "Need, Tension, Drive, Action, Relief".
+
+### Brand Loyalty and Brand Personality
+**In one line:** Brand loyalty is steady repeat buying of one brand, and brand personality is the set of human traits people see in a brand.
+
+**Explained.** Loyal customers are the most valuable because they buy again, pay a little more and recommend the brand.
+
+**Key points**
+- **Reasons for loyalty**: satisfaction, trust, habit, switching cost, emotional connect and rewards.
+- **Levels**: no loyalty, habitual, satisfied, committed (ready to pay more and advocate).
+- **Building loyalty**: consistent quality, loyalty programmes, good service, personal communication and a clear brand story.
+- **Brand personality**: traits such as sincere (Amul), exciting (Red Bull), competent (Tata), rugged (Royal Enfield) and sophisticated (Titan).
+- **Self-concept link**: people buy brands that fit the person they are or wish to be.
+
+> **Example:** A customer who has used the same toothpaste for 10 years without checking other brands shows habitual loyalty. A customer who queues for the newest phone shows committed loyalty.
+
+> **Exam answer (5 marks):** meaning + 4 reasons + 3 ways to build loyalty.
+
 ---
 
 ## Unit IV: Influences and Consumer Decision Making
@@ -501,6 +603,37 @@ Factors affecting the process: involvement level, risk, time, situation, mood, m
 > **Example:** A food delivery order arrives in 20 minutes when you were told 40: delighted. It arrives in 60 minutes: dissatisfied. The food and price were the same; only the expectation changed.
 
 > **Remember:** Satisfaction = Performance minus Expectation. Beat the expectation and the customer is delighted.
+
+### Opinion Leaders and Word of Mouth
+**In one line:** An opinion leader is a person whose views influence the buying choices of others, and word of mouth is the informal sharing of such opinions.
+
+**Explained.** People trust friends and experts more than ads. The opinion leader is the person others ask: "Which phone should I buy?"
+
+**Key points**
+- **Features of opinion leaders**: product knowledge, credibility, social contacts, interest in the product and early adoption.
+- **Two-step flow**: information goes from media to opinion leaders and from them to the rest.
+- **Types today**: friends, family elders, doctors, teachers, celebrities, bloggers and social media influencers.
+- **Why word of mouth is powerful**: it is trusted, free, personal and persuasive.
+- **Marketing use**: give free samples or early access to leaders, referral rewards, reviews and testimonials, influencer campaigns.
+- **Negative word of mouth** spreads faster than positive, so handling complaints quickly is important.
+
+> **Example:** A student's senior recommends a laptop brand after using it for two years. Many juniors buy the same brand, though they never saw an advertisement.
+
+### Impulse Buying and Post-purchase Dissonance
+**In one line:** Impulse buying is unplanned buying triggered at the point of sale, and post-purchase dissonance is the doubt a buyer feels after a big decision.
+
+**Explained.** Both happen at the edges of the decision process: one skips the planning, the other worries after the purchase.
+
+**Key points**
+- **Causes of impulse buying**: attractive display, discount, mood, checkout counter products, music and smell in the shop, free gifts, easy payment.
+- **Marketer's use**: place small items near billing, give "buy 1 get 1" offers, use eye-level shelves and limited-time offers.
+- **Dissonance**: it is stronger when the purchase is costly, hard to reverse, important and has attractive alternatives.
+- **Ways to reduce it (by the buyer)**: look for positive reviews, praise own choice, avoid new comparisons.
+- **Ways to reduce it (by the firm)**: thank-you messages, warranty and return policy, follow-up calls, user guides and a helpline.
+
+> **Mistake:** do not confuse **cognitive dissonance** (inner doubt after buying) with **buyer's remorse for a bad product**. Dissonance can occur even if the product is fine.
+
+> **Exam answer (5 marks):** define dissonance, give 3 causes and 3 ways to reduce it.
 
 ---
 
@@ -647,6 +780,46 @@ Factors affecting the process: involvement level, risk, time, situation, mood, m
 > **Example:** An empty flight seat or an empty hotel room cannot be sold tomorrow: that is perishability. Airlines respond with dynamic pricing and early-booking offers to fill seats.
 
 > **Remember:** IIVP = Intangibility, Inseparability, Variability, Perishability. RATER = Reliability, Assurance, Tangibles, Empathy, Responsiveness. 7 Ps = 4 Ps + People, Process, Physical evidence.
+
+### Supplier Selection and Vendor Rating
+**In one line:** Industrial buyers choose suppliers on many criteria and keep a rated list of approved vendors.
+
+**Explained.** A wrong supplier can stop an entire factory, so organisations choose carefully and review suppliers regularly.
+
+**Key points**
+- **Selection criteria**: quality, price and total cost, delivery reliability, technical ability, service and warranty, financial stability, reputation, flexibility, credit terms and ethics.
+- **Steps**: identify the need, prepare specifications, search for suppliers, request quotations, evaluate, negotiate and select, place the order, then review performance.
+- **Vendor rating**: score each supplier on quality, price, delivery and service for each order. Total points place the supplier in a grade (A, B, C).
+- **Single vs multiple sourcing**: one supplier gives lower cost and a close tie; many suppliers reduce the risk of a stoppage.
+- **Make or buy** decisions come before supplier selection.
+
+| Criterion | Weight | Supplier X | Supplier Y |
+|-----------|--------|------------|------------|
+| Quality | 40% | 8 | 9 |
+| Price | 30% | 9 | 7 |
+| Delivery | 20% | 7 | 8 |
+| Service | 10% | 6 | 8 |
+| **Weighted score** | | 7.9 | 8.1 |
+
+(X: 3.2 + 2.7 + 1.4 + 0.6 = 7.9. Y: 3.6 + 2.1 + 1.6 + 0.8 = 8.1. Supplier Y is chosen.)
+
+### Tenders, Quotations and Negotiation
+**In one line:** In organisational buying, goods are often bought through tenders and quotations and then fixed through negotiation.
+
+**Explained.** Because the value is large and public money may be involved, buying follows rules that give all suppliers a fair chance.
+
+**Key points**
+- **Quotation**: a supplier's written price offer for specified goods; used for routine or small buys.
+- **Tender**: a formal invitation to submit sealed bids; used by government and big firms. Types: open tender, limited tender and single tender.
+- **RFP (request for proposal)**: asks suppliers to propose how they would solve a complex need, not just price an item.
+- **Evaluation**: technical bid first, then price bid; the lowest qualified bid (L1) usually wins.
+- **Negotiation**: discussion of price, delivery, payment terms and service; the aim is a win-win deal and a long-term relationship.
+- **Contract**: records quantity, quality, price, delivery date, penalties and warranty.
+- **Reciprocity and leasing**: buying from firms that buy from you, and renting equipment instead of buying.
+
+> **Example:** A hospital invites tenders for 20 ventilators. Five firms bid; two pass the technical check; the lower price among them wins, after negotiation on installation and training.
+
+> **Exam answer (5 marks):** explain quotation, tender and RFP with one line each and the steps of evaluation.
 
 ---
 

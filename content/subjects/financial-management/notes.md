@@ -114,6 +114,46 @@ Both give the same total profit, yet **A is better** because the money arrives e
 
 > **Mistake:** using the same rate and period for both. In an annuity, n is the number of payments and r is the rate per period.
 
+### Agency Problem and Corporate Governance
+**In one line:** The agency problem is the conflict that arises when managers (agents) run a company for shareholders (principals) but act in their own interest.
+
+**Explained.** Shareholders own the firm but managers run it. Managers may prefer big offices, safe decisions or short-term bonuses over what is best for shareholders. This costs the owners money.
+
+**Key points**
+- **Parties**: principal (shareholders) and agent (management); also lenders versus shareholders, where shareholders may take risky projects that harm lenders.
+- **Agency costs**: monitoring cost (audits, reports), bonding cost (guarantees) and residual loss (value lost anyway).
+- **Remedies**
+  - Link pay to performance: **stock options** and bonuses tied to share price.
+  - Strong board with **independent directors** and audit committees.
+  - Threat of takeover if the share price is low.
+  - Disclosure, shareholder voting and regulations such as SEBI rules and the Companies Act.
+- **Corporate governance**: the system of rules and practices by which a company is directed and controlled, to be fair, transparent and accountable.
+
+> **Example:** a manager rejects a profitable but risky project to protect his own job. Shareholders lose a good chance. Stock options make him share the gain and so reduce this problem.
+
+> **Remember:** agency problem = owner vs manager; remedy = align pay with shareholder wealth.
+
+### Annuity, Perpetuity and the Rule of 72
+**In one line:** An annuity is a series of equal payments for a fixed time, a perpetuity goes on forever, and the rule of 72 is a quick way to estimate how long money takes to double.
+
+**Explained.** Many real payments such as EMIs, rent and pensions are equal payments, so we need short formulas for their values.
+
+**Key points**
+- **Ordinary annuity**: payments at the **end** of each period. **Annuity due**: at the **start**.
+- **Future value of annuity** = A x [((1 + r)^n - 1) / r].
+- **Present value of annuity** = A x [(1 - (1 + r)^-n) / r].
+- **Perpetuity**: PV = A / r. A growing perpetuity: PV = A1 / (r - g).
+- **Rule of 72**: years to double = 72 / interest rate (%).
+- **Effective rate** with m compoundings a year = (1 + r/m)^m - 1.
+
+> **Example 1:** Rs 5,000 saved at the end of every year for 4 years at 10%. FV = 5,000 x [(1.10^4 - 1) / 0.10] = 5,000 x 4.641 = **Rs 23,205**.
+
+> **Example 2:** a scholarship pays Rs 12,000 a year forever. At 8%, PV = 12,000 / 0.08 = **Rs 1,50,000**.
+
+> **Example 3:** at 9%, money doubles in about 72 / 9 = **8 years**.
+
+> **Mistake:** using the annuity formula for annuity due without adjusting. For annuity due multiply the ordinary annuity value by (1 + r).
+
 ---
 
 ## Unit II: Capital Structure Planning
@@ -223,6 +263,40 @@ Both give the same total profit, yet **A is better** because the money arrives e
 
 > **Exam answer (8 marks):** one paragraph for each theory with its main idea and the shape of the WACC curve, assumptions of MM, and a final comparison table.
 
+### Leverage: Operating, Financial and Combined
+**In one line:** Leverage is the use of fixed costs to magnify the effect of a change in sales on profit; it is of three kinds: operating, financial and combined.
+
+**Explained.** A firm with high fixed costs has a high break-even point, but once sales pass it, each extra rupee of sales gives a large increase in profit. The same happens with fixed interest on debt. It works in both directions: gains are bigger, and so are losses.
+
+**Key points**
+
+| Type | Cause | Formula | Risk it measures |
+|------|-------|---------|------------------|
+| Operating leverage (DOL) | Fixed operating cost | Contribution / EBIT | Business risk |
+| Financial leverage (DFL) | Fixed financial cost (interest, preference dividend) | EBIT / (EBIT - Interest) | Financial risk |
+| Combined leverage (DCL) | Both | DOL x DFL = Contribution / (EBIT - Interest) | Total risk |
+
+> **Example:** Sales Rs 10,00,000; variable cost Rs 6,00,000; fixed cost Rs 2,00,000; interest Rs 50,000.
+> Contribution = 4,00,000; EBIT = 2,00,000. DOL = 4,00,000 / 2,00,000 = **2**. EBT = 1,50,000. DFL = 2,00,000 / 1,50,000 = **1.33**. DCL = 2 x 1.33 = **2.67**.
+> A 10% rise in sales gives about a 26.7% rise in EPS.
+
+> **Remember:** operating leverage is about the top of the income statement (sales to EBIT); financial leverage is about the bottom (EBIT to EPS).
+
+### EBIT-EPS Analysis
+**In one line:** EBIT-EPS analysis compares financing plans by showing the earnings per share each gives at different levels of EBIT, and finds the indifference point.
+
+**Explained.** A firm needs money and can raise it by issuing shares (no interest, but more shares) or by taking debt (interest, but fewer shares). Which gives higher EPS depends on how much EBIT the firm earns.
+
+**Key points**
+- **EPS** = (EBIT - Interest) x (1 - tax) / number of shares.
+- **Indifference point**: the EBIT at which two plans give the same EPS. Above it, the plan with more debt gives higher EPS; below it, the equity plan is better.
+- **Use**: choosing the financing mix when EBIT is expected to be steady and high.
+- **Limit**: looks only at EPS, not at risk or share price.
+
+> **Example:** Plan A: 10,000 shares. Plan B: 5,000 shares and Rs 5,00,000 debentures at 10% (interest Rs 50,000). Set EBIT / 10,000 = (EBIT - 50,000) / 5,000. Solving: **EBIT = Rs 1,00,000**. At that level, EPS is Rs 10 in both plans.
+
+> **Exam answer (8 marks):** formula, meaning of the indifference point, the numerical above and the decision rule.
+
 ---
 
 ## Unit III: Management of Fixed Capital
@@ -319,6 +393,39 @@ Both give the same total profit, yet **A is better** because the money arrives e
 > **Example:** A new smartphone launch may earn very high returns if it sells well and a loss if it does not. The firm uses a higher discount rate than for a routine machine replacement.
 
 > **Remember:** Risk = known odds (like a die). Uncertainty = unknown odds.
+
+### Capital Rationing and the Profitability Index
+**In one line:** Capital rationing means the firm has limited funds, so it must choose the best set of projects, and the profitability index helps to rank them.
+
+**Explained.** Often the company has more good projects than money. Choosing by NPV alone may favour one big project, while a combination of smaller projects may give more total NPV from the same money.
+
+**Key points**
+- **Profitability index (PI)** = PV of cash inflows / initial investment. Accept if PI > 1.
+- **Ranking**: arrange projects in descending order of PI and take them until the funds run out.
+- **Reasons for rationing**: internal limits set by management, or external limits such as borrowing restrictions.
+- **Mutually exclusive projects**: only one of them can be chosen (two machines for the same job).
+- **Independent projects**: each can be accepted or rejected on its own.
+
+> **Example:** Funds Rs 5,00,000. Project X costs 3,00,000 with PV of inflows 4,20,000 (PI 1.40). Project Y costs 2,00,000 with PV 3,20,000 (PI 1.60). Both fit and both are accepted; if only Rs 3,00,000 were available, Y (PI 1.60) is preferred first.
+
+> **Remember:** under rationing, think "bang per buck": PI, not just NPV.
+
+### Common Mistakes in Capital Budgeting
+**In one line:** Wrong cash flow estimates, ignoring time value and counting irrelevant costs are the most common errors in capital budgeting.
+
+**Explained.** A good method is useless with wrong inputs. Always check what you are counting.
+
+**Key points**
+1. **Counting sunk costs**: money already spent (past research) cannot be recovered; ignore it.
+2. **Ignoring opportunity cost**: if the project uses a building that could be rented out, the lost rent is a cost.
+3. **Using profit instead of cash flow**: depreciation is not a cash outflow; add it back after tax.
+4. **Forgetting working capital**: stock and debtors needed for the project are an investment and are recovered at the end.
+5. **Ignoring tax and inflation.**
+6. **Mixing nominal cash flows with a real discount rate.**
+7. **Using payback alone**: it ignores time value and later cash flows.
+8. **Ignoring risk**: use a higher discount rate, sensitivity or scenario analysis.
+
+> **Exam answer (5 marks):** list five errors with a line each; start with "use incremental cash flows only".
 
 ---
 
@@ -499,6 +606,44 @@ Working capital = 24,00,000 x 105 / 360 = **Rs 7,00,000**.
 
 > **Remember:** Cash = Baumol. Debtors = extra contribution vs extra cost. Stock = EOQ and ABC. Creditors = take the discount if the effective cost is higher than a loan.
 
+### Cash Management Models
+**In one line:** Cash management models such as Baumol and Miller-Orr help to decide how much cash to hold so as to balance the cost of running out against the cost of idle money.
+
+**Explained.** Too little cash risks failing to pay bills; too much cash earns no interest. The Baumol model treats cash like inventory; the Miller-Orr model is for uneven cash flows.
+
+**Key points**
+- **Baumol model**: cash is used evenly and is topped up by selling securities. Optimum cash per transaction **C = sqrt(2 x T x F / K)**, where T = total cash need for the period, F = cost per transaction and K = interest rate on securities.
+- **Assumptions of Baumol**: steady demand for cash, known and constant costs, no cash receipts during the period.
+- **Miller-Orr model**: sets a **lower limit** (safety), an **upper limit** and a **return point**. When cash touches the upper limit, buy securities down to the return point; when it touches the lower limit, sell securities up to the return point.
+- **Other techniques**: cash budget, lock-box system, concentration banking, delaying payments within terms and investing surplus in short-term securities.
+
+> **Example:** T = Rs 12,00,000 a year; F = Rs 100; K = 10%. C = sqrt(2 x 12,00,000 x 100 / 0.10) = sqrt(2,40,00,00,000) = **about Rs 48,990**. Number of transactions = 12,00,000 / 48,990 = about 24 a year.
+
+> **Mistake:** forgetting that K is a rate (0.10), not 10.
+
+### Short-term Sources of Finance and Working Capital Ratios
+**In one line:** Working capital is financed by trade credit, bank borrowing and similar short-term sources, and its health is judged by ratios such as the current ratio and the inventory turnover.
+
+**Explained.** A firm must know where its short-term money comes from and whether it is using it well.
+
+**Key points**
+- **Sources**: *trade credit* (buying on credit), outstanding expenses, customer advances, **bank overdraft**, **cash credit**, bills discounting, commercial paper, factoring, and short-term loans.
+- **Matching principle**: finance permanent needs with long-term funds and seasonal needs with short-term funds.
+- **Current ratio** = Current assets / Current liabilities (ideal about 2 : 1).
+- **Quick ratio** = (Current assets - Inventory) / Current liabilities (ideal about 1 : 1).
+- **Inventory turnover** = Cost of goods sold / Average inventory.
+- **Debtors turnover** = Credit sales / Average debtors; average collection period = 365 / debtors turnover.
+- **Creditors turnover** helps to see how long the firm takes to pay.
+
+| Ratio | Tells you about | Healthy sign |
+|-------|-----------------|--------------|
+| Current ratio | Short-term solvency | About 2 |
+| Quick ratio | Immediate liquidity | About 1 |
+| Inventory turnover | Stock efficiency | High (for the industry) |
+| Collection period | Credit control | Short |
+
+> **Remember:** the quick ratio removes inventory because stock is the slowest asset to turn into cash.
+
 ---
 
 ## Unit V: Management of Earnings (Dividend Decision)
@@ -603,6 +748,44 @@ Symbols: P = market price per share, D = dividend per share, E = earnings per sh
 > **Example:** Many large companies pay an interim dividend during the year and a final dividend after the annual accounts are approved.
 
 > **Mistake:** bonus shares do not bring in cash. They capitalise reserves and increase the number of shares, but the total wealth of the shareholder does not change.
+
+### Bonus Shares, Stock Split and Buyback
+**In one line:** Bonus shares, stock splits and buybacks are ways of changing the number of shares or returning money to shareholders without a normal cash dividend.
+
+**Explained.** Companies use these to reward shareholders, make shares more affordable or return extra cash.
+
+**Key points**
+
+| Item | What happens | Cash flow | Effect on share capital |
+|------|--------------|-----------|-------------------------|
+| Bonus issue | Free shares from reserves | None | Rises; reserves fall |
+| Stock split | Face value divided (Rs 10 to Rs 2) | None | Unchanged; more shares |
+| Buyback | Company buys its own shares | Cash goes out | Falls |
+| Cash dividend | Cash paid | Cash goes out | Unchanged; reserves fall |
+
+- **Why bonus**: show confidence, conserve cash, bring share price into a trading range and increase liquidity.
+- **Why buyback**: return surplus cash, lift EPS, support the share price and signal that shares are undervalued.
+- **Wealth effect**: after a bonus, the share price falls in proportion, so a holder's total wealth does not change.
+
+> **Example:** 1,00,000 shares of Rs 10, reserves Rs 5,00,000, a 1 : 5 bonus. New shares = 20,000. Share capital = Rs 12,00,000; reserves = Rs 3,00,000. If the price was Rs 60, it becomes about **Rs 50**: 60 x 1,00,000 / 1,20,000.
+
+> **Mistake:** calling a bonus issue a "dividend". No cash is paid; it is capitalisation of reserves.
+
+### Dividend Policy in Practice: Clientele and Signalling
+**In one line:** Different investors like different payout levels (the clientele effect), and a change in dividend is read by the market as a message from management (the signalling effect).
+
+**Explained.** Pure theory says dividends should not matter, but in practice they do because of taxes, information and investor needs.
+
+**Key points**
+- **Clientele effect**: retired people and income funds prefer high, steady dividends; young, high-income investors prefer capital gains. Firms attract the group that matches their policy, so changing policy suddenly can upset holders.
+- **Signalling effect**: an increase in dividend says "we expect higher earnings"; a cut says "trouble ahead". Managers therefore avoid cutting dividends.
+- **Stability**: firms prefer a steady or gently rising dividend, not one that moves with profit every year.
+- **Policies**: constant DPS, constant payout ratio, and a small regular dividend plus an extra one in good years.
+- **Other factors**: liquidity, growth needs, debt repayments, control, tax rules and legal limits.
+
+> **Example:** a company that always paid Rs 4 a share announces Rs 6. The share price rises because the market takes it as a sign of strong future earnings.
+
+> **Exam answer (6 marks):** define both effects, give one example each and one factor from the determinants of dividend policy.
 
 ---
 

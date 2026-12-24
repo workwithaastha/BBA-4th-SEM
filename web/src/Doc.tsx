@@ -2,7 +2,8 @@ import Markdown from 'react-markdown'
 import { Children, isValidElement, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import remarkGfm from 'remark-gfm'
-import { getNb, getRead, setRead, toggleNb } from './store'
+import { getNb, getRead, getRem, getUnd, setRead, setRem, setUnd, toggleNb } from './store'
+import { SectionCheck, UnitCheck } from './Revise'
 import Icon from './Icon'
 
 const Quote = ({ children }: { children?: ReactNode }) => <aside className={`callout ${kindOf(firstStrong(children))}`}>{children}</aside>
@@ -83,6 +84,8 @@ export default function Doc({ text, toc = false, save }: { text: string; toc?: b
   const [one, setOne] = useState(false)
   const [cur, setCur] = useState(0)
   const [read, setReadState] = useState<string[]>(() => (save ? getRead(save.slug) : []))
+  const [und, setUndState] = useState(() => (save ? getUnd(save.slug) : {}))
+  const [rem, setRemState] = useState(() => (save ? getRem(save.slug) : {}))
   const [active, setActive] = useState('')
   const [scroll, setScroll] = useState(0)
   const parts = useMemo(() => split(text), [text])
@@ -98,6 +101,17 @@ export default function Doc({ text, toc = false, save }: { text: string; toc?: b
       /* ignore */
     }
   }
+  const unitKey = `${save?.unit}:*`
+  const setU = (key: string, v: 'got' | 'unsure' | null) => {
+    if (!save) return
+    setUndState(setUnd(save.slug, key, v))
+    save.onChange?.()
+  }
+  const setR = (key: string, days: number | null) => {
+    if (save) setRemState(setRem(save.slug, key, days))
+  }
+  const gotN = save ? parts.secs.filter((x) => und[rk(x.id)] === 'got').length : 0
+  const unsureSecs = save ? parts.secs.filter((x) => und[rk(x.id)] === 'unsure') : []
   const mark = (ids: string[], on: boolean) => {
     if (save) setReadState(setRead(save.slug, ids.map(rk), on))
     save?.onChange?.()
@@ -259,6 +273,16 @@ export default function Doc({ text, toc = false, save }: { text: string; toc?: b
                   <Markdown remarkPlugins={[remarkGfm]} components={{ blockquote: Quote }}>
                     {x.body}
                   </Markdown>
+                  <SectionCheck
+                    title={x.title}
+                    und={und[rk(x.id)]}
+                    rem={rem[rk(x.id)]}
+                    onUnd={(v) => {
+                      setU(rk(x.id), v)
+                      if (v === 'got' && !done) mark([x.id], true)
+                    }}
+                    onRem={(d) => setR(rk(x.id), d)}
+                  />
                   {one && n > 0 && (
                     <button type="button" className="nsec-prev" onClick={() => goto(n - 1)}>
                       ← {parts.secs[n - 1].title.replace(/\s*\(.*\)$/, '')}
@@ -280,6 +304,22 @@ export default function Doc({ text, toc = false, save }: { text: string; toc?: b
                 </section>
               )
             })}
+            {parts.secs.length > 0 && (!one || cur === parts.secs.length - 1) && (
+              <UnitCheck
+                total={parts.secs.length}
+                got={gotN}
+                unsure={unsureSecs.length}
+                und={und[unitKey]}
+                rem={rem[unitKey]}
+                onUnd={(v) => setU(unitKey, v)}
+                onRem={(d) => setR(unitKey, d)}
+                unsureList={unsureSecs.map((x) => ({ id: x.id, title: x.title }))}
+                onJump={(id) => {
+                  if (one) goto(parts.secs.findIndex((x) => x.id === id))
+                  else document.querySelector(`[data-id="${id}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                }}
+              />
+            )}
           </>
         ) : (
           <Markdown remarkPlugins={[remarkGfm]} components={{ blockquote: Quote }}>
