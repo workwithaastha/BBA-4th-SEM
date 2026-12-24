@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react'
+import { MORE } from './explainers2'
 import { Arrow, Box, COL, Dot, Draw, Mover, Pop, Pulse, Spin, Txt, poly } from './exkit'
 
 export type Scene = { say: string }
@@ -353,6 +354,7 @@ const Maslow = () => (
 
 // ---------- registry ----------
 export const EXPLAINERS: Record<string, Explainer> = {
+  ...MORE,
   'production-system': {
     title: 'How a production system works',
     Diagram: ProductionSystem,

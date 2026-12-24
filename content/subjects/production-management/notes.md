@@ -340,6 +340,8 @@ CSJMU BBA 4th Semester. Books: B.S. Goel, Buffa, S.N. Chary.
 - **Product life cycle stages**: introduction (low sales, high cost), growth (sales and profit rise fast), maturity (sales peak, competition high), decline (sales fall; drop or revive the product).
 - **Production link**: at introduction, small batches and flexible layout; at growth, expand capacity; at maturity, cut cost; at decline, phase out.
 
+::anim product-life-cycle::
+
 > **Example:** fixed cost Rs 1,00,000; price Rs 50; variable cost Rs 30 per unit. Contribution = Rs 20. BEP = 1,00,000 / 20 = **5,000 units**. If the firm sells 7,000 units, margin of safety = 2,000 units.
 
 > **Mistake:** students use total cost instead of fixed cost in the formula. Only fixed cost goes on top.
@@ -636,6 +638,8 @@ ROL = 70 x 15 = **1,050 units**.
 ### ABC Analysis
 **In one line:** ABC analysis classifies inventory by value so that the most control is given to the few items that carry most of the money (Always Better Control).
 
+::anim abc-analysis::
+
 **Explained.** It is the 80/20 (Pareto) idea: a small number of items account for most of the money. Watch those closely and keep things simple for the rest.
 
 | Class | % of items | % of value | Control |
@@ -812,6 +816,8 @@ Other tools
 
 ### Statistical Quality Control (SQC)
 **In one line:** Statistical quality control uses statistics (sampling and control charts) to control quality economically.
+
+::anim control-chart::
 
 **Explained.** Inspecting every item is costly and sometimes impossible (testing a bulb to destruction). So we inspect a sample and use statistics to judge the whole lot or the process.
 

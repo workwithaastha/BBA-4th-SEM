@@ -8,7 +8,7 @@ import { burst } from './Extras'
 import { party, partyBus } from './special'
 
 /** Birthday cake on the desk. Tap it to blow the candles out (everyone cheers); they relight by themselves. */
-function Cake() {
+export function Cake({ at = [-0.45, 0.07, 0.55], size = 1, delay = 2.2 }: { at?: [number, number, number]; size?: number; delay?: number }) {
   const [lit, setLit] = useState(true)
   const clock = useThree((st) => st.clock)
   const litAt = useRef(0)
@@ -63,8 +63,9 @@ function Cake() {
   }
 
   return (
-    <Pop position={[-0.45, 0.07, 0.55]} delay={2.2}>
+    <Pop position={at} delay={delay}>
       <group
+        scale={size}
         onClick={blow}
         onPointerOver={() => { document.body.style.cursor = 'pointer' }}
         onPointerOut={() => { document.body.style.cursor = '' }}
@@ -392,34 +393,12 @@ function BalloonField() {
   )
 }
 
-/** Slowly circling coloured lights: a gentle disco glow over the desk. */
-function PartyLights({ night }: { night: boolean }) {
-  const refs = useRef<(THREE.PointLight | null)[]>([])
-  const cols = ['#ff4d8d', '#4dabf7', '#ffd43b']
-  useFrame(({ clock }) => {
-    const t = clock.elapsedTime * 0.5
-    refs.current.forEach((l, i) => {
-      if (!l) return
-      const a = t + (i * Math.PI * 2) / 3
-      l.position.set(Math.cos(a) * 3.6, 2.4 + Math.sin(t * 2 + i) * 0.4, Math.sin(a) * 1.2 + 0.3)
-    })
-  })
-  return (
-    <>
-      {cols.map((c, i) => (
-        <pointLight key={c} ref={(el) => { refs.current[i] = el }} color={c} intensity={night ? 7 : 3} distance={7} decay={1.6} />
-      ))}
-    </>
-  )
-}
-
-export default function Party3D({ night }: { night: boolean }) {
+export default function Party3D() {
   return (
     <>
       <Cake />
       <Gifts />
       <BalloonField />
-      <PartyLights night={night} />
     </>
   )
 }

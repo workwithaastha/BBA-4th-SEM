@@ -4,9 +4,9 @@ import * as THREE from 'three'
 import { gust } from './Window'
 
 const TEXT = 'HAPPY BIRTHDAY'
-const COLORS = ['#ff7aa2', '#ffd166', '#74c0fc', '#69db7c', '#da77f2', '#ff9f6b']
+export const COLORS = ['#ff7aa2', '#ffd166', '#74c0fc', '#69db7c', '#da77f2', '#ff9f6b']
 
-function flagTexture(letter: string, color: string) {
+export function flagTexture(letter: string, color: string) {
   const c = document.createElement('canvas')
   c.width = 128
   c.height = 150

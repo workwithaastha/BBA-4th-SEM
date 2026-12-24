@@ -459,6 +459,8 @@ Other types: inside vs outside salespeople, key account managers, and retail, wh
 ### Personal Selling Process (Steps)
 **In one line:** The personal selling process has seven steps: prospecting, pre-approach, approach, presentation and demonstration, handling objections, closing and follow-up.
 
+::anim selling-process::
+
 **Explained.** The sale is built step by step. Skipping a step usually costs the sale: if you do not prepare, you cannot approach well; if you do not follow up, you lose the repeat sale.
 
 1. **Prospecting**: searching and identifying potential customers.

@@ -244,19 +244,6 @@ export default function Window({ night, onOpen }: { night: boolean; onOpen: () =
       <Curtain x={OPEN.x0 - 0.1} side={-1} night={night} />
       <Curtain x={OPEN.x1 + 0.1} side={1} night={night} />
       <Leaves night={night} />
-      {/* moonbeam (or sunbeam) coming through the glass onto the desk */}
-      <spotLight
-        position={[1.7, 2.4, -5.2]}
-        angle={0.55}
-        penumbra={1}
-        intensity={night ? 70 : 30}
-        distance={22}
-        decay={1.4}
-        color={night ? '#b9c6ff' : '#fff1c9'}
-        castShadow={!lite}
-        shadow-mapSize={[512, 512]}
-        shadow-bias={-0.0004}
-      />
     </group>
   )
 }

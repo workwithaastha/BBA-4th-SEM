@@ -278,6 +278,8 @@ Shows the firm and consumer as an interacting system.
 ### The Learning (Pavlovian) Model
 **In one line:** The learning model says buying behaviour is learned through drive, cue, response and reinforcement.
 
+::anim pavlov::
+
 **Explained.** Ivan Pavlov showed that a dog learns to salivate at a bell if the bell is always followed by food. In the same way, buyers learn habits through repeated rewards.
 
 **Key points**
@@ -310,6 +312,8 @@ Shows the firm and consumer as an interacting system.
 
 ### The Black Box (Stimulus-Response) Model
 **In one line:** The black box model treats the buyer's mind as a closed box: marketers see the stimuli going in and the response coming out, but not what happens inside.
+
+::anim black-box::
 
 **Explained.** We can observe an advertisement and a purchase, but we cannot directly see the thinking between them. The model organises what we do know.
 
@@ -349,6 +353,8 @@ Shows the firm and consumer as an interacting system.
 
 ### Perception
 **In one line:** Perception is the process by which a person selects, organises and interprets stimuli into a meaningful picture of the world.
+
+::anim perception::
 
 **Explained.** Two people can see the same ad and perceive it differently. We are surrounded by thousands of messages each day, so we select only a few, arrange them into a pattern and give them meaning based on past experience.
 
@@ -738,6 +744,8 @@ Factors affecting the process: involvement level, risk, time, situation, mood, m
 
 ### Diffusion of Innovations and Adopter Categories
 **In one line:** Diffusion is the spread of a new product through a market, and buyers fall into groups by how soon they adopt.
+
+::anim diffusion::
 
 **Explained.** Not everyone buys a new product at the same time. E. M. Rogers described a bell curve of adopters.
 

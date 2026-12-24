@@ -8,6 +8,8 @@ import { gust } from './Window'
 import GardenExtras from './GardenExtras'
 import GardenFill from './GardenFill'
 import GardenChristmas, { XMAS } from './GardenChristmas'
+import GardenBirthday from './GardenBirthday'
+import { useSpecial } from './special'
 
 /** Tiny seeded random so the garden always looks the same. */
 function rng(seed: number) {
@@ -540,6 +542,7 @@ function Intro({ ready }: { ready: React.MutableRefObject<boolean> }) {
 function World() {
   const ready = useRef(false)
   const lite = useLite()
+  const special = useSpecial()
   return (
     <>
       <color attach="background" args={['#05060c']} />
@@ -574,6 +577,7 @@ function World() {
       <GardenExtras />
       <GardenFill />
       {XMAS && <GardenChristmas />}
+      {special && <GardenBirthday />}
       <Butterfly c="#fff3b0" r={4} s={0.5} o={0} y={1.5} />
       <Butterfly c="#ffd1e8" r={3} s={0.7} o={2} y={1.2} />
       <Butterfly c="#ffffff" r={5} s={0.4} o={4} y={2.0} />
@@ -598,6 +602,13 @@ function World() {
 
 export default function Garden({ onBack }: { onBack: () => void }) {
   const lite = useLite()
+  const special = useSpecial()
+  // the music box plays once when the garden opens on the special day
+  useEffect(() => {
+    if (!special) return undefined
+    const id = setTimeout(() => sfx.birthday(), 1600)
+    return () => clearTimeout(id)
+  }, [special])
   // Christmas carols while the garden is dressed for Christmas; the speaker button mutes them like every other sound
   useEffect(() => {
     if (!XMAS) return undefined
@@ -622,8 +633,8 @@ export default function Garden({ onBack }: { onBack: () => void }) {
           ← Back to the room
         </button>
         <div className="garden-title">
-          <b>Astha&apos;s Moonlit Garden</b>
-          <small>{XMAS ? 'Merry Christmas! Drag to look around · tap the gifts, the flowers, the tree and the moon' : 'Drag to look around · tap the flowers, the tree and the moon'}</small>
+          <b>{special ? 'Happy Birthday Astha!' : "Astha's Moonlit Garden"}</b>
+          <small>{special ? 'Make a wish: tap the cake to blow the candles, and tap the gifts · drag to look around' : XMAS ? 'Merry Christmas! Drag to look around · tap the gifts, the flowers, the tree and the moon' : 'Drag to look around · tap the flowers, the tree and the moon'}</small>
         </div>
       </div>
     </main>

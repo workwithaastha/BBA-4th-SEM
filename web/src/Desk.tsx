@@ -6,7 +6,7 @@ import { Pop } from './anim'
 import { babble, sfx } from './audio'
 import Critters from './Critters'
 import { Balloons, burst, Confetti, Hearts, Rainbow, Sky, Stars } from './Extras'
-import { glowTexture, weaveTextures, woodTextures } from './textures'
+import { weaveTextures, woodTextures } from './textures'
 import Bunting from './Bunting'
 import Party3D from './Party3D'
 import Window from './Window'
@@ -488,7 +488,6 @@ function Laptop({ onOpen, night, greeting }: { onOpen: () => void; night: boolea
             <meshBasicMaterial color="#7dffb0" toneMapped={false} />
           </mesh>
           <Screen night={night} hot={hot} />
-          <pointLight position={[0, 0.5, 0.6]} intensity={night ? 3.5 : 1.2} color="#ffb3d9" distance={night ? 4 : 2.5} />
         </group>
       </group>
       <Html position={[0, 2.0, -0.4]} center zIndexRange={[5, 0]} style={{ pointerEvents: 'none' }}>
@@ -648,19 +647,8 @@ function Plant() {
   )
 }
 
-/** Desk lamp that really glows: bright bulb, soft halo, and a warm pool of light on the desk. It breathes a little. */
+/** Desk lamp: a plain warm tungsten bulb with one steady light. No halo, no glow pool. */
 function Lamp({ night }: { night: boolean }) {
-  const halo = useRef<THREE.Sprite>(null)
-  const light = useRef<THREE.PointLight>(null)
-  const pool = useRef<THREE.MeshBasicMaterial>(null)
-  const glow = useMemo(() => glowTexture(), [])
-  useFrame(({ clock }) => {
-    const t = clock.elapsedTime
-    const k = 1 + Math.sin(t * 1.3) * 0.04 + Math.sin(t * 7.1) * Math.sin(t * 2.3) * 0.02
-    if (halo.current) halo.current.scale.setScalar((night ? 2.6 : 1.3) * k)
-    if (light.current) light.current.intensity = (night ? 16 : 2.5) * k
-    if (pool.current) pool.current.opacity = (night ? 0.75 : 0.2) * k
-  })
   return (
     <Pop position={[-2.3, 0.07, -0.8]} delay={1.2}>
       <mesh castShadow>
@@ -680,15 +668,7 @@ function Lamp({ night }: { night: boolean }) {
         <sphereGeometry args={[0.08, 16, 16]} />
         <meshBasicMaterial color="#fff6d8" toneMapped={false} />
       </mesh>
-      <sprite ref={halo} position={[0.2, 1.3, 0.02]}>
-        <spriteMaterial map={glow} color="#ffd9a0" transparent depthWrite={false} blending={THREE.AdditiveBlending} opacity={night ? 0.95 : 0.5} toneMapped={false} />
-      </sprite>
-      <pointLight ref={light} position={[0.25, 1.25, 0.15]} intensity={night ? 16 : 2.5} color="#ffd9a0" distance={night ? 9 : 5} decay={1.6} />
-      {/* pool of warm light on the desk */}
-      <mesh position={[0.5, 0.025, 0.1]} rotation={[-Math.PI / 2, 0, 0]}>
-        <circleGeometry args={[1.5, 40]} />
-        <meshBasicMaterial ref={pool} map={glow} color="#ffcf8a" transparent opacity={0.7} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
-      </mesh>
+      <pointLight position={[0.25, 1.25, 0.15]} intensity={night ? 9 : 1.6} color="#ffcf9a" distance={night ? 8 : 5} decay={1.8} />
     </Pop>
   )
 }
@@ -725,17 +705,17 @@ export default function Desk({ onOpen, onGarden, night, greeting, party = false 
   return (
     <>
       <Environment key={night ? 'n' : 'd'} resolution={256} frames={1}>
-        <Lightformer form="rect" intensity={night ? 0.8 : 2.5} position={[0, 5, 3]} scale={[10, 3, 1]} color={night ? '#8f9cff' : '#fff0f5'} />
-        <Lightformer form="rect" intensity={1.6} position={[-5, 2, -2]} scale={[4, 6, 1]} color="#cdb8ff" rotation-y={Math.PI / 2} />
+        <Lightformer form="rect" intensity={night ? 0.8 : 2.5} position={[0, 5, 3]} scale={[10, 3, 1]} color={night ? '#ffe3c2' : '#fff6ec'} />
+        <Lightformer form="rect" intensity={1.6} position={[-5, 2, -2]} scale={[4, 6, 1]} color="#ffeedd" rotation-y={Math.PI / 2} />
         <Lightformer form="ring" intensity={1.2} position={[4, 3, -3]} scale={3} color="#ffd9a0" />
       </Environment>
-      <hemisphereLight args={[night ? '#8ea0ff' : '#ffffff', night ? '#2a1f55' : '#ffd9ec', night ? 0.35 : 0.5]} />
-      <directionalLight position={[5, 3, -4]} intensity={night ? 0.5 : 0.6} color={night ? '#c0b0ff' : '#ffe9f5'} />
-      <ambientLight intensity={night ? 0.18 : 0.35} color={night ? '#7480d8' : '#ffffff'} />
+      <hemisphereLight args={[night ? '#ffe3c2' : '#ffffff', night ? '#2a2420' : '#f2e6d8', night ? 0.3 : 0.5]} />
+      <directionalLight position={[5, 3, -4]} intensity={night ? 0.25 : 0.6} color={night ? '#ffe3c2' : '#fff4e6'} />
+      <ambientLight intensity={night ? 0.16 : 0.35} color={night ? '#ffe3c2' : '#ffffff'} />
       <directionalLight
         position={night ? [-4, 6, 3] : [4, 6, 3]}
-        color={night ? '#a9b8ff' : '#ffffff'}
-        intensity={night ? 0.8 : 1.8}
+        color={night ? '#ffe3c2' : '#ffffff'}
+        intensity={night ? 0.45 : 1.8}
         castShadow={!lite}
         shadow-mapSize={[1024, 1024]}
         shadow-camera-left={-7}
@@ -752,7 +732,7 @@ export default function Desk({ onOpen, onGarden, night, greeting, party = false 
       <Window night={night} onOpen={onGarden} />
       {XMAS && <RoomXmas />}
       {party && <Bunting />}
-      {party && <Party3D night={night} />}
+      {party && <Party3D />}
       {!night && (
         <Pop position={[1.4, -1.2, -7.6]} delay={0.4}>
           <Rainbow />

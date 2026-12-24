@@ -285,6 +285,8 @@ Both give the same total profit, yet **A is better** because the money arrives e
 ### Capital structure theories
 **In one line:** The four main theories are Net Income (NI), Net Operating Income (NOI), traditional and Modigliani-Miller (MM).
 
+::anim capital-structure::
+
 **Explained.** They all ask one question: does changing the debt-equity mix change the value of the firm?
 
 1. **Net Income (NI) approach (Durand)**: cost of debt and equity are constant, so more debt lowers the overall cost (WACC) and raises value. Optimum: maximum debt.
@@ -311,6 +313,8 @@ Both give the same total profit, yet **A is better** because the money arrives e
 
 ### Leverage: Operating, Financial and Combined
 **In one line:** Leverage is the use of fixed costs to magnify the effect of a change in sales on profit; it is of three kinds: operating, financial and combined.
+
+::anim leverage::
 
 **Explained.** A firm with high fixed costs has a high break-even point, but once sales pass it, each extra rupee of sales gives a large increase in profit. The same happens with fixed interest on debt. It works in both directions: gains are bigger, and so are losses.
 
@@ -386,6 +390,8 @@ Both give the same total profit, yet **A is better** because the money arrives e
 ### Cost of capital
 **In one line:** Cost of capital is the minimum rate of return a firm must earn on its investments to satisfy its investors; it is the discount rate for projects.
 
+::anim wacc::
+
 **Explained.** Investors give money expecting a return. If a project earns less than the cost of capital, investors are worse off, so the project should be rejected.
 
 **Cost of debt (after tax)**: Kd = [I x (1 - t)] / NP
@@ -411,6 +417,8 @@ Both give the same total profit, yet **A is better** because the money arrives e
 
 ### Capital budgeting
 **In one line:** Capital budgeting is planning and evaluating long-term investment in fixed assets whose benefits come over many years.
+
+::anim npv::
 
 **Explained.** It is the "should we buy this machine / build this plant?" decision. It is important because the amount is large, the money is locked for years and a wrong decision is hard to reverse.
 
@@ -943,6 +951,8 @@ Symbols: P = market price per share, D = dividend per share, E = earnings per sh
 
 ### Dividend Payment Procedure and Key Dates
 **In one line:** A dividend passes through four dates: declaration, record date, ex-dividend date and payment date.
+
+::anim dividend-dates::
 
 **Explained.** The company must know *who* is the owner on a fixed day, so that the right people receive the dividend.
 

@@ -2,7 +2,6 @@ import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { useLite } from './perf'
-import { glowTexture } from './textures'
 import { bulbGeo, getBulbMats, GiftTap, Twinkle, XmasTree } from './GardenChristmas'
 
 /** Christmas inside the desk room: twinkling string lights round the window and curtains, a tabletop tree, two tiny trees on
@@ -91,10 +90,9 @@ function HeartName({ x, y, z, w }: { x: number; y: number; z: number; w: number 
   )
 }
 
-/** A heart of red and pink twinkling bulbs on the wall, with a soft pink halo and a real light so it shines on the wall. */
-function HeartLights({ cx, cy, z, size, lite }: { cx: number; cy: number; z: number; size: number; lite: boolean }) {
+/** A heart of red and pink twinkling bulbs on the wall. */
+function HeartLights({ cx, cy, z, size }: { cx: number; cy: number; z: number; size: number }) {
   const mats = getBulbMats()
-  const glow = useMemo(() => glowTexture(), [])
   const pts = useMemo(() => {
     const n = 30
     return Array.from({ length: n }, (_, i) => {
@@ -109,15 +107,8 @@ function HeartLights({ cx, cy, z, size, lite }: { cx: number; cy: number; z: num
       {pts.map((b, i) => (
         <group key={i}>
           <mesh position={b.p} geometry={bulbGeo} material={mats[b.c]} scale={1.7} />
-          <sprite position={[b.p[0], b.p[1] - 0.05, b.p[2] + 0.02]} scale={[0.28, 0.28, 1]}>
-            <spriteMaterial map={glow} color={b.c ? '#ff7ab0' : '#ff4040'} transparent opacity={0.16} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
-          </sprite>
         </group>
       ))}
-      <sprite position={[cx, cy, z - 0.02]} scale={[size * 2.6, size * 2.6, 1]}>
-        <spriteMaterial map={glow} color="#ff4f8a" transparent opacity={0.55} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
-      </sprite>
-      {!lite && <pointLight position={[cx, cy, z + 0.6]} color="#ff5f98" intensity={3} distance={5} decay={2} />}
     </group>
   )
 }
@@ -144,7 +135,7 @@ export default function RoomXmas() {
       <Strand pts={wallL} n={30} sag={0.35} offset={1} />
       <Strand pts={wallR} n={30} sag={0.35} offset={3} />
       <Strand pts={frame} n={40} offset={5} scale={1.8} />
-      <HeartLights cx={4.3} cy={2.1} z={WALL_Z + 0.85} size={1.25} lite={lite} />
+      <HeartLights cx={4.3} cy={2.1} z={WALL_Z + 0.85} size={1.25} />
       <HeartName x={4.0} y={2.15} z={WALL_Z + 0.9} w={1.95} />
       {/* tabletop trees */}
       <XmasTree x={2.9} z={-2.2} y={0.07} s={0.7} glow={!lite} />
@@ -167,15 +158,6 @@ export default function RoomXmas() {
           <GiftTap s={1.6} {...g} />
         </group>
       ))}
-      {/* a soft warm glow from the window lights */}
-      {!lite && (
-        <>
-          <pointLight position={[1.2, 2.9, zL + 0.3]} color="#ffc98a" intensity={6} distance={7} decay={2} />
-          <pointLight position={[-2.6, 2.6, zL + 0.3]} color="#ffb870" intensity={4} distance={5} decay={2} />
-          <pointLight position={[4.0, 2.6, zL + 0.3]} color="#ffb870" intensity={4} distance={5} decay={2} />
-          <pointLight position={[-3.55, 1.4, -1.2]} color="#ffb870" intensity={2.5} distance={3.5} decay={2} />
-        </>
-      )}
     </group>
   )
 }
