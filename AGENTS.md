@@ -103,3 +103,4 @@ From repo root: `npm run setup` once, then `npm run dev` (both forward to `web/`
 - Mock test result: grade badge, stat tiles with seconds per answer, tap-to-open question map, by-unit bars with weakest unit, confetti for 80%+, review opens on wrong answers first.
 - Flashcards screen: due-today hero, mastery bar (new/learning/reviewing/mastered), forecast, unit progress, answer-first option, swipe to grade, undo (Z), live counters, finish tiles.
 - Content: about 135 more MCQs across all four subjects; each unit now has a 'Detailed answers' group with two long structured answers (Finance also has 9 solved numericals).
+- Q&A: every unit of all four subjects gained 'More short answers' (these also feed flashcards) and 'More long answers'; Finance also got 7 more solved numericals.

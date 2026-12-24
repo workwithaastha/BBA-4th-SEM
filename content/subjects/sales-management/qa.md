@@ -109,6 +109,31 @@ Production (forecasts and delivery), finance (budget, credit, collection), marke
 
 *Conclusion*: sales management is one tool of marketing management; the two must work together so what is sold is what the market wants.
 
+### More short answers
+
+**Q111. What is a sales plan? (2 marks)**
+A written plan that sets sales targets for a period and states the methods, people, territories and budget to achieve them. It follows from the sales forecast.
+
+**Q112. State the qualities of a good sales manager. (3 marks)**
+Leadership, product and market knowledge, communication, planning ability, motivation skill, integrity and a result focus.
+
+**Q113. What is a sales forecast? Name two methods. (3 marks)**
+An estimate of expected sales for a future period. *Methods*: jury of executive opinion, sales force composite, survey of buyers' intentions, trend and time-series analysis.
+
+### More long answers
+
+**Q114. Explain the methods of sales forecasting. (8 marks)**
+| Method | How it works | Merit | Demerit |
+|--------|--------------|-------|---------|
+| Jury of executive opinion | Managers give estimates and average them | Quick, uses experience | Opinion based |
+| Sales force composite | Salespeople estimate their territories | Field knowledge | Bias, over- or under-estimation |
+| Survey of buyers | Ask customers about plans | Direct information | Costly, intentions may change |
+| Trend / time series | Extend past sales into the future | Objective, cheap | Ignores new factors |
+| Regression | Links sales to causes such as income | Scientific | Needs data and skill |
+| Delphi | Experts give estimates in rounds without meeting | Reduces bias | Time taking |
+
+*Good practice*: use two or three methods and compare the results.
+
 ---
 
 ## UNIT II: Sales Organisation and Relationship
@@ -181,6 +206,28 @@ The sales department depends on others, and they depend on it.
 8. **Flexibility and control**: the structure should allow quick change and clear accountability.
 
 *Test of a good structure*: clear authority, no overlapping territories, low cost per call and easy communication.
+
+### More short answers
+
+**Q115. What is a functional sales organisation? (2 marks)**
+A structure in which sales activities are divided by function: selling, advertising, sales promotion, marketing research. Each head is a specialist.
+
+**Q116. State the purposes of a sales organisation. (3 marks)**
+To divide the work clearly, avoid overlap, fix responsibility, help coordination, and use people and money well to reach sales goals.
+
+**Q117. What is a matrix sales organisation? (3 marks)**
+A structure in which a salesperson reports to two heads, for example a regional head and a product head. It gives specialisation and local focus but may cause conflict over orders.
+
+### More long answers
+
+**Q118. Explain the merits and demerits of line, functional and line-and-staff sales organisations. (8 marks)**
+| Type | Merits | Demerits |
+|------|--------|----------|
+| Line | Simple, clear command, quick decisions, low cost | Overloaded managers, little specialist help |
+| Functional | Specialist skills, better quality of work | Many bosses for one person, confusion |
+| Line and staff | Line control with expert advice, balanced | Staff and line may clash, higher cost |
+
+*Selection*: small firms use line; larger firms with many products use line and staff.
 
 ---
 
@@ -295,6 +342,30 @@ Salespeople focus on the customer; executives focus on the team and the system.
 
 *Conclusion*: they work best together: ads and publicity create awareness, and salesmanship closes the sale.
 
+### More short answers
+
+**Q119. What is cold canvassing? (2 marks)**
+Calling on a possible buyer without any previous appointment or knowledge. It finds new leads but has a low success rate.
+
+**Q120. State the objectives of a sales presentation. (3 marks)**
+To gain attention, create interest, show how the product meets the need, answer doubts and move the buyer toward the order.
+
+**Q121. What are the main types of sales objections? (3 marks)**
+Price objection, product objection (quality or features), source or company objection, time objection ("not now"), and need objection ("I do not need it").
+
+### More long answers
+
+**Q122. Explain the techniques of closing a sale. (8 marks)**
+1. **Direct close**: ask for the order plainly.
+2. **Alternative choice close**: "Do you want the red or the blue one?"
+3. **Assumptive close**: act as if the decision is made and discuss delivery.
+4. **Summary close**: recap the benefits and ask for the order.
+5. **Trial close**: ask opinion questions to test readiness.
+6. **Urgency (limited offer) close**: a deadline or limited stock.
+7. **Concession close**: a small discount or extra service to settle.
+
+*Tips*: watch for buying signals, stay calm, never push so hard as to lose goodwill, and follow up after the close.
+
 ---
 
 ## UNIT IV: Distribution Network Management
@@ -375,6 +446,31 @@ The movement of finished goods to customers at the right time, place and cost. E
 | Margin | Low per unit | Higher per unit |
 
 *Conclusion*: both reduce the producer's work and bring goods to the buyer in a usable form.
+
+### More short answers
+
+**Q123. What is an exclusive distribution policy? (2 marks)**
+The producer gives one dealer the sole right to sell the product in an area. It gives control and image but limits coverage. Common for luxury cars.
+
+**Q124. What is a vertical marketing system? (3 marks)**
+A channel in which producer, wholesaler and retailer work as a unified system, under ownership, contract or one leader. It cuts conflict and cost.
+
+**Q125. What is a dealer? State the services a dealer gives. (3 marks)**
+An independent business that buys and resells the goods of a firm. Services: stocking, selling, credit, installation, after-sales support and market feedback.
+
+### More long answers
+
+**Q126. Explain intensive, selective and exclusive distribution. (8 marks)**
+| Basis | Intensive | Selective | Exclusive |
+|-------|-----------|-----------|-----------|
+| Outlets | As many as possible | Few chosen | One per area |
+| Product | Convenience goods | Shopping goods | Specialty, luxury |
+| Control | Low | Medium | High |
+| Cost | Highest in coverage | Medium | Lower |
+| Image | Mass | Balanced | Premium |
+| Examples | Soap, biscuits | Electronics, clothes | Luxury cars |
+
+*Choice depends on*: product type, price, image, customer buying habit and cost.
 
 ---
 
@@ -458,6 +554,31 @@ Straight salary (security, no incentive), straight commission (incentive, insecu
 5. Take action: reward, training, transfer or warning.
 
 *Conclusion*: fair and regular evaluation keeps the force motivated and aligned with company goals.
+
+### More short answers
+
+**Q127. What is sales force motivation? (2 marks)**
+Inspiring salespeople to give their best effort through pay, incentives, recognition, a good work climate, career growth and clear goals.
+
+**Q128. Differentiate between induction and training. (3 marks)**
+Induction is a short introduction to the company, rules and people for a new employee. Training is longer and builds skills and product knowledge.
+
+**Q129. What are sales contests? (2 marks)**
+Short competitions with prizes for those who reach a sales goal in a period. They raise effort but may cause unhealthy rivalry if overused.
+
+### More long answers
+
+**Q130. Explain the characteristics of a good sales compensation plan. (8 marks)**
+1. **Fair and simple**: easy to understand and calculate.
+2. **Attractive**: competitive with the market so good people join and stay.
+3. **Motivating**: pay linked to performance.
+4. **Secure**: a base income reduces risk.
+5. **Flexible**: can be adjusted for products, territories and conditions.
+6. **Controlled cost**: related to sales and profit so the firm can afford it.
+7. **Consistent with objectives**: rewards the activities the company wants, such as new accounts, not only volume.
+8. **Equitable**: equal pay for equal effort across territories.
+
+*Common plans*: straight salary, straight commission, salary plus commission and bonus. The mixed plan suits most firms.
 
 ---
 

@@ -140,6 +140,37 @@ Both transform inputs into outputs, but the nature of the output differs.
 - Many firms now mix both: a car maker also sells finance and servicing.
 - Production management ideas such as layout, scheduling, quality and capacity apply to both.
 
+### More short answers
+
+**Q111. What is productivity? How is it measured? (3 marks)**
+Productivity is the ratio of output to input: **Productivity = Output / Input**.
+- *Partial*: output per labour hour, per machine hour or per kg of material.
+- *Total*: total output value / total input value.
+Higher productivity means lower cost per unit.
+
+**Q112. Distinguish between production and productivity. (3 marks)**
+| Basis | Production | Productivity |
+|-------|------------|--------------|
+| Meaning | Total quantity made | Output per unit of input |
+| Measure | Units, tonnes | Ratio |
+| Can rise without efficiency? | Yes, by using more inputs | No, it shows efficiency |
+
+**Q113. What are the 5 Ms of production? (2 marks)**
+Men, materials, machines, money and methods. They are the inputs the production manager must combine and control.
+
+### More long answers
+
+**Q114. Explain the evolution of production management from the scientific management era to today. (8 marks)**
+1. **Craft era**: single workers made whole products by hand.
+2. **Scientific management (F. W. Taylor)**: time study, standard methods, task and bonus pay.
+3. **Mass production (Henry Ford)**: assembly line, interchangeable parts, standard product.
+4. **Human relations era (Hawthorne studies)**: stress on motivation and morale.
+5. **Quantitative era**: linear programming, queueing and simulation after World War II.
+6. **Japanese methods**: JIT, kaizen, TQM and Toyota production system.
+7. **Modern era**: automation, ERP, supply chain management, lean and Industry 4.0.
+
+*Trend*: from output and cost to quality, speed, flexibility and the customer.
+
 ---
 
 ## UNIT II: PPC, Manufacturing Systems, Product Design
@@ -245,6 +276,34 @@ These four steps carry out production planning and control.
 - Standard products may not suit changing taste; risk if demand shifts.
 
 *Example*: a company cuts 40 shirt designs to 12 best sellers (simplification), uses standard collar sizes (standardisation) and has one team only stitch collars (specialisation).
+
+### More short answers
+
+**Q115. What is a Gantt chart? State its uses and limits. (3 marks)**
+A bar chart showing each job against a time scale, with planned and actual progress.
+- *Uses*: scheduling, progress checking, machine loading.
+- *Limits*: does not show dependencies between jobs well and is hard to update for complex projects.
+
+**Q116. What is machine loading? (2 marks)**
+Assigning jobs to machines or work centres so that capacity is used well and delivery dates are met. It works with scheduling.
+
+**Q117. What is the product life cycle? Name its stages. (3 marks)**
+The path a product follows in the market: **introduction, growth, maturity and decline**. Production plans, capacity and cost change at each stage.
+
+### More long answers
+
+**Q118. Explain break-even analysis and its use in production decisions. (8 marks)**
+*Break-even point (BEP)*: the output at which total revenue equals total cost, so there is no profit or loss.
+- BEP (units) = Fixed cost / (Selling price - Variable cost per unit)
+- BEP (value) = Fixed cost / P/V ratio, where P/V = Contribution / Sales
+
+*Example*: fixed cost Rs 1,00,000, price Rs 50, variable cost Rs 30. Contribution = Rs 20. BEP = 1,00,000 / 20 = **5,000 units**.
+
+*Margin of safety* = Actual sales - BEP sales.
+
+*Uses*: fixing output level, pricing, make-or-buy choices, plant size and testing the effect of cost changes.
+
+*Limits*: assumes constant price and variable cost per unit, a single product or fixed mix.
 
 ---
 
@@ -355,6 +414,33 @@ Location is a long-term, costly decision, so it follows steps.
 | Others | Pallets, AGVs (automated guided vehicles), chutes |
 
 *Note*: material handling adds cost but no value, so the aim is the least handling that does the job.
+
+### More short answers
+
+**Q119. What is a SEZ? Why do firms locate there? (3 marks)**
+A Special Economic Zone is a duty-free enclave treated as foreign territory for trade. Firms gain tax benefits, simpler approvals and good infrastructure, which cuts cost for export-oriented plants.
+
+**Q120. What is a combination layout? When is it used? (3 marks)**
+A mix of product, process and fixed position layouts. It suits a firm that makes several products, such as a plant with a line for common parts and a job shop for special parts.
+
+**Q121. What is the factor rating method of plant location? (3 marks)**
+Each site is scored on key factors such as cost, labour and transport, each factor is given a weight, and the weighted scores are added. The site with the highest total is chosen.
+
+### More long answers
+
+**Q122. Distinguish between product layout and process layout and explain when each should be used. (8 marks)**
+| Basis | Product layout | Process layout |
+|-------|----------------|----------------|
+| Arrangement | By sequence of operations | By type of machine |
+| Product | Standard, high volume | Varied, low volume |
+| Flow | Straight line | Varied paths |
+| Material handling | Low | High |
+| Flexibility | Low | High |
+| Investment | High | Lower |
+| Idle machines | Bottleneck stops all | One breakdown less serious |
+| Examples | Car assembly, bottling | Job shop, hospital |
+
+*Use product layout* for mass production of one item. *Use process layout* for job and batch work with many different products.
 
 ---
 
@@ -502,6 +588,30 @@ Different items deserve different attention, so stock is grouped.
 
 *Result*: lower losses, quicker issue and accurate stock figures for planning.
 
+### More short answers
+
+**Q123. What is the two-bin system? (2 marks)**
+Stock is kept in two bins. Issues are made from bin one; when it is empty, an order is placed and use shifts to bin two, which holds stock for the lead time.
+
+**Q124. What is a purchase requisition? (2 marks)**
+A written request from a user department to the purchase department to buy named items, with quantity and required date. It starts the purchasing procedure.
+
+**Q125. What are the objectives of inventory control? (3 marks)**
+Keep enough stock to avoid stoppages, minimise total inventory cost, avoid overstocking and obsolescence, and use funds well.
+
+### More long answers
+
+**Q126. A firm needs 4,800 units a year. Ordering cost is Rs 150 per order and carrying cost is Rs 6 per unit per year. Find EOQ, number of orders and total cost. (8 marks)**
+*EOQ* = sqrt(2 x A x O / C) = sqrt(2 x 4,800 x 150 / 6) = sqrt(2,40,000) = **about 490 units** (489.9).
+
+*Number of orders* = 4,800 / 490 = **about 9.8 a year**; gap about 37 days.
+
+*Ordering cost* = 9.8 x 150 = Rs 1,470.
+*Carrying cost* = (490 / 2) x 6 = Rs 1,470.
+*Total inventory cost* = **about Rs 2,940** (the two costs are equal at EOQ).
+
+*Conclusion*: ordering about 490 units each time gives the lowest total cost.
+
 ---
 
 ## UNIT V: Quality Control
@@ -624,6 +734,30 @@ W. Edwards Deming taught that quality is the responsibility of management and co
 | Result | Certificate | Measured savings |
 
 Many firms use both together.
+
+### More short answers
+
+**Q127. What is the difference between quality control and quality inspection? (3 marks)**
+Inspection only checks and sorts good from bad items after or during production. Quality control also prevents defects by studying causes and acting on the process.
+
+**Q128. What are the costs of quality? (3 marks)**
+Prevention cost (training, design), appraisal cost (inspection, testing), internal failure cost (scrap, rework) and external failure cost (returns, warranty, lost goodwill).
+
+**Q129. What is Kaizen? (2 marks)**
+A Japanese approach of continuous small improvements by all employees in every process, with low cost and steady results.
+
+### More long answers
+
+**Q130. Explain the seven basic tools of quality control. (8 marks)**
+1. **Check sheet**: simple form to record counts of defects.
+2. **Histogram**: bar graph of how data is distributed.
+3. **Pareto chart**: ranks causes; about 80% of problems come from 20% of causes.
+4. **Cause and effect (fishbone) diagram**: lists causes under men, machine, material, method.
+5. **Scatter diagram**: shows the relation between two variables.
+6. **Control chart**: plots results over time against control limits.
+7. **Stratification**: splits data into groups (by shift, machine, supplier) to find where a problem comes from.
+
+*Use*: problem solving at the shop floor level by workers and quality circles.
 
 ---
 

@@ -147,6 +147,45 @@ PV = 5,000 x [1 - (1.10)^-5] / 0.10 = 5,000 x 3.7908 = **Rs 18,954** (approx).
 PV of annuity = A x [(1 - (1 + r)^-n) / r] = 20,000 x [(1 - 1.10^-5) / 0.10]
 = 20,000 x 3.7908 = **Rs 75,816**.
 
+### More short answers
+
+**Q111. Differentiate between financial management and accounting. (3 marks)**
+| Basis | Financial management | Accounting |
+|-------|---------------------|------------|
+| Focus | Planning and using funds | Recording and reporting transactions |
+| Time | Future oriented | Past oriented |
+| Basis | Cash flows | Accrual |
+| Role | Decision making | Information giving |
+
+**Q112. What is the role of a finance manager? (3 marks)**
+Estimates fund needs, raises funds, invests in profitable projects, manages cash and working capital, decides dividends, and controls cost and risk.
+
+**Q113. What is effective rate of interest? (2 marks)**
+The actual yearly rate when compounding happens more than once a year: **(1 + r/m)^m - 1**. It is higher than the stated (nominal) rate.
+
+### More long answers
+
+**Q114. Explain the changing role of the finance manager in modern business. (8 marks)**
+*Traditional role*: raising funds and keeping records.
+
+*Modern role*
+1. **Strategic partner** to top management in growth and mergers.
+2. **Value creator**: judges every decision by effect on shareholder wealth.
+3. **Risk manager**: handles interest rate, currency and credit risk, using hedging tools.
+4. **Investor relations**: communicates with shareholders, analysts and lenders.
+5. **Technology and analytics**: uses data, ERP and models for planning.
+6. **Compliance**: regulation, tax and reporting (SEBI, Companies Act).
+7. **Sustainability**: funding green projects and ethical governance.
+
+*Conclusion*: the finance manager is now a decision maker and not merely a record keeper.
+
+### More numericals
+
+**N26. Rs 1,00,000 is deposited for 2 years at 8% a year compounded half-yearly. Find the maturity value and the effective rate. (4 marks)**
+- Rate per half year = 4%, periods = 4
+- FV = 1,00,000 x (1.04)^4 = 1,00,000 x 1.1699 = **Rs 1,16,986**
+- Effective rate = (1.04)^2 - 1 = 1.0816 - 1 = **8.16% a year**
+
 ---
 
 ## UNIT II: Capital Structure Planning
@@ -280,6 +319,44 @@ Actual Rs 25,00,000 is less, so the firm is **under-capitalised by Rs 5,00,000**
 *Combined leverage* = 2 x 1.33 = **2.67** (check: 4,00,000 / 1,50,000 = 2.67).
 
 *Meaning*: a 10% rise in sales raises EPS by about 26.7%.
+
+### More short answers
+
+**Q115. What is the EBIT-EPS analysis? (3 marks)**
+A method to compare financing plans by showing the EPS each gives at different EBIT levels. The indifference point is the EBIT at which two plans give the same EPS.
+
+**Q116. What are the features of an optimal capital structure? (3 marks)**
+Maximum value of the firm and lowest cost of capital, adequate flexibility, reasonable risk, control retained and ability to repay.
+
+**Q117. What is financial risk? (2 marks)**
+The extra variability of EPS caused by using debt and fixed financing charges. It rises with the share of debt.
+
+### More long answers
+
+**Q118. Explain the Modigliani-Miller approach to capital structure with assumptions and criticism. (8 marks)**
+*Proposition I (no taxes)*: the value of a firm does not depend on its capital structure. Value depends on earnings and business risk.
+
+*Proposition II*: cost of equity rises with leverage so as to offset cheaper debt; overall cost stays constant.
+
+*Assumptions*: perfect capital markets, no taxes, no transaction cost, same borrowing rate for firms and individuals, no bankruptcy cost, investors act rationally.
+
+*Arbitrage proof*: if a levered firm is priced higher than an unlevered one with equal earnings, investors sell the levered shares, borrow personally and buy the unlevered shares until prices equalise.
+
+*With taxes*: debt gives a tax shield, so value rises with debt up to a limit.
+
+*Criticism*: real markets are imperfect, companies pay tax, bankruptcy has cost and individuals cannot borrow as cheaply as firms.
+
+### More numericals
+
+**N27. Plan A: 10,000 equity shares. Plan B: 5,000 equity shares and Rs 5,00,000 10% debentures. Find the EBIT at which EPS is the same (ignore tax). (6 marks)**
+Interest in Plan B = 10% x 5,00,000 = Rs 50,000.
+
+At indifference: EBIT / 10,000 = (EBIT - 50,000) / 5,000
+EBIT = 2 (EBIT - 50,000) so **EBIT = Rs 1,00,000**.
+
+*Check*: EPS A = 1,00,000 / 10,000 = Rs 10; EPS B = 50,000 / 5,000 = Rs 10.
+
+*Decision*: above Rs 1,00,000 EBIT, Plan B (with debt) gives higher EPS; below it, Plan A is better.
 
 ---
 
@@ -424,6 +501,42 @@ Formula: WACC = (E/V) x Ke + (D/V) x Kd(1 - t) + (P/V) x Kp.
 - Cost of debt after tax = 10% x (1 - 0.30) = 7%
 - Weights: equity 6/10 = 0.6, debt 4/10 = 0.4
 - WACC = 0.6 x 13.2% + 0.4 x 7% = 7.92% + 2.80% = **10.72%**
+
+### More short answers
+
+**Q119. What is the cost of retained earnings? (2 marks)**
+The return shareholders expect on the profits kept in the business. It is usually taken as equal to the cost of equity, since retained money belongs to the shareholders.
+
+**Q120. What is the discounted payback period? (3 marks)**
+The time needed to recover the investment using the present values of the cash inflows. It is longer than simple payback but includes time value.
+
+**Q121. What is a sunk cost? Is it relevant in capital budgeting? (3 marks)**
+A cost already incurred and not recoverable, such as past research spend. It is **not** relevant; only future incremental cash flows count.
+
+### More long answers
+
+**Q122. Explain the cost of equity by the dividend growth model and CAPM. (8 marks)**
+*Dividend growth (Gordon) model*: Ke = (D1 / P0) + g, where D1 is next year's dividend, P0 the market price and g the growth rate.
+*Example*: D1 = Rs 5, P0 = Rs 100, g = 6% gives Ke = 5% + 6% = **11%**.
+
+*Earnings yield method*: Ke = E / P; suits non-growth firms.
+
+*CAPM*: Ke = Rf + beta (Rm - Rf). Rf = 6%, beta 1.2, Rm = 12% gives 6 + 1.2 x 6 = **13.2%**.
+
+| Basis | Dividend growth | CAPM |
+|-------|-----------------|------|
+| Needs | Dividend, price, growth | Risk-free rate, beta, market return |
+| Strength | Simple | Considers market risk |
+| Weakness | Hard to estimate growth | Beta and market premium are estimated |
+
+### More numericals
+
+**N28. Project cost Rs 3,00,000, life 5 years, no scrap value, annual cash inflow after tax Rs 1,00,000, straight-line depreciation. Find payback and ARR on average investment. (6 marks)**
+- *Payback* = 3,00,000 / 1,00,000 = **3 years**
+- Depreciation = 3,00,000 / 5 = Rs 60,000
+- Average profit after depreciation = 1,00,000 - 60,000 = Rs 40,000
+- Average investment = (3,00,000 + 0) / 2 = Rs 1,50,000
+- **ARR = 40,000 / 1,50,000 x 100 = 26.67%**
 
 ---
 
@@ -585,6 +698,43 @@ C = sqrt(2 x T x F / K) = sqrt(2 x 12,00,000 x 100 / 0.10) = sqrt(2,40,00,00,000
 
 *Number of transactions* = 12,00,000 / 48,990 = about 24.5 a year.
 
+### More short answers
+
+**Q123. What is the Miller-Orr model? (3 marks)**
+A cash model for uneven cash flows. It sets a lower limit, an upper limit and a return point; the firm buys securities when cash hits the upper limit and sells them when it hits the lower limit.
+
+**Q124. Distinguish between permanent and temporary working capital with examples. (3 marks)**
+Permanent: the minimum level always needed, such as basic stock. Temporary: extra need that varies with season or demand, such as festival stock.
+
+**Q125. What is factoring? (2 marks)**
+Selling book debts to a financial firm (the factor) at a discount for immediate cash. The factor may also collect and manage the debts.
+
+### More long answers
+
+**Q126. Explain the sources of working capital finance. (8 marks)**
+| Type | Sources |
+|------|---------|
+| Spontaneous | Trade credit, outstanding expenses, advances from customers |
+| Short term | Bank overdraft, cash credit, commercial paper, bills discounting, factoring |
+| Long term | Retained earnings, long-term loans, share capital for the permanent portion |
+
+*Points*: matching principle: finance permanent needs by long-term funds and temporary needs by short-term funds. Short-term funds are cheaper but riskier because of renewal needs.
+
+*Choosing*: compare cost, flexibility, risk of refusal, and tax effect.
+
+### More numericals
+
+**N29. Credit sales are Rs 36,00,000 a year and the average collection period is 45 days (360-day year). Find the debtors' balance, receivables turnover and the carrying cost at 12%. (4 marks)**
+- Debtors = 36,00,000 x 45 / 360 = **Rs 4,50,000**
+- Receivables turnover = 360 / 45 = **8 times**
+- Carrying cost = 4,50,000 x 12% = **Rs 54,000** a year
+
+**N30. A supplier offers terms 2/10 net 30. Find the annual cost of not taking the discount. (4 marks)**
+Cost = [Discount / (100 - Discount)] x [360 / (credit period - discount period)]
+= [2 / 98] x [360 / 20] = 0.0204 x 18 = **36.7%** a year.
+
+*Decision*: if the firm can borrow at less than 36.7%, it should take the discount.
+
 ---
 
 ## UNIT V: Management of Earnings (Dividend Decision)
@@ -745,6 +895,47 @@ Since r (15%) is greater than Ke (10%), the firm is a growth firm. Retaining mor
 - P = D1 / (Ke - g) = 6 / (0.15 - 0.048) = 6 / 0.102 = **Rs 58.82**
 
 *Note*: D1 is taken as the stated DPS for this simplified question.
+
+### More short answers
+
+**Q127. What is a stable dividend policy? State its types. (3 marks)**
+Paying regular dividends. Types: constant dividend per share, constant payout ratio, and small regular plus extra dividend.
+
+**Q128. What is a stock split? How is it different from a bonus issue? (3 marks)**
+A stock split divides each share into smaller shares and reduces face value; reserves and share capital stay the same. A bonus issue capitalises reserves into new shares, so share capital rises and reserves fall.
+
+**Q129. What is share buyback? Why do companies do it? (3 marks)**
+The company repurchases its own shares. Reasons: return surplus cash, raise EPS, support the price and signal confidence.
+
+### More long answers
+
+**Q130. Explain the theories of dividend: relevance and irrelevance. (8 marks)**
+*Relevance theories*: dividend affects share value.
+- **Walter model**: value depends on payout and the relation between r and Ke.
+- **Gordon model**: dividends reduce uncertainty (bird-in-hand), so higher payout raises value.
+
+*Irrelevance theory*: **MM hypothesis**: value depends on earning power and investment policy, not on how profit is split. Investors can make their own dividends by selling shares ("homemade dividends").
+
+*Other views*: tax preference theory (capital gains taxed lower), clientele effect, signalling theory.
+
+*Conclusion*: in practice, dividends matter because of tax, information and investor preferences.
+
+### More numericals
+
+**N31. A company has 1,00,000 shares of Rs 10 each and reserves of Rs 5,00,000. It issues bonus shares in the ratio 1:5. The market price before the issue was Rs 60. Show the effect. (6 marks)**
+- New shares = 1,00,000 / 5 = 20,000 shares
+- Capitalised amount = 20,000 x 10 = Rs 2,00,000
+- Share capital = 10,00,000 + 2,00,000 = **Rs 12,00,000**
+- Reserves = 5,00,000 - 2,00,000 = **Rs 3,00,000**
+- Total shares = 1,20,000
+- Theoretical price after bonus = 60 x 100,000 / 120,000 (value unchanged) = **Rs 50**
+
+*Meaning*: a shareholder with 5 shares (Rs 300) now has 6 shares worth Rs 300 in total.
+
+**N32. Net profit is Rs 8,00,000, shares 1,00,000 and dividend per share is Rs 5. Find EPS, payout and retention ratios. (3 marks)**
+- EPS = 8,00,000 / 1,00,000 = **Rs 8**
+- Payout = 5 / 8 = **62.5%**
+- Retention = 1 - 0.625 = **37.5%**
 
 ---
 

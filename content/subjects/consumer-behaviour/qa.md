@@ -95,6 +95,31 @@ Steps: Define the problem and objectives -> Develop the research design -> Colle
 
 *Marketing tips*: for complex buying give detailed information; for habitual buying use repetition and price promotions; for variety-seeking keep stock and offers to attract switchers.
 
+### More short answers
+
+**Q111. What is market segmentation? Name its bases. (3 marks)**
+Dividing a market into groups of buyers with similar needs. Bases: geographic, demographic (age, income), psychographic (lifestyle, personality) and behavioural (usage, loyalty, benefit sought).
+
+**Q112. What is consumer involvement? (2 marks)**
+The level of interest and effort a buyer puts into a purchase. High involvement (car) means long search; low involvement (salt) means habit.
+
+**Q113. State the importance of consumer behaviour for a marketer. (3 marks)**
+It helps to find unmet needs, segment markets, design products, set price, choose media and channel, predict reactions to change and build loyalty.
+
+### More long answers
+
+**Q114. Explain the factors that influence consumer behaviour. (8 marks)**
+| Group | Factors | Example |
+|-------|---------|---------|
+| Cultural | Culture, sub-culture, social class | Festival buying |
+| Social | Family, reference groups, roles, status | Friends choosing a phone |
+| Personal | Age, occupation, income, lifestyle, personality | Student vs executive |
+| Psychological | Motivation, perception, learning, beliefs, attitude | Brand trust |
+| Situational | Time, place, mood, offers | Impulse buying at billing |
+| Marketing | Product, price, promotion, place | Discount sales |
+
+*Use*: the marketer studies these to plan the marketing mix for each segment.
+
 ---
 
 ## UNIT II: Consumer Models
@@ -177,6 +202,32 @@ Francesco Nicosia (1966) described buying as a flow of four fields linking the f
 *Evaluation*: no single model explains all buying; modern models (Howard-Sheth, EKB) combine them.
 
 *Conclusion*: marketers use the model that fits the product: economic for price-sensitive goods, sociological for status goods, psychological for habit goods.
+
+### More short answers
+
+**Q115. What is the Pavlovian learning model? (3 marks)**
+Based on Pavlov's work: behaviour is learned through four parts: drive, cue, response and reinforcement. A repeated reward strengthens the habit, as in brand loyalty.
+
+**Q116. What is the Veblen model? (2 marks)**
+It says people buy to gain social status and prestige. It explains conspicuous consumption and the use of reference groups in buying.
+
+**Q117. What are the limitations of the economic model? (3 marks)**
+It assumes full information and perfect rationality, ignores emotions, habits and social influence, and cannot explain brand loyalty or impulse buying.
+
+### More long answers
+
+**Q118. Explain the Freudian psychoanalytic model and its application in marketing. (8 marks)**
+*Theory*: personality has three parts. **Id**: instincts and pleasure. **Ego**: reality and reason. **Superego**: conscience and social rules. Behaviour comes from their conflict, and many motives are hidden in the unconscious.
+
+*Application*
+1. **Motivation research**: depth interviews and projective tests uncover hidden motives.
+2. **Symbolism**: products carry meanings (cars as power).
+3. **Advertising appeals**: sex, fear, guilt and pleasure.
+4. **Packaging and colour** that trigger feelings.
+
+*Example*: a perfume ad sells attraction rather than fragrance.
+
+*Criticism*: hard to test, subjective, based on abnormal cases and gives little guidance for action.
 
 ---
 
@@ -302,6 +353,31 @@ Self-concept is the image a person has of himself or herself. Types: actual self
 
 *Example*: Dettol moved from a hospital antiseptic image to a family-protection brand.
 
+### More short answers
+
+**Q119. What is the VALS framework? (3 marks)**
+A psychographic segmentation system that groups consumers by resources and primary motivation (ideals, achievement, self-expression). It helps target ads to lifestyles.
+
+**Q120. What is brand loyalty? (2 marks)**
+A consistent preference to buy one brand repeatedly, built by satisfaction, trust and habit. It reduces marketing cost.
+
+**Q121. What is the difference between need and want? (2 marks)**
+A need is a basic requirement such as food. A want is a wish shaped by culture and personality, such as a particular restaurant.
+
+### More long answers
+
+**Q122. Explain the process of motivation and the types of motivational conflict. (8 marks)**
+*Process*: an unmet need creates tension and a drive; the drive leads to goal-directed behaviour; achieving the goal reduces tension; new needs arise.
+
+*Motives*: rational and emotional, primary and secondary, conscious and unconscious.
+
+*Conflict types*
+1. **Approach-approach**: two attractive options, can have only one (two good phones).
+2. **Approach-avoidance**: one option with both good and bad sides (tasty but costly).
+3. **Avoidance-avoidance**: two unwanted options (pay for repair or buy a new product).
+
+*Marketing use*: offer a way to solve the conflict, like EMI schemes, trials, guarantees and bundled offers.
+
 ---
 
 ## UNIT IV: Influences and Consumer Decision Making
@@ -384,6 +460,35 @@ Consumer rights are protected by the Consumer Protection Act, 2019.
 *Cross-cultural marketing*: adapt the product, language and communication, as McDonald's does with its India menu.
 
 *Conclusion*: marketing that respects culture wins acceptance; ignoring it causes failure.
+
+### More short answers
+
+**Q123. State the types of reference groups. (3 marks)**
+Membership group (belongs to), aspirational group (wants to join), dissociative group (avoids), primary (family, close friends) and secondary (clubs, associations).
+
+**Q124. What is the family life cycle? (3 marks)**
+The stages a family passes through: bachelor, newly married, full nest (children), empty nest and solitary survivor. Needs and spending change at each stage.
+
+**Q125. What is word-of-mouth communication? (2 marks)**
+Informal exchange of opinions about products among people. It is trusted more than ads, and today spreads through social media and reviews.
+
+### More long answers
+
+**Q126. Explain the role of social class and lifestyle in consumer behaviour. (8 marks)**
+*Social class*: a society's division into groups by occupation, income, education and wealth; for example upper, middle and lower classes.
+
+*Features*: members share values and buying patterns; class shows through possessions; people may move between classes.
+
+*Influence*: choice of housing, brands, shops, media, and leisure.
+
+*Lifestyle*: how a person lives, shown in activities, interests and opinions (AIO).
+
+*Marketing use*
+- Position luxury brands to upper classes and value brands to lower ones.
+- Choose media popular with the target class.
+- Segment by lifestyle (fitness-minded, trend-seeking, traditional).
+
+*Caution*: do not stereotype; income and class do not always predict taste.
 
 ---
 
@@ -503,6 +608,33 @@ Business markets are shaped by six groups of factors.
 *Industrial market features*: derived demand, inelastic demand in the short run, reciprocity, leasing, technical buying, accelerator effect.
 
 *Conclusion*: marketing to organisations needs product knowledge, strong personal relationships and after-sales service.
+
+### More short answers
+
+**Q127. What is a straight rebuy? (2 marks)**
+A routine reorder of the same product from the same supplier with no change, usually handled by the purchase department. It is the simplest buying situation.
+
+**Q128. What is a request for proposal (RFP) in industrial buying? (2 marks)**
+A formal document inviting suppliers to submit proposals with specifications, price and delivery for a planned purchase.
+
+**Q129. State the features of services marketing. (3 marks)**
+Intangibility, inseparability, variability and perishability. Marketers add physical evidence, people and process to the mix (7 Ps).
+
+### More long answers
+
+**Q130. Explain the supplier selection criteria used by industrial buyers. (8 marks)**
+1. **Quality** and conformity to specification.
+2. **Price** and total cost of ownership, not only the quote.
+3. **Delivery reliability**: on time every time.
+4. **Technical capability** and ability to supply special needs.
+5. **After-sales service** and warranty.
+6. **Financial stability** of the supplier.
+7. **Reputation** and past performance.
+8. **Flexibility** in changing order size or specs.
+9. **Credit terms.**
+10. **Ethics and compliance**, including safety and environmental standards.
+
+*Process*: suppliers are scored on these points, often through a vendor rating system, and the best are placed on an approved list.
 
 ---
 
