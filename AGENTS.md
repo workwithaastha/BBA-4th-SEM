@@ -90,3 +90,4 @@ From repo root: `npm run setup` once, then `npm run dev` (both forward to `web/`
 - Garden gifts 1.7x bigger (room gifts unchanged).
 - Room gifts 1.6x bigger.
 - Room trees bigger (desk trees about 1.75x, sill trees 1.6x).
+- Room lights: bigger bulbs, more point lights (window, both curtains, left tree, pink heart), red/pink twinkling heart of bulbs on the wall right of the window; right desk tree moved left.

@@ -1,5 +1,7 @@
 import { useMemo } from 'react'
+import * as THREE from 'three'
 import { useLite } from './perf'
+import { glowTexture } from './textures'
 import { bulbGeo, getBulbMats, GiftTap, Twinkle, XmasTree } from './GardenChristmas'
 
 /** Christmas inside the desk room: twinkling string lights round the window and curtains, a tabletop tree, two tiny trees on
@@ -10,7 +12,7 @@ const OPEN = { x0: -1.0, x1: 3.4, y0: 0.7, y1: 3.1 }
 type P = [number, number, number]
 
 /** A string of bulbs along a curve of points (linear interpolation between waypoints, with an optional sag per segment). */
-function Strand({ pts, n, sag = 0, offset = 0, scale = 1.25 }: { pts: P[]; n: number; sag?: number; offset?: number; scale?: number }) {
+function Strand({ pts, n, sag = 0, offset = 0, scale = 2.2 }: { pts: P[]; n: number; sag?: number; offset?: number; scale?: number }) {
   const mats = getBulbMats()
   const bulbs = useMemo(() => {
     const out: { p: P; c: number }[] = []
@@ -30,6 +32,33 @@ function Strand({ pts, n, sag = 0, offset = 0, scale = 1.25 }: { pts: P[]; n: nu
       {bulbs.map((b, i) => (
         <mesh key={i} position={b.p} geometry={bulbGeo} material={mats[b.c]} scale={scale} />
       ))}
+    </group>
+  )
+}
+
+
+/** A heart of red and pink twinkling bulbs on the wall, with a soft pink halo and a real light so it shines on the wall. */
+function HeartLights({ cx, cy, z, size, lite }: { cx: number; cy: number; z: number; size: number; lite: boolean }) {
+  const mats = getBulbMats()
+  const glow = useMemo(() => glowTexture(), [])
+  const pts = useMemo(() => {
+    const n = 46
+    return Array.from({ length: n }, (_, i) => {
+      const t = (i / n) * Math.PI * 2
+      const x = 16 * Math.sin(t) ** 3
+      const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)
+      return { p: [cx + (x / 17) * size, cy + ((y + 2.5) / 17) * size, z] as P, c: i % 2 ? 4 : 0 }
+    })
+  }, [cx, cy, z, size])
+  return (
+    <group>
+      {pts.map((b, i) => (
+        <mesh key={i} position={b.p} geometry={bulbGeo} material={mats[b.c]} scale={3.8} />
+      ))}
+      <sprite position={[cx, cy, z - 0.02]} scale={[size * 2.6, size * 2.6, 1]}>
+        <spriteMaterial map={glow} color="#ff4f8a" transparent opacity={0.55} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+      </sprite>
+      {!lite && <pointLight position={[cx, cy, z + 0.6]} color="#ff5f98" intensity={6} distance={5} decay={2} />}
     </group>
   )
 }
@@ -55,9 +84,10 @@ export default function RoomXmas() {
       <Strand pts={right} n={18} sag={0.06} offset={4} />
       <Strand pts={wallL} n={30} sag={0.35} offset={1} />
       <Strand pts={wallR} n={30} sag={0.35} offset={3} />
-      <Strand pts={frame} n={40} offset={5} scale={1.0} />
+      <Strand pts={frame} n={40} offset={5} scale={1.8} />
+      <HeartLights cx={4.65} cy={2.1} z={WALL_Z + 0.25} size={1.15} lite={lite} />
       {/* tabletop trees */}
-      <XmasTree x={3.95} z={-2.0} y={0.07} s={0.7} glow={!lite} />
+      <XmasTree x={3.45} z={-2.0} y={0.07} s={0.7} glow={!lite} />
       <XmasTree x={-3.55} z={-2.0} y={0.07} s={0.55} />
       {/* tiny trees on the window sill */}
       <XmasTree x={-0.3} z={-2.72} y={0.63} s={0.28} />
@@ -78,7 +108,14 @@ export default function RoomXmas() {
         </group>
       ))}
       {/* a soft warm glow from the window lights */}
-      {!lite && <pointLight position={[1.2, 2.9, zL + 0.3]} color="#ffc98a" intensity={3} distance={6} decay={2} />}
+      {!lite && (
+        <>
+          <pointLight position={[1.2, 2.9, zL + 0.3]} color="#ffc98a" intensity={6} distance={7} decay={2} />
+          <pointLight position={[-2.6, 2.6, zL + 0.3]} color="#ffb870" intensity={4} distance={5} decay={2} />
+          <pointLight position={[4.0, 2.6, zL + 0.3]} color="#ffb870" intensity={4} distance={5} decay={2} />
+          <pointLight position={[-3.55, 1.4, -1.2]} color="#ffb870" intensity={2.5} distance={3.5} decay={2} />
+        </>
+      )}
     </group>
   )
 }
