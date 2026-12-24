@@ -311,13 +311,13 @@ function Gifts() {
   return (
     <group>
       {list.map((g, i) => (
-        <GiftTap key={i} {...g} />
+        <GiftTap key={i} s={1.7} {...g} />
       ))}
     </group>
   )
 }
 
-export function GiftTap(props: { x: number; z: number; w: number; h: number; d: number; c: string; rib: string; ry: number }) {
+export function GiftTap(props: { x: number; z: number; w: number; h: number; d: number; c: string; rib: string; ry: number; s?: number }) {
   const g = useRef<THREE.Group>(null)
   const tap = useRef(-9)
   const clockRef = useRef<THREE.Clock | null>(null)
@@ -329,9 +329,9 @@ export function GiftTap(props: { x: number; z: number; w: number; h: number; d: 
     g.current.position.y = on ? Math.abs(Math.sin(k * 7)) * 0.28 * (1 - k / 0.7) : 0
     g.current.rotation.y = on ? Math.sin(k * 14) * 0.15 * (1 - k / 0.7) : 0
   })
-  const { x, z, w, h, d, c, rib, ry } = props
+  const { x, z, w, h, d, c, rib, ry, s = 1 } = props
   return (
-    <group position={[x, 0, z]} rotation-y={ry}>
+    <group position={[x, 0, z]} rotation-y={ry} scale={s}>
       <group
         ref={g}
         onClick={(e) => {

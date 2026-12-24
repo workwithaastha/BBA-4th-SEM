@@ -447,7 +447,7 @@ export default function GardenFill() {
             <Snowman key={i} {...s} />
           ))}
           {L.gifts.map((gf, i) => (
-            <GiftTap key={i} {...gf} />
+            <GiftTap key={i} s={1.7} {...gf} />
           ))}
         </>
       )}

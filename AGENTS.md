@@ -87,3 +87,4 @@ From repo root: `npm run setup` once, then `npm run dev` (both forward to `web/`
 - Rose blooms made smaller.
 - Sunflowers bigger (heads about 1.7x, a bit taller) in the main beds and the outer fill.
 - Snowmen 1.7x bigger.
+- Garden gifts 1.7x bigger (room gifts unchanged).
