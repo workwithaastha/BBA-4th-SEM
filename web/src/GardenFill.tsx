@@ -231,7 +231,7 @@ function makeLayout(lite: boolean) {
     const blooms = Array.from({ length: 13 }, () => {
       const a = r() * 6.28
       const e = 0.05 + r() * 0.95
-      return { x: Math.cos(a) * 0.44 * Math.cos(e) * s, y: (0.3 + 0.36 * Math.sin(e)) * s, z: Math.sin(a) * 0.44 * Math.cos(e) * s, c: r() < 0.85 ? col : ROSES[Math.floor(r() * ROSES.length)], s: s * (1.25 + r() * 0.5) }
+      return { x: Math.cos(a) * 0.44 * Math.cos(e) * s, y: (0.3 + 0.36 * Math.sin(e)) * s, z: Math.sin(a) * 0.44 * Math.cos(e) * s, c: r() < 0.85 ? col : ROSES[Math.floor(r() * ROSES.length)], s: s * (0.7 + r() * 0.25) }
     })
     return { x, z, s, ry: r() * 6, blooms }
   }

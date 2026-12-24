@@ -84,3 +84,4 @@ From repo root: `npm run setup` once, then `npm run dev` (both forward to `web/`
 - Room Christmas point lights turn off in lite mode.
 - Garden fill (GardenFill.tsx): instanced tulips, roses, sunflowers and grass out to every edge the camera can orbit to; Christmas season adds decorated trees, snowmen, gifts, lamp posts, snow drifts and light strings.
 - Roses: richer bloom shape, bigger bushes with 13 blooms, more of them, rose borders along hedges, fence and path.
+- Rose blooms made smaller.
