@@ -1,5 +1,6 @@
 /**
- * All sounds are synthesised with the Web Audio API (no audio files, no network).
+ * Most sounds are synthesised with the Web Audio API. The six pets also have short recorded sounds
+ * (public/sounds/*.mp3, credits in public/sounds/CREDITS.md) that fall back to the synthesised ones until loaded.
  * The AudioContext is created/resumed on the first user gesture (browser autoplay rules).
  */
 type Filter = [BiquadFilterType, number, number?]
@@ -105,6 +106,40 @@ function noise(dur: number, vol: number, filter: [BiquadFilterType, number, numb
   f.connect(g)
   g.connect(master)
   src.start(t0)
+}
+
+const bank = new Map<string, AudioBuffer | 'loading' | 'failed'>()
+function loadSample(name: string) {
+  if (!ctx || bank.has(name)) return
+  bank.set(name, 'loading')
+  fetch(`${import.meta.env.BASE_URL}sounds/${name}.mp3`)
+    .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
+    .then((b) => ctx!.decodeAudioData(b))
+    .then((buf) => bank.set(name, buf))
+    .catch(() => bank.set(name, 'failed'))
+}
+/** Plays a recorded sample; the synthesised fallback plays if it is not loaded yet (or failed to load). */
+function sample(name: string, fallback: () => void, vol = 0.9) {
+  unlock()
+  if (muted || !ctx || !master) return
+  const buf = bank.get(name)
+  if (!buf || typeof buf === 'string') {
+    loadSample(name)
+    fallback()
+    return
+  }
+  const src = ctx.createBufferSource()
+  const g = ctx.createGain()
+  g.gain.value = vol
+  src.buffer = buf
+  src.connect(g)
+  g.connect(master)
+  src.start()
+}
+/** Starts downloading the pet sounds (call once the pets are on screen and the audio is unlocked). */
+export const preloadPetSounds = () => {
+  unlock()
+  ;['mochi', 'honey', 'pebble', 'rexy', 'biscuit', 'bao'].forEach(loadSample)
 }
 
 export const sfx = {
@@ -429,4 +464,14 @@ export function startXmasTune(): () => void {
     }
   }, 70)
   return () => window.clearInterval(id)
+}
+
+/** What each pet says when tapped: a real recording, with the old synthesised sound as the fallback. */
+export const petSfx = {
+  mochi: () => sample('mochi', sfx.boing, 0.6),
+  honey: () => sample('honey', sfx.aww, 0.9),
+  pebble: () => sample('pebble', sfx.run, 1),
+  rexy: () => sample('rexy', sfx.roar, 0.8),
+  biscuit: () => sample('biscuit', sfx.meow, 1),
+  bao: () => sample('bao', sfx.munch, 0.55),
 }
