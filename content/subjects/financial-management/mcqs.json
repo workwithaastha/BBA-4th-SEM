@@ -2757,6 +2757,474 @@
    ],
    "answer": 2,
    "explanation": "Law restricts payment out of capital."
+  },
+  {
+   "id": 213,
+   "unit": 1,
+   "question": "Which of the following is the finance manager's decision about how to raise funds?",
+   "options": [
+    "Investment decision",
+    "Financing decision",
+    "Dividend decision",
+    "Marketing decision"
+   ],
+   "answer": 1,
+   "explanation": "The financing decision chooses the mix of debt and equity."
+  },
+  {
+   "id": 214,
+   "unit": 1,
+   "question": "Present value of Rs 1,000 due after 2 years at 10% is about:",
+   "options": [
+    "Rs 826",
+    "Rs 800",
+    "Rs 909",
+    "Rs 1,210"
+   ],
+   "answer": 0,
+   "explanation": "PV = 1000 / (1.10)^2 = 1000 / 1.21 = Rs 826."
+  },
+  {
+   "id": 215,
+   "unit": 1,
+   "question": "Future value of Rs 10,000 at 10% compound interest after 3 years is:",
+   "options": [
+    "Rs 13,000",
+    "Rs 12,100",
+    "Rs 14,000",
+    "Rs 13,310"
+   ],
+   "answer": 3,
+   "explanation": "FV = 10,000 x (1.10)^3 = Rs 13,310."
+  },
+  {
+   "id": 216,
+   "unit": 1,
+   "question": "An annuity due is one in which payments are made:",
+   "options": [
+    "At the end of each period",
+    "Only once",
+    "At the beginning of each period",
+    "Never"
+   ],
+   "answer": 2,
+   "explanation": "An ordinary annuity pays at the end of each period; an annuity due at the start."
+  },
+  {
+   "id": 217,
+   "unit": 1,
+   "question": "The rule of 72 estimates:",
+   "options": [
+    "The tax payable",
+    "The years needed to double money",
+    "The risk of a project",
+    "The cost of debt"
+   ],
+   "answer": 1,
+   "explanation": "Years to double = 72 / interest rate %. At 8%, about 9 years."
+  },
+  {
+   "id": 218,
+   "unit": 1,
+   "question": "An agency problem arises from a conflict between:",
+   "options": [
+    "Owners (shareholders) and managers",
+    "Customers and suppliers",
+    "Government and banks",
+    "Employees and customers"
+   ],
+   "answer": 0,
+   "explanation": "Managers may act in their own interest, not the owners'."
+  },
+  {
+   "id": 219,
+   "unit": 1,
+   "question": "A perpetuity is a series of equal payments that:",
+   "options": [
+    "Ends after 10 years",
+    "Occurs once",
+    "Falls each year",
+    "Continues forever"
+   ],
+   "answer": 3,
+   "explanation": "PV of a perpetuity = payment / rate."
+  },
+  {
+   "id": 220,
+   "unit": 2,
+   "question": "Operating leverage arises due to the presence of:",
+   "options": [
+    "Debt capital",
+    "Preference shares",
+    "Fixed operating costs",
+    "Taxes"
+   ],
+   "answer": 2,
+   "explanation": "Fixed operating costs make EBIT change more than proportionately with sales."
+  },
+  {
+   "id": 221,
+   "unit": 2,
+   "question": "Degree of financial leverage is calculated as:",
+   "options": [
+    "Sales / EBIT",
+    "EBIT / (EBIT - interest)",
+    "Contribution / EBIT",
+    "EPS / DPS"
+   ],
+   "answer": 1,
+   "explanation": "DFL shows the percentage change in EPS for a percentage change in EBIT."
+  },
+  {
+   "id": 222,
+   "unit": 2,
+   "question": "A firm with high financial leverage has:",
+   "options": [
+    "A larger proportion of debt in its capital structure",
+    "No fixed charges",
+    "Only equity capital",
+    "No interest cost"
+   ],
+   "answer": 0,
+   "explanation": "More debt means more fixed interest and higher risk and potential return to equity."
+  },
+  {
+   "id": 223,
+   "unit": 2,
+   "question": "Which theory says the value of the firm is independent of capital structure (without taxes)?",
+   "options": [
+    "Net income approach",
+    "Traditional approach",
+    "Walter model",
+    "Modigliani-Miller (MM) theory"
+   ],
+   "answer": 3,
+   "explanation": "MM, under perfect markets and no taxes, says leverage does not change firm value."
+  },
+  {
+   "id": 224,
+   "unit": 2,
+   "question": "The Net Income approach says that increasing debt:",
+   "options": [
+    "Raises the overall cost",
+    "Does not change value",
+    "Lowers the overall cost of capital and raises firm value",
+    "Makes equity free"
+   ],
+   "answer": 2,
+   "explanation": "Under NI, debt is cheaper than equity and cost of equity stays constant."
+  },
+  {
+   "id": 225,
+   "unit": 2,
+   "question": "Over-capitalisation results in:",
+   "options": [
+    "Higher earnings per share",
+    "Lower rate of earnings on capital",
+    "Lower assets",
+    "Higher dividends"
+   ],
+   "answer": 1,
+   "explanation": "Capital is more than needed, so earnings per rupee of capital are low."
+  },
+  {
+   "id": 226,
+   "unit": 3,
+   "question": "Cost of debt after tax is:",
+   "options": [
+    "Interest rate x (1 - tax rate)",
+    "Interest rate x tax rate",
+    "Interest rate / (1 - tax rate)",
+    "Interest rate + tax rate"
+   ],
+   "answer": 0,
+   "explanation": "Interest is tax-deductible, so the effective cost is lower."
+  },
+  {
+   "id": 227,
+   "unit": 3,
+   "question": "A 10% debenture with tax rate 30% has an after-tax cost of:",
+   "options": [
+    "10%",
+    "3%",
+    "13%",
+    "7%"
+   ],
+   "answer": 3,
+   "explanation": "10% x (1 - 0.30) = 7%."
+  },
+  {
+   "id": 228,
+   "unit": 3,
+   "question": "Using CAPM, cost of equity = ?",
+   "options": [
+    "Rf + Rm",
+    "beta x Rm",
+    "Rf + beta x (Rm - Rf)",
+    "Rm - beta"
+   ],
+   "answer": 2,
+   "explanation": "Risk-free rate plus beta times the market risk premium."
+  },
+  {
+   "id": 229,
+   "unit": 3,
+   "question": "If Rf = 6%, beta = 1.2 and Rm = 12%, the cost of equity is:",
+   "options": [
+    "12%",
+    "13.2%",
+    "14.4%",
+    "7.2%"
+   ],
+   "answer": 1,
+   "explanation": "6 + 1.2 x (12 - 6) = 13.2%."
+  },
+  {
+   "id": 230,
+   "unit": 3,
+   "question": "A project is accepted under the NPV rule when:",
+   "options": [
+    "NPV is greater than zero",
+    "NPV is negative",
+    "IRR is below the cost of capital",
+    "Payback is infinite"
+   ],
+   "answer": 0,
+   "explanation": "A positive NPV adds to shareholder wealth."
+  },
+  {
+   "id": 231,
+   "unit": 3,
+   "question": "IRR is the rate at which:",
+   "options": [
+    "Payback is 1 year",
+    "PI equals 2",
+    "Cash flow is zero",
+    "NPV equals zero"
+   ],
+   "answer": 3,
+   "explanation": "IRR equates the present value of inflows to the outflow."
+  },
+  {
+   "id": 232,
+   "unit": 3,
+   "question": "Profitability index equals:",
+   "options": [
+    "Initial investment / PV of inflows",
+    "NPV x cost",
+    "PV of inflows / initial investment",
+    "IRR / cost"
+   ],
+   "answer": 2,
+   "explanation": "PI greater than 1 means accept."
+  },
+  {
+   "id": 233,
+   "unit": 3,
+   "question": "The weighted average cost of capital uses which weights?",
+   "options": [
+    "Equal weights always",
+    "Proportion of each source in total capital",
+    "Only debt",
+    "Only equity"
+   ],
+   "answer": 1,
+   "explanation": "WACC = sum of (weight x cost) of each source."
+  },
+  {
+   "id": 234,
+   "unit": 3,
+   "question": "Capital rationing means:",
+   "options": [
+    "Limited funds force the choice of projects",
+    "No limit on funds",
+    "Cancelling all projects",
+    "Paying off debt early"
+   ],
+   "answer": 0,
+   "explanation": "When funds are limited, projects are ranked, often by PI."
+  },
+  {
+   "id": 235,
+   "unit": 4,
+   "question": "Gross working capital means:",
+   "options": [
+    "Current assets minus current liabilities",
+    "Fixed assets",
+    "Total liabilities",
+    "Total current assets"
+   ],
+   "answer": 3,
+   "explanation": "Net working capital is current assets less current liabilities."
+  },
+  {
+   "id": 236,
+   "unit": 4,
+   "question": "The operating cycle is the time from:",
+   "options": [
+    "Hiring staff to paying wages",
+    "Raising shares to dividend",
+    "Buying raw material to collecting cash from sales",
+    "Order to dispatch only"
+   ],
+   "answer": 2,
+   "explanation": "It includes storage, production, sales and collection periods."
+  },
+  {
+   "id": 237,
+   "unit": 4,
+   "question": "If RM stays 30 days, WIP 15, FG 20, debtors 40 and creditors 35 days, the net operating cycle is:",
+   "options": [
+    "140 days",
+    "70 days",
+    "105 days",
+    "35 days"
+   ],
+   "answer": 1,
+   "explanation": "30 + 15 + 20 + 40 - 35 = 70 days."
+  },
+  {
+   "id": 238,
+   "unit": 4,
+   "question": "A conservative working capital policy means:",
+   "options": [
+    "High current assets and less risk",
+    "Low current assets",
+    "No inventory",
+    "High risk and high return"
+   ],
+   "answer": 0,
+   "explanation": "It holds more cash and stock and gives liberal credit, so risk is low but profit may be lower."
+  },
+  {
+   "id": 239,
+   "unit": 4,
+   "question": "The Baumol model is used for:",
+   "options": [
+    "Pricing a product",
+    "Valuing a share",
+    "Costing a job",
+    "Finding the optimal cash balance"
+   ],
+   "answer": 3,
+   "explanation": "It treats cash like inventory and balances transaction cost against holding cost."
+  },
+  {
+   "id": 240,
+   "unit": 4,
+   "question": "In the Baumol model, optimal cash C =",
+   "options": [
+    "T x F / K",
+    "2 x T x K / F",
+    "sqrt(2 x T x F / K)",
+    "T / (F x K)"
+   ],
+   "answer": 2,
+   "explanation": "T = total cash need, F = cost per transaction, K = interest rate."
+  },
+  {
+   "id": 241,
+   "unit": 4,
+   "question": "A credit policy that is too liberal may lead to:",
+   "options": [
+    "Higher cash",
+    "More bad debts and blocked funds",
+    "Fewer sales",
+    "No receivables"
+   ],
+   "answer": 1,
+   "explanation": "Easy credit raises sales but also collection risk and funds locked in debtors."
+  },
+  {
+   "id": 242,
+   "unit": 4,
+   "question": "\"2/10 net 30\" means:",
+   "options": [
+    "2% discount if paid within 10 days; otherwise full payment in 30 days",
+    "10% discount in 2 days",
+    "30% discount",
+    "Payment after 2 years"
+   ],
+   "answer": 0,
+   "explanation": "It is a cash discount term offered to encourage early payment."
+  },
+  {
+   "id": 243,
+   "unit": 5,
+   "question": "According to Walter, when r > Ke the optimal payout is:",
+   "options": [
+    "100%",
+    "50%",
+    "Equal to EPS",
+    "Zero (retain all earnings)"
+   ],
+   "answer": 3,
+   "explanation": "If the firm earns more than shareholders' required return, retention raises value."
+  },
+  {
+   "id": 244,
+   "unit": 5,
+   "question": "According to Walter, when r < Ke the optimal payout is:",
+   "options": [
+    "0%",
+    "25%",
+    "100% (distribute all)",
+    "50%"
+   ],
+   "answer": 2,
+   "explanation": "Shareholders can earn more elsewhere, so the firm should pay out."
+  },
+  {
+   "id": 245,
+   "unit": 5,
+   "question": "Under the MM hypothesis, dividend policy is:",
+   "options": [
+    "The only factor",
+    "Irrelevant to the value of the firm",
+    "Always bad",
+    "Fixed by law"
+   ],
+   "answer": 1,
+   "explanation": "Value depends on earning power and investment policy, not on payout."
+  },
+  {
+   "id": 246,
+   "unit": 5,
+   "question": "A stock split mainly:",
+   "options": [
+    "Reduces the face value and increases the number of shares",
+    "Pays cash dividend",
+    "Reduces number of shares",
+    "Raises debt"
+   ],
+   "answer": 0,
+   "explanation": "It makes shares more affordable and liquid and does not change total equity."
+  },
+  {
+   "id": 247,
+   "unit": 5,
+   "question": "Dividend yield is:",
+   "options": [
+    "EPS / DPS",
+    "Market price / EPS",
+    "DPS / face value only",
+    "DPS / market price per share"
+   ],
+   "answer": 3,
+   "explanation": "It shows the cash return on the market price."
+  },
+  {
+   "id": 248,
+   "unit": 5,
+   "question": "Bonus shares are issued out of:",
+   "options": [
+    "Fresh cash from public",
+    "Bank loans",
+    "Accumulated reserves and profits",
+    "Customer deposits"
+   ],
+   "answer": 2,
+   "explanation": "They capitalise reserves; no cash comes in or goes out."
   }
  ]
 }

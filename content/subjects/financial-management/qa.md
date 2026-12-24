@@ -97,6 +97,56 @@ PV = 50,000 / (1.10)^4 = 50,000 / 1.4641 = **Rs 34,151** (approx).
 **N3. Find the present value of an annuity of Rs 5,000 a year for 5 years at 10%.**
 PV = 5,000 x [1 - (1.10)^-5] / 0.10 = 5,000 x 3.7908 = **Rs 18,954** (approx).
 
+### Detailed answers
+
+**Q101. Explain the scope and the three major decisions of financial management. (10 marks)**
+*Meaning*: financial management is planning, raising, using and controlling funds to achieve the objective of wealth maximisation.
+
+*Scope*
+1. **Estimating financial needs** for fixed assets and working capital.
+2. **Raising funds** from shares, debentures, loans, retained earnings.
+3. **Allocating funds** to profitable projects.
+4. **Managing day-to-day cash** and working capital.
+5. **Dividend policy** and retained earnings.
+6. **Financial control** through budgets, ratios and audits.
+
+*The three key decisions*
+| Decision | Question it answers | Examples |
+|----------|--------------------|----------|
+| Investment (capital budgeting) | Where to put money? | New plant, new product, buying a firm |
+| Financing | How to raise the money? | Debt vs equity, capital structure |
+| Dividend | How much to give back? | Payout vs retention, bonus shares |
+
+*Linkage*: all three interact: a profitable investment needs funds (financing), and the payout leaves less for reinvestment (dividend).
+
+*Objective guide*: each decision is judged by its effect on the market value of the share (wealth maximisation).
+
+**Q102. Explain the techniques of time value of money: compounding, discounting and annuities with formulas. (8 marks)**
+*Why*: a rupee today is worth more than a rupee tomorrow because it can earn interest, and inflation and risk reduce future values.
+
+| Technique | Formula | Use |
+|-----------|---------|-----|
+| Future value (compounding) | FV = PV x (1 + r)^n | What will today's money grow to? |
+| Present value (discounting) | PV = FV / (1 + r)^n | What is a future sum worth today? |
+| FV of annuity | A x [((1 + r)^n - 1) / r] | Savings plans, sinking funds |
+| PV of annuity | A x [(1 - (1 + r)^-n) / r] | Loans, EMIs, project inflows |
+| Perpetuity | A / r | Preference shares, endowments |
+
+*Uses*: capital budgeting (NPV, IRR), loan and EMI calculation, retirement planning, bond and share valuation.
+
+*Example*: Rs 10,000 at 10% for 3 years becomes 10,000 x 1.331 = Rs 13,310.
+
+**N17. Rs 20,000 is invested at 10% compound interest for 5 years. Find the future value. Also find the present value of Rs 50,000 receivable after 4 years at 12%. (6 marks)**
+*Part 1*: FV = P x (1 + r)^n = 20,000 x (1.10)^5 = 20,000 x 1.6105 = **Rs 32,210**.
+
+*Part 2*: PV = FV / (1 + r)^n = 50,000 / (1.12)^4 = 50,000 / 1.5735 = **Rs 31,776**.
+
+*Meaning*: Rs 50,000 four years from now is worth only about Rs 31,776 today at a 12% rate.
+
+**N18. A person will receive Rs 20,000 at the end of each year for 5 years. Find the present value at 10%. (4 marks)**
+PV of annuity = A x [(1 - (1 + r)^-n) / r] = 20,000 x [(1 - 1.10^-5) / 0.10]
+= 20,000 x 3.7908 = **Rs 75,816**.
+
 ---
 
 ## UNIT II: Capital Structure Planning
@@ -186,6 +236,50 @@ Actual Rs 60,00,000 is more, so the firm is **over-capitalised by Rs 10,00,000**
 **N6. A firm earns Rs 2,40,000 a year, the normal return is 8% and its actual capital is Rs 25,00,000. Is it over or under-capitalised?**
 Proper capitalisation = 2,40,000 / 8% = Rs 30,00,000.
 Actual Rs 25,00,000 is less, so the firm is **under-capitalised by Rs 5,00,000**.
+
+### Detailed answers
+
+**Q103. Explain operating, financial and combined leverage. (10 marks)**
+*Leverage*: the use of fixed-cost items to magnify the effect of a change in sales on profit.
+
+| Type | Cause | Formula | Shows |
+|------|-------|---------|-------|
+| Operating leverage (DOL) | Fixed operating costs | Contribution / EBIT | Effect of sales on EBIT |
+| Financial leverage (DFL) | Fixed financial costs (interest, preference dividend) | EBIT / (EBIT - Interest) | Effect of EBIT on EPS |
+| Combined leverage (DCL) | Both | DOL x DFL = Contribution / (EBIT - Interest) | Effect of sales on EPS |
+
+*Meaning of high leverage*
+- A small change in sales causes a large change in EBIT and EPS.
+- It gives higher returns in good times and heavy losses in bad times.
+
+*Risk*: operating risk (business risk) and financial risk (risk of not paying interest). Combined leverage measures total risk.
+
+*Management implication*: a firm with high operating leverage should keep low financial leverage and vice versa.
+
+**Q104. Compare the Net Income, Net Operating Income and Traditional approaches to capital structure. (8 marks)**
+| Basis | Net Income (NI) | Net Operating Income (NOI) | Traditional |
+|-------|-----------------|----------------------------|-------------|
+| Proposed by | Durand | Durand | Solomon and others |
+| Cost of debt | Constant and lower than equity | Constant | Rises after a point |
+| Cost of equity | Constant | Rises with leverage | Rises slowly then fast |
+| Overall cost (Ko) | Falls with more debt | Constant | Falls, then rises (U-shaped) |
+| Firm value | Rises with debt | Constant | Rises then falls |
+| Optimum structure | 100% debt | None; all structures equal | Exists at the lowest Ko |
+
+*Key idea*: the NI approach says debt is always good; NOI says capital structure does not matter; the traditional view gives a balanced middle path and an optimal point.
+
+*Practical view*: the traditional approach fits the real world best, where too much debt raises risk and cost.
+
+**N19. Sales Rs 10,00,000; variable cost Rs 6,00,000; fixed cost Rs 2,00,000; interest Rs 50,000. Find operating, financial and combined leverage. (8 marks)**
+- Contribution = 10,00,000 - 6,00,000 = Rs 4,00,000
+- EBIT = 4,00,000 - 2,00,000 = Rs 2,00,000
+- EBT = 2,00,000 - 50,000 = Rs 1,50,000
+
+*Operating leverage* = Contribution / EBIT = 4,00,000 / 2,00,000 = **2**.
+*Financial leverage* = EBIT / EBT = 2,00,000 / 1,50,000 = **1.33**.
+*Combined leverage* = 2 x 1.33 = **2.67** (check: 4,00,000 / 1,50,000 = 2.67).
+
+*Meaning*: a 10% rise in sales raises EPS by about 26.7%.
 
 ---
 
@@ -282,6 +376,54 @@ Kd after tax = 10 x (1 - 0.30) = 7%.
 
 **N9. Rs 100 debentures at 10% interest are issued at Rs 95 with a tax rate of 30%. Find the cost of debt.**
 Kd = I(1 - t) / NP = 10 x 0.70 / 95 = 7 / 95 = **7.37%**.
+
+### Detailed answers
+
+**Q105. Explain the factors affecting the cost of capital and the steps to calculate WACC. (10 marks)**
+*Factors*
+1. **Risk-free rate and interest rates** in the economy.
+2. **Business and financial risk** of the firm.
+3. **Capital structure**: proportion of debt and equity.
+4. **Tax rate**: interest saves tax and lowers the cost of debt.
+5. **Dividend policy and growth** of the firm.
+6. **Market conditions** and investor sentiment.
+7. **Size and reputation** of the company.
+
+*Steps to calculate WACC*
+1. Find the **cost of each source**: debt Kd(1 - t), preference Kp, equity Ke (dividend growth or CAPM), retained earnings.
+2. Decide the **weights**: book value or (better) market value of each source.
+3. Multiply each cost by its weight.
+4. **Add** to get WACC.
+
+Formula: WACC = (E/V) x Ke + (D/V) x Kd(1 - t) + (P/V) x Kp.
+
+*Use*: WACC is the minimum rate of return a project must earn; it is the discount rate in NPV.
+
+**Q106. Explain the merits and demerits of the capital budgeting techniques. (10 marks)**
+| Technique | Merits | Demerits |
+|-----------|--------|----------|
+| Payback period | Simple, shows liquidity and risk | Ignores time value, ignores cash flows after payback |
+| ARR | Uses accounting data, easy | Uses profit not cash, ignores time value |
+| NPV | Time value, absolute gain, additive | Needs the cost of capital, harder to explain |
+| IRR | Time value, a rate people understand | Multiple IRRs, assumes reinvestment at IRR, may rank wrongly |
+| Profitability index | Useful under capital rationing | Needs a good cost of capital |
+| Discounted payback | Adds time value to payback | Still ignores later cash flows |
+
+*Decision rules*: accept if NPV > 0, IRR > cost of capital, PI > 1, and payback less than the target.
+
+*Conclusion*: NPV is the theoretically best method, since it maximises shareholder wealth; firms often use several methods together.
+
+**N20. A project costs Rs 2,00,000 and gives cash inflows of Rs 70,000 a year for 4 years. Cost of capital is 10%. Find NPV and PI. PV annuity factor (10%, 4 years) = 3.1699. (6 marks)**
+- PV of inflows = 70,000 x 3.1699 = Rs 2,21,893
+- NPV = 2,21,893 - 2,00,000 = **Rs 21,893** (positive)
+- PI = 2,21,893 / 2,00,000 = **1.11** (above 1)
+
+*Decision*: accept the project.
+
+**N21. A company has equity Rs 6,00,000 (cost 13.2%) and 10% debentures Rs 4,00,000. Tax rate is 30%. Find WACC. (6 marks)**
+- Cost of debt after tax = 10% x (1 - 0.30) = 7%
+- Weights: equity 6/10 = 0.6, debt 4/10 = 0.4
+- WACC = 0.6 x 13.2% + 0.4 x 7% = 7.92% + 2.80% = **10.72%**
 
 ---
 
@@ -395,6 +537,54 @@ Check: ordering cost = 30 x 50 = Rs 1,500; holding cost = 30,000 / 2 x 10% = Rs 
 Cost = discount / (100 - discount) x 360 / (credit period - discount period) = 2/98 x 360/20 = **36.7% a year** (approx).
 This is higher than a normal bank rate, so the discount should be taken.
 
+### Detailed answers
+
+**Q107. Explain the management of cash: motives, techniques and models. (10 marks)**
+*Motives for holding cash*: transaction, precautionary, speculative and compensating balance motives.
+
+*Objectives*: meet payments on time while not keeping idle cash.
+
+*Techniques of cash management*
+1. **Cash forecasting** through cash budget and projections.
+2. **Speeding up collections**: lock-box system, concentration banking, early billing, cash discounts.
+3. **Delaying payments** within terms: use credit period fully, stagger payments.
+4. **Investing surplus cash** in short-term securities such as treasury bills and money market funds.
+
+*Models*
+- **Baumol model**: C = sqrt(2TF/K), balancing transaction and holding costs. Assumes steady cash flow.
+- **Miller-Orr model**: uses a lower and upper control limit and a return point; suits uneven cash flows.
+
+*Risk*: too little cash causes insolvency; too much cash earns nothing.
+
+**Q108. Explain receivables (debtors) management: credit policy, terms and monitoring. (8 marks)**
+*Aim*: to raise sales profitably while keeping the cost of credit and bad debts low.
+
+*Credit policy variables*
+1. **Credit standards**: how strict in choosing customers (the five Cs: character, capacity, capital, collateral, conditions).
+2. **Credit period**: number of days allowed.
+3. **Cash discount**: for early payment, e.g. 2/10 net 30.
+4. **Collection policy**: reminders, calls, legal action.
+
+*Costs of receivables*: carrying cost (interest on funds), administration cost, collection cost, default cost.
+
+*Monitoring tools*
+- **Ageing schedule** of debtors.
+- **Debtors turnover** and average collection period.
+- **Credit limits** per customer.
+
+*Trade-off*: liberal credit raises sales but also cost and bad debts; the best policy is where the extra profit equals the extra cost.
+
+**N22. Raw material is held 30 days, WIP 15 days, finished goods 20 days; debtors get 40 days and the firm gets 35 days of credit from suppliers. Annual cost of sales is Rs 36,50,000 (365 days). Find the operating cycle and working capital needed. (6 marks)**
+- Gross operating cycle = 30 + 15 + 20 + 40 = 105 days
+- Net operating cycle = 105 - 35 = **70 days**
+- Cost per day = 36,50,000 / 365 = Rs 10,000
+- Working capital = 70 x 10,000 = **Rs 7,00,000**
+
+**N23. Annual cash need is Rs 12,00,000, cost per transaction Rs 100, interest on securities 10%. Find the optimum cash conversion size by the Baumol model. (4 marks)**
+C = sqrt(2 x T x F / K) = sqrt(2 x 12,00,000 x 100 / 0.10) = sqrt(2,40,00,00,000) = **about Rs 48,990**.
+
+*Number of transactions* = 12,00,000 / 48,990 = about 24.5 a year.
+
 ---
 
 ## UNIT V: Management of Earnings (Dividend Decision)
@@ -499,6 +689,62 @@ Payout = 3.60 / 9 = **40%**; retention = **60%**.
 **N16. EPS is Rs 12, DPS is Rs 3 and the market price is Rs 150. Find the payout ratio, retention ratio and dividend yield.**
 Payout = 3 / 12 = **25%**; retention = **75%**.
 Dividend yield = 3 / 150 = **2%**.
+
+### Detailed answers
+
+**Q109. Explain the practical factors that affect the dividend decision. (10 marks)**
+*Internal factors*
+1. **Earnings**: stable, high profits support dividends.
+2. **Liquidity**: dividends need cash, not only profit.
+3. **Growth and investment needs**: growth firms retain more.
+4. **Debt repayment**: loans may need funds.
+5. **Control**: avoiding new share issues keeps ownership with existing holders.
+6. **Stability**: firms prefer a steady or rising dividend.
+
+*External factors*
+1. **Legal rules**: dividends only from profits, with transfer to reserves.
+2. **Taxation**: dividend tax versus capital gains tax.
+3. **Loan covenants**: lenders may restrict payout.
+4. **Inflation and market conditions.**
+5. **Shareholder expectations**: some want income, some want growth (clientele effect).
+6. **Access to capital markets**: easy access reduces the need to retain.
+
+*Outcome*: the firm balances payout and retention so as to maximise market value.
+
+**Q110. Explain the forms of dividends and the procedure of paying them. (8 marks)**
+*Forms*
+| Form | Meaning |
+|------|---------|
+| Cash dividend | Paid in money; reduces cash and reserves |
+| Stock dividend (bonus) | Extra shares from reserves; no cash outflow |
+| Stock split | Face value divided; more shares |
+| Property dividend | Paid in assets other than cash |
+| Scrip dividend | Promissory note to pay later |
+| Interim and final dividend | Paid during the year or after the year-end |
+| Buyback | Firm buys its own shares, an alternative to dividends |
+
+*Procedure (broad)*
+1. Board declares the dividend.
+2. Shareholders approve at the AGM (for final dividends).
+3. Record date fixed; those on the list receive it.
+4. Ex-dividend date: new buyers do not get it.
+5. Payment within the legal period.
+
+*Effect*: cash dividends lower the share price by about the dividend on the ex-date; bonus shares do not change total wealth.
+
+**N24. (Walter) EPS Rs 10, DPS Rs 4, Ke = 10%, r = 15%. Find the market price per share. Is the payout optimal? (6 marks)**
+P = [D + (r/Ke)(E - D)] / Ke
+= [4 + (0.15 / 0.10)(10 - 4)] / 0.10
+= [4 + 1.5 x 6] / 0.10 = 13 / 0.10 = **Rs 130**.
+
+Since r (15%) is greater than Ke (10%), the firm is a growth firm. Retaining more earns more: at zero payout P = (0 + 1.5 x 10) / 0.10 = Rs 150. So the 40% payout is **not optimal**.
+
+**N25. (Gordon) EPS Rs 10, retention ratio 40%, r = 12%, Ke = 15%. Find the price. (4 marks)**
+- DPS = 10 x 0.60 = Rs 6
+- Growth g = b x r = 0.40 x 0.12 = 0.048
+- P = D1 / (Ke - g) = 6 / (0.15 - 0.048) = 6 / 0.102 = **Rs 58.82**
+
+*Note*: D1 is taken as the stated DPS for this simplified question.
 
 ---
 
