@@ -2588,6 +2588,474 @@
    ],
    "answer": 3,
    "explanation": "The patient, student or diner takes part in the service."
+  },
+  {
+   "id": 200,
+   "unit": 1,
+   "question": "Which of these is an example of primary data collection in consumer research?",
+   "options": [
+    "Reading a government report",
+    "Using a published census",
+    "Conducting a survey of buyers",
+    "Reading a trade journal"
+   ],
+   "answer": 2,
+   "explanation": "Primary data is collected first-hand for the purpose at hand: surveys, interviews, observation, experiments."
+  },
+  {
+   "id": 201,
+   "unit": 1,
+   "question": "Consumer behaviour studies:",
+   "options": [
+    "Only the sale price",
+    "How individuals select, buy, use and dispose of products",
+    "Only advertising cost",
+    "Only distribution"
+   ],
+   "answer": 1,
+   "explanation": "It covers all stages from need recognition to post-purchase and disposal."
+  },
+  {
+   "id": 202,
+   "unit": 1,
+   "question": "The person who finally uses the product is called the:",
+   "options": [
+    "User",
+    "Initiator",
+    "Gatekeeper",
+    "Influencer"
+   ],
+   "answer": 0,
+   "explanation": "In a family, the buyer, payer and user may be different people."
+  },
+  {
+   "id": 203,
+   "unit": 1,
+   "question": "Which research method watches consumers in a store without asking questions?",
+   "options": [
+    "Survey",
+    "Interview",
+    "Focus group",
+    "Observation"
+   ],
+   "answer": 3,
+   "explanation": "Observation records actual behaviour, not stated opinions."
+  },
+  {
+   "id": 204,
+   "unit": 1,
+   "question": "A focus group usually consists of:",
+   "options": [
+    "One person",
+    "Thousands of respondents",
+    "A small group of 6-12 people led by a moderator",
+    "Only company staff"
+   ],
+   "answer": 2,
+   "explanation": "Discussion is guided to learn attitudes and motives in depth."
+  },
+  {
+   "id": 205,
+   "unit": 1,
+   "question": "Market segmentation is based on:",
+   "options": [
+    "Setting the lowest price",
+    "Dividing buyers into groups with similar needs",
+    "Choosing one advertisement",
+    "Copying rivals"
+   ],
+   "answer": 1,
+   "explanation": "Segments can be demographic, geographic, psychographic or behavioural."
+  },
+  {
+   "id": 206,
+   "unit": 2,
+   "question": "The economic model of consumer behaviour assumes the consumer is:",
+   "options": [
+    "Rational and aims to maximise utility",
+    "Always emotional",
+    "Guided only by culture",
+    "Unaware of price"
+   ],
+   "answer": 0,
+   "explanation": "The economic man compares price and benefit to get maximum satisfaction."
+  },
+  {
+   "id": 207,
+   "unit": 2,
+   "question": "In Freud's theory, the \"id\" represents:",
+   "options": [
+    "Moral conscience",
+    "Rational thinking",
+    "Social norms",
+    "Basic instinctive urges"
+   ],
+   "answer": 3,
+   "explanation": "Id seeks immediate pleasure, ego deals with reality, superego is conscience."
+  },
+  {
+   "id": 208,
+   "unit": 2,
+   "question": "Which model has the four fields of the firm's message, consumer's attitude, search/evaluation, and action?",
+   "options": [
+    "Howard-Sheth model",
+    "EKB model",
+    "Nicosia model",
+    "Veblen model"
+   ],
+   "answer": 2,
+   "explanation": "Nicosia is a flow model starting with the firm's communication."
+  },
+  {
+   "id": 209,
+   "unit": 2,
+   "question": "In the Howard-Sheth model, \"exogenous variables\" include:",
+   "options": [
+    "Brand name only",
+    "Social class, culture and financial status",
+    "Price only",
+    "Advertising message only"
+   ],
+   "answer": 1,
+   "explanation": "They are external variables that influence the buyer from outside the main decision loop."
+  },
+  {
+   "id": 210,
+   "unit": 2,
+   "question": "The EKB model stands for:",
+   "options": [
+    "Engel, Kollat and Blackwell",
+    "Evans, Kotler, Boyd",
+    "Engel, Kotler, Brown",
+    "Ehrenberg, Kay, Blackwell"
+   ],
+   "answer": 0,
+   "explanation": "It is a five-stage decision process model."
+  },
+  {
+   "id": 211,
+   "unit": 2,
+   "question": "Veblen's social-psychological model stresses:",
+   "options": [
+    "Price only",
+    "Instincts only",
+    "Pure logic",
+    "Status and social influence in buying"
+   ],
+   "answer": 3,
+   "explanation": "Veblen linked buying to conspicuous consumption and social standing."
+  },
+  {
+   "id": 212,
+   "unit": 3,
+   "question": "Which of these is NOT a stage of perception?",
+   "options": [
+    "Exposure",
+    "Attention",
+    "Disposal",
+    "Interpretation"
+   ],
+   "answer": 2,
+   "explanation": "Perception moves through exposure, attention, and interpretation; disposal is a post-purchase act."
+  },
+  {
+   "id": 213,
+   "unit": 3,
+   "question": "The smallest difference in a stimulus that a person can notice is the:",
+   "options": [
+    "Absolute threshold",
+    "Just noticeable difference (JND)",
+    "Selective exposure",
+    "Halo effect"
+   ],
+   "answer": 1,
+   "explanation": "Marketers use JND for price changes and pack redesign."
+  },
+  {
+   "id": 214,
+   "unit": 3,
+   "question": "\"Halo effect\" in perception means:",
+   "options": [
+    "One good trait influences judgement of all other traits",
+    "Ignoring all traits",
+    "Judging only price",
+    "Forgetting the brand"
+   ],
+   "answer": 0,
+   "explanation": "A strong brand impression spreads to other products of the brand."
+  },
+  {
+   "id": 215,
+   "unit": 3,
+   "question": "Pavlov's experiment is an example of:",
+   "options": [
+    "Operant conditioning",
+    "Cognitive learning",
+    "Observational learning",
+    "Classical conditioning"
+   ],
+   "answer": 3,
+   "explanation": "A neutral stimulus paired with a natural one produces a learned response."
+  },
+  {
+   "id": 216,
+   "unit": 3,
+   "question": "Learning through rewards and punishment is called:",
+   "options": [
+    "Classical conditioning",
+    "Imitation",
+    "Operant (instrumental) conditioning",
+    "Cognitive dissonance"
+   ],
+   "answer": 2,
+   "explanation": "Behaviour followed by reward is repeated; Skinner explained this."
+  },
+  {
+   "id": 217,
+   "unit": 3,
+   "question": "Maslow's highest level need is:",
+   "options": [
+    "Safety",
+    "Self-actualisation",
+    "Social",
+    "Physiological"
+   ],
+   "answer": 1,
+   "explanation": "The order: physiological, safety, social, esteem, self-actualisation."
+  },
+  {
+   "id": 218,
+   "unit": 3,
+   "question": "The components of attitude are:",
+   "options": [
+    "Cognitive, affective and conative",
+    "Visual, audio, touch",
+    "Price, place, product",
+    "Need, want, demand"
+   ],
+   "answer": 0,
+   "explanation": "Belief (cognitive), feeling (affective) and intention to act (conative)."
+  },
+  {
+   "id": 219,
+   "unit": 3,
+   "question": "Which technique measures attitude with agree-disagree statements?",
+   "options": [
+    "Focus group",
+    "Observation",
+    "Sampling",
+    "Likert scale"
+   ],
+   "answer": 3,
+   "explanation": "The Likert scale uses statements rated from strongly agree to strongly disagree."
+  },
+  {
+   "id": 220,
+   "unit": 3,
+   "question": "Motivation is best described as:",
+   "options": [
+    "A type of advertisement",
+    "A price change",
+    "An inner force that drives behaviour toward a goal",
+    "A brand name"
+   ],
+   "answer": 2,
+   "explanation": "A need becomes a motive when it is strong enough to cause action."
+  },
+  {
+   "id": 221,
+   "unit": 3,
+   "question": "Self-concept refers to:",
+   "options": [
+    "The brand image only",
+    "How a person sees himself or herself",
+    "The price of a product",
+    "A sales target"
+   ],
+   "answer": 1,
+   "explanation": "People buy products that match the self-image they hold or want."
+  },
+  {
+   "id": 222,
+   "unit": 4,
+   "question": "Which family role is played by the person who controls the information flowing in?",
+   "options": [
+    "Gatekeeper",
+    "Decider",
+    "Initiator",
+    "Preparer"
+   ],
+   "answer": 0,
+   "explanation": "The gatekeeper filters what information reaches the decision maker."
+  },
+  {
+   "id": 223,
+   "unit": 4,
+   "question": "A reference group that a person aspires to join is called:",
+   "options": [
+    "Dissociative group",
+    "Membership group",
+    "Secondary group",
+    "Aspirational group"
+   ],
+   "answer": 3,
+   "explanation": "Aspirational groups influence buying through admiration, for example film stars."
+  },
+  {
+   "id": 224,
+   "unit": 4,
+   "question": "Culture is:",
+   "options": [
+    "A personal habit",
+    "A fashion trend of a year",
+    "Shared values, beliefs and customs learned by members of a society",
+    "A type of tax"
+   ],
+   "answer": 2,
+   "explanation": "Culture is learned, shared, cumulative and dynamic."
+  },
+  {
+   "id": 225,
+   "unit": 4,
+   "question": "Which social class factor is commonly used to measure class?",
+   "options": [
+    "Height",
+    "Occupation, income and education",
+    "Age only",
+    "Hair colour"
+   ],
+   "answer": 1,
+   "explanation": "Social class groups people by similar status and lifestyle."
+  },
+  {
+   "id": 226,
+   "unit": 4,
+   "question": "In the consumer decision process, evaluating alternatives comes after:",
+   "options": [
+    "Information search",
+    "Post-purchase behaviour",
+    "Purchase",
+    "Disposal"
+   ],
+   "answer": 0,
+   "explanation": "The stages: need recognition, search, evaluation, purchase, post-purchase."
+  },
+  {
+   "id": 227,
+   "unit": 4,
+   "question": "Cognitive dissonance after a purchase can be reduced by:",
+   "options": [
+    "Returning every product",
+    "Ignoring the brand",
+    "Raising price",
+    "Seeking positive information and after-sales reassurance"
+   ],
+   "answer": 3,
+   "explanation": "Marketers send thank-you messages and warranty details to reassure buyers."
+  },
+  {
+   "id": 228,
+   "unit": 4,
+   "question": "An opinion leader is a person who:",
+   "options": [
+    "Sells in a shop",
+    "Buys for resale",
+    "Influences the buying decisions of others",
+    "Checks quality"
+   ],
+   "answer": 2,
+   "explanation": "Opinion leaders have credibility and product knowledge in a group."
+  },
+  {
+   "id": 229,
+   "unit": 4,
+   "question": "Impulse buying means buying:",
+   "options": [
+    "After long research",
+    "Without prior planning",
+    "Only on credit",
+    "Only wholesale"
+   ],
+   "answer": 1,
+   "explanation": "It is triggered by display, offers or mood at the point of sale."
+  },
+  {
+   "id": 230,
+   "unit": 5,
+   "question": "The group that takes part in an organisation's buying decision is the:",
+   "options": [
+    "Buying centre",
+    "Sales force",
+    "Board of auditors",
+    "Channel partner"
+   ],
+   "answer": 0,
+   "explanation": "It includes users, influencers, buyers, deciders and gatekeepers."
+  },
+  {
+   "id": 231,
+   "unit": 5,
+   "question": "\"Derived demand\" means demand for industrial goods depends on:",
+   "options": [
+    "Government policy only",
+    "Own price only",
+    "Number of workers",
+    "Demand for consumer goods"
+   ],
+   "answer": 3,
+   "explanation": "Steel demand rises when car demand rises."
+  },
+  {
+   "id": 232,
+   "unit": 5,
+   "question": "The three industrial buying situations are straight rebuy, modified rebuy and:",
+   "options": [
+    "Old task",
+    "Free sample",
+    "New task",
+    "Open tender only"
+   ],
+   "answer": 2,
+   "explanation": "New task buying is the most complex and involves many people."
+  },
+  {
+   "id": 233,
+   "unit": 5,
+   "question": "Reciprocity in industrial buying means:",
+   "options": [
+    "Buying the cheapest",
+    "Buying from those who also buy from you",
+    "Never repeating orders",
+    "Buying only abroad"
+   ],
+   "answer": 1,
+   "explanation": "Firms prefer suppliers who are also their customers."
+  },
+  {
+   "id": 234,
+   "unit": 5,
+   "question": "Which is a feature of industrial buying compared to consumer buying?",
+   "options": [
+    "Larger orders and a formal process",
+    "Impulse purchases",
+    "No negotiation",
+    "Single decision maker only"
+   ],
+   "answer": 0,
+   "explanation": "Industrial buying involves specifications, quotations, negotiation and contracts."
+  },
+  {
+   "id": 235,
+   "unit": 5,
+   "question": "Which characteristic distinguishes services from goods?",
+   "options": [
+    "Ownership transfer always",
+    "Storability",
+    "Standard shape",
+    "Intangibility"
+   ],
+   "answer": 3,
+   "explanation": "Services cannot be seen or touched before purchase; they are also inseparable, variable and perishable."
   }
  ]
 }

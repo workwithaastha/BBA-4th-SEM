@@ -57,6 +57,44 @@ Steps: Define the problem and objectives -> Develop the research design -> Colle
 - Results must be used for decisions and followed up.
 *Example*: a biscuit firm interviews 500 buyers to decide a new flavour.
 
+### Detailed answers
+
+**Q101. Explain the scope and applications of consumer behaviour in marketing. (10 marks)**
+*Scope*: consumer behaviour covers the study of the buying process from need recognition to disposal, and the factors that shape it.
+
+*What it covers*
+1. **What** consumers buy and why.
+2. **When and where** they buy.
+3. **How** they decide: search, evaluate, buy.
+4. **How often** and how much.
+5. **After purchase**: satisfaction, loyalty, complaints, disposal.
+
+*Applications in marketing*
+- **Segmentation and targeting**: grouping buyers by needs and behaviour.
+- **Product development**: designing what customers want.
+- **Pricing**: knowing how price-sensitive buyers are.
+- **Promotion**: crafting messages that fit attitudes and motives.
+- **Distribution**: placing goods where buyers shop.
+- **Retail layout and display**: impulse buys and shelf placement.
+- **Public policy**: consumer protection and awareness.
+
+*Example*: Nestle sells Maggi in small low-priced packs in villages, based on how rural consumers buy.
+
+*Conclusion*: understanding behaviour lets a firm serve consumers better than rivals do.
+
+**Q102. Distinguish between consumer behaviour and buyer behaviour. Also explain the types of buying behaviour. (8 marks)**
+*Difference*: buyer behaviour often means only the act of buying, while consumer behaviour covers all stages including use and disposal and all roles (buyer, user, influencer).
+
+*Types of buying behaviour (Assael)*
+| Type | Involvement | Brand differences | Example |
+|------|-------------|-------------------|---------|
+| Complex buying | High | Large | Car, house |
+| Dissonance-reducing | High | Small | Mattress, tiles |
+| Habitual | Low | Small | Salt, sugar |
+| Variety-seeking | Low | Large | Snacks, soft drinks |
+
+*Marketing tips*: for complex buying give detailed information; for habitual buying use repetition and price promotions; for variety-seeking keep stock and offers to attract switchers.
+
 ---
 
 ## UNIT II: Consumer Models
@@ -110,6 +148,35 @@ The most complete decision-process model.
 - **Information processing**: exposure, attention, comprehension, acceptance and retention.
 - **Decision process**: need recognition -> information search -> evaluation of alternatives -> purchase -> outcomes (satisfaction or dissonance).
 - **Variables that influence**: individual (motives, attitudes, personality, lifestyle) and environmental (culture, social class, family, situation).
+
+### Detailed answers
+
+**Q103. Explain the Nicosia model of consumer behaviour. (8 marks)**
+Francesco Nicosia (1966) described buying as a flow of four fields linking the firm and the consumer.
+
+1. **Field 1: from the firm's attributes to the consumer's attitude.** The firm's message (ads, product, price) reaches the consumer, whose predispositions shape the attitude formed.
+2. **Field 2: search and evaluation.** The consumer searches for information and weighs alternatives; this leads to motivation to buy.
+3. **Field 3: act of purchase.** The motivated consumer buys at the store.
+4. **Field 4: feedback.** Sales data return to the firm, and experience of use goes back into the consumer's attitude.
+
+*Features*: circular and dynamic; shows the two-way link between company and consumer; stresses communication.
+
+*Limitations*: complex and hard to test; uses little detail on social factors.
+
+*Use*: helps plan the message and measure its effect on sales.
+
+**Q104. Compare the economic, psychological, psychoanalytic and sociological models. (10 marks)**
+| Model | Key idea | Main thinker | Marketing use |
+|-------|----------|--------------|---------------|
+| Economic | Rational utility maximiser, price and income decide | Marshall | Price cuts, value offers |
+| Learning (Pavlovian) | Behaviour comes from drive, cue, response, reinforcement | Pavlov | Repetition, jingles, loyalty rewards |
+| Psychoanalytic | Hidden, unconscious motives drive purchases | Freud | Image and symbolism in ads |
+| Sociological | Groups, family, class and culture shape choices | Veblen | Reference groups, celebrity ads |
+| Hierarchy of needs | Needs satisfied in a hierarchy | Maslow | Position product to a need level |
+
+*Evaluation*: no single model explains all buying; modern models (Howard-Sheth, EKB) combine them.
+
+*Conclusion*: marketers use the model that fits the product: economic for price-sensitive goods, sociological for status goods, psychological for habit goods.
 
 ---
 
@@ -191,6 +258,50 @@ Self-concept is the image a person has of himself or herself. Types: actual self
 - *Advertising appeals*: fun for extroverts, facts for analytical buyers.
 - *Predicting innovation adoption* and brand choice.
 
+### Detailed answers
+
+**Q105. Explain the Maslow hierarchy of needs and its marketing implications. (10 marks)**
+*Theory*: Abraham Maslow said human needs form a pyramid; lower needs must be met before higher ones motivate.
+
+| Level | Need | Marketing example |
+|-------|------|-------------------|
+| 1 Physiological | Food, water, shelter | Staples, basic clothing |
+| 2 Safety | Security, health, stability | Insurance, locks, health products |
+| 3 Social (belonging) | Friendship, love, acceptance | Gifts, social media, family packs |
+| 4 Esteem | Status, respect, recognition | Luxury cars, brands, awards |
+| 5 Self-actualisation | Growth and fulfilment | Courses, travel, hobbies |
+
+*Marketing implications*
+1. **Segment** by need level (budget vs luxury).
+2. **Position** the product to a specific need (a watch for time or for status).
+3. **Appeal** in ads to the need the target group seeks.
+4. **Understand change**: needs shift as income rises.
+
+*Criticism*: the order is not rigid; cultures differ; hard to measure needs; people may pursue several at once.
+
+*Conclusion*: the model is a simple guide to motives, widely used in advertising and market segmentation.
+
+**Q106. Explain the factors that influence consumer attitude formation and how attitudes can be changed. (8 marks)**
+*Meaning*: attitude is a learned tendency to respond in a favourable or unfavourable way toward a brand or product.
+
+*Formation factors*
+1. **Personal experience** with the product.
+2. **Family and friends.**
+3. **Direct marketing and advertising.**
+4. **Mass media** and online reviews.
+5. **Personality** and values.
+
+*Strategies for changing attitudes*
+- **Change the basic motivational function**: show a new need the product serves.
+- **Associate with a group or event** the consumer admires.
+- **Resolve conflicting attitudes**: show the product is better than perceived.
+- **Change beliefs about the brand** with facts and demonstrations.
+- **Change the importance of attributes**: stress a different feature.
+- **Introduce a new attribute**: add a feature rivals lack.
+- **Change beliefs about competitors.**
+
+*Example*: Dettol moved from a hospital antiseptic image to a family-protection brand.
+
 ---
 
 ## UNIT IV: Influences and Consumer Decision Making
@@ -239,6 +350,40 @@ Satisfaction is the result of comparing perceived performance with expectations:
 *Measurement*: complaint and suggestion systems, surveys, mystery shopping, lost-customer analysis, review and social media tracking.
 *Importance*: repeat purchase, loyalty, positive word of mouth, lower cost than winning new buyers.
 Consumer rights are protected by the Consumer Protection Act, 2019.
+
+### Detailed answers
+
+**Q107. Explain the stages of the consumer decision-making process with the marketer's role at each stage. (10 marks)**
+1. **Need recognition**: a gap between actual and desired state, triggered by internal (hunger) or external (ad) stimuli. *Marketer*: advertising that creates awareness of the need.
+2. **Information search**: from personal, commercial, public and experience sources. *Marketer*: be visible: website, reviews, retail displays.
+3. **Evaluation of alternatives**: compare brands on features, price, quality and image. *Marketer*: show benefits, comparison charts.
+4. **Purchase decision**: choose brand, shop, time and payment. *Marketer*: easy availability, offers, credit and a smooth checkout.
+5. **Post-purchase behaviour**: satisfaction or dissonance, repeat purchase or complaint. *Marketer*: follow-up calls, warranty, quick service, feedback.
+
+*Type of decisions*: routine (low involvement), limited and extensive (high involvement).
+
+*Factors that change the path*: involvement, time, risk, social influence and experience.
+
+*Conclusion*: the firm should support the buyer at every stage to win the sale and the repeat sale.
+
+**Q108. Explain the role of culture and sub-culture in consumer behaviour. (8 marks)**
+*Culture*: the set of values, beliefs, customs and learned behaviours shared by a society.
+
+*Features*: learned, shared, cumulative, dynamic, and it guides behaviour.
+
+*Elements*: values, language, symbols, customs, rituals, religion, food habits.
+
+*Influence on buying*
+- Decides what products are acceptable: vegetarian food, festival buying.
+- Shapes taste, colours and symbols in ads.
+- Sets family and gender roles.
+- Determines gift giving and celebration.
+
+*Sub-culture*: groups within a culture sharing traits: religion, region, language, age. Marketers target them separately (Diwali, Eid, Christmas offers; regional flavours).
+
+*Cross-cultural marketing*: adapt the product, language and communication, as McDonald's does with its India menu.
+
+*Conclusion*: marketing that respects culture wins acceptance; ignoring it causes failure.
 
 ---
 
@@ -319,6 +464,45 @@ Business markets are shaped by six groups of factors.
 6. **Individual factors**: age, education, job position, personality and attitude to risk.
 
 **Marketing implications**: long-term relationships, technical service, understanding the buying centre, timely delivery, competitive quotes, and watching the customer's own industry cycle.
+
+### Detailed answers
+
+**Q109. Explain the buying centre in industrial buying and the roles of its members. (8 marks)**
+*Buying centre*: all the individuals and groups who take part in an organisation's purchasing decision.
+
+*Roles*
+| Role | Who | What they do |
+|------|-----|--------------|
+| Initiator | User department | Starts the purchase request |
+| User | Operating staff | Uses the product; gives specifications |
+| Influencer | Engineers, technical experts | Advise on specification and evaluation |
+| Decider | Senior manager | Approves the supplier and the deal |
+| Buyer | Purchase officer | Negotiates terms and places orders |
+| Gatekeeper | Secretary, purchase assistant | Controls the information flow to others |
+| Approver | Finance head, board | Authorises the budget |
+
+*Marketing implication*: the seller must identify who plays which role and target the message to each person.
+
+*Characteristic*: roles change by buying situation; one person may play several roles.
+
+**Q110. Explain the major differences between consumer markets and organisational (industrial) markets with examples. (10 marks)**
+| Basis | Consumer market | Industrial market |
+|-------|-----------------|-------------------|
+| Buyers | Individuals and families | Firms, institutions, government |
+| Number of buyers | Very large | Few, large buyers |
+| Demand | Direct | Derived from consumer demand |
+| Purchase size | Small | Large, bulk |
+| Decision makers | One or a few | Many (buying centre) |
+| Process | Informal, emotional | Formal, rational, documented |
+| Price | Fixed or listed | Negotiated, tenders |
+| Relationship | Brief | Long-term, contracts |
+| Promotion | Mass media | Personal selling, catalogues, trade fairs |
+| Channel | Many middlemen | Direct or short channels |
+| Examples | Soap, phone | Machines, steel, software |
+
+*Industrial market features*: derived demand, inelastic demand in the short run, reciprocity, leasing, technical buying, accelerator effect.
+
+*Conclusion*: marketing to organisations needs product knowledge, strong personal relationships and after-sales service.
 
 ---
 
