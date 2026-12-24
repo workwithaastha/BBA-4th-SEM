@@ -419,7 +419,7 @@ function Sunflower({ x, z, h, ph }: { x: number; z: number; h: number; ph: numbe
           <meshStandardMaterial color="#2f7a3c" roughness={0.9} />
         </mesh>
       ))}
-      <group ref={head} position={[0, h, 0.08]}>
+      <group ref={head} position={[0, h, 0.08]} scale={1.7}>
         <mesh rotation-x={Math.PI / 2} castShadow>
           <cylinderGeometry args={[0.28, 0.3, 0.1, 24]} />
           <meshStandardMaterial color="#4a2c14" roughness={1} />
@@ -451,7 +451,7 @@ function Flowers() {
       if (avoidPath(x, z) || avoidPond(x, z) || Math.hypot(x + 4.6, z + 3.2) < 1.5) continue
       tulips.push({ x, z, color: TULIP_COLORS[Math.floor(r() * TULIP_COLORS.length)], s: 0.8 + r() * 0.5, ph: r() * 6 })
     }
-    const suns = Array.from({ length: lite ? 9 : 13 }, (_, i) => ({ x: -6.8 + i * 1.12 + (r() - 0.5) * 0.5, z: -2.6 - r() * 1.6, h: 2.3 + r() * 1.1, ph: r() * 6 }))
+    const suns = Array.from({ length: lite ? 9 : 13 }, (_, i) => ({ x: -6.8 + i * 1.12 + (r() - 0.5) * 0.5, z: -2.6 - r() * 1.6, h: 2.6 + r() * 1.2, ph: r() * 6 }))
     return { tulips, suns }
   }, [lite])
   return (

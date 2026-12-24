@@ -404,7 +404,7 @@ export default function GardenFill() {
     })
     const sHead = L.suns.map((s) => {
       const k = s.h / 2.6
-      return M(s.x, s.h, s.z, k * 1.1, k * 1.1, k * 1.1, s.ry)
+      return M(s.x, s.h, s.z, k * 1.8, k * 1.8, k * 1.8, s.ry)
     })
     const bush = L.roses.map((b) => M(b.x, 0, b.z, b.s, b.s, b.s, b.ry))
     const roseM: THREE.Matrix4[] = []
