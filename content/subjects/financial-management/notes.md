@@ -94,6 +94,8 @@ Both give the same total profit, yet **A is better** because the money arrives e
 ### Time value of money (TVM)
 **In one line:** A rupee today is worth more than a rupee tomorrow because it can be invested to earn interest, and because of inflation and risk.
 
+::anim tvm::
+
 **Explained.** If someone offers you Rs 10,000 today or Rs 10,000 after three years, you take it today, put it in a bank, and get more than Rs 10,000 later. The two amounts are not equal. To compare money at different times you move it to the same date: forward (compounding) or backward (discounting).
 
 **Compounding (future value)**: FV = PV x (1 + r)^n
@@ -153,6 +155,50 @@ Both give the same total profit, yet **A is better** because the money arrives e
 > **Example 3:** at 9%, money doubles in about 72 / 9 = **8 years**.
 
 > **Mistake:** using the annuity formula for annuity due without adjusting. For annuity due multiply the ordinary annuity value by (1 + r).
+
+### Sources of Finance
+**In one line:** A firm can raise money from its owners, from lenders or from its own profits, for the short, medium or long term.
+
+**Explained.** The right source depends on how long the money is needed, how much it costs and how much control the owners will give up.
+
+**Key points**
+- **By period**
+  - *Long-term (over 5 years)*: equity shares, preference shares, debentures, term loans, retained earnings, venture capital.
+  - *Medium-term (1-5 years)*: term loans from banks, lease finance, public deposits.
+  - *Short-term (up to 1 year)*: trade credit, bank overdraft, cash credit, bill discounting, commercial paper, factoring.
+- **By ownership**: *owned funds* (equity, retained earnings) and *borrowed funds* (debentures, loans).
+- **By origin**: *internal* (retained profit, depreciation funds) and *external* (everything raised outside the firm).
+
+| Basis | Owned funds | Borrowed funds |
+|-------|------------|----------------|
+| Repayment | None (permanent) | Must be repaid |
+| Return | Dividend, not fixed | Fixed interest |
+| Control | Voting rights | None |
+| Risk to firm | Low | High |
+
+> **Remember:** Match the source to the need: long-term assets with long-term funds, short-term needs with short-term funds.
+
+### Financial Planning: Steps and Principles
+**In one line:** Financial planning estimates how much money the firm needs, when, and from where, so that funds are neither short nor idle.
+
+**Explained.** A good plan avoids the twin dangers of over-capitalisation (too much money, low returns) and under-capitalisation (too little, a cash squeeze).
+
+**Key points: steps**
+- Set the objectives and forecast sales.
+- Estimate the funds needed for fixed assets and working capital.
+- Decide the capital structure (debt and equity mix) and the sources.
+- Prepare the financial budget and policies.
+- Put the plan into action and compare with results, correcting variances.
+
+**Principles of a sound plan**
+- **Simplicity**: easy to understand.
+- **Flexibility**: can adapt to change.
+- **Liquidity**: enough cash to meet dues.
+- **Economy**: cheapest suitable sources.
+- **Intensive use**: no idle funds.
+- **Safety**: avoid excessive risk.
+
+> **Example:** A new factory needs Rs 50 lakh for plant and Rs 10 lakh for working capital; the plan sets Rs 30 lakh equity and Rs 30 lakh term loan.
 
 ---
 
@@ -297,6 +343,42 @@ Both give the same total profit, yet **A is better** because the money arrives e
 
 > **Exam answer (8 marks):** formula, meaning of the indifference point, the numerical above and the decision rule.
 
+### Equity, Preference Shares and Debentures Compared
+**In one line:** Each long-term source differs in return, risk, control and tax treatment.
+
+**Explained.** A firm usually mixes these sources. Understanding their differences shows why the mix matters.
+
+| Basis | Equity shares | Preference shares | Debentures |
+|-------|--------------|-------------------|-----------|
+| Holder is | Owner | Part owner, paid first | Lender (creditor) |
+| Return | Variable dividend | Fixed dividend | Fixed interest |
+| Voting rights | Yes | Usually no | No |
+| Repayment | Only on winding up | Redeemable or on winding up | On maturity |
+| Claim in liquidation | Last | Before equity | Before both |
+| Tax | Dividend not deductible | Dividend not deductible | Interest is tax deductible |
+| Cost to firm | Highest | Middle | Lowest (after tax) |
+| Risk to firm | Lowest | Middle | Highest |
+
+- **Why debt is cheaper**: lenders carry less risk, and interest saves tax.
+- **Why debt is risky**: interest must be paid even in a loss year.
+
+> **Example:** At 30% tax, a debenture with 10% interest costs 10 x (1 - 0.30) = **7%** after tax.
+
+> **Remember:** Debt = cheap but risky; equity = costly but safe.
+
+### Trade-off and Pecking Order Theories
+**In one line:** The trade-off theory says there is an optimal debt level, while the pecking order theory says firms follow a fixed order in choosing finance.
+
+**Explained.** Both are modern attempts to explain why firms choose the capital structure they do.
+
+**Key points**
+- **Trade-off theory**: debt gives a tax shield (interest saves tax) but also raises the chance of financial distress (bankruptcy costs). The firm adds debt until the extra tax benefit equals the extra distress cost; that point is the optimal structure.
+- **Pecking order theory** (Myers and Majluf): managers know more than outside investors, so issuing new shares signals trouble and lowers the share price. Firms therefore prefer, in order: **1. internal funds (retained profit), 2. debt, 3. new equity (last resort)**.
+- **Key difference**: trade-off predicts a *target* debt ratio; pecking order predicts *no target*, only an order.
+- **Prediction**: profitable firms borrow less under pecking order, because they have retained profit.
+
+> **Mistake:** Stating that pecking order says "equity first". It is the opposite: equity is the last choice.
+
 ---
 
 ## Unit III: Management of Fixed Capital
@@ -427,6 +509,40 @@ Both give the same total profit, yet **A is better** because the money arrives e
 
 > **Exam answer (5 marks):** list five errors with a line each; start with "use incremental cash flows only".
 
+### Cash Flow Estimation: Depreciation, Tax and CFAT
+**In one line:** Projects are judged on cash flows, not accounting profit, so depreciation and tax must be handled carefully.
+
+**Explained.** Depreciation lowers profit but is **not** a cash outflow; it only reduces tax. So it is added back to find the real cash a project gives.
+
+**Key points**
+- **Initial outlay**: cost of the asset plus installation, and any extra working capital.
+- **Operating cash flow**: yearly cash from the project after tax.
+- **Terminal cash flow**: salvage value and recovery of working capital at the end.
+- **Cash Flow After Tax (CFAT)**
+  - **CFAT = EBDT - Tax**, where EBDT is earnings before depreciation and tax.
+  - or **CFAT = PAT + Depreciation**.
+- **Depreciation tax shield = Depreciation x Tax rate**.
+- Ignore **sunk costs** (already spent) and include **opportunity costs**; exclude financing costs (interest), since the discount rate already covers them.
+
+> **Example:** Machine Rs 5,00,000, life 5 years, no salvage, straight line depreciation Rs 1,00,000 a year. EBDT Rs 2,00,000, tax 30%.
+> - EBT = 2,00,000 - 1,00,000 = 1,00,000; tax = 30,000; PAT = 70,000.
+> - **CFAT = 70,000 + 1,00,000 = Rs 1,70,000** (check: 2,00,000 - 30,000 = 1,70,000).
+
+### NPV vs IRR: When They Conflict
+**In one line:** NPV and IRR usually agree, but for mutually exclusive projects they can rank the projects differently, and NPV is then preferred.
+
+**Explained.** Conflict arises from differences in *scale* (size of investment) or *timing* of cash flows. IRR is a percentage and ignores size; NPV is a rupee value of wealth added.
+
+> **Example (scale):** Cost of capital 10%. Project X costs Rs 10,000 and returns Rs 12,000 after one year: IRR 20%, NPV = 12,000/1.10 - 10,000 = **Rs 909**. Project Y costs Rs 1,00,000 and returns Rs 1,15,000: IRR 15%, NPV = 1,15,000/1.10 - 1,00,000 = **Rs 4,545**. IRR picks X, NPV picks Y.
+
+**Key points**
+- **Why NPV wins**: it measures the actual rupees of wealth added and assumes reinvestment at the cost of capital (realistic); IRR assumes reinvestment at the IRR itself.
+- **Other IRR problems**: multiple IRRs when cash flows change sign more than once; unclear for non-normal projects.
+- **Modified IRR (MIRR)** fixes the reinvestment assumption.
+- **Rule**: for independent projects both give the same accept/reject decision; for mutually exclusive ones follow NPV.
+
+> **Remember:** Maximise wealth (NPV), not the percentage (IRR).
+
 ---
 
 ## Unit IV: Management of Working Capital
@@ -457,6 +573,8 @@ Both give the same total profit, yet **A is better** because the money arrives e
 
 ### Operating (cash) cycle
 **In one line:** The operating cycle is the time from paying cash for raw material to getting cash from the sale of goods.
+
+::anim operating-cycle::
 
 **Operating cycle = R + W + F + D - C**, where R = raw material holding period, W = work-in-process period, F = finished goods period, D = debtors collection period, C = creditors payment period.
 
@@ -644,6 +762,42 @@ Working capital = 24,00,000 x 105 / 360 = **Rs 7,00,000**.
 
 > **Remember:** the quick ratio removes inventory because stock is the slowest asset to turn into cash.
 
+### Bank Finance and Working Capital Norms (Tandon and Chore)
+**In one line:** Banks lend working capital against current assets, and committees set how much the borrower must put in itself.
+
+**Explained.** Before 1975 banks lent against security with little concern for the firm's own contribution, so borrowers leaned too much on the bank. The **Tandon Committee (1975)** introduced discipline, and the **Chore Committee (1980)** refined it.
+
+**Key points**
+- **Forms of bank finance**: cash credit, overdraft, bill discounting, working capital term loan, letter of credit.
+- **Maximum Permissible Bank Finance (MPBF)** under three methods:
+  - **Method I**: MPBF = 75% of the working capital gap (WCG = current assets - other current liabilities). Borrower brings 25%.
+  - **Method II**: MPBF = 75% of current assets - other current liabilities. Borrower brings 25% of *current assets*; current ratio 1.33.
+  - **Method III**: as Method II, but 75% applies after deducting core (permanent) current assets.
+- **Chore Committee** favoured Method II and wanted banks to split loans into a fixed *loan* part and a fluctuating *cash credit* part.
+- The rigid MPBF norms were later relaxed by the RBI in the 1990s, but the ideas still guide credit appraisal.
+
+> **Example:** Current assets Rs 40 lakh, other current liabilities Rs 10 lakh. WCG = 30 lakh. Method I MPBF = 0.75 x 30 = **Rs 22.5 lakh**. Method II MPBF = 0.75 x 40 - 10 = **Rs 20 lakh**.
+
+### Liquidity vs Profitability Trade-off
+**In one line:** Holding more cash and liquid assets makes a firm safe but less profitable, while holding less raises profit but also risk.
+
+**Explained.** Cash earns nothing, but it pays the bills. Machines and stock earn profit but cannot pay a bill at once. The finance manager must choose a balance.
+
+**Key points**
+- **Liquidity** is the ability to meet short-term dues on time; **profitability** is the ability to earn a return.
+- **Conservative policy**: large current assets, financed with long-term funds. Safe, but lower return.
+- **Aggressive policy**: small current assets, financed with short-term funds. Higher return, but a risk of a cash crunch.
+- **Moderate policy**: a balance of the two.
+- **Too much liquidity** = idle funds; **too little** = insolvency risk, loss of credit standing.
+
+| Policy | Current assets | Liquidity | Profit | Risk |
+|--------|----------------|-----------|--------|------|
+| Conservative | High | High | Low | Low |
+| Moderate | Medium | Medium | Medium | Medium |
+| Aggressive | Low | Low | High | High |
+
+> **Remember:** Liquidity and profitability pull in opposite directions; the skill lies in the balance.
+
 ---
 
 ## Unit V: Management of Earnings (Dividend Decision)
@@ -786,6 +940,35 @@ Symbols: P = market price per share, D = dividend per share, E = earnings per sh
 > **Example:** a company that always paid Rs 4 a share announces Rs 6. The share price rises because the market takes it as a sign of strong future earnings.
 
 > **Exam answer (6 marks):** define both effects, give one example each and one factor from the determinants of dividend policy.
+
+### Dividend Payment Procedure and Key Dates
+**In one line:** A dividend passes through four dates: declaration, record date, ex-dividend date and payment date.
+
+**Explained.** The company must know *who* is the owner on a fixed day, so that the right people receive the dividend.
+
+**Key points**
+- **Declaration date**: the board announces the dividend. A *final* dividend also needs shareholder approval at the AGM; an *interim* dividend is declared by the board alone.
+- **Record date**: shareholders whose names appear in the company's books on this date get the dividend.
+- **Ex-dividend date**: a share bought on or after this date does **not** carry the dividend. Under today's T+1 settlement in India, it falls on the same day as the record date; earlier, with T+2 settlement, it was one working day before.
+- **Payment date**: the dividend is paid by transfer to the shareholder's bank account. The Companies Act requires payment within **30 days** of declaration.
+- Dividends not paid go to a special *Unpaid Dividend Account*; amounts unclaimed for 7 years are moved to the Investor Education and Protection Fund (IEPF).
+
+> **Example:** A company declares Rs 5 per share on 5 May, with record date 20 May. A buyer who purchases the share before the ex-date gets Rs 5; one who buys on or after it does not, and the share price usually drops by about the dividend on the ex-date.
+
+### Tax and Legal Aspects of Dividends in India
+**In one line:** In India a dividend is taxed in the hands of the shareholder and is regulated by the Companies Act.
+
+**Explained.** Until 2020 the company paid a Dividend Distribution Tax (DDT) and shareholders received dividends tax-free. The Finance Act 2020 abolished DDT, so the burden moved to shareholders.
+
+**Key points**
+- **Tax**: dividend income is added to the shareholder's income and taxed at the individual's slab rate.
+- **TDS**: the company deducts tax at source when dividends cross a set limit in a year.
+- **Companies Act, 2013 (Sec 123)**: dividends may be paid only from current profit, past undistributed profit or free reserves, after providing for depreciation. Dividend is not paid from capital.
+- **Transfer to reserves**: a company may set aside part of profit before declaring a dividend.
+- **SEBI rules** require listed companies to disclose a dividend distribution policy.
+- **Effect on investors**: those in high tax brackets may prefer buybacks or capital gains, a point linked to the *tax preference* argument of dividend theories.
+
+> **Remember:** Before 2020 the company paid DDT; now the shareholder pays tax.
 
 ---
 

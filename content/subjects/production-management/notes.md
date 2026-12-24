@@ -15,6 +15,8 @@ CSJMU BBA 4th Semester. Books: B.S. Goel, Buffa, S.N. Chary.
 ### Meaning
 **In one line:** Production management is planning, organising, directing and controlling the activities that convert inputs (men, material, machines, money, methods) into outputs (goods and services) in the best and cheapest way.
 
+::anim production-system::
+
 **Explained.** Every business takes something in, changes it, and gives something out. A bakery takes flour, sugar and labour and gives bread. A hospital takes patients, doctors and equipment and gives treatment. Production management makes this conversion smooth: the right amount, at the right quality, at the right cost, at the right time. The conversion is called the **transformation process**, and the results are checked through **feedback** so that the next round improves.
 
 **Input -> Transformation process -> Output**, with a feedback loop for control.
@@ -180,6 +182,40 @@ CSJMU BBA 4th Semester. Books: B.S. Goel, Buffa, S.N. Chary.
 
 > **Fact:** the Ford Model T was built on a moving assembly line from 1913, cutting the build time of one car from over 12 hours to about 90 minutes.
 
+### Production, Operations and Industrial Management
+**In one line:** The three names overlap: production management began in factories, operations management widened it to services, and industrial management adds the whole running of an industrial firm.
+
+**Explained.** Early books spoke of *production management* because they studied factories making goods. Banks, hospitals and airlines also convert inputs into outputs, so the broader name *operations management* is now used. *Industrial management* is wider again, because it also covers finance, marketing and personnel of an industrial unit.
+
+**Key points**
+- **Production management**: planning and controlling the making of physical goods.
+- **Operations management**: the same ideas applied to goods *and* services.
+- **Industrial management**: managing all functions of an industrial enterprise, not just the shop floor.
+
+| Basis | Production management | Operations management | Industrial management |
+|-------|----------------------|-----------------------|-----------------------|
+| Focus | Goods in factories | Goods and services | Whole industrial firm |
+| Scope | Narrow | Wide | Widest |
+| Example | Running a car plant | Running a hospital ward | Running the whole company |
+
+> **Remember:** Production is inside operations; operations is inside industrial management.
+
+### Strategic, Tactical and Operational Decisions
+**In one line:** Production decisions are of three levels: long-term strategic, medium-term tactical and day-to-day operational.
+
+**Explained.** Deciding where to build a new plant is not the same kind of decision as deciding who works on Machine 4 today. Managers sort decisions by how long they last and how costly they are to reverse.
+
+| Level | Time span | Examples |
+|-------|-----------|----------|
+| Strategic | Years | Plant location, capacity, product range, technology |
+| Tactical | Months | Aggregate plan, workforce size, supplier contracts, maintenance plan |
+| Operational | Days or weeks | Job scheduling, loading machines, quality checks, issuing materials |
+
+- Strategic decisions are made by top management, are costly to reverse and shape the later two levels.
+- Operational decisions are taken by supervisors and repeat often.
+
+> **Example:** A bakery chain choosing to open a central factory is strategic; planning next month's flour purchase is tactical; deciding today's baking order is operational.
+
 ---
 
 ## Unit II: PPC, Manufacturing Systems, Product Design
@@ -268,6 +304,8 @@ CSJMU BBA 4th Semester. Books: B.S. Goel, Buffa, S.N. Chary.
 ### Gantt Chart, PERT and CPM
 **In one line:** A Gantt chart shows a schedule against time, while PERT and CPM are network methods used to plan and control large projects.
 
+::anim pert-cpm::
+
 **Explained.** For a small job a simple bar chart is enough. For a big project such as building a plant, many activities depend on each other, so we draw a network. The longest chain of dependent activities decides the finish date.
 
 **Key points**
@@ -291,6 +329,8 @@ CSJMU BBA 4th Semester. Books: B.S. Goel, Buffa, S.N. Chary.
 ### Break-even Analysis and Product Life Cycle
 **In one line:** Break-even analysis finds the output at which total cost equals total revenue, and the product life cycle shows how a product's sales and strategy change with time.
 
+::anim break-even::
+
 **Explained.** Before deciding how much to make or whether to launch a product, a manager asks: "How many units must I sell just to avoid a loss?" That number is the break-even point (BEP).
 
 **Key points**
@@ -303,6 +343,45 @@ CSJMU BBA 4th Semester. Books: B.S. Goel, Buffa, S.N. Chary.
 > **Example:** fixed cost Rs 1,00,000; price Rs 50; variable cost Rs 30 per unit. Contribution = Rs 20. BEP = 1,00,000 / 20 = **5,000 units**. If the firm sells 7,000 units, margin of safety = 2,000 units.
 
 > **Mistake:** students use total cost instead of fixed cost in the formula. Only fixed cost goes on top.
+
+### Work Study: Method Study and Work Measurement
+**In one line:** Work study finds the best method of doing a job (method study) and the time it should take (work measurement), to raise productivity without extra capital.
+
+**Explained.** Work study is the cheapest way to raise output because it improves how the work is done rather than buying new machines. It has two parts that are used together.
+
+**Key points**
+- **Method study** follows the steps **SREDIM**: **S**elect the job, **R**ecord the present method, **E**xamine it critically, **D**evelop a better method, **I**nstall it, **M**aintain it.
+- **Recording tools**: operation process chart, flow process chart, flow diagram, string diagram, man-machine chart.
+- **Work measurement** finds the standard time for a job. Techniques: time study (stopwatch), work sampling, predetermined motion time systems (PMTS) and synthesis.
+- **Time study steps**: observe the job many times, record the time, apply a performance rating, then add allowances.
+
+**Formulas**
+- **Normal time = Observed time x Rating / 100**
+- **Standard time = Normal time x (1 + Allowance)**
+
+> **Example:** Observed time 2 minutes, rating 110, allowance 10%. Normal time = 2 x 1.10 = 2.2 min. Standard time = 2.2 x 1.10 = 2.42 min per piece.
+
+> **Remember:** Method study = *how*, work measurement = *how long*.
+
+### Capacity Planning and Scheduling Rules
+**In one line:** Capacity is the most a system can produce in a period; scheduling decides the order in which jobs use that capacity.
+
+**Explained.** A plant that cannot make what customers order loses sales; one that has too much sits idle and wastes money. Capacity planning matches the two.
+
+**Key points**
+- **Design capacity**: the maximum output under ideal conditions.
+- **Effective capacity**: the output possible after allowing for maintenance, breaks and changeovers.
+- **Actual output**: what is really produced.
+- **Utilisation = Actual output / Design capacity**
+- **Efficiency = Actual output / Effective capacity**
+- **Common scheduling (priority) rules**
+  - **FCFS**: first come, first served; simple and fair.
+  - **SPT**: shortest processing time first; lowers the average waiting time.
+  - **EDD**: earliest due date first; reduces late jobs.
+
+> **Example:** Design 100 units a day, effective 80, actual 72. Utilisation = 72%, efficiency = 90%.
+
+> **Mistake:** Mixing up the two. Utilisation uses *design* capacity; efficiency uses *effective* capacity.
 
 ---
 
@@ -413,6 +492,40 @@ Site B wins (7.5 > 6.9).
 
 > **Exam answer (6 marks):** list the factors, explain the factor rating method with a small table, and mention one qualitative point.
 
+### Maintenance Management
+**In one line:** Maintenance keeps machines in working order, to avoid breakdowns, cut costs and protect quality and safety.
+
+**Explained.** An idle machine costs money for every hour: wages still run and orders slip. Maintenance weighs the cost of upkeep against the cost of breakdown.
+
+**Key points**
+- **Breakdown (corrective) maintenance**: repair only after the machine fails. Cheap to start, costly in stoppages.
+- **Preventive maintenance**: scheduled servicing, cleaning and lubrication before failure.
+- **Predictive (condition-based) maintenance**: monitor vibration, heat or oil quality and repair when signs show.
+- **Total Productive Maintenance (TPM)**: every employee, including operators, shares in upkeep, aiming at zero breakdowns, zero defects and zero accidents.
+
+| Type | When done | Best for |
+|------|-----------|----------|
+| Breakdown | After failure | Minor, cheap, non-critical machines |
+| Preventive | On a fixed schedule | Critical machines in continuous production |
+| Predictive | When condition shows wear | Costly machines with measurable signs |
+
+> **Example:** A bus company changes engine oil every 5,000 km (preventive) and replaces a worn part only when a sensor warns (predictive).
+
+### Layout Planning Tools
+**In one line:** Charts and diagrams help planners study the flow of material and people before they fix a layout.
+
+**Explained.** A good layout shortens movement and avoids back-tracking. These tools show the movement clearly so that waste becomes visible.
+
+**Key points**
+- **Operation process chart**: shows only operations and inspections in order.
+- **Flow process chart**: also shows transport, delay and storage; uses the symbols for operation, transport, inspection, delay and storage.
+- **Flow diagram**: the flow process chart drawn on a scale plan of the floor.
+- **String diagram**: a thread laid on the plan to trace the path a worker or material takes; long tangled strings show waste.
+- **Travel chart (from-to chart)**: a table of how many trips occur between departments; departments with heavy traffic are placed next to each other.
+- **Template and scale-model methods**: cut-outs of machines are moved around a plan.
+
+> **Remember:** Heavy traffic between two departments means place them side by side.
+
 ---
 
 ## Unit IV: Materials Management and Inventory Control
@@ -464,6 +577,8 @@ Site B wins (7.5 > 6.9).
 ### Economic Order Quantity (EOQ)
 **In one line:** EOQ is the order size at which the total of ordering cost and carrying cost is the lowest.
 
+::anim eoq::
+
 **Explained.** Imagine buying rice for a hostel. Buying 1 kg daily means many shop visits (high ordering cost); buying a year's rice needs a godown and attracts pests (high carrying cost). EOQ is the sweet spot between them.
 
 **Formula: EOQ = square root of ( 2 x A x O / C )**
@@ -496,6 +611,8 @@ Site B wins (7.5 > 6.9).
 
 ### Reorder Level (ROL)
 **In one line:** Reorder level is the stock level at which a fresh order should be placed.
+
+::anim inventory-cycle::
 
 **Explained.** You must order before the stock runs out, because the new supply takes time (the lead time). The reorder level covers the usage during that waiting period.
 
@@ -586,6 +703,39 @@ Other tools
 - **Pricing of issues**: FIFO, LIFO or weighted average (affects cost and profit).
 
 > **Mistake:** bin card and stores ledger are not the same. The bin card shows only quantities and is kept by the store-keeper; the ledger shows quantity and money and is kept by accounts.
+
+### Make-or-Buy and Vendor Development
+**In one line:** A firm must decide whether to make a part itself or buy it, and then build a reliable group of suppliers.
+
+**Explained.** Making in-house gives control; buying gives lower cost and lets the firm focus on what it does best.
+
+**Key points**
+- **Reasons to make**: secret technology, spare capacity, supplier unreliable, quality control, a part that is cheaper to make.
+- **Reasons to buy**: supplier is more skilled, low volume, no capacity or know-how, supplier's price is lower.
+- **Vendor development**: helping suppliers improve quality and delivery through training, finance and long-term contracts.
+- **Vendor rating** scores suppliers on quality, price, delivery and service.
+- **Single vs multiple sourcing**: one supplier brings lower price and closer ties but more risk; several suppliers spread the risk.
+
+**Related: MRP.** *Material Requirements Planning* works backwards from the master production schedule, using the bill of materials and stock in hand, to say *what to order, how much and when*.
+
+> **Example:** A scooter maker buys tyres from a specialist but makes its own engines, since the engine is its core skill.
+
+### Inventory Valuation: FIFO, LIFO and Weighted Average
+**In one line:** The value of closing stock and of materials issued depends on the pricing method used.
+
+**Explained.** When material is bought at different prices, the firm must decide *which* price to charge to production.
+
+**Key points**
+- **FIFO**: first received is first issued, so issues carry the oldest price and closing stock the latest price.
+- **LIFO**: last received is first issued, so issues carry the latest price.
+- **Weighted average**: total cost divided by total units.
+
+> **Example:** Buy 100 units at Rs 10 and then 100 units at Rs 12. Issue 150 units.
+> - FIFO issue = 100 x 10 + 50 x 12 = **Rs 1,600**; closing 50 x 12 = **Rs 600**.
+> - LIFO issue = 100 x 12 + 50 x 10 = **Rs 1,700**; closing 50 x 10 = **Rs 500**.
+> - Average price = 2,200 / 200 = Rs 11; issue 150 x 11 = **Rs 1,650**; closing 50 x 11 = **Rs 550**.
+
+> **Remember:** When prices rise, FIFO shows higher profit than LIFO because costs charged are lower.
 
 ---
 
@@ -717,3 +867,40 @@ Other tools
 | Result | Certificate | Measured savings | Culture of improvement |
 
 > **Exam answer (8 marks):** explain each with one line, give DMAIC, 3.4 DPMO and the comparison table.
+
+### Inspection: Types and Stages
+**In one line:** Inspection checks whether materials and products meet the specification, at the right points in the process.
+
+**Explained.** Finding a defect early costs far less than finding it at the customer's door. Inspection is placed where it prevents the most waste.
+
+**Key points**
+- **Stages of inspection**
+  - *Incoming (receiving)*: raw material and bought parts.
+  - *In-process*: during production, before the next costly operation.
+  - *Final*: finished goods before dispatch.
+- **Types**
+  - *Floor (patrol) inspection*: the inspector goes to the machine.
+  - *Centralised inspection*: work is brought to a central lab; suited to precise measurements.
+  - *100% inspection*: every item checked; used for critical or small lots.
+  - *Sampling inspection*: a sample decides about the lot; used for large lots or destructive tests.
+- **Where to inspect**: before costly operations, before operations that hide defects, and at the end.
+
+> **Example:** Light bulbs are tested by sampling (the test is destructive); aircraft parts are checked 100%.
+
+### Lean Production and the 7 Wastes
+**In one line:** Lean production aims to give the customer value while removing every kind of waste (muda) from the process.
+
+**Explained.** The idea came from Toyota. Anything that uses time, money or effort without adding value in the customer's eyes is waste.
+
+**Key points: the 7 wastes (TIMWOOD)**
+- **T**ransport: needless movement of materials.
+- **I**nventory: excess stock.
+- **M**otion: needless movement of people.
+- **W**aiting: idle time of people or machines.
+- **O**verproduction: making more than is needed or too early.
+- **O**verprocessing: doing more work than the customer pays for.
+- **D**efects: rework and scrap.
+
+**Lean tools**: 5S (sort, set in order, shine, standardise, sustain), Kaizen (continuous improvement), Just-in-time, Kanban (card-based pull), Poka-yoke (mistake-proofing).
+
+> **Remember:** Overproduction is called the worst waste because it causes the others.

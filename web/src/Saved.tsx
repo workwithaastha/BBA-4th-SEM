@@ -41,7 +41,7 @@ export function SavedNotes({ s, onChange }: Props) {
             </button>
           </div>
           <h3>{sec.title}</h3>
-          <Markdown remarkPlugins={[remarkGfm]}>{sec.body}</Markdown>
+          <Markdown remarkPlugins={[remarkGfm]}>{sec.body.replace(/^::anim .*$/gm, '')}</Markdown>
         </article>
       ))}
     </div>

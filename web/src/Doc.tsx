@@ -5,6 +5,7 @@ import remarkGfm from 'remark-gfm'
 import { getNb, getRead, getRem, getUnd, setRead, setRem, setUnd, toggleNb } from './store'
 import { SectionCheck, UnitCheck } from './Revise'
 import Icon from './Icon'
+import Explainer from './Explainer'
 
 const Quote = ({ children }: { children?: ReactNode }) => <aside className={`callout ${kindOf(firstStrong(children))}`}>{children}</aside>
 
@@ -71,6 +72,24 @@ function split(text: string) {
     } else (secs.length ? secs[secs.length - 1].body : intro).push(l)
   }
   return { intro: intro.join('\n'), secs: secs.map((x) => ({ ...x, body: x.body.join('\n') })) }
+}
+
+/** A note section's text. A line "::anim some-id::" is swapped for the animated explainer with that id. */
+function Body({ text }: { text: string }) {
+  const parts = text.split(/^::anim ([a-z0-9-]+)::\s*$/m)
+  return (
+    <>
+      {parts.map((p, i) =>
+        i % 2 ? (
+          <Explainer key={i} id={p} />
+        ) : p.trim() ? (
+          <Markdown key={i} remarkPlugins={[remarkGfm]} components={{ blockquote: Quote }}>
+            {p}
+          </Markdown>
+        ) : null,
+      )}
+    </>
+  )
 }
 
 /** Markdown article. With toc, a row of jump buttons is built from its "### " sub-headings. With save (the unit notes), the
@@ -270,9 +289,7 @@ export default function Doc({ text, toc = false, save }: { text: string; toc?: b
                       <Icon name="check" size={15} /> {done ? 'Read' : 'Mark read'}
                     </button>
                   </header>
-                  <Markdown remarkPlugins={[remarkGfm]} components={{ blockquote: Quote }}>
-                    {x.body}
-                  </Markdown>
+                  <Body text={x.body} />
                   <SectionCheck
                     title={x.title}
                     und={und[rk(x.id)]}

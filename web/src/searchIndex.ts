@@ -16,6 +16,7 @@ export type Entry = {
 
 const plain = (md: string) =>
   md
+    .replace(/^::anim .*$/gm, '')
     .replace(/\|/g, ' ')
     .replace(/^[-: |]+$/gm, ' ')
     .replace(/[*_`#>]/g, '')

@@ -173,6 +173,36 @@ Typical hierarchy: **Chief Sales Executive / Vice-President (Sales)** -> **Gener
 
 > **Exam answer (5 marks):** meaning + 3 types + 3 features of a good quota.
 
+### Digital Selling: CRM and Sales Technology
+**In one line:** Sales technology, above all Customer Relationship Management (CRM), helps a sales team record, follow up and serve customers better.
+
+**Explained.** A salesperson used to keep customer details in a diary. Today a CRM system stores every call, order and complaint in one place that the whole team can see.
+
+**Key points**
+- **CRM** stores customer data, tracks leads and the sales pipeline, reminds of follow-ups and shows past purchases.
+- **Sales pipeline**: lead, qualified prospect, proposal, negotiation, closed deal.
+- **Other tools**: mobile sales apps, email and WhatsApp business messaging, video demos, e-signature, dashboards of targets and results.
+- **Social selling**: finding and talking to prospects on LinkedIn and similar platforms.
+- **Benefits**: fewer lost leads, faster response, better forecasts, less paperwork.
+- **Limits**: cost, training, data privacy and staff resistance; technology does not replace trust built face to face.
+
+> **Example:** A distributor's rep opens the app, sees that a retailer's last order was 40 days ago, and visits that shop first.
+
+### Ethics and Social Responsibility in Selling
+**In one line:** Ethical selling means being honest, fair and respectful, even when a lie could win the order.
+
+**Explained.** Selling puts a person in a position of trust. Short-term cheating loses customers, reputation and sometimes invites legal action.
+
+**Key points**
+- **Ethical duties to the customer**: tell the truth about the product, no hidden charges, no pressure or false urgency, respect for privacy.
+- **Duties to the company**: honest expense claims, no misuse of samples, protecting trade secrets.
+- **Duties to competitors**: no false criticism.
+- **Unethical practices**: bribery, misleading claims, selling a product that does not suit the buyer, bad-mouthing rivals.
+- **Social responsibility**: safe products, fair pricing and care for the community and environment.
+- **Law**: the Consumer Protection Act and rules on misleading advertisements protect buyers.
+
+> **Remember:** A sale that is not honest is not a sale; it is a future complaint.
+
 ---
 
 ## Unit II: Sales Organisation and Relationship
@@ -293,6 +323,35 @@ Typical hierarchy: **Chief Sales Executive / Vice-President (Sales)** -> **Gener
 
 > **Exam answer (6 marks):** list 5 factors, explain each in one line, and add a line that a good structure has clear authority, no overlap and low cost per call.
 
+### Key Account Management and Team Selling
+**In one line:** Large, important customers are handled by a dedicated key account manager, often with a team.
+
+**Explained.** A few customers give a large share of sales (often the 80:20 rule). Losing one hurts badly, so they get special care.
+
+**Key points**
+- **Key account**: a customer whose buying volume or strategic value is high.
+- **Key account manager (KAM)**: single point of contact who knows the client's business, plans for it and links all departments of the seller.
+- **Benefits**: long-term contracts, joint planning, better service, closer relationship, steady revenue.
+- **Risks**: dependence on one customer, pressure on price, the account follows the manager if they leave.
+- **Team selling**: a group (sales, technical, finance, service) works on one large customer together.
+- **When team selling suits**: complex products, high value, many decision makers at the buyer.
+
+> **Example:** A tyre maker assigns one manager and an engineer to a big car company's purchase team.
+
+### Span of Control, Delegation and Centralisation
+**In one line:** These three ideas decide how a sales organisation shares work and authority.
+
+**Explained.** A sales manager cannot supervise everyone personally. The structure must decide how many people report to one manager and how much authority goes down the line.
+
+**Key points**
+- **Span of control**: the number of subordinates one manager directs. A narrow span (3-5) gives close supervision; a wide span (8-12) suits experienced reps and routine work.
+- **Factors**: skill of the people, similarity of work, distance between territories, use of technology.
+- **Delegation**: handing authority and the duty to account for results to subordinates. It saves manager time and develops people.
+- **Centralisation**: authority kept at the top. **Decentralisation**: authority spread down to field managers.
+- **Steps in delegation**: assign the task, give authority, create responsibility, keep accountability.
+
+> **Remember:** You can delegate authority, but accountability stays with the manager.
+
 ---
 
 ## Unit III: Salesmanship
@@ -315,6 +374,8 @@ Typical hierarchy: **Chief Sales Executive / Vice-President (Sales)** -> **Gener
 
 ### Theories of Personal Selling
 **In one line:** Selling theories explain how a sale happens: AIDAS, right set of circumstances, buying formula, behavioural equation and problem solving.
+
+::anim aidas::
 
 **Explained.** Each theory looks at the same sale from a different angle. Pick the theory by the type of sale: short and simple, controlled, need-based, habit-based, or complex and consultative.
 
@@ -561,6 +622,41 @@ Other types: inside vs outside salespeople, key account managers, and retail, wh
 
 > **Exam answer (5 marks):** list 4 buyer types with one line each on how to handle them.
 
+### Communication and Body Language in Selling
+**In one line:** A salesperson communicates with words, voice and body, and the body often says more than the words.
+
+**Explained.** Buyers judge honesty and confidence within seconds, largely from non-verbal signals.
+
+**Key points**
+- **Verbal**: clear, simple words, a polite tone and active questions.
+- **Non-verbal (body language)**
+  - *Appearance*: neat dress and grooming.
+  - *Posture*: upright, open and relaxed.
+  - *Eye contact*: steady but not staring.
+  - *Handshake*: firm, not crushing.
+  - *Gestures*: open palms build trust; crossed arms may signal resistance.
+  - *Facial expression*: a natural smile.
+- **Listening**: let the buyer talk, note key words and confirm what you heard.
+- **Barriers**: jargon, noise, assumptions, interruptions.
+
+> **Example:** A buyer who leans back with crossed arms may be unconvinced; the rep asks an open question rather than pushing on.
+
+### Call Planning and Time Management
+**In one line:** Planning calls and territory visits properly lets a rep spend more time actually selling.
+
+**Explained.** Many reps spend only a small part of the day face to face with buyers. Good planning raises that share.
+
+**Key points**
+- **Call planning**: decide whom to visit, how often and with what objective.
+- **Classify customers** (A, B, C) by value; visit A customers most often.
+- **Route planning**: arrange visits in a loop to save travel.
+- **Time tools**: daily and weekly plans, to-do lists, call reports, avoiding long waiting and idle time.
+- **Workload method** to find the number of reps needed: Total calls required divided by calls one rep can make.
+
+> **Example:** 600 customers, each visited 12 times a year = 7,200 calls. One rep makes 6 calls a day for 240 days = 1,440 calls. Reps needed = 7,200 / 1,440 = **5**.
+
+> **Remember:** Time is the rep's only stock; protect it.
+
 ---
 
 ## Unit IV: Distribution Network Management
@@ -578,6 +674,8 @@ Other types: inside vs outside salespeople, key account managers, and retail, wh
 
 ### Types of Marketing Channels
 **In one line:** Channels are classed by the number of middlemen: zero-level (direct), one-level, two-level and three-level.
+
+::anim channels::
 
 | Channel | Path | Example |
 |---------|------|---------|
@@ -686,6 +784,38 @@ For **industrial goods**: Producer -> Industrial user (direct) or Producer -> In
 - **Vertical marketing system (VMS)**: producer, wholesaler and retailer work as one unit. Types: corporate (one owner), contractual (franchise), administered (a strong leader).
 
 > **Example:** a company that sells a phone cheaper online than its dealers can sell it will anger dealers. Matching prices or giving them an online-only model reduces the conflict.
+
+### Retailing: Types and Trends
+**In one line:** Retailers sell directly to the final consumer, and the formats are changing fast.
+
+**Explained.** The retailer is the last link in the channel and the one closest to the buyer.
+
+**Key points**
+- **Unorganised retail**: kirana shops, street vendors, local markets; the largest share in India.
+- **Organised retail**: supermarkets, hypermarkets, department stores, chain stores, malls and brand outlets.
+- **Non-store retail**: e-commerce, direct selling, vending machines, TV and mobile shopping.
+- **Trends**: online marketplaces, quick-commerce delivery, private labels, digital payments and **omni-channel** retailing, where store, app and website work as one seamless experience.
+- **Retail functions**: stock the right goods, break bulk, give credit, display, give information and service.
+
+> **Example:** A customer sees a shirt in an app, checks stock at the nearby store and collects it there within the hour: omni-channel.
+
+### Wholesalers, C&F Agents and Selecting Distributors
+**In one line:** Wholesalers and agents link producers to many retailers, and picking good ones is key to coverage.
+
+**Explained.** A producer cannot serve thousands of small shops directly, so intermediaries break bulk and carry stock.
+
+**Key points**
+- **Wholesaler**: buys in bulk from producers and sells to retailers; takes ownership of goods.
+- **Carrying and Forwarding (C&F) agent**: holds the company's stock in a region and dispatches it to distributors; does not own it, earns a commission.
+- **Distributor/stockist**: buys and stocks for a territory and supplies retailers.
+- **Selection criteria**: financial strength, market knowledge, storage space, sales and delivery capacity, reputation, other lines carried, willingness to cooperate.
+- **Motivating them**: fair margin, timely supply, schemes, training and credit.
+
+| Basis | Wholesaler | C&F agent |
+|-------|-----------|-----------|
+| Ownership of goods | Owns | Does not own |
+| Earns | Trading profit | Commission |
+| Sells to | Retailers | Distributors |
 
 ---
 
@@ -800,6 +930,33 @@ A good plan should be **simple, fair, flexible, economical, and linked to perfor
 > **Example:** A city with 400 shops is split into 4 beats of 100 shops each, so every salesperson visits the same number of shops and travel is minimised.
 
 > **Exam answer (5 marks):** meaning + 4 reasons + design steps in a line each.
+
+### Sales Force Leadership and Supervision
+**In one line:** A sales manager leads by guiding, coaching and motivating reps, not only by checking figures.
+
+**Explained.** Reps work alone and far from the office, so the quality of leadership decides how well they perform.
+
+**Key points**
+- **Styles**: autocratic (manager decides), democratic (shares decisions), free-rein (leaves decisions to the team). The best style depends on the rep and the situation.
+- **Supervision tasks**: set targets, review call reports, ride along with reps, give feedback, solve problems.
+- **Coaching**: showing and correcting on the job, step by step.
+- **Sales meetings**: share information, train, celebrate wins and build team spirit.
+- **Qualities of a good leader**: integrity, vision, communication, fairness and the ability to inspire.
+
+> **Remember:** Supervise results, but coach behaviour.
+
+### Sales Force Turnover and Retention
+**In one line:** Turnover is the rate at which sales reps leave; high turnover is costly and must be controlled.
+
+**Explained.** Selling jobs are stressful and reps are often poached by rivals. Each exit costs recruitment, training and lost customers.
+
+**Key points**
+- **Turnover rate = Reps who left / Average number of reps x 100**
+- **Causes**: low pay, tough targets, poor supervision, no growth, travel strain, a better offer elsewhere.
+- **Costs**: hiring and training expenses, lost sales, customers following the rep to a rival.
+- **Retention measures**: fair pay and incentives, career path and promotion, recognition, training, a healthy workload, a good manager and exit interviews to learn why people leave.
+
+> **Example:** 6 of an average 40 reps left in a year; turnover = 6/40 x 100 = **15%**.
 
 ---
 

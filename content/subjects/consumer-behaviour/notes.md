@@ -144,6 +144,37 @@ Stages covered: **pre-purchase** (need, search, evaluation), **purchase** (choic
 
 > **Exam answer (6 marks):** the table plus one line of marketing action per type.
 
+### Consumer Behaviour and Marketing Strategy
+**In one line:** Understanding why and how people buy lets a firm shape every part of its marketing mix to fit them.
+
+**Explained.** Marketing starts with the customer. Consumer research answers who buys, what, why, when, where and how, and each answer feeds a decision.
+
+**Key points**
+- **Product**: design, features and packaging that fit real needs.
+- **Price**: set according to what buyers value and what they are ready to pay.
+- **Place**: stock where the target buyer likes to shop (online, mall or local store).
+- **Promotion**: message and media that match the buyer's habits and motives.
+- **Segmentation, targeting and positioning** depend on consumer analysis.
+- **Other uses**: spotting new product ideas, predicting trends, improving service, shaping public policy and consumer protection.
+
+> **Example:** A firm learns that young buyers research on mobile before buying, so it improves its app and reviews, not just its shop displays.
+
+### Consumer Behaviour in the Digital Age
+**In one line:** Smartphones, social media and online shopping have changed how consumers find, compare and buy.
+
+**Explained.** The buyer now has endless information, instant comparison and a public voice, so power has moved toward the consumer.
+
+**Key points**
+- **Research online first**: reviews, ratings, price-comparison and video demonstrations.
+- **ROPO**: *Research Online, Purchase Offline*; and its reverse, *showrooming*.
+- **Social influence**: influencers, user reviews and word of mouth spread faster.
+- **Convenience and speed**: home delivery, easy returns, UPI and wallets, quick commerce.
+- **Personalisation**: recommendations and targeted ads based on past behaviour.
+- **Concerns**: privacy, fake reviews, online fraud and impulse buying.
+- **Consumer rights (Consumer Protection Act, 2019)**: safety, information, choice, being heard, redress and consumer education.
+
+> **Remember:** The digital consumer is informed, connected and impatient.
+
 ---
 
 ## Unit II: Consumer Models
@@ -276,6 +307,41 @@ Shows the firm and consumer as an interacting system.
 | EKB | Step-by-step high-involvement decisions | House, laptop |
 
 > **Exam tip:** In a comparison question, write the one-line idea, the main thinker, the strength and the limitation of each model.
+
+### The Black Box (Stimulus-Response) Model
+**In one line:** The black box model treats the buyer's mind as a closed box: marketers see the stimuli going in and the response coming out, but not what happens inside.
+
+**Explained.** We can observe an advertisement and a purchase, but we cannot directly see the thinking between them. The model organises what we do know.
+
+**Key points**
+- **Stimuli (inputs)**
+  - *Marketing stimuli*: product, price, place, promotion.
+  - *Environmental stimuli*: economic, technological, political and cultural forces.
+- **The buyer's black box**
+  - *Buyer characteristics*: attitudes, motives, perception, personality, culture.
+  - *Decision process*: need recognition, search, evaluation, purchase, post-purchase.
+- **Response (outputs)**: choice of product, brand, dealer, purchase timing and amount.
+
+> **Example:** A 20% discount (stimulus) and the buyer's view of the brand (black box) lead to a purchase of two units (response).
+
+> **Exam answer (5 marks):** draw the three-block diagram (stimuli, black box, responses) and list the items in each block.
+
+### Role and Limits of Consumer Models
+**In one line:** Models simplify how consumers behave so that marketers can describe, explain and predict, but no model is perfect.
+
+**Explained.** Real behaviour is untidy. A model keeps the main variables and drops the rest, which makes it useful but never complete.
+
+**Key points**
+- **Uses**: give a common vocabulary, show how factors link, guide research questions, help forecast behaviour and plan strategy.
+- **Models you have studied**: economic (rational profit-seeking), learning (Pavlov), psychoanalytic (Freud), sociological (group influence), Howard-Sheth, Nicosia, Engel-Kollat-Blackwell (EKB).
+- **Limits**
+  - Simplify too much and ignore emotion or impulse.
+  - Hard to test with real data.
+  - Built for one culture or product class and may not travel.
+  - Behaviour changes faster than models are updated.
+- **Best use**: combine ideas from several models rather than rely on one.
+
+> **Remember:** A model is a map, not the territory.
 
 ---
 
@@ -447,6 +513,8 @@ Marketing use: brands, clothes, cars and gadgets work as symbols; ads promise a 
 ### Motivation: Process, Types and Conflicts
 **In one line:** Motivation is the inner force that moves a person to act so as to satisfy a need.
 
+::anim maslow::
+
 **Explained.** Buying starts with an unsatisfied need. The need creates tension; the tension becomes a drive; the drive pushes the person toward a goal; reaching the goal reduces the tension. New needs then arise, so the cycle continues.
 
 **Key points**
@@ -478,6 +546,37 @@ Marketing use: brands, clothes, cars and gadgets work as symbols; ads promise a 
 > **Example:** A customer who has used the same toothpaste for 10 years without checking other brands shows habitual loyalty. A customer who queues for the newest phone shows committed loyalty.
 
 > **Exam answer (5 marks):** meaning + 4 reasons + 3 ways to build loyalty.
+
+### Consumer Lifestyle and Psychographics
+**In one line:** Lifestyle is how a person lives and spends time and money, and psychographics measures it to group consumers.
+
+**Explained.** Two people with the same age and income can buy very different things because their lifestyles differ. Psychographics adds the "why" to demographics.
+
+**Key points**
+- **AIO inventory** measures lifestyle through **A**ctivities (work, hobbies, shopping), **I**nterests (family, food, fashion) and **O**pinions (about self, society, products).
+- **VALS (Values and Lifestyles)** groups people on two dimensions: *primary motivation* (ideals, achievement, self-expression) and *resources* (high or low). Its groups include Innovators, Thinkers, Achievers, Experiencers, Believers, Strivers, Makers and Survivors.
+- **Uses**: segmentation, product positioning, ad themes and media choice.
+- **Limits**: self-reported answers, costly surveys, and results from one country do not fit another.
+
+> **Example:** A fitness-band brand targets "health-conscious achievers" whose activities include gym and running, not simply "men aged 25-35".
+
+### Memory and Retention in Consumer Learning
+**In one line:** Consumers can act on a message only if they store it and can recall it later.
+
+**Explained.** An ad that is seen but forgotten is wasted. Marketers study how memory works to make messages stick.
+
+**Key points**
+- **Stages**: *encoding* (taking information in), *storage* (keeping it) and *retrieval* (bringing it back).
+- **Three memory stores**
+  - *Sensory memory*: lasts a second or two.
+  - *Short-term memory*: small capacity (about 7 items) and short life unless repeated.
+  - *Long-term memory*: large and lasting; where brand knowledge lives.
+- **Why we forget**: no repetition, interference from competing messages, no cues.
+- **How marketers help recall**: repetition, jingles and slogans, strong visuals, chunking information, linking with emotion or a story, brand cues in the store.
+
+> **Example:** The Amul "utterly butterly" line and its hoarding cartoons are repeated for decades so they stay in long-term memory.
+
+> **Remember:** Repetition moves information from short-term to long-term memory.
 
 ---
 
@@ -544,6 +643,8 @@ In India: joint family, extended family and nuclear families all exist, and elde
 
 ### Consumer Decision-Making Process
 **In one line:** The consumer decision-making process has five stages: problem recognition, information search, evaluation of alternatives, purchase decision and post-purchase behaviour.
+
+::anim decision-process::
 
 **Types of decisions**
 | Type | Features | Example |
@@ -634,6 +735,46 @@ Factors affecting the process: involvement level, risk, time, situation, mood, m
 > **Mistake:** do not confuse **cognitive dissonance** (inner doubt after buying) with **buyer's remorse for a bad product**. Dissonance can occur even if the product is fine.
 
 > **Exam answer (5 marks):** define dissonance, give 3 causes and 3 ways to reduce it.
+
+### Diffusion of Innovations and Adopter Categories
+**In one line:** Diffusion is the spread of a new product through a market, and buyers fall into groups by how soon they adopt.
+
+**Explained.** Not everyone buys a new product at the same time. E. M. Rogers described a bell curve of adopters.
+
+**Key points**
+- **Adopter categories**
+
+| Category | Share of market | Nature |
+|----------|----------------|--------|
+| Innovators | 2.5% | Venturesome, take risks |
+| Early adopters | 13.5% | Opinion leaders, respected |
+| Early majority | 34% | Careful, adopt before the average |
+| Late majority | 34% | Sceptical, follow the trend |
+| Laggards | 16% | Traditional, resist change |
+
+- **Adoption process**: awareness, interest, evaluation, trial, adoption.
+- **Factors that speed diffusion**: relative advantage, compatibility with values, low complexity, trialability and observability.
+- **Marketing use**: target innovators and early adopters first; their approval influences the majority.
+
+> **Example:** Smartphones were first bought by tech enthusiasts, then by professionals, and later by almost everyone.
+
+### Consumer Decision Rules
+**In one line:** When comparing brands, consumers use simple rules; some let a strong point offset a weak one, others do not.
+
+**Explained.** Real buyers rarely work out detailed scores. They use shortcuts called decision rules.
+
+**Key points**
+- **Compensatory rule**: a high score on one attribute can make up for a low score on another.
+  - *Weighted additive model*: score each attribute, multiply by importance and add.
+- **Non-compensatory rules**: a weakness cannot be made up.
+  - *Conjunctive*: the brand must meet a minimum on **every** attribute.
+  - *Disjunctive*: the brand must be excellent on **at least one** attribute.
+  - *Lexicographic*: pick the brand best on the most important attribute.
+  - *Elimination by aspects*: drop brands that fail on one attribute at a time.
+
+> **Example (weighted additive):** Price weight 0.6, camera weight 0.4. Phone A scores price 8, camera 6: 0.6 x 8 + 0.4 x 6 = **7.2**. Phone B scores price 6, camera 10: 0.6 x 6 + 0.4 x 10 = **7.6**. B wins because its great camera offsets its higher price.
+
+> **Remember:** Compensatory = trade-off allowed; non-compensatory = no trade-off.
 
 ---
 
@@ -820,6 +961,43 @@ Factors affecting the process: involvement level, risk, time, situation, mood, m
 > **Example:** A hospital invites tenders for 20 ventilators. Five firms bid; two pass the technical check; the lower price among them wins, after negotiation on installation and training.
 
 > **Exam answer (5 marks):** explain quotation, tender and RFP with one line each and the steps of evaluation.
+
+### Government and Institutional Buying
+**In one line:** Government departments and institutions such as schools, hospitals and NGOs buy by formal rules, usually through tenders.
+
+**Explained.** Public money must be spent fairly and openly, so the process is slower and more rule-bound than ordinary business buying.
+
+**Key points**
+- **Tender system**: the buyer publishes specifications, suppliers submit sealed bids, and the order usually goes to the **lowest qualified bidder (L1)**.
+- **Earnest Money Deposit (EMD)** is paid with the bid to show seriousness.
+- **GeM (Government e-Marketplace)**: the online platform where departments buy goods and services directly, with transparency.
+- **Features**: strict specifications, documents, long cycles, price emphasis, audit checks, payment delays, rules supporting small and local firms.
+- **Institutional buyers** (hospitals, colleges, hotels, NGOs) buy in bulk, value reliability and after-sales service and often have a purchase committee.
+- **Winning such business**: register on the portals, meet all specifications, price sharply, keep papers in order and build a record of on-time supply.
+
+> **Example:** A school board floats a tender for 5,000 benches; the supplier who meets the specification at the lowest price wins.
+
+### Relationship Marketing in Business Markets
+**In one line:** In business-to-business markets, firms aim at long-term partnerships rather than one-time sales.
+
+**Explained.** B2B buyers are few, orders are large and switching suppliers is costly, so trust and cooperation pay off.
+
+**Key points**
+- **Goal**: keep customers and raise their lifetime value, not just win single orders.
+- **Building blocks**: trust, commitment, communication, shared goals and fair dealing.
+- **Tools**: key account management, long-term contracts, joint product development, vendor-managed inventory, regular reviews and prompt service.
+- **Stages of a relationship**: awareness, exploration, expansion, commitment, and (if it fails) dissolution.
+- **Benefits**: steady sales, lower marketing cost, shared knowledge, referrals.
+- **Risks**: over-dependence on one party and complacency.
+
+| Basis | Transactional marketing | Relationship marketing |
+|-------|------------------------|------------------------|
+| Focus | Single sale | Long-term bond |
+| Time view | Short | Long |
+| Customer contact | Limited | Frequent |
+| Key measure | Sales volume | Retention and lifetime value |
+
+> **Remember:** It costs far more to win a new B2B customer than to keep an existing one.
 
 ---
 
