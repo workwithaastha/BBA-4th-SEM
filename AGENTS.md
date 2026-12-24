@@ -104,3 +104,4 @@ From repo root: `npm run setup` once, then `npm run dev` (both forward to `web/`
 - Flashcards screen: due-today hero, mastery bar (new/learning/reviewing/mastered), forecast, unit progress, answer-first option, swipe to grade, undo (Z), live counters, finish tiles.
 - Content: about 135 more MCQs across all four subjects; each unit now has a 'Detailed answers' group with two long structured answers (Finance also has 9 solved numericals).
 - Q&A: every unit of all four subjects gained 'More short answers' (these also feed flashcards) and 'More long answers'; Finance also got 7 more solved numericals.
+- Mock test: added about 150 more MCQs (now PM 243, SM 243, FM 288, CB 274), spread over all units; the mock draws from the full MCQ set.

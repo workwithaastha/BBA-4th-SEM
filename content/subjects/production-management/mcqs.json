@@ -2666,6 +2666,500 @@
    ],
    "answer": 1,
    "explanation": "A Pareto chart ranks causes so effort goes to the vital few."
+  },
+  {
+   "id": 206,
+   "unit": 1,
+   "question": "A firm decides to make 500 units of a product only after receiving customer orders. This is called:",
+   "options": [
+    "Make-to-order production",
+    "Make-to-stock production",
+    "Continuous flow production",
+    "Fixed position production"
+   ],
+   "answer": 0,
+   "explanation": "In make-to-order, production starts only after an order is received, which suits customised goods."
+  },
+  {
+   "id": 207,
+   "unit": 1,
+   "question": "Which of these is a key objective of production management?",
+   "options": [
+    "Maximum stock at all times",
+    "Highest price for every unit",
+    "Lowest wages only",
+    "Right quality, right quantity, right time at least cost"
+   ],
+   "answer": 3,
+   "explanation": "Production management balances quality, quantity, time and cost."
+  },
+  {
+   "id": 208,
+   "unit": 1,
+   "question": "Intermittent production system is also called:",
+   "options": [
+    "Continuous production",
+    "Mass production",
+    "Job or batch production",
+    "Flow production"
+   ],
+   "answer": 2,
+   "explanation": "In intermittent production, work is done in lots or jobs, and production stops between runs."
+  },
+  {
+   "id": 209,
+   "unit": 1,
+   "question": "The father of scientific management is:",
+   "options": [
+    "Henri Fayol",
+    "F. W. Taylor",
+    "Elton Mayo",
+    "Peter Drucker"
+   ],
+   "answer": 1,
+   "explanation": "Taylor introduced time and motion study, standard methods and differential piece rates."
+  },
+  {
+   "id": 210,
+   "unit": 1,
+   "question": "The term \"operations management\" is wider than production management because it also covers:",
+   "options": [
+    "Services",
+    "Only farming",
+    "Only mining",
+    "Only trading"
+   ],
+   "answer": 0,
+   "explanation": "Operations management applies to both goods and services."
+  },
+  {
+   "id": 211,
+   "unit": 1,
+   "question": "Which function belongs to the \"after production\" phase?",
+   "options": [
+    "Plant location",
+    "Layout planning",
+    "Product design",
+    "Cost control and feedback"
+   ],
+   "answer": 3,
+   "explanation": "After production come cost control, value analysis and feedback for improvement."
+  },
+  {
+   "id": 212,
+   "unit": 1,
+   "question": "Automation in production mainly aims to:",
+   "options": [
+    "Increase manual labour",
+    "Remove all quality checks",
+    "Reduce human effort and raise accuracy and speed",
+    "Stop scheduling"
+   ],
+   "answer": 2,
+   "explanation": "Automated machines run with little human help and give uniform quality."
+  },
+  {
+   "id": 213,
+   "unit": 1,
+   "question": "A job shop typically has:",
+   "options": [
+    "High volume and low variety",
+    "Low volume and high variety",
+    "Single product only",
+    "Continuous flow"
+   ],
+   "answer": 1,
+   "explanation": "Job shops make custom products using general-purpose machines."
+  },
+  {
+   "id": 214,
+   "unit": 2,
+   "question": "PERT is mainly used for:",
+   "options": [
+    "Planning and controlling projects with uncertain activity times",
+    "Calculating wages",
+    "Valuing stock",
+    "Quality sampling"
+   ],
+   "answer": 0,
+   "explanation": "PERT uses three time estimates (optimistic, most likely, pessimistic) for each activity."
+  },
+  {
+   "id": 215,
+   "unit": 2,
+   "question": "In CPM, the critical path is:",
+   "options": [
+    "The shortest path",
+    "The cheapest path",
+    "Any path with a dummy activity",
+    "The longest path through the network"
+   ],
+   "answer": 3,
+   "explanation": "The critical path decides the minimum project duration; delay on it delays the project."
+  },
+  {
+   "id": 216,
+   "unit": 2,
+   "question": "Float or slack in a network is:",
+   "options": [
+    "Extra cost",
+    "Material waste",
+    "Time an activity can be delayed without delaying the project",
+    "Worker idle time"
+   ],
+   "answer": 2,
+   "explanation": "Activities on the critical path have zero float."
+  },
+  {
+   "id": 217,
+   "unit": 2,
+   "question": "Which of the following is NOT a stage of new product development?",
+   "options": [
+    "Idea generation",
+    "Product disposal",
+    "Screening",
+    "Test marketing"
+   ],
+   "answer": 1,
+   "explanation": "Disposal is not a development stage; commercialisation follows test marketing."
+  },
+  {
+   "id": 218,
+   "unit": 2,
+   "question": "The main purpose of value analysis is to:",
+   "options": [
+    "Reduce cost without reducing function or quality",
+    "Raise the price",
+    "Reduce the number of workers",
+    "Remove all quality checks"
+   ],
+   "answer": 0,
+   "explanation": "It examines each part of a product to find cheaper ways to deliver the same function."
+  },
+  {
+   "id": 219,
+   "unit": 2,
+   "question": "Product diversification means:",
+   "options": [
+    "Stopping all products",
+    "Reducing variety",
+    "Selling in one market only",
+    "Adding new products to the existing range"
+   ],
+   "answer": 3,
+   "explanation": "Diversification spreads risk by entering new product lines."
+  },
+  {
+   "id": 220,
+   "unit": 2,
+   "question": "Which is the first step in production planning?",
+   "options": [
+    "Dispatching",
+    "Follow-up",
+    "Forecasting demand",
+    "Inspection"
+   ],
+   "answer": 2,
+   "explanation": "Plans depend on demand, so forecasting comes first."
+  },
+  {
+   "id": 221,
+   "unit": 2,
+   "question": "Line balancing is relevant mainly in:",
+   "options": [
+    "Fixed position layout",
+    "Assembly-line (product layout) production",
+    "Job shop",
+    "Service retail"
+   ],
+   "answer": 1,
+   "explanation": "Line balancing assigns tasks to stations so that each has about equal work time."
+  },
+  {
+   "id": 222,
+   "unit": 3,
+   "question": "Which cost is likely to be lower in a rural plant location?",
+   "options": [
+    "Land and labour",
+    "Skilled labour availability",
+    "Banking facilities",
+    "Market access"
+   ],
+   "answer": 0,
+   "explanation": "Rural areas have cheaper land and wages, but fewer services and skills."
+  },
+  {
+   "id": 223,
+   "unit": 3,
+   "question": "A layout in which a group of different machines make a family of similar parts is:",
+   "options": [
+    "Product layout",
+    "Fixed position layout",
+    "Process layout",
+    "Cellular (group technology) layout"
+   ],
+   "answer": 3,
+   "explanation": "Cellular layout combines the benefits of product and process layouts."
+  },
+  {
+   "id": 224,
+   "unit": 3,
+   "question": "Plant layout is a ____ term decision compared with day-to-day scheduling.",
+   "options": [
+    "Very short",
+    "Hourly",
+    "Long",
+    "Daily"
+   ],
+   "answer": 2,
+   "explanation": "Layout needs heavy investment and is hard to change, so it is a long-term decision."
+  },
+  {
+   "id": 225,
+   "unit": 3,
+   "question": "In a process layout, which problem is most common?",
+   "options": [
+    "Idle assembly line",
+    "Backtracking and high handling cost",
+    "Same product only",
+    "Very low flexibility"
+   ],
+   "answer": 1,
+   "explanation": "Because materials move between departments in varied paths, handling cost and delays rise."
+  },
+  {
+   "id": 226,
+   "unit": 3,
+   "question": "Which facility is NOT a feature of an industrial estate?",
+   "options": [
+    "Compulsory product restriction by the buyer",
+    "Ready sheds",
+    "Water and power supply",
+    "Road connection"
+   ],
+   "answer": 0,
+   "explanation": "Industrial estates provide infrastructure to small firms, not restrictions on product."
+  },
+  {
+   "id": 227,
+   "unit": 3,
+   "question": "The cost of transporting finished goods to the market is a major factor for locating:",
+   "options": [
+    "Software services",
+    "Jewellery",
+    "Perfume",
+    "A bulky, low-value finished product like bricks"
+   ],
+   "answer": 3,
+   "explanation": "High freight relative to value forces the plant to be near the market."
+  },
+  {
+   "id": 228,
+   "unit": 4,
+   "question": "In ABC analysis, the C items are:",
+   "options": [
+    "Few and high in value",
+    "Equal in number and value",
+    "Many in number and low in value",
+    "Vital items only"
+   ],
+   "answer": 2,
+   "explanation": "C items are about 70% of items but only about 10% of value."
+  },
+  {
+   "id": 229,
+   "unit": 4,
+   "question": "Which is NOT an inventory carrying cost?",
+   "options": [
+    "Interest on stock value",
+    "Cost of placing a purchase order",
+    "Storage space cost",
+    "Insurance of stock"
+   ],
+   "answer": 1,
+   "explanation": "Placing an order is an ordering cost, not a carrying cost."
+  },
+  {
+   "id": 230,
+   "unit": 4,
+   "question": "Safety stock is kept to protect against:",
+   "options": [
+    "Uncertain demand or delayed supply",
+    "Excess supply",
+    "Price increase only",
+    "Quality checks"
+   ],
+   "answer": 0,
+   "explanation": "It is a buffer so production does not stop when demand or lead time varies."
+  },
+  {
+   "id": 231,
+   "unit": 4,
+   "question": "FIFO issue of material means:",
+   "options": [
+    "Last received is first issued",
+    "Lowest price is issued first",
+    "Highest price issued first",
+    "First received is first issued"
+   ],
+   "answer": 3,
+   "explanation": "FIFO suits perishable and fast-ageing goods."
+  },
+  {
+   "id": 232,
+   "unit": 4,
+   "question": "A purchase order is issued by:",
+   "options": [
+    "The supplier to the buyer",
+    "The bank to the buyer",
+    "The buyer to the supplier",
+    "The government to the firm"
+   ],
+   "answer": 2,
+   "explanation": "It is a legal commitment to buy goods on stated terms."
+  },
+  {
+   "id": 233,
+   "unit": 4,
+   "question": "Maximum stock level = ?",
+   "options": [
+    "Reorder level x 2",
+    "Reorder level + reorder quantity - (minimum usage x minimum lead time)",
+    "Safety stock only",
+    "EOQ / 2"
+   ],
+   "answer": 1,
+   "explanation": "It is the highest level that stock should reach under normal conditions."
+  },
+  {
+   "id": 234,
+   "unit": 4,
+   "question": "Which is a benefit of centralised purchasing?",
+   "options": [
+    "Bulk discounts and uniform quality",
+    "Slower decisions only",
+    "Higher price always",
+    "More suppliers to manage"
+   ],
+   "answer": 0,
+   "explanation": "Centralising the purchase gives buying power and consistent specifications."
+  },
+  {
+   "id": 235,
+   "unit": 4,
+   "question": "Just-in-time purchasing aims to:",
+   "options": [
+    "Hold large stock",
+    "Reduce supplier numbers to zero",
+    "Delay all payments",
+    "Receive material just when it is needed"
+   ],
+   "answer": 3,
+   "explanation": "JIT keeps inventory very low and needs reliable suppliers."
+  },
+  {
+   "id": 236,
+   "unit": 5,
+   "question": "The upper and lower limits on a control chart show:",
+   "options": [
+    "The price range",
+    "The customer demand",
+    "The limits of normal process variation",
+    "The wages paid"
+   ],
+   "answer": 2,
+   "explanation": "Points outside the control limits show a process that is out of control."
+  },
+  {
+   "id": 237,
+   "unit": 5,
+   "question": "Chance causes of variation are:",
+   "options": [
+    "Always due to workers",
+    "Natural and unavoidable",
+    "Always due to material",
+    "Easily removed"
+   ],
+   "answer": 1,
+   "explanation": "Assignable causes can be traced and removed; chance causes are part of the process."
+  },
+  {
+   "id": 238,
+   "unit": 5,
+   "question": "Which is a feature of a quality circle?",
+   "options": [
+    "Voluntary group meeting regularly to solve work problems",
+    "A government audit team",
+    "A group of customers",
+    "A sales committee"
+   ],
+   "answer": 0,
+   "explanation": "Quality circles are small groups of workers from the same area, usually 6 to 10 people."
+  },
+  {
+   "id": 239,
+   "unit": 5,
+   "question": "The cost of inspection and testing is a:",
+   "options": [
+    "Prevention cost",
+    "Internal failure cost",
+    "External failure cost",
+    "Appraisal cost"
+   ],
+   "answer": 3,
+   "explanation": "Appraisal costs are incurred to detect defects."
+  },
+  {
+   "id": 240,
+   "unit": 5,
+   "question": "Which concept is \"doing it right the first time\"?",
+   "options": [
+    "Kaizen",
+    "JIT",
+    "Zero defects",
+    "SPC"
+   ],
+   "answer": 2,
+   "explanation": "Zero defects, promoted by Philip Crosby, aims at no errors from the start."
+  },
+  {
+   "id": 241,
+   "unit": 5,
+   "question": "JIT is associated with which company?",
+   "options": [
+    "Ford",
+    "Toyota",
+    "General Motors",
+    "Tata"
+   ],
+   "answer": 1,
+   "explanation": "Taiichi Ohno developed JIT at Toyota."
+  },
+  {
+   "id": 242,
+   "unit": 5,
+   "question": "The \"kanban\" in JIT is:",
+   "options": [
+    "A card or signal used to trigger production or movement of parts",
+    "A quality chart",
+    "A type of machine",
+    "A payment method"
+   ],
+   "answer": 0,
+   "explanation": "Kanban is a pull system signal."
+  },
+  {
+   "id": 243,
+   "unit": 5,
+   "question": "Sampling inspection is preferred over 100% inspection when:",
+   "options": [
+    "The lot is very small",
+    "Zero defects are allowed",
+    "Each item is cheap to test",
+    "Testing is destructive or costly"
+   ],
+   "answer": 3,
+   "explanation": "Destructive tests such as bulb life cannot be applied to every item."
   }
  ]
 }

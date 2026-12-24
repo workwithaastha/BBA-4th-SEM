@@ -3056,6 +3056,513 @@
    ],
    "answer": 3,
    "explanation": "Services cannot be seen or touched before purchase; they are also inseparable, variable and perishable."
+  },
+  {
+   "id": 236,
+   "unit": 1,
+   "question": "Which research uses open-ended group discussion to understand motives?",
+   "options": [
+    "Quantitative research",
+    "Secondary research",
+    "Qualitative research",
+    "Statistical sampling only"
+   ],
+   "answer": 2,
+   "explanation": "Qualitative methods give insight into why people behave as they do."
+  },
+  {
+   "id": 237,
+   "unit": 1,
+   "question": "Consumer behaviour is a part of:",
+   "options": [
+    "Accounting",
+    "Marketing",
+    "Production",
+    "Taxation"
+   ],
+   "answer": 1,
+   "explanation": "It gives the base for marketing strategy."
+  },
+  {
+   "id": 238,
+   "unit": 1,
+   "question": "Which of the following is a feature of consumer behaviour?",
+   "options": [
+    "It is complex and varies among people",
+    "Fixed for all",
+    "Simple and constant",
+    "Always rational"
+   ],
+   "answer": 0,
+   "explanation": "Consumers differ in needs, culture and personality."
+  },
+  {
+   "id": 239,
+   "unit": 1,
+   "question": "A sample in market research is:",
+   "options": [
+    "The entire population",
+    "A competitor",
+    "A product trial only",
+    "A small part of the population studied"
+   ],
+   "answer": 3,
+   "explanation": "Sampling saves time and cost."
+  },
+  {
+   "id": 240,
+   "unit": 1,
+   "question": "A questionnaire is used for:",
+   "options": [
+    "Calculating profits",
+    "Managing stock",
+    "Collecting primary data",
+    "Printing ads"
+   ],
+   "answer": 2,
+   "explanation": "Questions can be open or closed."
+  },
+  {
+   "id": 241,
+   "unit": 1,
+   "question": "The 4 Ps are controlled by:",
+   "options": [
+    "The consumer",
+    "The marketer",
+    "The government",
+    "The competitors"
+   ],
+   "answer": 1,
+   "explanation": "Environment variables are not controlled by the firm."
+  },
+  {
+   "id": 242,
+   "unit": 2,
+   "question": "Which model is known as a \"comprehensive\" model of buying behaviour?",
+   "options": [
+    "Howard-Sheth model",
+    "Marshallian model",
+    "Pavlovian model",
+    "Veblen model"
+   ],
+   "answer": 0,
+   "explanation": "It includes inputs, perceptual and learning constructs, outputs and exogenous variables."
+  },
+  {
+   "id": 243,
+   "unit": 2,
+   "question": "Which model proposes that consumers pass through five stages: problem recognition, search, evaluation, choice and outcomes?",
+   "options": [
+    "Nicosia model",
+    "Freudian model",
+    "Marshallian model",
+    "EKB model"
+   ],
+   "answer": 3,
+   "explanation": "The EKB model is a decision-process model."
+  },
+  {
+   "id": 244,
+   "unit": 2,
+   "question": "\"Utility\" in the economic model means:",
+   "options": [
+    "Cost of making",
+    "Price paid",
+    "Satisfaction from a product",
+    "Tax paid"
+   ],
+   "answer": 2,
+   "explanation": "Consumers aim to maximise utility within budget."
+  },
+  {
+   "id": 245,
+   "unit": 2,
+   "question": "Learning model stresses the role of:",
+   "options": [
+    "Tax",
+    "Reinforcement and repetition",
+    "Law",
+    "Income only"
+   ],
+   "answer": 1,
+   "explanation": "Rewarded behaviour is repeated."
+  },
+  {
+   "id": 246,
+   "unit": 2,
+   "question": "Which model says buying decisions are influenced by the buyer's unconscious motives?",
+   "options": [
+    "Psychoanalytic model",
+    "Economic model",
+    "Sociological model",
+    "Learning model"
+   ],
+   "answer": 0,
+   "explanation": "Freud's ideas of id, ego and superego explain it."
+  },
+  {
+   "id": 247,
+   "unit": 2,
+   "question": "Perceptual constructs in the Howard-Sheth model deal with:",
+   "options": [
+    "Price setting",
+    "Delivery",
+    "After-sales only",
+    "How information is received and understood"
+   ],
+   "answer": 3,
+   "explanation": "They handle attention, bias and search."
+  },
+  {
+   "id": 248,
+   "unit": 3,
+   "question": "Subliminal perception refers to:",
+   "options": [
+    "Loud advertising",
+    "Direct price display",
+    "Stimuli below the level of conscious awareness",
+    "Product demonstration"
+   ],
+   "answer": 2,
+   "explanation": "Its effect on buying is disputed."
+  },
+  {
+   "id": 249,
+   "unit": 3,
+   "question": "Selective retention means consumers:",
+   "options": [
+    "Remember everything",
+    "Remember only some information they receive",
+    "Forget everything",
+    "Recall prices only"
+   ],
+   "answer": 1,
+   "explanation": "People retain messages that fit their beliefs."
+  },
+  {
+   "id": 250,
+   "unit": 3,
+   "question": "Positioning is the process of:",
+   "options": [
+    "Creating a distinct image of a brand in consumers' minds",
+    "Setting a price",
+    "Choosing a shop",
+    "Making a package"
+   ],
+   "answer": 0,
+   "explanation": "Positioning relies on perception."
+  },
+  {
+   "id": 251,
+   "unit": 3,
+   "question": "Which learning theory explains jingles that are repeated until remembered?",
+   "options": [
+    "Cognitive learning",
+    "Operant learning",
+    "None",
+    "Classical conditioning"
+   ],
+   "answer": 3,
+   "explanation": "Repetition links a stimulus with a response."
+  },
+  {
+   "id": 252,
+   "unit": 3,
+   "question": "Which of the following is a \"trait\" of personality?",
+   "options": [
+    "Income",
+    "Culture",
+    "Extroversion",
+    "Occupation"
+   ],
+   "answer": 2,
+   "explanation": "Traits are stable characteristics that guide behaviour."
+  },
+  {
+   "id": 253,
+   "unit": 3,
+   "question": "Brand personality means:",
+   "options": [
+    "Brand price",
+    "Human characteristics associated with a brand",
+    "Brand place",
+    "Brand legal name"
+   ],
+   "answer": 1,
+   "explanation": "For example, a brand seen as rugged or youthful."
+  },
+  {
+   "id": 254,
+   "unit": 3,
+   "question": "Attitude towards a brand is a consumer's:",
+   "options": [
+    "Learned tendency to evaluate it favourably or not",
+    "Habit of buying anything",
+    "Income level",
+    "Age group"
+   ],
+   "answer": 0,
+   "explanation": "Attitudes are formed from experience and information."
+  },
+  {
+   "id": 255,
+   "unit": 3,
+   "question": "Maslow's esteem needs include:",
+   "options": [
+    "Hunger",
+    "Shelter",
+    "Friendship",
+    "Status and recognition"
+   ],
+   "answer": 3,
+   "explanation": "Luxury brands often target esteem needs."
+  },
+  {
+   "id": 256,
+   "unit": 3,
+   "question": "Consumer involvement is highest for:",
+   "options": [
+    "Matchbox",
+    "Salt",
+    "A house or car purchase",
+    "Newspaper"
+   ],
+   "answer": 2,
+   "explanation": "High-priced, risky goods need more thought."
+  },
+  {
+   "id": 257,
+   "unit": 4,
+   "question": "The family member who actually pays for the product is the:",
+   "options": [
+    "Initiator",
+    "Purchaser (buyer)",
+    "Influencer",
+    "Gatekeeper"
+   ],
+   "answer": 1,
+   "explanation": "Roles may be played by different members."
+  },
+  {
+   "id": 258,
+   "unit": 4,
+   "question": "An example of aspirational reference group:",
+   "options": [
+    "Film stars or sportspersons a person wants to resemble",
+    "Neighbours",
+    "Co-workers",
+    "Family members"
+   ],
+   "answer": 0,
+   "explanation": "Marketers use celebrities for this reason."
+  },
+  {
+   "id": 259,
+   "unit": 4,
+   "question": "Culture is passed from one generation to the next by:",
+   "options": [
+    "Genes",
+    "Law",
+    "Tax",
+    "Learning (enculturation)"
+   ],
+   "answer": 3,
+   "explanation": "Family, school and religion transmit culture."
+  },
+  {
+   "id": 260,
+   "unit": 4,
+   "question": "Which social class marker is most common in India for market segmentation?",
+   "options": [
+    "Eye colour",
+    "Height",
+    "Income and occupation",
+    "Name"
+   ],
+   "answer": 2,
+   "explanation": "These are easy to measure."
+  },
+  {
+   "id": 261,
+   "unit": 4,
+   "question": "Post-purchase dissonance is most likely after:",
+   "options": [
+    "Buying salt",
+    "A high-price, hard-to-reverse purchase",
+    "Drinking water",
+    "Buying a newspaper"
+   ],
+   "answer": 1,
+   "explanation": "Doubts rise when stakes are high."
+  },
+  {
+   "id": 262,
+   "unit": 4,
+   "question": "In the decision process, an evoked set is:",
+   "options": [
+    "Brands a consumer actively considers",
+    "All brands in the market",
+    "Only the brands rejected",
+    "Brands never heard of"
+   ],
+   "answer": 0,
+   "explanation": "The evoked set is smaller than the awareness set."
+  },
+  {
+   "id": 263,
+   "unit": 4,
+   "question": "Emotional appeal in advertising targets:",
+   "options": [
+    "Only price",
+    "Only quality tests",
+    "Only delivery",
+    "Feelings such as love, fear, pride"
+   ],
+   "answer": 3,
+   "explanation": "Many insurance ads use fear or love."
+  },
+  {
+   "id": 264,
+   "unit": 4,
+   "question": "Consumer socialisation means:",
+   "options": [
+    "Selling to groups",
+    "A type of tax",
+    "The process of learning to be a consumer",
+    "A trade fair"
+   ],
+   "answer": 2,
+   "explanation": "Children learn from family, peers and media."
+  },
+  {
+   "id": 265,
+   "unit": 4,
+   "question": "Which of the following is a situational influence?",
+   "options": [
+    "Culture",
+    "Time pressure and store mood",
+    "Personality",
+    "Class"
+   ],
+   "answer": 1,
+   "explanation": "Situation includes time, place, mood and surroundings."
+  },
+  {
+   "id": 266,
+   "unit": 4,
+   "question": "Brand switching happens when:",
+   "options": [
+    "A consumer moves from one brand to another",
+    "The shop closes",
+    "Prices stay fixed",
+    "Nothing changes"
+   ],
+   "answer": 0,
+   "explanation": "It can be caused by offers, dissatisfaction or the search for variety."
+  },
+  {
+   "id": 267,
+   "unit": 5,
+   "question": "A \"tender\" in industrial buying is:",
+   "options": [
+    "A discount coupon",
+    "A type of advertisement",
+    "A consumer survey",
+    "A formal invitation for suppliers to quote"
+   ],
+   "answer": 3,
+   "explanation": "The lowest or best bidder is selected on stated criteria."
+  },
+  {
+   "id": 268,
+   "unit": 5,
+   "question": "Industrial demand is usually:",
+   "options": [
+    "Perfectly elastic",
+    "Always seasonal",
+    "Inelastic in the short run",
+    "Free of price effect"
+   ],
+   "answer": 2,
+   "explanation": "A price fall of a part does not much change the demand for the final product."
+  },
+  {
+   "id": 269,
+   "unit": 5,
+   "question": "Which of these is a government-buying feature?",
+   "options": [
+    "Impulse buying",
+    "Strict rules and tender procedures",
+    "Instant payment",
+    "No documentation"
+   ],
+   "answer": 1,
+   "explanation": "Public procurement follows formal systems."
+  },
+  {
+   "id": 270,
+   "unit": 5,
+   "question": "A key difference between goods and services is:",
+   "options": [
+    "Services cannot be stored",
+    "Goods are intangible",
+    "Services have no customers",
+    "Goods cannot be sold"
+   ],
+   "answer": 0,
+   "explanation": "Services are perishable and produced and used simultaneously."
+  },
+  {
+   "id": 271,
+   "unit": 5,
+   "question": "Reseller markets consist of:",
+   "options": [
+    "Households",
+    "Only governments",
+    "Only banks",
+    "Wholesalers and retailers who buy to sell again"
+   ],
+   "answer": 3,
+   "explanation": "They buy for resale at a profit."
+  },
+  {
+   "id": 272,
+   "unit": 5,
+   "question": "Which is a user of an industrial product in the buying centre?",
+   "options": [
+    "The shareholder",
+    "The competitor",
+    "The machine operator",
+    "The auditor"
+   ],
+   "answer": 2,
+   "explanation": "Users define the need and specifications."
+  },
+  {
+   "id": 273,
+   "unit": 5,
+   "question": "Leasing is common in industrial buying because it:",
+   "options": [
+    "Raises the price",
+    "Saves the capital cost of buying",
+    "Gives no use rights",
+    "Ends all costs"
+   ],
+   "answer": 1,
+   "explanation": "Equipment such as aircraft and machinery is often leased."
+  },
+  {
+   "id": 274,
+   "unit": 5,
+   "question": "Service quality is judged on dimensions such as reliability and:",
+   "options": [
+    "Empathy and responsiveness",
+    "Colour",
+    "Weight",
+    "Smell"
+   ],
+   "answer": 0,
+   "explanation": "SERVQUAL: reliability, responsiveness, assurance, empathy, tangibles."
   }
  ]
 }

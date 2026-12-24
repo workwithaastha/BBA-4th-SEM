@@ -2705,6 +2705,461 @@
    ],
    "answer": 2,
    "explanation": "Territories help coverage, control and fair targets."
+  },
+  {
+   "id": 209,
+   "unit": 1,
+   "question": "Which concept says \"sell what you can make\"?",
+   "options": [
+    "Marketing concept",
+    "Production concept",
+    "Societal concept",
+    "Relationship concept"
+   ],
+   "answer": 1,
+   "explanation": "Under the production concept firms focus on making goods cheaply and widely available."
+  },
+  {
+   "id": 210,
+   "unit": 1,
+   "question": "The sales manager is mainly responsible for:",
+   "options": [
+    "Achieving sales targets through the sales force",
+    "Manufacturing the product",
+    "Preparing the balance sheet",
+    "Hiring factory workers"
+   ],
+   "answer": 0,
+   "explanation": "Sales management plans, directs and controls personal selling."
+  },
+  {
+   "id": 211,
+   "unit": 1,
+   "question": "Key accounts are:",
+   "options": [
+    "Small shops",
+    "Online buyers only",
+    "Dormant customers",
+    "Large, important customers handled with special attention"
+   ],
+   "answer": 3,
+   "explanation": "A few key accounts often provide a big share of sales."
+  },
+  {
+   "id": 212,
+   "unit": 1,
+   "question": "Which is a short-term objective of the sales department?",
+   "options": [
+    "Building a brand over 20 years",
+    "Entering a new country in 10 years",
+    "Meeting the monthly sales quota",
+    "Changing company ownership"
+   ],
+   "answer": 2,
+   "explanation": "Short-term objectives are specific, measured goals for a month or quarter."
+  },
+  {
+   "id": 213,
+   "unit": 1,
+   "question": "Sales analysis means:",
+   "options": [
+    "Counting factory output",
+    "Studying sales data by product, area and customer",
+    "Reviewing salary only",
+    "Listing competitors"
+   ],
+   "answer": 1,
+   "explanation": "It shows where sales come from and where they fall."
+  },
+  {
+   "id": 214,
+   "unit": 1,
+   "question": "Which is a modern trend in sales management?",
+   "options": [
+    "Use of CRM and data analytics",
+    "Avoiding customer data",
+    "Ending all training",
+    "Reducing communication"
+   ],
+   "answer": 0,
+   "explanation": "CRM software stores customer data and helps in follow-up and forecasting."
+  },
+  {
+   "id": 215,
+   "unit": 1,
+   "question": "The marketing mix includes:",
+   "options": [
+    "Men, money, material, machine",
+    "Plan, organise, direct, control",
+    "Cost, revenue, profit, loss",
+    "Product, price, place and promotion"
+   ],
+   "answer": 3,
+   "explanation": "Personal selling is one of the promotion tools."
+  },
+  {
+   "id": 216,
+   "unit": 2,
+   "question": "Span of control in a sales organisation means:",
+   "options": [
+    "The area covered by a branch",
+    "Length of a sales visit",
+    "The number of subordinates one manager supervises",
+    "Number of products sold"
+   ],
+   "answer": 2,
+   "explanation": "A wide span saves cost but may reduce supervision quality."
+  },
+  {
+   "id": 217,
+   "unit": 2,
+   "question": "Delegation in a sales organisation means:",
+   "options": [
+    "Dismissing staff",
+    "Giving authority to subordinates to perform tasks",
+    "Cancelling targets",
+    "Selling directly to consumers"
+   ],
+   "answer": 1,
+   "explanation": "Delegation helps managers focus on important work and builds subordinates."
+  },
+  {
+   "id": 218,
+   "unit": 2,
+   "question": "Which sales organisation is best for a company with one product and a wide market?",
+   "options": [
+    "Geographic (territorial) organisation",
+    "Product organisation",
+    "Functional only",
+    "Matrix only"
+   ],
+   "answer": 0,
+   "explanation": "Each salesperson covers an area, saving travel and building local ties."
+  },
+  {
+   "id": 219,
+   "unit": 2,
+   "question": "Sales and marketing conflict often arises over:",
+   "options": [
+    "Colour of the logo",
+    "Office location",
+    "Dress code",
+    "Targets, pricing and customer complaints"
+   ],
+   "answer": 3,
+   "explanation": "Marketing plans may not match what the field team can sell."
+  },
+  {
+   "id": 220,
+   "unit": 2,
+   "question": "A key merit of centralised sales organisation is:",
+   "options": [
+    "Fast local decisions",
+    "Higher local initiative",
+    "Uniform policy and tight control",
+    "Reduced head-office control"
+   ],
+   "answer": 2,
+   "explanation": "Decentralised systems give faster local decisions; centralised gives uniformity."
+  },
+  {
+   "id": 221,
+   "unit": 3,
+   "question": "Which of the following is a personal quality of a good salesperson?",
+   "options": [
+    "Aggression",
+    "Empathy",
+    "Indifference",
+    "Secrecy"
+   ],
+   "answer": 1,
+   "explanation": "Empathy lets the salesperson understand the buyer's feelings and needs."
+  },
+  {
+   "id": 222,
+   "unit": 3,
+   "question": "\"Selling is the transfer of ownership and the satisfaction of needs\" describes:",
+   "options": [
+    "Salesmanship in a broad sense",
+    "Advertising",
+    "Publicity",
+    "Packaging"
+   ],
+   "answer": 0,
+   "explanation": "Salesmanship means persuading people to buy and meeting their needs."
+  },
+  {
+   "id": 223,
+   "unit": 3,
+   "question": "The first thing a salesperson should do on meeting a buyer is to:",
+   "options": [
+    "Quote the lowest price",
+    "Ask for payment",
+    "Leave a catalogue and exit",
+    "Build rapport and attention"
+   ],
+   "answer": 3,
+   "explanation": "The approach step wins attention and interest."
+  },
+  {
+   "id": 224,
+   "unit": 3,
+   "question": "A demonstration is most useful for:",
+   "options": [
+    "Setting the price",
+    "Collecting payment",
+    "Showing product features and benefits in action",
+    "Filing records"
+   ],
+   "answer": 2,
+   "explanation": "Demonstration proves the claims made in the presentation."
+  },
+  {
+   "id": 225,
+   "unit": 3,
+   "question": "Product knowledge helps a salesperson to:",
+   "options": [
+    "Avoid customers",
+    "Answer questions and build buyer confidence",
+    "Raise price illegally",
+    "Skip the presentation"
+   ],
+   "answer": 1,
+   "explanation": "Buyers trust salespeople who know the product well."
+  },
+  {
+   "id": 226,
+   "unit": 3,
+   "question": "In the AIDAS theory, Interest is aroused after:",
+   "options": [
+    "Attention",
+    "Action",
+    "Satisfaction",
+    "Desire"
+   ],
+   "answer": 0,
+   "explanation": "The order is Attention, Interest, Desire, Action, Satisfaction."
+  },
+  {
+   "id": 227,
+   "unit": 3,
+   "question": "A salesperson who works for quick sales without caring for relationships follows:",
+   "options": [
+    "Relationship selling",
+    "Consultative selling",
+    "Team selling",
+    "Transaction selling"
+   ],
+   "answer": 3,
+   "explanation": "Transaction selling focuses on a single sale, while relationship selling aims at long-term bonds."
+  },
+  {
+   "id": 228,
+   "unit": 3,
+   "question": "Missionary salespeople are:",
+   "options": [
+    "Order takers in shops",
+    "Delivery staff",
+    "Those who promote goodwill and do not take orders directly",
+    "Cashiers"
+   ],
+   "answer": 2,
+   "explanation": "Medical representatives are a common example."
+  },
+  {
+   "id": 229,
+   "unit": 4,
+   "question": "Which middleman owns the goods and sells in own name?",
+   "options": [
+    "Commission agent",
+    "Merchant middleman (wholesaler or retailer)",
+    "Broker",
+    "Consignment agent"
+   ],
+   "answer": 1,
+   "explanation": "Merchants take title to goods; agents do not."
+  },
+  {
+   "id": 230,
+   "unit": 4,
+   "question": "A broker:",
+   "options": [
+    "Brings buyer and seller together and does not hold goods",
+    "Owns and stocks goods",
+    "Manufactures goods",
+    "Provides credit only"
+   ],
+   "answer": 0,
+   "explanation": "The broker earns brokerage and has no title to the goods."
+  },
+  {
+   "id": 231,
+   "unit": 4,
+   "question": "The channel in which the producer sells through its own shops is:",
+   "options": [
+    "Two-level channel",
+    "Three-level channel",
+    "Agent channel",
+    "Direct (zero-level) channel"
+   ],
+   "answer": 3,
+   "explanation": "It gives control but needs capital and effort."
+  },
+  {
+   "id": 232,
+   "unit": 4,
+   "question": "Which is a function of a warehouse in distribution?",
+   "options": [
+    "Brand naming",
+    "Recruiting salespeople",
+    "Storage and breaking bulk",
+    "Auditing"
+   ],
+   "answer": 2,
+   "explanation": "Warehouses hold stock and match supply with demand."
+  },
+  {
+   "id": 233,
+   "unit": 4,
+   "question": "Channel conflict arises mainly from:",
+   "options": [
+    "Equal margins",
+    "Differing goals and unfair profit sharing",
+    "Clear territories",
+    "Joint planning"
+   ],
+   "answer": 1,
+   "explanation": "Poor communication and overlapping territories also cause conflict."
+  },
+  {
+   "id": 234,
+   "unit": 4,
+   "question": "The ideal channel is the one that:",
+   "options": [
+    "Delivers customer service at the lowest total cost",
+    "Is the longest",
+    "Has the most middlemen",
+    "Is the cheapest only"
+   ],
+   "answer": 0,
+   "explanation": "It balances cost, coverage and service."
+  },
+  {
+   "id": 235,
+   "unit": 4,
+   "question": "E-commerce as a distribution channel mainly provides:",
+   "options": [
+    "Only local reach",
+    "Higher stock holding",
+    "No customer data",
+    "Wide reach and lower cost of retailing"
+   ],
+   "answer": 3,
+   "explanation": "Online channels remove geographic limits and give data on buyers."
+  },
+  {
+   "id": 236,
+   "unit": 5,
+   "question": "The main aim of selection of salespeople is to:",
+   "options": [
+    "Reject everyone",
+    "Select the cheapest",
+    "Pick the candidates best suited for the job",
+    "Select friends only"
+   ],
+   "answer": 2,
+   "explanation": "Selection matches people to the job specification."
+  },
+  {
+   "id": 237,
+   "unit": 5,
+   "question": "On-the-job training is given:",
+   "options": [
+    "In a college only",
+    "At the workplace while doing the work",
+    "Only after retirement",
+    "By correspondence only"
+   ],
+   "answer": 1,
+   "explanation": "Methods include coaching, job rotation and field accompaniment."
+  },
+  {
+   "id": 238,
+   "unit": 5,
+   "question": "A drawing account for salespeople is:",
+   "options": [
+    "An advance against future commission",
+    "A savings account",
+    "A tax account",
+    "A bonus for retirement"
+   ],
+   "answer": 0,
+   "explanation": "It gives regular income to salespeople paid mainly by commission."
+  },
+  {
+   "id": 239,
+   "unit": 5,
+   "question": "Which of these is a non-financial motivator?",
+   "options": [
+    "Salary",
+    "Commission",
+    "Bonus",
+    "Recognition and praise"
+   ],
+   "answer": 3,
+   "explanation": "Recognition, status, career growth and job satisfaction are non-financial."
+  },
+  {
+   "id": 240,
+   "unit": 5,
+   "question": "Sales territory design aims at:",
+   "options": [
+    "Maximum travel",
+    "Overlapping customers",
+    "Equal workload and potential for each salesperson",
+    "Different targets for the same area"
+   ],
+   "answer": 2,
+   "explanation": "A balanced territory helps coverage and fairness."
+  },
+  {
+   "id": 241,
+   "unit": 5,
+   "question": "Which is a disadvantage of straight salary?",
+   "options": [
+    "Too much risk to employee",
+    "Low incentive to work harder",
+    "Complex calculation",
+    "High travel cost"
+   ],
+   "answer": 1,
+   "explanation": "Salary gives security but may not reward extra effort."
+  },
+  {
+   "id": 242,
+   "unit": 5,
+   "question": "A sales meeting is held mainly to:",
+   "options": [
+    "Share information, motivate and solve problems",
+    "Reduce sales",
+    "Cancel orders",
+    "Fire the team"
+   ],
+   "answer": 0,
+   "explanation": "Meetings give a chance for communication and training."
+  },
+  {
+   "id": 243,
+   "unit": 5,
+   "question": "Expense control for salespeople is done through:",
+   "options": [
+    "Ignoring expenses",
+    "Full reimbursement without checking",
+    "Cutting salaries",
+    "Budgets and expense reports"
+   ],
+   "answer": 3,
+   "explanation": "Fixed allowances and reports help control selling cost."
   }
  ]
 }

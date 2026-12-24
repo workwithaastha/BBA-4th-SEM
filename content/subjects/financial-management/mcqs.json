@@ -3225,6 +3225,526 @@
    ],
    "answer": 2,
    "explanation": "They capitalise reserves; no cash comes in or goes out."
+  },
+  {
+   "id": 249,
+   "unit": 1,
+   "question": "Which objective is considered superior to profit maximisation?",
+   "options": [
+    "Sales maximisation",
+    "Wealth maximisation",
+    "Cost minimisation",
+    "Market share only"
+   ],
+   "answer": 1,
+   "explanation": "Wealth maximisation considers risk, time value and the long term."
+  },
+  {
+   "id": 250,
+   "unit": 1,
+   "question": "Finance function includes all EXCEPT:",
+   "options": [
+    "Designing the product",
+    "Raising funds",
+    "Investing funds",
+    "Distributing profit"
+   ],
+   "answer": 0,
+   "explanation": "Product design is a production or R&D function."
+  },
+  {
+   "id": 251,
+   "unit": 1,
+   "question": "The interest rate earned for a risk-free investment is called:",
+   "options": [
+    "Cost of equity",
+    "Coupon rate",
+    "Dividend yield",
+    "Risk-free rate"
+   ],
+   "answer": 3,
+   "explanation": "Government securities are used as the risk-free benchmark."
+  },
+  {
+   "id": 252,
+   "unit": 1,
+   "question": "Rs 5,000 invested at 10% simple interest for 3 years gives interest of:",
+   "options": [
+    "Rs 1,655",
+    "Rs 500",
+    "Rs 1,500",
+    "Rs 5,500"
+   ],
+   "answer": 2,
+   "explanation": "Simple interest = P x r x n = 5,000 x 0.10 x 3 = Rs 1,500."
+  },
+  {
+   "id": 253,
+   "unit": 1,
+   "question": "Which is the main limit of profit maximisation as a goal?",
+   "options": [
+    "Considers all risk",
+    "Ignores risk and time value of money",
+    "Considers timing of returns",
+    "Is a long-term goal"
+   ],
+   "answer": 1,
+   "explanation": "It treats profits of any period and risk alike."
+  },
+  {
+   "id": 254,
+   "unit": 1,
+   "question": "A sinking fund is created to:",
+   "options": [
+    "Repay a liability on a future date",
+    "Pay dividends",
+    "Buy stock",
+    "Pay wages"
+   ],
+   "answer": 0,
+   "explanation": "Equal sums are set aside each year; they earn interest and grow to the needed amount."
+  },
+  {
+   "id": 255,
+   "unit": 1,
+   "question": "The financial manager is accountable to:",
+   "options": [
+    "Customers",
+    "Competitors",
+    "Suppliers only",
+    "Shareholders through the board"
+   ],
+   "answer": 3,
+   "explanation": "Finance decisions are made for the owners' interest."
+  },
+  {
+   "id": 256,
+   "unit": 2,
+   "question": "Capital gearing refers to:",
+   "options": [
+    "Share of current assets",
+    "Sales to assets",
+    "The ratio of fixed-cost funds to equity funds",
+    "Cash to debt"
+   ],
+   "answer": 2,
+   "explanation": "High gearing means a larger share of debt and preference capital."
+  },
+  {
+   "id": 257,
+   "unit": 2,
+   "question": "Which is the cheapest source of long-term finance (after tax)?",
+   "options": [
+    "Equity shares",
+    "Debt",
+    "Retained earnings",
+    "Preference shares"
+   ],
+   "answer": 1,
+   "explanation": "Debt is cheapest due to lower risk to the lender and the tax shield on interest."
+  },
+  {
+   "id": 258,
+   "unit": 2,
+   "question": "Under-capitalisation exists when:",
+   "options": [
+    "Actual earnings are high compared with capital employed",
+    "Capital exceeds needs",
+    "Earnings are very low",
+    "The firm has no debt"
+   ],
+   "answer": 0,
+   "explanation": "It leads to very high EPS and may attract competitors."
+  },
+  {
+   "id": 259,
+   "unit": 2,
+   "question": "Debentures are:",
+   "options": [
+    "Share of ownership",
+    "A government security",
+    "A tax paid",
+    "A loan taken by the company"
+   ],
+   "answer": 3,
+   "explanation": "Debenture holders are creditors and get fixed interest."
+  },
+  {
+   "id": 260,
+   "unit": 2,
+   "question": "A rights issue offers new shares to:",
+   "options": [
+    "General public only",
+    "Employees only",
+    "Existing shareholders",
+    "Banks"
+   ],
+   "answer": 2,
+   "explanation": "Existing holders get the first right to subscribe in proportion to their holdings."
+  },
+  {
+   "id": 261,
+   "unit": 2,
+   "question": "If EBIT is Rs 4,00,000 and interest Rs 1,00,000, the degree of financial leverage is:",
+   "options": [
+    "1.00",
+    "1.33",
+    "2.50",
+    "4.00"
+   ],
+   "answer": 1,
+   "explanation": "DFL = EBIT / (EBIT - I) = 4,00,000 / 3,00,000 = 1.33."
+  },
+  {
+   "id": 262,
+   "unit": 2,
+   "question": "Venture capital is mainly provided to:",
+   "options": [
+    "New, high-risk, high-growth businesses",
+    "Government",
+    "Old stable firms",
+    "Households"
+   ],
+   "answer": 0,
+   "explanation": "Venture capitalists take equity in startups."
+  },
+  {
+   "id": 263,
+   "unit": 3,
+   "question": "The discount rate used in NPV is usually:",
+   "options": [
+    "The tax rate",
+    "The inflation rate only",
+    "Zero",
+    "The cost of capital"
+   ],
+   "answer": 3,
+   "explanation": "The cost of capital is the required return on the project."
+  },
+  {
+   "id": 264,
+   "unit": 3,
+   "question": "Which project is preferred if NPVs are equal for two mutually exclusive proposals?",
+   "options": [
+    "The costlier one",
+    "The longer one",
+    "The one with lower risk or shorter payback",
+    "The one with no cash flows"
+   ],
+   "answer": 2,
+   "explanation": "Other things equal, the lower-risk, faster-return project is better."
+  },
+  {
+   "id": 265,
+   "unit": 3,
+   "question": "Cost of preference capital is calculated as:",
+   "options": [
+    "Interest x (1 - t)",
+    "Preference dividend / net proceeds",
+    "D1 / P + g",
+    "Rf + beta x premium"
+   ],
+   "answer": 1,
+   "explanation": "Preference dividend is not tax-deductible, so there is no tax adjustment."
+  },
+  {
+   "id": 266,
+   "unit": 3,
+   "question": "Initial investment in a project includes:",
+   "options": [
+    "Cost of machine, installation and working capital",
+    "Past research cost",
+    "Depreciation only",
+    "Dividends"
+   ],
+   "answer": 0,
+   "explanation": "The outlay is all the cash needed to start the project."
+  },
+  {
+   "id": 267,
+   "unit": 3,
+   "question": "Which cash flow is ignored in capital budgeting?",
+   "options": [
+    "Incremental revenue",
+    "Tax savings",
+    "Salvage value",
+    "Sunk cost"
+   ],
+   "answer": 3,
+   "explanation": "Sunk costs are past and cannot be changed by the decision."
+  },
+  {
+   "id": 268,
+   "unit": 3,
+   "question": "The IRR method assumes that cash inflows are reinvested at:",
+   "options": [
+    "The cost of capital",
+    "Zero rate",
+    "The IRR itself",
+    "The risk-free rate"
+   ],
+   "answer": 2,
+   "explanation": "This is a known weakness; NPV assumes reinvestment at the cost of capital."
+  },
+  {
+   "id": 269,
+   "unit": 3,
+   "question": "If NPV is zero, the project:",
+   "options": [
+    "Loses money",
+    "Earns exactly the required rate of return",
+    "Earns infinite profit",
+    "Cannot be evaluated"
+   ],
+   "answer": 1,
+   "explanation": "IRR then equals the cost of capital."
+  },
+  {
+   "id": 270,
+   "unit": 3,
+   "question": "A project with a payback of 3 years and a target of 4 years is:",
+   "options": [
+    "Acceptable under the payback rule",
+    "Rejected",
+    "Not comparable",
+    "Always the best"
+   ],
+   "answer": 0,
+   "explanation": "Accept if payback is less than the standard."
+  },
+  {
+   "id": 271,
+   "unit": 3,
+   "question": "Leasing is a form of:",
+   "options": [
+    "Equity issue",
+    "Dividend payment",
+    "Sale of goods",
+    "Asset financing without outright purchase"
+   ],
+   "answer": 3,
+   "explanation": "The lessee uses the asset and pays rent to the lessor."
+  },
+  {
+   "id": 272,
+   "unit": 3,
+   "question": "Risk-adjusted discount rate method adds to the discount rate:",
+   "options": [
+    "A discount for taxes",
+    "Zero",
+    "A premium for risk",
+    "Inflation only"
+   ],
+   "answer": 2,
+   "explanation": "Riskier projects use a higher discount rate."
+  },
+  {
+   "id": 273,
+   "unit": 4,
+   "question": "Net working capital =",
+   "options": [
+    "Fixed assets - liabilities",
+    "Current assets - current liabilities",
+    "Sales - cost",
+    "Equity - debt"
+   ],
+   "answer": 1,
+   "explanation": "It is the amount of long-term funds invested in current assets."
+  },
+  {
+   "id": 274,
+   "unit": 4,
+   "question": "Which is an example of a current asset?",
+   "options": [
+    "Debtors",
+    "Land",
+    "Patents",
+    "Plant and machinery"
+   ],
+   "answer": 0,
+   "explanation": "Debtors will be converted to cash within the year."
+  },
+  {
+   "id": 275,
+   "unit": 4,
+   "question": "Overtrading means:",
+   "options": [
+    "Having too much cash",
+    "Selling nothing",
+    "Over-paying taxes",
+    "Doing business beyond the available working capital"
+   ],
+   "answer": 3,
+   "explanation": "It leads to liquidity strain and possible failure."
+  },
+  {
+   "id": 276,
+   "unit": 4,
+   "question": "Current ratio is:",
+   "options": [
+    "Quick assets / total assets",
+    "Debt / equity",
+    "Current assets / current liabilities",
+    "Sales / assets"
+   ],
+   "answer": 2,
+   "explanation": "The ideal current ratio is often taken as 2:1."
+  },
+  {
+   "id": 277,
+   "unit": 4,
+   "question": "Quick (acid-test) ratio excludes:",
+   "options": [
+    "Cash",
+    "Inventory (stock)",
+    "Debtors",
+    "Bank balance"
+   ],
+   "answer": 1,
+   "explanation": "Inventory is the least liquid current asset."
+  },
+  {
+   "id": 278,
+   "unit": 4,
+   "question": "Commercial paper is:",
+   "options": [
+    "Short-term unsecured promissory note issued by large firms",
+    "Long-term bond",
+    "Equity share",
+    "Fixed deposit of banks"
+   ],
+   "answer": 0,
+   "explanation": "It is used to raise funds for a short period at low cost."
+  },
+  {
+   "id": 279,
+   "unit": 4,
+   "question": "A bank overdraft allows a firm to:",
+   "options": [
+    "Open a fixed deposit",
+    "Issue shares",
+    "Pay dividends",
+    "Withdraw more than its deposit up to a limit"
+   ],
+   "answer": 3,
+   "explanation": "It is a flexible short-term source with interest on the amount used."
+  },
+  {
+   "id": 280,
+   "unit": 4,
+   "question": "Which of these increases the need for working capital?",
+   "options": [
+    "Shorter operating cycle",
+    "Faster collection",
+    "Longer operating cycle",
+    "Lower sales"
+   ],
+   "answer": 2,
+   "explanation": "A longer cycle blocks more funds in current assets."
+  },
+  {
+   "id": 281,
+   "unit": 4,
+   "question": "Inventory turnover ratio shows:",
+   "options": [
+    "Share price changes",
+    "How fast stock is sold and replaced",
+    "Wages paid",
+    "Profit margin"
+   ],
+   "answer": 1,
+   "explanation": "Turnover = cost of goods sold / average inventory."
+  },
+  {
+   "id": 282,
+   "unit": 5,
+   "question": "Which dividend policy pays a fixed percentage of earnings?",
+   "options": [
+    "Constant payout ratio",
+    "Constant DPS",
+    "Zero dividend",
+    "Irregular"
+   ],
+   "answer": 0,
+   "explanation": "Dividend amount varies with profit under this policy."
+  },
+  {
+   "id": 283,
+   "unit": 5,
+   "question": "Retained earnings are also known as:",
+   "options": [
+    "Shareholder loan",
+    "Dividend",
+    "Debenture",
+    "Ploughed-back profit"
+   ],
+   "answer": 3,
+   "explanation": "They are an internal source of finance."
+  },
+  {
+   "id": 284,
+   "unit": 5,
+   "question": "According to Gordon's bird-in-hand argument, investors prefer:",
+   "options": [
+    "Uncertain future gains to current dividends",
+    "No dividends at all",
+    "Certain current dividends to uncertain future capital gains",
+    "Only bonus shares"
+   ],
+   "answer": 2,
+   "explanation": "Gordon argues a rupee of dividend today is surer than a rupee of capital gain later, so higher payout raises value."
+  },
+  {
+   "id": 285,
+   "unit": 5,
+   "question": "The \"record date\" in dividend payment is the date when:",
+   "options": [
+    "The dividend is declared",
+    "Shareholders on the books are entitled to the dividend",
+    "Cash is paid",
+    "Share is issued"
+   ],
+   "answer": 1,
+   "explanation": "Holders on the register on this date receive the dividend."
+  },
+  {
+   "id": 286,
+   "unit": 5,
+   "question": "Interim dividend is declared by:",
+   "options": [
+    "The board of directors during the year",
+    "Shareholders in AGM",
+    "The government",
+    "The auditors"
+   ],
+   "answer": 0,
+   "explanation": "Final dividends need shareholder approval at the AGM."
+  },
+  {
+   "id": 287,
+   "unit": 5,
+   "question": "Dividend payout ratio = ?",
+   "options": [
+    "EPS / DPS",
+    "DPS / price",
+    "EPS / price",
+    "DPS / EPS x 100"
+   ],
+   "answer": 3,
+   "explanation": "It shows the share of earnings paid out."
+  },
+  {
+   "id": 288,
+   "unit": 5,
+   "question": "Which factor favours a low dividend payout?",
+   "options": [
+    "Low investment needs",
+    "Large cash surplus",
+    "High growth and investment needs",
+    "Shareholders needing income"
+   ],
+   "answer": 2,
+   "explanation": "Growing firms retain profits to finance expansion."
   }
  ]
 }
