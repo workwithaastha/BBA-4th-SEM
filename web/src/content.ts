@@ -3,18 +3,22 @@
 import cbMcqs from '../../content/subjects/consumer-behaviour/mcqs.json'
 import cbNotes from '../../content/subjects/consumer-behaviour/notes.md?raw'
 import cbQa from '../../content/subjects/consumer-behaviour/qa.md?raw'
+import cbCards from '../../content/subjects/consumer-behaviour/flashcards.md?raw'
 import smMcqs from '../../content/subjects/sales-management/mcqs.json'
 import smNotes from '../../content/subjects/sales-management/notes.md?raw'
 import smQa from '../../content/subjects/sales-management/qa.md?raw'
+import smCards from '../../content/subjects/sales-management/flashcards.md?raw'
 import fmMcqs from '../../content/subjects/financial-management/mcqs.json'
 import fmQa from '../../content/subjects/financial-management/qa.md?raw'
+import fmCards from '../../content/subjects/financial-management/flashcards.md?raw'
 import fmNotes from '../../content/subjects/financial-management/notes.md?raw'
 import pmMcqs from '../../content/subjects/production-management/mcqs.json'
 import pmNotes from '../../content/subjects/production-management/notes.md?raw'
 import pmQa from '../../content/subjects/production-management/qa.md?raw'
+import pmCards from '../../content/subjects/production-management/flashcards.md?raw'
 
 export type Mcq = { id: number; unit: number; question: string; options: string[]; answer: number; explanation: string }
-export type Unit = { no: number; title: string; notes?: string; qa?: string; mcqs: Mcq[] }
+export type Unit = { no: number; title: string; notes?: string; qa?: string; cards?: string; mcqs: Mcq[] }
 export type Extra = { id: string; title: string; icon: 'note' | 'target'; body: string }
 export type SubjectInfo = {
   slug: string
@@ -50,7 +54,7 @@ const parseUnitTitle = (t: string) => {
   return m ? { no: ROMAN[m[1].toLowerCase()], title: m[2].trim() } : null
 }
 
-function build(base: Omit<SubjectInfo, 'units' | 'extras' | 'intro' | 'mcqs'>, notesMd: string | undefined, qaMd: string | undefined, mcqs: Mcq[]): SubjectInfo {
+function build(base: Omit<SubjectInfo, 'units' | 'extras' | 'intro' | 'mcqs'>, notesMd: string | undefined, qaMd: string | undefined, cardsMd: string | undefined, mcqs: Mcq[]): SubjectInfo {
   const units = new Map<number, Unit>()
   const extras: Extra[] = []
   const unit = (no: number, title: string) => {
@@ -58,13 +62,14 @@ function build(base: Omit<SubjectInfo, 'units' | 'extras' | 'intro' | 'mcqs'>, n
     return units.get(no)!
   }
   let intro: string | undefined
-  for (const [kind, md] of [['notes', notesMd], ['qa', qaMd]] as const) {
+  for (const [kind, md] of [['notes', notesMd], ['qa', qaMd], ['cards', cardsMd]] as const) {
     if (!md) continue
     const doc = splitDoc(md)
     if (kind === 'notes') intro = doc.intro || undefined
     for (const s of doc.secs) {
       const u = parseUnitTitle(s.title)
       if (u) unit(u.no, u.title)[kind] = s.body
+      else if (kind === 'cards') continue
       else
         extras.push({
           id: `${kind}-${s.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
@@ -78,10 +83,10 @@ function build(base: Omit<SubjectInfo, 'units' | 'extras' | 'intro' | 'mcqs'>, n
 }
 
 export const subjects: SubjectInfo[] = [
-  build({ slug: 'consumer-behaviour', code: 'BBA N 401', name: 'Consumer Behaviour' }, cbNotes, cbQa, cbMcqs.mcqs),
-  build({ slug: 'financial-management', code: 'BBA N 402', name: 'Financial Management' }, fmNotes, fmQa, fmMcqs.mcqs),
-  build({ slug: 'production-management', code: 'BBA N 403', name: 'Production Management' }, pmNotes, pmQa, pmMcqs.mcqs),
-  build({ slug: 'sales-management', code: 'BBA N 404', name: 'Sales Management' }, smNotes, smQa, smMcqs.mcqs),
+  build({ slug: 'consumer-behaviour', code: 'BBA N 401', name: 'Consumer Behaviour' }, cbNotes, cbQa, cbCards, cbMcqs.mcqs),
+  build({ slug: 'financial-management', code: 'BBA N 402', name: 'Financial Management' }, fmNotes, fmQa, fmCards, fmMcqs.mcqs),
+  build({ slug: 'production-management', code: 'BBA N 403', name: 'Production Management' }, pmNotes, pmQa, pmCards, pmMcqs.mcqs),
+  build({ slug: 'sales-management', code: 'BBA N 404', name: 'Sales Management' }, smNotes, smQa, smCards, smMcqs.mcqs),
 ]
 
 export const getSubject = (slug: string) => subjects.find((s) => s.slug === slug)
@@ -158,6 +163,10 @@ export function cardsFor(s: SubjectInfo): Card[] {
   }
   for (const u of s.units) {
     for (const line of (u.notes ?? '').split('\n')) {
+      const m = line.match(termRe)
+      if (m) add(u.no, 'term', clean(m[1]), m[2].trim())
+    }
+    for (const line of (u.cards ?? '').split('\n')) {
       const m = line.match(termRe)
       if (m) add(u.no, 'term', clean(m[1]), m[2].trim())
     }
