@@ -95,3 +95,4 @@ From repo root: `npm run setup` once, then `npm run dev` (both forward to `web/`
 - Star decorations on the desk half size. All string-light bulbs now real bulb shape (pear glass plus metal cap), heart bulbs have soft halos.
 - Twinkle stronger: bulbs fade low and flare per colour.
 - Wall heart: name 'Deepti' with a small heart in the middle, smaller spaced bulbs with fainter glow; right desk tree and gifts moved left.
+- Heart name text bigger (about 1.6x), still fully in view.

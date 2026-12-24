@@ -46,24 +46,24 @@ function nameTexture() {
   const g = c.getContext('2d')!
   g.textAlign = 'center'
   g.textBaseline = 'middle'
-  g.font = 'italic 700 140px "Segoe Script", "Brush Script MT", "Snell Roundhand", cursive'
+  g.font = 'italic 700 175px "Segoe Script", "Brush Script MT", "Snell Roundhand", cursive'
   g.shadowColor = '#ff1f6e'
   g.shadowBlur = 30
   g.lineJoin = 'round'
   g.lineWidth = 16
   g.strokeStyle = '#c4104f'
-  g.strokeText('Deepti', 320, 105)
+  g.strokeText('Deepti', 320, 98)
   g.shadowBlur = 0
   g.fillStyle = '#fff4f8'
-  g.fillText('Deepti', 320, 105)
+  g.fillText('Deepti', 320, 98)
   // heart under the name
   g.shadowColor = '#ff2f7a'
   g.shadowBlur = 26
   g.fillStyle = '#ff5c98'
   g.beginPath()
   const cx = 320
-  const cy = 238
-  const k = 3.6
+  const cy = 248
+  const k = 3.7
   for (let i = 0; i <= 80; i++) {
     const t = (i / 80) * Math.PI * 2
     const x = 16 * Math.sin(t) ** 3
@@ -145,7 +145,7 @@ export default function RoomXmas() {
       <Strand pts={wallR} n={30} sag={0.35} offset={3} />
       <Strand pts={frame} n={40} offset={5} scale={1.8} />
       <HeartLights cx={4.3} cy={2.1} z={WALL_Z + 0.85} size={1.25} lite={lite} />
-      <HeartName x={4.3} y={2.15} z={WALL_Z + 0.9} w={1.7} />
+      <HeartName x={4.0} y={2.15} z={WALL_Z + 0.9} w={1.95} />
       {/* tabletop trees */}
       <XmasTree x={2.9} z={-2.2} y={0.07} s={0.7} glow={!lite} />
       <XmasTree x={-3.55} z={-2.0} y={0.07} s={0.55} />
