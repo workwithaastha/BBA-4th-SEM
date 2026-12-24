@@ -73,6 +73,42 @@ Production (forecasts and delivery), finance (budget, credit, collection), marke
 
 **Common objectives**: achieve the target, control selling cost, satisfy customers, develop people and give accurate information upward. MBO links the objectives of all positions.
 
+### Detailed answers
+
+**Q101. Explain the role and importance of sales management in a business. (10 marks)**
+*Meaning*: sales management is planning, directing and controlling the personal selling effort of a firm, including recruiting, training, motivating and evaluating the sales force.
+
+*Role*
+1. **Setting sales objectives and forecasts** that link to company goals.
+2. **Organising the sales force** by territory, product or customer.
+3. **Managing people**: selection, training, compensation, motivation.
+4. **Linking the company and the market**: brings customer feedback and competitor news to management.
+5. **Controlling performance**: quotas, budgets, reports and evaluation.
+
+*Importance*
+- **Revenue**: sales bring the income on which all other activities depend.
+- **Customer relations**: the salesperson is the face of the company.
+- **Market intelligence**: first-hand information on tastes, prices and rivals.
+- **Employment and growth**: a strong sales force expands markets.
+- **Profit**: good selling mix and cost control raise the margin.
+
+*Example*: FMCG companies such as HUL run huge sales forces with territory plans, beat targets and daily reports to keep the product on every shelf.
+
+*Conclusion*: without effective sales management even a good product may fail to reach customers.
+
+**Q102. Distinguish between sales management and marketing management. (8 marks)**
+| Basis | Sales management | Marketing management |
+|-------|------------------|----------------------|
+| Scope | Narrow: managing personal selling | Wide: the whole marketing process |
+| Focus | Selling existing products | Finding and satisfying customer needs |
+| Time view | Short term (sales target) | Long term (customer value and share) |
+| Starting point | The product | The customer |
+| Main activities | Sales force, quotas, territories | Research, product, price, promotion, place |
+| Success measure | Sales volume | Satisfaction, share, profit |
+| Relation | A part of marketing | The parent function |
+
+*Conclusion*: sales management is one tool of marketing management; the two must work together so what is sold is what the market wants.
+
 ---
 
 ## UNIT II: Sales Organisation and Relationship
@@ -116,6 +152,35 @@ Middlemen sell the firm's goods to the final buyer, so relations must be strong.
 - Hold dealer meets and incentive trips.
 - Resolve conflicts (price cutting, territory overlap).
 - Build long-term trust and partnership.
+
+### Detailed answers
+
+**Q103. Explain the relationship of the sales department with other departments. (10 marks)**
+The sales department depends on others, and they depend on it.
+
+1. **Production**: sales gives forecasts and customer complaints; production gives the right quantity and quality on time. Conflict: sales wants variety and quick delivery, production wants long runs.
+2. **Finance**: sales gets credit policy, budget and collection support; finance needs forecasts for cash planning. Conflict: easy credit helps sales but risks bad debts.
+3. **Personnel (HR)**: HR recruits and trains salespeople and designs pay plans.
+4. **Purchase and stores**: need sales forecasts to buy and stock the right materials and goods.
+5. **Research and development**: sales passes on customer needs; R&D builds the new products.
+6. **Advertising and promotion**: ads create awareness and interest; sales converts them into orders.
+7. **Distribution and logistics**: ensure that orders reach customers on time.
+
+*How to manage*: joint planning, regular meetings, shared targets, and a clear escalation route.
+
+*Conclusion*: smooth coordination turns the whole company into a customer-serving team.
+
+**Q104. Explain the factors to consider when designing a sales organisation. (8 marks)**
+1. **Company objectives**: growth targets and market share decide the size and shape.
+2. **Product range**: many technical products suggest a product-based structure; one product suggests geography.
+3. **Customer type**: different buyer groups (retail, institutional, export) may need separate teams.
+4. **Market size and spread**: wide, scattered markets need territory or regional organisation.
+5. **Competition**: strong rivals may need a stronger or more specialised force.
+6. **Resources**: money and trained people limit how big the force can be.
+7. **Channels used**: heavy use of middlemen reduces the need for a large field force.
+8. **Flexibility and control**: the structure should allow quick change and clear accountability.
+
+*Test of a good structure*: clear authority, no overlapping territories, low cost per call and easy communication.
 
 ---
 
@@ -201,6 +266,35 @@ A sales executive needs the qualities of a salesperson plus managerial qualities
 
 Salespeople focus on the customer; executives focus on the team and the system.
 
+### Detailed answers
+
+**Q105. Explain the steps in the selling process with a practical example. (10 marks)**
+1. **Prospecting**: find possible customers from records, referrals, ads, exhibitions, cold calls. Qualify them by need, ability to pay and authority to buy.
+2. **Pre-approach**: collect information about the prospect, decide the objective of the call, prepare the presentation.
+3. **Approach**: make first contact: greet, state purpose and build rapport in the first minutes.
+4. **Presentation and demonstration**: show how the product solves the customer's problem; use samples, demonstrations and proof.
+5. **Handling objections**: listen, accept, answer with facts and confirm the doubt is cleared.
+6. **Closing**: ask for the order using a suitable method (direct, alternative choice, assumptive, summary).
+7. **Follow-up (post-sale)**: check delivery, installation and satisfaction; handle complaints; seek repeat orders and referrals.
+
+*Example*: a mobile phone salesperson finds a leads list of students (prospect), learns the budget (pre-approach), greets and asks about usage (approach), demonstrates camera and battery (presentation), answers a price doubt with an EMI offer (objection), offers two models to pick from (close) and calls after a week to check the experience (follow-up).
+
+*Note*: steps are flexible; a good salesperson adapts them to each buyer.
+
+**Q106. Distinguish between salesmanship, advertising and publicity. (8 marks)**
+| Basis | Salesmanship | Advertising | Publicity |
+|-------|--------------|-------------|-----------|
+| Nature | Personal, face to face | Impersonal, mass media | Impersonal, news-based |
+| Payment | Cost of salesperson | Paid by sponsor | Usually free |
+| Message control | Flexible, two-way | Fixed, one-way | No control; media decides |
+| Feedback | Immediate | Delayed | Delayed |
+| Reach | Few people | Many people | Many people |
+| Cost per contact | High | Low | Very low |
+| Credibility | High, built by trust | Moderate | High, seen as news |
+| Aim | Close the sale | Create awareness and liking | Build image |
+
+*Conclusion*: they work best together: ads and publicity create awareness, and salesmanship closes the sale.
+
 ---
 
 ## UNIT IV: Distribution Network Management
@@ -241,6 +335,47 @@ Product factors, market factors, company factors, middlemen factors, competition
 **Q36. What is physical distribution? Explain its elements. (10 marks)**
 The movement of finished goods to customers at the right time, place and cost. Elements: order processing, transportation, warehousing, inventory management, packaging and materials handling, and customer service level. The objective is the lowest total cost for the desired service.
 
+### Detailed answers
+
+**Q107. Explain the role of intermediaries in the distribution channel and the channel conflicts. (10 marks)**
+*Role of intermediaries*
+1. **Matching supply and demand**: gather goods from makers and spread them to buyers.
+2. **Reduce contacts**: instead of every producer meeting every buyer, a middleman links many to many, lowering cost.
+3. **Warehousing and stock holding**: keep goods near customers.
+4. **Financing**: give credit, pay producers early, share risk.
+5. **Promotion and information**: display, advise and give market feedback.
+6. **Risk taking**: bear loss from price falls, damage, theft.
+7. **Grading, packing and breaking bulk** to suit the customer.
+
+*Channel conflicts*
+- **Vertical**: between levels, for example a manufacturer and its dealer over margins.
+- **Horizontal**: between members at one level, such as two dealers in the same area.
+- **Multi-channel**: when the firm sells online and through shops at different prices.
+
+*Causes*: unequal profit sharing, territory overlap, different goals, communication gaps.
+
+*Remedies*: clear contracts and territories, fair margins, dealer councils, training, joint planning and a neutral escalation process.
+
+**Q108. Explain wholesalers and retailers: types, functions and differences. (8 marks)**
+*Wholesaler*: buys in large quantity from producers and sells in smaller lots to retailers or other businesses.
+*Retailer*: sells in small quantities directly to final consumers.
+
+*Types of retailers*: street hawkers, general stores, department stores, supermarkets, chain stores, malls, franchise outlets and online retailers.
+
+*Functions of wholesalers*: buying in bulk, storing, grading, transporting, giving credit to retailers, sharing market information.
+*Functions of retailers*: assortment, display, credit, advice, after-sales support, feedback.
+
+| Basis | Wholesaler | Retailer |
+|-------|------------|----------|
+| Buyer | Retailers, institutions | Final consumers |
+| Quantity | Large | Small |
+| Location | Near markets, transport hubs | Near homes, high streets |
+| Capital need | High | Low to medium |
+| Promotion | Little | Window display, sales staff |
+| Margin | Low per unit | Higher per unit |
+
+*Conclusion*: both reduce the producer's work and bring goods to the buyer in a usable form.
+
 ---
 
 ## UNIT V: Sales Force Management
@@ -274,6 +409,55 @@ Screening of applications -> preliminary interview -> application blank -> tests
 
 **Q44. Discuss the different methods of sales compensation. (10 marks)**
 Straight salary (security, no incentive), straight commission (incentive, insecurity), combination plan (balance), bonus (reward for targets), fringe benefits (PF, insurance, TA/DA, vehicle). Add non-financial motivation: recognition, awards, promotion. A good plan is simple, fair, flexible, economical and performance-linked. Include a table of merits and demerits.
+
+### Detailed answers
+
+**Q109. Explain the process of sales force recruitment and selection with its challenges. (10 marks)**
+*Recruitment*: searching for and attracting suitable candidates.
+*Sources*: internal (promotion, transfers) and external (ads, campus, agencies, employee referrals, online portals).
+
+*Selection process*
+1. **Preliminary screening** of applications against the job specification.
+2. **Application form and CV review.**
+3. **Tests**: aptitude, personality, general knowledge, product basics.
+4. **Interviews**: first by HR, then by the sales manager.
+5. **Reference and background check.**
+6. **Medical check** where needed.
+7. **Final decision and offer letter.**
+8. **Placement and induction.**
+
+*Challenges*
+- High turnover in selling jobs.
+- Judging selling ability before the person actually sells.
+- Bias in interviews.
+- Fitting the person with the product and territory.
+- Balancing cost against quality of candidates.
+
+*Tip*: use realistic job previews and role plays to test real selling skill.
+
+**Q110. Explain how to evaluate and control the performance of a sales force. (8 marks)**
+*Purpose*: to find strengths and weaknesses, reward good work, correct weak areas and plan training.
+
+*Information sources*: sales reports, call reports, customer feedback, company records and field visits.
+
+*Criteria*
+| Type | Examples |
+|------|----------|
+| Output (results) | Sales volume, sales value, new accounts, market share, profit |
+| Input (effort) | Number of calls, days worked, demos given, reports submitted |
+| Qualitative | Product knowledge, attitude, customer relations, personality |
+| Cost | Selling expense ratio, cost per call |
+
+*Methods*: comparing with quota, with other salespeople, with past performance, and by self-appraisal and manager rating.
+
+*Steps*
+1. Set standards.
+2. Collect data.
+3. Compare actual with standard.
+4. Give feedback and discuss reasons.
+5. Take action: reward, training, transfer or warning.
+
+*Conclusion*: fair and regular evaluation keeps the force motivated and aligned with company goals.
 
 ---
 

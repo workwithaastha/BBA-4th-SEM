@@ -2276,6 +2276,435 @@
    ],
    "answer": 3,
    "explanation": "They motivate without cash pay."
+  },
+  {
+   "id": 176,
+   "unit": 1,
+   "question": "Which era of selling focuses on pushing existing products through aggressive selling?",
+   "options": [
+    "Production era",
+    "Marketing era",
+    "Sales era",
+    "Societal era"
+   ],
+   "answer": 2,
+   "explanation": "In the sales era, firms believed customers would not buy enough unless pushed."
+  },
+  {
+   "id": 177,
+   "unit": 1,
+   "question": "Which orientation starts with customer needs and then designs the product?",
+   "options": [
+    "Production concept",
+    "Marketing concept",
+    "Product concept",
+    "Selling concept"
+   ],
+   "answer": 1,
+   "explanation": "The marketing concept finds out what customers want and then supplies it at a profit."
+  },
+  {
+   "id": 178,
+   "unit": 1,
+   "question": "A sales quota is:",
+   "options": [
+    "A target set for a salesperson, territory or period",
+    "A commission slab",
+    "A type of discount",
+    "A training method"
+   ],
+   "answer": 0,
+   "explanation": "Quotas give a goal for sales volume, value or profit and help in control and incentives."
+  },
+  {
+   "id": 179,
+   "unit": 1,
+   "question": "Sales forecasting is the estimate of:",
+   "options": [
+    "Past sales only",
+    "Total market costs",
+    "Employee turnover",
+    "Future sales for a given period"
+   ],
+   "answer": 3,
+   "explanation": "The sales forecast is the base for production, purchase, budget and quota planning."
+  },
+  {
+   "id": 180,
+   "unit": 1,
+   "question": "Which of the following is a function of the sales manager?",
+   "options": [
+    "Printing invoices",
+    "Manufacturing goods",
+    "Planning, organising, directing and controlling the sales effort",
+    "Auditing accounts"
+   ],
+   "answer": 2,
+   "explanation": "The sales manager performs the managerial functions for the sales force."
+  },
+  {
+   "id": 181,
+   "unit": 1,
+   "question": "The main purpose of a sales budget is to:",
+   "options": [
+    "Fix product design",
+    "Plan sales revenue and selling expenses",
+    "Set wage rates in the factory",
+    "Decide share capital"
+   ],
+   "answer": 1,
+   "explanation": "A sales budget sets expected sales and the money allowed to achieve them."
+  },
+  {
+   "id": 182,
+   "unit": 2,
+   "question": "In a line sales organisation, authority flows:",
+   "options": [
+    "From top to bottom in a direct chain",
+    "Through specialist staff only",
+    "Sideways between peers",
+    "From customers to managers"
+   ],
+   "answer": 0,
+   "explanation": "Line organisation is simple, with clear command and one boss for each person."
+  },
+  {
+   "id": 183,
+   "unit": 2,
+   "question": "Which sales organisation structure divides the market by customer type, such as retail and institutional?",
+   "options": [
+    "Product-based organisation",
+    "Functional organisation",
+    "Line organisation",
+    "Customer-based organisation"
+   ],
+   "answer": 3,
+   "explanation": "Each team deals with one customer group and knows its needs well."
+  },
+  {
+   "id": 184,
+   "unit": 2,
+   "question": "A major demerit of a product-based sales organisation is:",
+   "options": [
+    "No product knowledge",
+    "No accountability",
+    "Several salespeople may call on the same customer",
+    "No specialisation"
+   ],
+   "answer": 2,
+   "explanation": "When each product has its own team, one customer can be visited by many people of the same firm, raising cost."
+  },
+  {
+   "id": 185,
+   "unit": 2,
+   "question": "Line and staff sales organisation adds which element to the line structure?",
+   "options": [
+    "More customers",
+    "Specialist advisers such as market research and training staff",
+    "Wholesalers",
+    "Lower authority"
+   ],
+   "answer": 1,
+   "explanation": "Staff specialists advise but do not command the line."
+  },
+  {
+   "id": 186,
+   "unit": 2,
+   "question": "Sales-marketing coordination is helped most by:",
+   "options": [
+    "Shared goals and regular communication",
+    "Separate budgets with no meetings",
+    "Hiding market data",
+    "Different targets for each"
+   ],
+   "answer": 0,
+   "explanation": "Joint planning and information sharing avoid conflicts between the two departments."
+  },
+  {
+   "id": 187,
+   "unit": 3,
+   "question": "In the AIDAS theory, \"S\" stands for:",
+   "options": [
+    "Selling",
+    "Service",
+    "Sales",
+    "Satisfaction"
+   ],
+   "answer": 3,
+   "explanation": "AIDAS: Attention, Interest, Desire, Action, Satisfaction."
+  },
+  {
+   "id": 188,
+   "unit": 3,
+   "question": "The \"buying formula\" theory of selling is also called:",
+   "options": [
+    "Right set of circumstances theory",
+    "Behavioural equation theory",
+    "Situation-response (stimulus-response) theory",
+    "Need-satisfaction theory"
+   ],
+   "answer": 2,
+   "explanation": "It says a particular stimulus (situation) can produce a buying response."
+  },
+  {
+   "id": 189,
+   "unit": 3,
+   "question": "The most important step to start a sales presentation is usually:",
+   "options": [
+    "Quoting the lowest price",
+    "Understanding the customer's need",
+    "Closing the deal at once",
+    "Criticising rivals"
+   ],
+   "answer": 1,
+   "explanation": "A presentation built on the identified need is more convincing."
+  },
+  {
+   "id": 190,
+   "unit": 3,
+   "question": "Handling objections should be done with:",
+   "options": [
+    "Patience, listening and facts",
+    "Arguments",
+    "Ignoring the customer",
+    "Pressure"
+   ],
+   "answer": 0,
+   "explanation": "An objection is often a request for information, not a refusal."
+  },
+  {
+   "id": 191,
+   "unit": 3,
+   "question": "Closing a sale means:",
+   "options": [
+    "Ending the visit without a result",
+    "Changing the product",
+    "Cancelling the call",
+    "Obtaining the customer's order"
+   ],
+   "answer": 3,
+   "explanation": "Closing is the step where the prospect agrees to buy."
+  },
+  {
+   "id": 192,
+   "unit": 3,
+   "question": "A \"lead\" in selling is:",
+   "options": [
+    "An existing loyal customer",
+    "A competitor",
+    "A name of a possible customer before it is qualified",
+    "A discount offer"
+   ],
+   "answer": 2,
+   "explanation": "Leads are screened for need, ability to pay and authority to buy; those that pass become prospects."
+  },
+  {
+   "id": 193,
+   "unit": 3,
+   "question": "The AIDAS model is mainly used to explain:",
+   "options": [
+    "How goods are shipped",
+    "How a buyer moves toward purchase",
+    "How salaries are fixed",
+    "How stock is valued"
+   ],
+   "answer": 1,
+   "explanation": "It describes the mental stages a customer passes through during a sale."
+  },
+  {
+   "id": 194,
+   "unit": 4,
+   "question": "A channel with no middlemen between producer and consumer is called:",
+   "options": [
+    "Zero-level channel (direct)",
+    "One-level channel",
+    "Two-level channel",
+    "Three-level channel"
+   ],
+   "answer": 0,
+   "explanation": "In a direct channel, the producer sells straight to the consumer."
+  },
+  {
+   "id": 195,
+   "unit": 4,
+   "question": "Producer to retailer to consumer is a:",
+   "options": [
+    "Zero-level channel",
+    "Two-level channel",
+    "Direct channel",
+    "One-level channel"
+   ],
+   "answer": 3,
+   "explanation": "There is one middleman, the retailer."
+  },
+  {
+   "id": 196,
+   "unit": 4,
+   "question": "Producer to wholesaler to retailer to consumer is a:",
+   "options": [
+    "Zero-level channel",
+    "One-level channel",
+    "Two-level channel",
+    "Direct channel"
+   ],
+   "answer": 2,
+   "explanation": "Two intermediaries are in the channel: the wholesaler and the retailer."
+  },
+  {
+   "id": 197,
+   "unit": 4,
+   "question": "A consignment agent sells goods:",
+   "options": [
+    "In own name and risk",
+    "On behalf of the principal and does not take ownership",
+    "Only to the government",
+    "Only for export"
+   ],
+   "answer": 1,
+   "explanation": "Agents earn commission and do not own the goods."
+  },
+  {
+   "id": 198,
+   "unit": 4,
+   "question": "Which factor mostly favours a short channel?",
+   "options": [
+    "High-value, complex products needing technical service",
+    "Cheap, frequently bought goods",
+    "Wide geographic spread",
+    "Small orders from many buyers"
+   ],
+   "answer": 0,
+   "explanation": "Short channels allow control and support for costly technical products."
+  },
+  {
+   "id": 199,
+   "unit": 4,
+   "question": "Physical distribution includes:",
+   "options": [
+    "Advertising",
+    "Recruitment",
+    "Product design",
+    "Transport, warehousing, inventory and order processing"
+   ],
+   "answer": 3,
+   "explanation": "It moves goods from the producer to the buyer at the right time and cost."
+  },
+  {
+   "id": 200,
+   "unit": 4,
+   "question": "A C&F agent mainly:",
+   "options": [
+    "Designs the product",
+    "Advertises the product",
+    "Receives goods from the principal, stores them and forwards them to dealers",
+    "Sets the price"
+   ],
+   "answer": 2,
+   "explanation": "Carrying and forwarding agents handle stocking and dispatch in a region."
+  },
+  {
+   "id": 201,
+   "unit": 4,
+   "question": "A franchise is best described as:",
+   "options": [
+    "A free sample",
+    "A contract that lets another party sell under the owner's brand and system",
+    "A type of price discount",
+    "A company-owned shop"
+   ],
+   "answer": 1,
+   "explanation": "The franchisee uses the brand and method and pays fees or royalty."
+  },
+  {
+   "id": 202,
+   "unit": 5,
+   "question": "Job analysis results in:",
+   "options": [
+    "Job description and job specification",
+    "A salary slip",
+    "A sales quota only",
+    "A training manual"
+   ],
+   "answer": 0,
+   "explanation": "Job analysis records what the job involves and what the holder needs."
+  },
+  {
+   "id": 203,
+   "unit": 5,
+   "question": "Which method of compensation pays only a percentage of the sales made?",
+   "options": [
+    "Straight salary",
+    "Fixed allowance",
+    "Provident fund",
+    "Straight commission"
+   ],
+   "answer": 3,
+   "explanation": "Straight commission gives strong incentive but low security."
+  },
+  {
+   "id": 204,
+   "unit": 5,
+   "question": "A combination plan of compensation pays:",
+   "options": [
+    "Only commission",
+    "Only bonus",
+    "A fixed salary plus incentives",
+    "Only allowances"
+   ],
+   "answer": 2,
+   "explanation": "It balances security with motivation and is the most used plan."
+  },
+  {
+   "id": 205,
+   "unit": 5,
+   "question": "Sales force motivation is increased by:",
+   "options": [
+    "Frequent punishment",
+    "Recognition, incentives and fair targets",
+    "Unclear targets",
+    "No feedback"
+   ],
+   "answer": 1,
+   "explanation": "Mixed financial and non-financial rewards raise effort."
+  },
+  {
+   "id": 206,
+   "unit": 5,
+   "question": "Evaluating a salesperson usually uses which input measure?",
+   "options": [
+    "Number of calls made",
+    "Share price of the firm",
+    "Factory output",
+    "Raw material cost"
+   ],
+   "answer": 0,
+   "explanation": "Input measures are calls, effort and reports; output measures are sales, orders and new accounts."
+  },
+  {
+   "id": 207,
+   "unit": 5,
+   "question": "The most common reason sales training is given is to:",
+   "options": [
+    "Reduce the product price",
+    "Close the territory",
+    "Avoid selling",
+    "Improve knowledge, skill and attitude of salespeople"
+   ],
+   "answer": 3,
+   "explanation": "Training improves product knowledge, selling skill and customer handling."
+  },
+  {
+   "id": 208,
+   "unit": 5,
+   "question": "A sales territory is:",
+   "options": [
+    "A type of channel",
+    "A pricing method",
+    "A group of customers or area allotted to a salesperson",
+    "A product line"
+   ],
+   "answer": 2,
+   "explanation": "Territories help coverage, control and fair targets."
   }
  ]
 }
