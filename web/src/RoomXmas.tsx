@@ -42,7 +42,7 @@ function HeartLights({ cx, cy, z, size, lite }: { cx: number; cy: number; z: num
   const mats = getBulbMats()
   const glow = useMemo(() => glowTexture(), [])
   const pts = useMemo(() => {
-    const n = 46
+    const n = 62
     return Array.from({ length: n }, (_, i) => {
       const t = (i / n) * Math.PI * 2
       const x = 16 * Math.sin(t) ** 3
@@ -53,7 +53,7 @@ function HeartLights({ cx, cy, z, size, lite }: { cx: number; cy: number; z: num
   return (
     <group>
       {pts.map((b, i) => (
-        <mesh key={i} position={b.p} geometry={bulbGeo} material={mats[b.c]} scale={3.8} />
+        <mesh key={i} position={b.p} geometry={bulbGeo} material={mats[b.c]} scale={4.6} />
       ))}
       <sprite position={[cx, cy, z - 0.02]} scale={[size * 2.6, size * 2.6, 1]}>
         <spriteMaterial map={glow} color="#ff4f8a" transparent opacity={0.55} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
@@ -85,7 +85,7 @@ export default function RoomXmas() {
       <Strand pts={wallL} n={30} sag={0.35} offset={1} />
       <Strand pts={wallR} n={30} sag={0.35} offset={3} />
       <Strand pts={frame} n={40} offset={5} scale={1.8} />
-      <HeartLights cx={4.65} cy={2.1} z={WALL_Z + 0.25} size={1.15} lite={lite} />
+      <HeartLights cx={4.55} cy={2.25} z={WALL_Z + 0.25} size={1.6} lite={lite} />
       {/* tabletop trees */}
       <XmasTree x={3.45} z={-2.0} y={0.07} s={0.7} glow={!lite} />
       <XmasTree x={-3.55} z={-2.0} y={0.07} s={0.55} />
