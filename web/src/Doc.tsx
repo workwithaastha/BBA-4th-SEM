@@ -33,6 +33,22 @@ const kindOf = (label: string) => {
 export const idOf = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 const SIZES = ['fs0', 'fs1', 'fs2', 'fs3']
+const THEMES = [['dark', 'Dark'], ['sepia', 'Sepia'], ['paper', 'Paper']] as const
+const pref = (k: string, ok: string[], d: string) => {
+  try {
+    const v = localStorage.getItem(k)
+    return v && ok.includes(v) ? v : d
+  } catch {
+    return d
+  }
+}
+const savePref = (k: string, v: string) => {
+  try {
+    localStorage.setItem(k, v)
+  } catch {
+    /* ignore */
+  }
+}
 const getSize = () => {
   try {
     const n = Number(localStorage.getItem('rsize'))
@@ -62,6 +78,10 @@ function split(text: string) {
 export default function Doc({ text, toc = false, save }: { text: string; toc?: boolean; save?: { slug: string; unit: number; onChange?: () => void } }) {
   const [nb, setNb] = useState<string[]>(() => (save ? getNb(save.slug) : []))
   const [size, setSize] = useState(getSize)
+  const [theme, setTheme] = useState(() => pref('rtheme', THEMES.map((t) => t[0]), 'dark'))
+  const [serif, setSerif] = useState(() => pref('rfont', ['sans', 'serif'], 'sans') === 'serif')
+  const [one, setOne] = useState(false)
+  const [cur, setCur] = useState(0)
   const [read, setReadState] = useState<string[]>(() => (save ? getRead(save.slug) : []))
   const [active, setActive] = useState('')
   const [scroll, setScroll] = useState(0)
@@ -82,6 +102,23 @@ export default function Doc({ text, toc = false, save }: { text: string; toc?: b
     if (save) setReadState(setRead(save.slug, ids.map(rk), on))
     save?.onChange?.()
   }
+
+  const goto = (i: number) => {
+    setCur(Math.max(0, Math.min(parts.secs.length - 1, i)))
+    document.querySelector('.reader-bar')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+  useEffect(() => {
+    if (!one) return undefined
+    const k = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement).closest('input,textarea,select')) return
+      if (e.key === 'ArrowRight') setCur((c) => Math.min(parts.secs.length - 1, c + 1))
+      else if (e.key === 'ArrowLeft') setCur((c) => Math.max(0, c - 1))
+      else return
+      document.querySelector('.reader-bar')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+    window.addEventListener('keydown', k)
+    return () => window.removeEventListener('keydown', k)
+  }, [one, parts.secs.length])
 
   // Reading progress bar and the chip that follows the section on screen.
   useEffect(() => {
@@ -124,8 +161,8 @@ export default function Doc({ text, toc = false, save }: { text: string; toc?: b
           {heads.map((h) => (
             <button
               key={h}
-              className={active === idOf(h) ? 'chip on' : read.includes(rk(idOf(h))) && save ? 'chip seen' : 'chip'}
-              onClick={() => (document.querySelector(`[data-id="${idOf(h)}"]`) ?? document.getElementById(idOf(h)))?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              className={(one ? parts.secs[cur]?.id === idOf(h) : active === idOf(h)) ? 'chip on' : read.includes(rk(idOf(h))) && save ? 'chip seen' : 'chip'}
+              onClick={() => (one ? goto(parts.secs.findIndex((x) => x.id === idOf(h))) : document.querySelector(`[data-id="${idOf(h)}"]`) ?? document.getElementById(idOf(h)))?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
             >
               {h.replace(/\s*\(.*\)$/, '')}
             </button>
@@ -159,11 +196,43 @@ export default function Doc({ text, toc = false, save }: { text: string; toc?: b
           </span>
         </div>
       )}
-      <article className={save ? `md notes ${SIZES[size]}` : 'md'}>
+      {save && parts.secs.length > 0 && (
+        <details className="rb-set">
+          <summary>Reading style</summary>
+          <div className="rb-row">
+            <span>Page</span>
+            {THEMES.map(([k, l]) => (
+              <button key={k} className={theme === k ? 'chip on' : 'chip'} onClick={() => { setTheme(k); savePref('rtheme', k) }}>
+                {l}
+              </button>
+            ))}
+          </div>
+          <div className="rb-row">
+            <span>Font</span>
+            <button className={!serif ? 'chip on' : 'chip'} onClick={() => { setSerif(false); savePref('rfont', 'sans') }}>
+              Clean
+            </button>
+            <button className={serif ? 'chip on' : 'chip'} onClick={() => { setSerif(true); savePref('rfont', 'serif') }}>
+              Book
+            </button>
+          </div>
+          <div className="rb-row">
+            <span>View</span>
+            <button className={!one ? 'chip on' : 'chip'} onClick={() => setOne(false)}>
+              All sections
+            </button>
+            <button className={one ? 'chip on' : 'chip'} onClick={() => { setOne(true); setCur(Math.max(0, parts.secs.findIndex((x) => x.id === active))) }}>
+              One at a time
+            </button>
+          </div>
+        </details>
+      )}
+      <article className={save ? `md notes ${SIZES[size]} th-${theme}${serif ? ' serif' : ''}` : 'md'}>
         {save ? (
           <>
             {parts.intro.trim() && <Markdown remarkPlugins={[remarkGfm]} components={{ blockquote: Quote }}>{parts.intro}</Markdown>}
-            {parts.secs.map((x, n) => {
+            {parts.secs.map((x, n) => (one && n !== cur ? null : { x, n })).filter(Boolean).map((it) => {
+              const { x, n } = it as { x: (typeof parts.secs)[number]; n: number }
               const key = `n:${save.unit}:${x.id}`
               const done = read.includes(rk(x.id))
               return (
@@ -190,13 +259,19 @@ export default function Doc({ text, toc = false, save }: { text: string; toc?: b
                   <Markdown remarkPlugins={[remarkGfm]} components={{ blockquote: Quote }}>
                     {x.body}
                   </Markdown>
+                  {one && n > 0 && (
+                    <button type="button" className="nsec-prev" onClick={() => goto(n - 1)}>
+                      ← {parts.secs[n - 1].title.replace(/\s*\(.*\)$/, '')}
+                    </button>
+                  )}
                   {n < parts.secs.length - 1 && (
                     <button
                       type="button"
                       className="nsec-next"
                       onClick={() => {
                         if (!done) mark([x.id], true)
-                        document.querySelector(`[data-id="${parts.secs[n + 1].id}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                        if (one) goto(n + 1)
+                        else document.querySelector(`[data-id="${parts.secs[n + 1].id}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                       }}
                     >
                       {done ? 'Next' : 'Got it, next'}: {parts.secs[n + 1].title.replace(/\s*\(.*\)$/, '')} →
