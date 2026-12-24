@@ -1,6 +1,7 @@
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { sfx } from './audio'
 import { useLite } from './perf'
 
@@ -62,8 +63,30 @@ function snowTex() {
 /* ---------- shared twinkling bulb colours ---------- */
 const BULBS = ['#ff3b3b', '#ffd23f', '#3ddc84', '#4aa3ff', '#ff7ad9', '#ffffff']
 let bulbMats: THREE.MeshBasicMaterial[] | null = null
-export const getBulbMats = () => (bulbMats ??= BULBS.map((c) => new THREE.MeshBasicMaterial({ color: c, toneMapped: false })))
-export const bulbGeo = new THREE.SphereGeometry(0.045, 8, 6)
+export const getBulbMats = () => (bulbMats ??= BULBS.map((c) => new THREE.MeshBasicMaterial({ color: c, toneMapped: false, vertexColors: true })))
+
+/** A real bulb hanging from its string: pear-shaped glass (takes the material colour) with a dark metal cap on top.
+ *  The glass has a bright rim-less core, so it reads as glowing glass rather than a plain ball. */
+function makeBulb() {
+  const R = 0.05
+  const cy = -0.058
+  const pts: THREE.Vector2[] = [new THREE.Vector2(0, cy - R)]
+  for (let i = 1; i <= 12; i++) {
+    const phi = Math.PI - (i / 12) * (Math.PI - 0.55)
+    pts.push(new THREE.Vector2(R * Math.sin(phi), cy + R * Math.cos(phi)))
+  }
+  pts.push(new THREE.Vector2(0.02, -0.008), new THREE.Vector2(0.017, 0))
+  const paint = (g: THREE.BufferGeometry, v: number) => {
+    const n = g.attributes.position.count
+    g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3).fill(v), 3))
+    return g
+  }
+  const glass = paint(new THREE.LatheGeometry(pts, 14), 1)
+  const cap = paint(new THREE.CylinderGeometry(0.02, 0.02, 0.03, 10).translate(0, 0.015, 0), 0.14)
+  const ring = paint(new THREE.CylinderGeometry(0.0215, 0.0215, 0.006, 10).translate(0, 0.004, 0), 0.08)
+  return mergeGeometries([glass, cap, ring])!
+}
+export const bulbGeo = makeBulb()
 
 /** One shared animation: each colour pulses at its own pace, so strings of lights seem to chase each other. */
 export function Twinkle() {

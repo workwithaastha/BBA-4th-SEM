@@ -53,7 +53,12 @@ function HeartLights({ cx, cy, z, size, lite }: { cx: number; cy: number; z: num
   return (
     <group>
       {pts.map((b, i) => (
-        <mesh key={i} position={b.p} geometry={bulbGeo} material={mats[b.c]} scale={4.6} />
+        <group key={i}>
+          <mesh position={b.p} geometry={bulbGeo} material={mats[b.c]} scale={4.6} />
+          <sprite position={[b.p[0], b.p[1] - 0.12, b.p[2] + 0.02]} scale={[0.5, 0.5, 1]}>
+            <spriteMaterial map={glow} color={b.c ? '#ff7ab0' : '#ff4040'} transparent opacity={0.55} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+          </sprite>
+        </group>
       ))}
       <sprite position={[cx, cy, z - 0.02]} scale={[size * 2.6, size * 2.6, 1]}>
         <spriteMaterial map={glow} color="#ff4f8a" transparent opacity={0.55} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />

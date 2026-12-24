@@ -121,7 +121,7 @@ const getMats = () =>
     rose: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.4 }),
     tuft: swayMat(new THREE.MeshStandardMaterial({ roughness: 1 }), 0.15),
     snow: new THREE.MeshStandardMaterial({ color: '#f2f7ff', roughness: 1 }),
-    bulb: new THREE.MeshBasicMaterial({ color: '#ffffff', toneMapped: false }),
+    bulb: new THREE.MeshBasicMaterial({ color: '#ffffff', toneMapped: false, vertexColors: true }),
     ball: new THREE.MeshStandardMaterial({ metalness: 0.7, roughness: 0.25 }),
     green: new THREE.MeshStandardMaterial({ color: '#1d6a3d', roughness: 1 }),
     cap: new THREE.MeshStandardMaterial({ color: '#f4f8ff', roughness: 1 }),

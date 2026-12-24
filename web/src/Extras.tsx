@@ -76,7 +76,7 @@ export function Stars() {
   return (
     <>
       {spots.map(([x, y, z, c], i) => (
-        <mesh key={i} ref={(el) => { refs.current[i] = el }} geometry={geo} position={[x, y, z]}>
+        <mesh key={i} ref={(el) => { refs.current[i] = el }} geometry={geo} position={[x, y, z]} scale={0.5}>
           <meshPhysicalMaterial color={c} emissive={c} emissiveIntensity={0.25} roughness={0.3} clearcoat={1} />
         </mesh>
       ))}
