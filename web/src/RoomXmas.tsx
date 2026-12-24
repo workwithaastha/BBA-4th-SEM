@@ -74,7 +74,7 @@ export default function RoomXmas() {
         { x: 3.0, z: 2.2, w: 0.26, h: 0.22, d: 0.26, c: '#2a9d8f', rib: '#ffd23f', ry: -0.5 },
       ].map((g, i) => (
         <group key={i} position={[0, 0.07, 0]}>
-          <GiftTap {...g} />
+          <GiftTap s={1.6} {...g} />
         </group>
       ))}
       {/* a soft warm glow from the window lights */}
