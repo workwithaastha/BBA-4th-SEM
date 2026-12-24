@@ -1,4 +1,5 @@
-import { useMemo } from 'react'
+import { useFrame } from '@react-three/fiber'
+import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { useLite } from './perf'
 import { glowTexture } from './textures'
@@ -37,12 +38,65 @@ function Strand({ pts, n, sag = 0, offset = 0, scale = 2.2 }: { pts: P[]; n: num
 }
 
 
+/** "Deepti" with a little heart, glowing in pink - drawn once on a canvas. */
+function nameTexture() {
+  const c = document.createElement('canvas')
+  c.width = 640
+  c.height = 320
+  const g = c.getContext('2d')!
+  g.textAlign = 'center'
+  g.textBaseline = 'middle'
+  g.font = 'italic 700 140px "Segoe Script", "Brush Script MT", "Snell Roundhand", cursive'
+  g.shadowColor = '#ff1f6e'
+  g.shadowBlur = 30
+  g.lineJoin = 'round'
+  g.lineWidth = 16
+  g.strokeStyle = '#c4104f'
+  g.strokeText('Deepti', 320, 105)
+  g.shadowBlur = 0
+  g.fillStyle = '#fff4f8'
+  g.fillText('Deepti', 320, 105)
+  // heart under the name
+  g.shadowColor = '#ff2f7a'
+  g.shadowBlur = 26
+  g.fillStyle = '#ff5c98'
+  g.beginPath()
+  const cx = 320
+  const cy = 238
+  const k = 3.6
+  for (let i = 0; i <= 80; i++) {
+    const t = (i / 80) * Math.PI * 2
+    const x = 16 * Math.sin(t) ** 3
+    const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)
+    if (i) g.lineTo(cx + x * k, cy - y * k)
+    else g.moveTo(cx + x * k, cy - y * k)
+  }
+  g.closePath()
+  g.fill()
+  const t = new THREE.CanvasTexture(c)
+  t.colorSpace = THREE.SRGBColorSpace
+  return t
+}
+
+function HeartName({ x, y, z, w }: { x: number; y: number; z: number; w: number }) {
+  const tex = useMemo(nameTexture, [])
+  const mat = useRef<THREE.SpriteMaterial>(null)
+  useFrame(({ clock }) => {
+    if (mat.current) mat.current.opacity = 0.82 + 0.18 * Math.sin(clock.elapsedTime * 2.4)
+  })
+  return (
+    <sprite position={[x, y, z]} scale={[w, w / 2, 1]}>
+      <spriteMaterial ref={mat} map={tex} transparent depthWrite={false} toneMapped={false} />
+    </sprite>
+  )
+}
+
 /** A heart of red and pink twinkling bulbs on the wall, with a soft pink halo and a real light so it shines on the wall. */
 function HeartLights({ cx, cy, z, size, lite }: { cx: number; cy: number; z: number; size: number; lite: boolean }) {
   const mats = getBulbMats()
   const glow = useMemo(() => glowTexture(), [])
   const pts = useMemo(() => {
-    const n = 62
+    const n = 30
     return Array.from({ length: n }, (_, i) => {
       const t = (i / n) * Math.PI * 2
       const x = 16 * Math.sin(t) ** 3
@@ -54,16 +108,16 @@ function HeartLights({ cx, cy, z, size, lite }: { cx: number; cy: number; z: num
     <group>
       {pts.map((b, i) => (
         <group key={i}>
-          <mesh position={b.p} geometry={bulbGeo} material={mats[b.c]} scale={4.6} />
-          <sprite position={[b.p[0], b.p[1] - 0.12, b.p[2] + 0.02]} scale={[0.5, 0.5, 1]}>
-            <spriteMaterial map={glow} color={b.c ? '#ff7ab0' : '#ff4040'} transparent opacity={0.55} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+          <mesh position={b.p} geometry={bulbGeo} material={mats[b.c]} scale={1.7} />
+          <sprite position={[b.p[0], b.p[1] - 0.05, b.p[2] + 0.02]} scale={[0.28, 0.28, 1]}>
+            <spriteMaterial map={glow} color={b.c ? '#ff7ab0' : '#ff4040'} transparent opacity={0.16} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
           </sprite>
         </group>
       ))}
       <sprite position={[cx, cy, z - 0.02]} scale={[size * 2.6, size * 2.6, 1]}>
         <spriteMaterial map={glow} color="#ff4f8a" transparent opacity={0.55} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
       </sprite>
-      {!lite && <pointLight position={[cx, cy, z + 0.6]} color="#ff5f98" intensity={6} distance={5} decay={2} />}
+      {!lite && <pointLight position={[cx, cy, z + 0.6]} color="#ff5f98" intensity={3} distance={5} decay={2} />}
     </group>
   )
 }
@@ -90,18 +144,19 @@ export default function RoomXmas() {
       <Strand pts={wallL} n={30} sag={0.35} offset={1} />
       <Strand pts={wallR} n={30} sag={0.35} offset={3} />
       <Strand pts={frame} n={40} offset={5} scale={1.8} />
-      <HeartLights cx={4.55} cy={2.25} z={WALL_Z + 0.25} size={1.6} lite={lite} />
+      <HeartLights cx={4.3} cy={2.1} z={WALL_Z + 0.85} size={1.25} lite={lite} />
+      <HeartName x={4.3} y={2.15} z={WALL_Z + 0.9} w={1.7} />
       {/* tabletop trees */}
-      <XmasTree x={3.45} z={-2.0} y={0.07} s={0.7} glow={!lite} />
+      <XmasTree x={2.9} z={-2.2} y={0.07} s={0.7} glow={!lite} />
       <XmasTree x={-3.55} z={-2.0} y={0.07} s={0.55} />
       {/* tiny trees on the window sill */}
       <XmasTree x={-0.3} z={-2.72} y={0.63} s={0.28} />
-      <XmasTree x={3.0} z={-2.72} y={0.63} s={0.28} />
+      <XmasTree x={3.3} z={-2.72} y={0.63} s={0.28} />
       {/* gift spots: a pile by the big tree, one at the front of the desk, one on the left */}
       {[
-        { x: 3.5, z: -1.2, w: 0.34, h: 0.28, d: 0.34, c: '#d62839', rib: '#ffd23f', ry: 0.3 },
-        { x: 4.4, z: -1.15, w: 0.26, h: 0.22, d: 0.26, c: '#2a9d8f', rib: '#f4f1ea', ry: -0.3 },
-        { x: 4.0, z: -1.0, w: 0.22, h: 0.2, d: 0.22, c: '#ffd23f', rib: '#d62839', ry: 0.7 },
+        { x: 3.0, z: -1.2, w: 0.34, h: 0.28, d: 0.34, c: '#d62839', rib: '#ffd23f', ry: 0.3 },
+        { x: 3.9, z: -1.15, w: 0.26, h: 0.22, d: 0.26, c: '#2a9d8f', rib: '#f4f1ea', ry: -0.3 },
+        { x: 3.5, z: -1.0, w: 0.22, h: 0.2, d: 0.22, c: '#ffd23f', rib: '#d62839', ry: 0.7 },
         { x: -3.0, z: 1.9, w: 0.42, h: 0.34, d: 0.42, c: '#7b2cbf', rib: '#ffd23f', ry: 0.2 },
         { x: -2.45, z: 2.05, w: 0.3, h: 0.26, d: 0.3, c: '#4aa3ff', rib: '#ffffff', ry: -0.4 },
         { x: -2.8, z: 2.35, w: 0.24, h: 0.2, d: 0.24, c: '#ff7ad9', rib: '#f4f1ea', ry: 0.8 },
