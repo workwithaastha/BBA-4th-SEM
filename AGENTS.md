@@ -101,3 +101,4 @@ From repo root: `npm run setup` once, then `npm run dev` (both forward to `web/`
 - Notes reading style panel: Dark/Sepia/Paper page, Clean/Book font, one-section-at-a-time view with arrow keys and previous/next buttons.
 - Quiz screen: question card with number badge, clickable segmented progress (green right, red wrong), option icons with pop/shake, in-a-row pill, Enter for next in practice, sticky action bar on phones.
 - Mock test result: grade badge, stat tiles with seconds per answer, tap-to-open question map, by-unit bars with weakest unit, confetti for 80%+, review opens on wrong answers first.
+- Flashcards screen: due-today hero, mastery bar (new/learning/reviewing/mastered), forecast, unit progress, answer-first option, swipe to grade, undo (Z), live counters, finish tiles.

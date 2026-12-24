@@ -213,3 +213,10 @@ export const setRead = (slug: string, keys: string[], on: boolean) => {
   if (on) touchDay()
   return [...cur]
 }
+/** Put a card's review date back exactly as it was (used by Undo). */
+export const restoreSr = (slug: string, id: string, e: Sr | undefined) => {
+  const m = getSr(slug)
+  if (e) m[id] = e
+  else delete m[id]
+  set(`sr:${slug}`, m)
+}
