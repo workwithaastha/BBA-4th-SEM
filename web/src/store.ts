@@ -15,10 +15,23 @@ const set = (k: string, v: unknown) => {
   }
 }
 
+/** Anything that listens for study activity (the badge checker) is told after each save. */
+const listeners = new Set<() => void>()
+export const onActivity = (f: () => void) => {
+  listeners.add(f)
+  return () => {
+    listeners.delete(f)
+  }
+}
+const ping = () => {
+  setTimeout(() => listeners.forEach((f) => f()), 0)
+}
+
 export const getDone = (slug: string) => get<number[]>(`done:${slug}`, [])
 export const toggleDone = (slug: string, unit: number) => {
   const d = getDone(slug)
   set(`done:${slug}`, d.includes(unit) ? d.filter((x) => x !== unit) : [...d, unit])
+  ping()
 }
 
 export type Best = { score: number; total: number }
@@ -52,6 +65,7 @@ export const touchDay = () => {
   const k = dayKey()
   d[k] = (d[k] ?? 0) + 1
   set('days', d)
+  ping()
 }
 
 /** Minutes spent in focus mode per day. */
@@ -62,6 +76,17 @@ export const addFocusMins = (m: number) => {
   const k = dayKey()
   f[k] = (f[k] ?? 0) + m
   set('fmin', f)
+  ping()
+}
+
+/** Finished Pomodoro rounds per day. */
+export const getPomo = () => get<Record<string, number>>('pomo', {})
+export const addPomo = () => {
+  const p = getPomo()
+  const k = dayKey()
+  p[k] = (p[k] ?? 0) + 1
+  set('pomo', p)
+  ping()
 }
 
 /** Consecutive study days ending today (or yesterday, so the streak survives until she studies today). */
@@ -151,4 +176,30 @@ export const getSetBest = (slug: string) => get<Record<string, number>>(`ps:${sl
 export const saveSetBest = (slug: string, key: string, pct: number) => {
   const all = getSetBest(slug)
   if (pct > (all[key] ?? -1)) set(`ps:${slug}`, { ...all, [key]: pct })
+}
+
+/** Spaced repetition (Leitner boxes). Each card sits in a box 0-5; a card she knows moves up and comes back after a longer
+ *  gap (1, 3, 7, 14, 30 days), a card she misses drops to box 0 and is due again today. */
+export type Sr = { box: number; due: number }
+const DAYMS = 86400000
+export const SR_GAPS = [0, 1, 3, 7, 14, 30]
+export const dayNum = () => Math.floor(Date.parse(dayKey() + 'T00:00:00Z') / DAYMS)
+export const getSr = (slug: string) => get<Record<string, Sr>>(`sr:${slug}`, {})
+export const gradeSr = (slug: string, id: string, knew: boolean) => {
+  const m = getSr(slug)
+  const box = knew ? Math.min(5, (m[id]?.box ?? 0) + 1) : 0
+  m[id] = { box, due: dayNum() + SR_GAPS[box] }
+  set(`sr:${slug}`, m)
+}
+/** Days until a card would come back if graded now (0 = today). */
+export const gapIfGraded = (slug: string, id: string, knew: boolean) => (knew ? SR_GAPS[Math.min(5, (getSr(slug)[id]?.box ?? 0) + 1)] : 0)
+/** A card is due when its review date has come. Cards graded before this feature (no date yet) are due if she was still learning them. */
+export const isDue = (sr: Record<string, Sr>, id: string, grade: 0 | 1 | undefined) => {
+  const e = sr[id]
+  return e ? e.due <= dayNum() : grade === 0
+}
+export const resetSr = (slug: string, ids: string[]) => {
+  const m = getSr(slug)
+  ids.forEach((id) => delete m[id])
+  set(`sr:${slug}`, m)
 }

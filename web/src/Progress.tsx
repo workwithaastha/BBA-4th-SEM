@@ -1,6 +1,7 @@
 import { cardsFor, roman, subjects } from './content'
 import type { Last } from './store'
-import { dayKey, getDays, getDone, getFc, getFocusMins, getHist, getStats, streakInfo } from './store'
+import { BADGES, getEarned, metrics } from './badges'
+import { dayKey, getDays, getDone, getFc, getFocusMins, getHist, getSr, getStats, isDue, streakInfo } from './store'
 import Icon, { Emblem } from './Icon'
 
 const DAY = 86400000
@@ -27,6 +28,9 @@ export default function Progress({ onBack, onOpen }: { onBack: () => void; onOpe
     const key = dayKey(new Date(t))
     return { key, n: days[key] ?? 0, label: new Date(t).toLocaleDateString('en-GB', { timeZone: 'Asia/Kolkata', weekday: 'short' }).slice(0, 2), date: new Date(t).toLocaleDateString('en-GB', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short' }) }
   })
+  const earned = getEarned()
+  const met = metrics()
+  const earnedN = BADGES.filter((b) => earned[b.id]).length
   const peak = Math.max(1, ...last14.map((d) => d.n))
   const weekFocus = last14.slice(7).reduce((n, d) => n + (fmin[d.key] ?? 0), 0)
 
@@ -39,6 +43,8 @@ export default function Progress({ onBack, onOpen }: { onBack: () => void; onOpe
     const cards = cardsFor(s)
     const fc = getFc(s.slug)
     const known = cards.filter((c) => fc[c.id] === 1).length
+    const sr = getSr(s.slug)
+    const due = cards.filter((c) => isDue(sr, c.id, fc[c.id])).length
     const units = s.units.map((u) => {
       const r = u.mcqs.reduce((n, m) => n + (stats[m.id]?.r ?? 0), 0)
       const w = u.mcqs.reduce((n, m) => n + (stats[m.id]?.w ?? 0), 0)
@@ -48,7 +54,7 @@ export default function Progress({ onBack, onOpen }: { onBack: () => void; onOpe
       .filter((m) => (stats[m.id]?.w ?? 0) > 0)
       .sort((a, b) => stats[b.id].w - stats[a.id].w)
       .slice(0, 3)
-    return { s, done, right, wrong, seen, cards: cards.length, known, units, missed }
+    return { s, done, right, wrong, seen, cards: cards.length, known, due, units, missed }
   })
 
   const totalUnits = rows.reduce((n, r) => n + r.s.units.length, 0)
@@ -102,6 +108,30 @@ export default function Progress({ onBack, onOpen }: { onBack: () => void; onOpe
             <b>{weekFocus} min</b>
             <span>in focus mode</span>
           </div>
+        </div>
+
+        <h2 className="sec">
+          Badges <span className="muted">{earnedN} of {BADGES.length}</span>
+        </h2>
+        <div className="badge-grid">
+          {BADGES.map((b) => {
+            const got = earned[b.id]
+            const have = Math.min(b.n, met[b.m])
+            return (
+              <div key={b.id} className={got ? 'badge on' : 'badge'} title={got ? `Earned ${new Date(got).toLocaleDateString('en-GB')}` : `${have} of ${b.n}`}>
+                <span className="badge-ic">
+                  <Icon name={b.icon} size={22} />
+                </span>
+                <b>{b.title}</b>
+                <small>{b.desc}</small>
+                {!got && (
+                  <span className="badge-bar" aria-hidden>
+                    <i style={{ width: `${(have / b.n) * 100}%` }} />
+                  </span>
+                )}
+              </div>
+            )
+          })}
         </div>
 
         <h2 className="sec">Last 14 days</h2>
@@ -168,6 +198,7 @@ export default function Progress({ onBack, onOpen }: { onBack: () => void; onOpe
                 </b>
               </div>
               <Bar value={pct(r.known, r.cards)} label={`${r.known} of ${r.cards} flashcards known`} />
+              {r.due > 0 && <p className="due-note">{r.due} flashcard{r.due === 1 ? '' : 's'} due for review today</p>}
               <ul className="unit-acc">
                 {r.units.map((x) => (
                   <li key={x.u.no}>

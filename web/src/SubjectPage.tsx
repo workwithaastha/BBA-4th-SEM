@@ -13,6 +13,7 @@ import { isMuted, setMuted } from './audio'
 import { praise } from './toast'
 import Flashcards from './Flashcards'
 import { SavedNotes, SavedQa } from './Saved'
+import Pomodoro from './Pomodoro'
 import { addFocusMins, getBest, getBm, getDone, getFc, getLast, getNb, saveBest, saveLast, toggleDone, touchDay } from './store'
 import { cardsFor } from './content'
 import type { Last } from './store'
@@ -407,6 +408,7 @@ export default function SubjectPage({ slug, onBack, resume }: { slug: string; on
           </section>
         </div>
       </div>
+      {focus && <Pomodoro />}
     </main>
   )
 }

@@ -854,3 +854,30 @@ mark { background: #fde68a; color: #1a1500; border-radius: 4px; padding: 0 2px; 
 .qz-set.tried .pbar span { background: #fbbf24; }
 .qz-set.done { border-color: rgba(74, 222, 128, 0.55); }
 .qz-set.done .pbar span { background: #4ade80; }
+
+/* ---- spaced repetition, badges, pomodoro ---- */
+.fc-due { margin-bottom: 4px; }
+.fc-caught { color: var(--c4); font-weight: 700; }
+.fc-btn em { display: block; font-style: normal; font-size: 0.74rem; font-weight: 600; opacity: 0.75; margin-top: 2px; }
+.due-note { color: var(--c1); font-weight: 700; font-size: 0.9rem; }
+.badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin: 10px 0 6px; }
+.badge { display: grid; gap: 5px; align-content: start; justify-items: start; padding: 14px 15px 13px; border-radius: 18px; background: var(--card); border: 1px solid #ffffff14; opacity: 0.55; filter: grayscale(0.85); }
+.badge b { font-size: 0.98rem; }
+.badge small { color: var(--muted); line-height: 1.35; }
+.badge-ic { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; background: #ffffff14; color: var(--muted); }
+.badge.on { opacity: 1; filter: none; border-color: #ffd27a66; box-shadow: 0 8px 24px #ffb45426; }
+.badge.on .badge-ic { background: linear-gradient(145deg, #ffd27a, #ff9ecb); color: #2a1a00; }
+.badge-bar { width: 100%; height: 5px; border-radius: 999px; background: #ffffff1f; overflow: hidden; margin-top: 3px; }
+.badge-bar i { display: block; height: 100%; background: var(--c2); border-radius: 999px; }
+.pomo { position: fixed; right: 18px; bottom: 18px; z-index: 60; display: flex; align-items: center; gap: 12px; padding: 10px 16px 10px 10px; border-radius: 22px; background: #121317f2; border: 1px solid #ffffff2a; box-shadow: 0 14px 34px #000a; backdrop-filter: blur(8px); }
+.pomo-track { fill: none; stroke: #ffffff1f; stroke-width: 6; }
+.pomo-arc { fill: none; stroke: var(--c3); stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset 1s linear; }
+.pomo.rest .pomo-arc { stroke: var(--c2); }
+.pomo-time { fill: #fff; font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.pomo-side { display: grid; gap: 2px; }
+.pomo-side b { font-size: 0.95rem; }
+.pomo-side span { color: var(--muted); font-size: 0.8rem; }
+.pomo-btns { display: flex; gap: 6px; margin-top: 5px; }
+.pomo-btns button { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 30px; padding: 0 9px; border-radius: 999px; border: 1px solid #ffffff2e; background: #ffffff12; color: var(--text); font: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+.pomo-btns button:hover { background: #ffffff26; }
+@media (max-width: 560px) { .pomo { right: 10px; bottom: 10px; } }

@@ -4,7 +4,7 @@ import remarkGfm from 'remark-gfm'
 import { sfx } from './audio'
 import { cardsFor, roman } from './content'
 import type { Card, SubjectInfo } from './content'
-import { getFc, setFc, touchDay } from './store'
+import { gapIfGraded, getFc, getSr, gradeSr, isDue, resetSr, setFc, touchDay } from './store'
 import { toast } from './toast'
 import Icon from './Icon'
 
@@ -17,13 +17,17 @@ const shuffle = <T,>(a: T[]) => {
   return b
 }
 
-type Scope = 'all' | 'learning' | 'new'
+type Scope = 'due' | 'all' | 'learning' | 'new'
 
 /** Flip cards made from the notes' key terms and the short Q&A answers. Grades are saved per card. */
 export default function Flashcards({ s, onChange }: { s: SubjectInfo; onChange?: () => void }) {
   const all = useMemo(() => cardsFor(s), [s])
   const [unit, setUnit] = useState(0)
-  const [scope, setScope] = useState<Scope>('all')
+  const [scope, setScope] = useState<Scope>(() => {
+    const g = getFc(s.slug)
+    const sr = getSr(s.slug)
+    return cardsFor(s).some((c) => isDue(sr, c.id, g[c.id])) ? 'due' : 'all'
+  })
   const [deck, setDeck] = useState<Card[] | null>(null)
   const [i, setI] = useState(0)
   const [flip, setFlip] = useState(false)
@@ -33,7 +37,12 @@ export default function Flashcards({ s, onChange }: { s: SubjectInfo; onChange?:
   const root = useRef<HTMLDivElement>(null)
 
   const inUnit = all.filter((c) => !unit || c.unit === unit)
-  const pool = inUnit.filter((c) => (scope === 'all' ? true : scope === 'learning' ? grades[c.id] === 0 : grades[c.id] === undefined))
+  const sr = getSr(s.slug)
+  const dueOf = (cs: Card[]) => cs.filter((c) => isDue(sr, c.id, grades[c.id]))
+  const dueN = dueOf(inUnit).length
+  const pool = inUnit.filter((c) =>
+    scope === 'all' ? true : scope === 'due' ? isDue(sr, c.id, grades[c.id]) : scope === 'learning' ? grades[c.id] === 0 : grades[c.id] === undefined,
+  )
   const knownN = inUnit.filter((c) => grades[c.id] === 1).length
   const learnN = inUnit.filter((c) => grades[c.id] === 0).length
 
@@ -47,6 +56,7 @@ export default function Flashcards({ s, onChange }: { s: SubjectInfo; onChange?:
     if (!deck) return
     const c = deck[i]
     setFc(s.slug, c.id, v)
+    gradeSr(s.slug, c.id, v === 1)
     setGrades(getFc(s.slug))
     touchDay()
     onChange?.()
@@ -83,7 +93,23 @@ export default function Flashcards({ s, onChange }: { s: SubjectInfo; onChange?:
           <span className="okc">✓ {knownN} known</span>
           <span className="i-row"><Icon name="redo" size={17} /> {learnN} still learning</span>
         </div>
-        <p className="muted">Cards come from the key terms in your notes and the short Q&amp;A answers. Tap a card to flip it.</p>
+        <p className="muted">Cards come from the key terms in your notes and the short Q&amp;A answers. Cards you know come back after a longer gap (1, 3, 7, 14, then 30 days); cards you miss come back today. Tap a card to flip it.</p>
+        {dueN > 0 ? (
+          <button
+            className="primary wide fc-due"
+            onClick={() => {
+              setScope('due')
+              setDeck(shuffle(inUnit.filter((c) => isDue(sr, c.id, grades[c.id]))))
+              setI(0)
+              setFlip(false)
+              setSession({ know: 0, learn: 0 })
+            }}
+          >
+            Review {dueN} due card{dueN === 1 ? '' : 's'} today →
+          </button>
+        ) : (
+          knownN + learnN > 0 && <p className="fc-caught">You are all caught up. No cards are due today.</p>
+        )}
         <label className="field">
           <span>Unit</span>
           <select value={unit} onChange={(e) => setUnit(Number(e.target.value))}>
@@ -98,6 +124,7 @@ export default function Flashcards({ s, onChange }: { s: SubjectInfo; onChange?:
         <div className="chips" role="group" aria-label="Which cards">
           {(
             [
+              ['due', `Due today (${dueN})`],
               ['all', `All (${inUnit.length})`],
               ['learning', `Still learning (${learnN})`],
               ['new', `Not seen yet (${inUnit.length - knownN - learnN})`],
@@ -116,6 +143,7 @@ export default function Flashcards({ s, onChange }: { s: SubjectInfo; onChange?:
             className="ghost small"
             onClick={() => {
               inUnit.forEach((c) => setFc(s.slug, c.id, null))
+              resetSr(s.slug, inUnit.map((c) => c.id))
               setGrades(getFc(s.slug))
               onChange?.()
             }}
@@ -185,9 +213,11 @@ export default function Flashcards({ s, onChange }: { s: SubjectInfo; onChange?:
       <div className="fc-actions">
         <button className="fc-btn learn" onClick={() => grade(0)}>
           <Icon name="redo" size={17} /> Still learning <kbd>←</kbd>
+          <em>back today</em>
         </button>
         <button className="fc-btn know" onClick={() => grade(1)}>
           <Icon name="check" size={17} /> I know it <kbd>→</kbd>
+          <em>back in {gapIfGraded(s.slug, c.id, true)} day{gapIfGraded(s.slug, c.id, true) === 1 ? '' : 's'}</em>
         </button>
       </div>
       <p className="muted center">Space flips the card.</p>

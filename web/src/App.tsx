@@ -4,6 +4,7 @@ import { isMuted, setMuted, setNightAudio, sfx, startAmbient, unlock } from './a
 import { useSpecial } from './special'
 import SoundToggle from './SoundToggle'
 import Toasts from './Toasts'
+import { startBadges } from './badges'
 import { lazyPage } from './perf'
 import { useKolkata } from './theme'
 import type { Last } from './store'
@@ -40,6 +41,10 @@ export default function App() {
   useEffect(() => {
     setNightAudio(night)
   }, [night])
+
+  useEffect(() => {
+    startBadges()
+  }, [])
 
   // The home (desk) screen never scrolls; the subjects page may.
   useEffect(() => {
