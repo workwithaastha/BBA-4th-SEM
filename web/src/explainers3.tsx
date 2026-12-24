@@ -45,18 +45,18 @@ const SearchEngine = ({ marker }: DP) => (
     <Txt step={0} d={0.8} x={115} y={118} size={12} fill={COL.dim} weight={600}>Finds new and updated pages</Txt>
     <Txt step={1} d={0.8} x={320} y={118} size={12} fill={COL.dim} weight={600}>Understands the content</Txt>
     <Pop step={3}>
-      <rect x={110} y={166} width={420} height={34} rx={17} fill={COL.box} stroke={COL.ink} strokeWidth={2} />
-      <text x={134} y={188} fontSize={14} fontWeight={700} fill={COL.ink}>best running shoes under 3000</text>
+      <rect x={110} y={172} width={420} height={34} rx={17} fill={COL.box} stroke={COL.ink} strokeWidth={2} />
+      <text x={134} y={194} fontSize={14} fontWeight={700} fill={COL.ink}>best running shoes under 3000</text>
     </Pop>
     {['Result 1: most relevant', 'Result 2', 'Result 3'].map((t, i) => (
       <Pop key={t} step={3} d={0.6 + i * 0.4}>
-        <rect x={150} y={214 + i * 30} width={340} height={24} rx={6} fill={COL.box} stroke={i === 0 ? COL.d : COL.dim} strokeWidth={i === 0 ? 2.5 : 1.5} />
-        <text x={166} y={231 + i * 30} fontSize={13} fontWeight={700} fill={i === 0 ? COL.d : COL.dim}>{t}</text>
+        <rect x={150} y={220 + i * 30} width={340} height={24} rx={6} fill={COL.box} stroke={i === 0 ? COL.d : COL.dim} strokeWidth={i === 0 ? 2.5 : 1.5} />
+        <text x={166} y={237 + i * 30} fontSize={13} fontWeight={700} fill={i === 0 ? COL.d : COL.dim}>{t}</text>
       </Pop>
     ))}
-    <Txt step={4} d={0.2} x={320} y={152} size={14} fill={COL.a}>SEO helps your page get crawled, indexed and ranked high</Txt>
+    <Txt step={4} d={0.2} x={320} y={160} size={14} fill={COL.a}>SEO helps your page get crawled, indexed and ranked high</Txt>
     <Pulse step={4}>
-      <rect x={150} y={214} width={340} height={24} rx={6} fill="none" stroke={COL.d} strokeWidth={3} />
+      <rect x={150} y={220} width={340} height={24} rx={6} fill="none" stroke={COL.d} strokeWidth={3} />
     </Pulse>
   </>
 )
@@ -80,18 +80,18 @@ const PpcAuction = () => (
           <Txt step={0} d={0.4} x={76} y={y + 14} size={15} anchor="start">Bid Rs {a.bid}</Txt>
           <Txt step={0} d={0.8} x={76} y={y + 34} size={15} anchor="start" fill={COL.dim}>Quality Score {a.qs}</Txt>
           <Pop step={1} d={i * 0.5}>
-            <rect x={300} y={y} width={score * 3.4} height={36} rx={8} fill={a.col} opacity={0.85} />
-            <text x={300 + score * 3.4 + 10} y={y + 24} fontSize={16} fontWeight={800} fill={COL.ink}>{`${a.bid} x ${a.qs} = ${score}`}</text>
+            <rect x={300} y={y} width={score * 2.6} height={36} rx={8} fill={a.col} opacity={0.85} />
+            <text x={300 + score * 2.6 + 10} y={y + 24} fontSize={16} fontWeight={800} fill={COL.ink}>{`${a.bid} x ${a.qs} = ${score}`}</text>
           </Pop>
         </g>
       )
     })}
     <Txt step={1} d={1.2} x={300} y={32} size={13} fill={COL.dim} anchor="start">Ad rank = bid x Quality Score</Txt>
     <Pop step={2}>
-      <text x={595} y={74} textAnchor="end" fontSize={14} fontWeight={800} fill={COL.d}>Position 1</text>
+      <text x={300} y={108} fontSize={14} fontWeight={800} fill={COL.d}>Position 1: the top ad</text>
     </Pop>
     <Pulse step={2} until={2}>
-      <rect x={296} y={46} width={284} height={44} rx={10} fill="none" stroke={COL.d} strokeWidth={3} />
+      <rect x={296} y={46} width={216} height={44} rx={10} fill="none" stroke={COL.d} strokeWidth={3} />
     </Pulse>
     <Txt step={3} x={320} y={236} size={15} fill={COL.ink}>A pays just enough to beat B: 60 / 8 = Rs 7.5 per click</Txt>
     <Txt step={3} d={0.6} x={320} y={262} size={14} fill={COL.a}>That is less than its Rs 10 bid, and only when someone clicks</Txt>
