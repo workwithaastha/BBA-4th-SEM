@@ -1,5 +1,6 @@
 import type { Explainer } from './explainers'
 import { Arrow, Box, COL, Dot, Draw, Mover, Pop, Pulse, Txt, poly } from './exkit'
+import { MORE3 } from './explainers3'
 
 type DP = { marker: string }
 const inr = (n: number) => n.toLocaleString('en-IN')
@@ -387,6 +388,7 @@ const Diffusion = () => {
 }
 
 export const MORE: Record<string, Explainer> = {
+  ...MORE3,
   'abc-analysis': {
     title: 'ABC analysis of inventory',
     Diagram: AbcAnalysis,

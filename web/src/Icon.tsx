@@ -232,6 +232,7 @@ const TONE: Record<string, Tone> = {
   'financial-management': { a: '#6ee7b7', b: '#047857' },
   'production-management': { a: '#fb923c', b: '#9a3412' },
   'sales-management': { a: '#a3e635', b: '#4d7c0f' },
+  'digital-marketing': { a: '#38bdf8', b: '#0369a1' },
 }
 
 const MARK: Record<string, ReactNode> = {
@@ -267,6 +268,17 @@ const MARK: Record<string, ReactNode> = {
       <path d="M14 14h36a4 4 0 014 4v20a4 4 0 01-4 4H30l-10 9v-9h-6a4 4 0 01-4-4V18a4 4 0 014-4z" />
       <path d="M20 35l8-8 6 5 11-12" />
       <path d="M39 20h6v6" />
+    </>
+  ),
+  // a browser window with a cursor arrow: clicks, search and the screen
+  'digital-marketing': (
+    <>
+      <rect x="10" y="13" width="44" height="34" rx="5" />
+      <path d="M10 22h44" />
+      <circle cx="16" cy="17.5" r="0.8" fill="currentColor" />
+      <circle cx="21" cy="17.5" r="0.8" fill="currentColor" />
+      <path d="M28 30l14 6-6 2-2 6z" />
+      <path d="M17 33h6M17 39h6" />
     </>
   ),
 }

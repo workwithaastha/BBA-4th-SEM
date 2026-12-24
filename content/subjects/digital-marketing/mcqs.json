@@ -1,0 +1,994 @@
+{
+ "subject": "Digital Marketing",
+ "code": "DM Specialization",
+ "mcqs": [
+  {
+   "id": 1,
+   "unit": 1,
+   "question": "Digital marketing mainly means promoting products through",
+   "options": [
+    "print and radio only",
+    "digital channels such as websites, search, social media and email",
+    "door-to-door selling only",
+    "hoardings only"
+   ],
+   "answer": 1,
+   "explanation": "It uses online channels and devices, with targeting and measurable results."
+  },
+  {
+   "id": 2,
+   "unit": 1,
+   "question": "Which feature most clearly separates digital from traditional marketing?",
+   "options": [
+    "Results can be measured in real time",
+    "It uses colour",
+    "It needs no plan",
+    "It never costs money"
+   ],
+   "answer": 0,
+   "explanation": "Every impression, click and sale can be tracked, unlike most traditional media."
+  },
+  {
+   "id": 3,
+   "unit": 1,
+   "question": "A company's own website and email list are examples of",
+   "options": [
+    "paid media",
+    "outdoor media",
+    "owned media",
+    "earned media"
+   ],
+   "answer": 2,
+   "explanation": "Owned media are assets the firm controls."
+  },
+  {
+   "id": 4,
+   "unit": 1,
+   "question": "Google Ads and sponsored social posts are examples of",
+   "options": [
+    "earned media",
+    "word of mouth",
+    "owned media",
+    "paid media"
+   ],
+   "answer": 3,
+   "explanation": "Paid media is space bought by paying."
+  },
+  {
+   "id": 5,
+   "unit": 1,
+   "question": "Customer reviews and shares that a brand gains without paying are",
+   "options": [
+    "paid media",
+    "direct mail",
+    "earned media",
+    "owned media"
+   ],
+   "answer": 2,
+   "explanation": "Earned media is publicity gained through merit."
+  },
+  {
+   "id": 6,
+   "unit": 1,
+   "question": "The correct order of the customer journey is",
+   "options": [
+    "advocacy, retention, conversion, consideration, awareness",
+    "awareness, consideration, conversion, retention, advocacy",
+    "conversion, awareness, retention, consideration, advocacy",
+    "retention, awareness, advocacy, conversion, consideration"
+   ],
+   "answer": 1,
+   "explanation": "Buyers first learn of the brand, compare, buy, stay and then recommend."
+  },
+  {
+   "id": 7,
+   "unit": 1,
+   "question": "SOSTAC stands for",
+   "options": [
+    "Sales, Orders, Service, Tracking, Ads, Costs",
+    "Situation, Objectives, Strategy, Tactics, Action, Control",
+    "Search, Optimise, Social, Track, Advertise, Convert",
+    "Strategy, Operation, Sales, Targets, Audit, Cost"
+   ],
+   "answer": 1,
+   "explanation": "SOSTAC is a six-step planning framework by PR Smith."
+  },
+  {
+   "id": 8,
+   "unit": 1,
+   "question": "A semi-fictional profile of the ideal customer is called a",
+   "options": [
+    "landing page",
+    "backlink",
+    "sitemap",
+    "buyer persona"
+   ],
+   "answer": 3,
+   "explanation": "Personas guide targeting and messaging."
+  },
+  {
+   "id": 9,
+   "unit": 1,
+   "question": "Showing ads again to people who visited the site but did not buy is",
+   "options": [
+    "cloaking",
+    "keyword stuffing",
+    "crawling",
+    "retargeting"
+   ],
+   "answer": 3,
+   "explanation": "Retargeting (remarketing) brings past visitors back."
+  },
+  {
+   "id": 10,
+   "unit": 1,
+   "question": "Which of these is a limitation of digital marketing?",
+   "options": [
+    "Precise targeting",
+    "Real-time data",
+    "Low entry cost",
+    "Ad blockers and privacy rules"
+   ],
+   "answer": 3,
+   "explanation": "Ad blockers, privacy laws and clutter limit reach."
+  },
+  {
+   "id": 11,
+   "unit": 1,
+   "question": "In the 5 Ss of digital objectives, 'Sizzle' means",
+   "options": [
+    "cutting costs",
+    "selling more",
+    "extending the brand online",
+    "serving customers"
+   ],
+   "answer": 2,
+   "explanation": "Sizzle is about extending the brand experience online."
+  },
+  {
+   "id": 12,
+   "unit": 1,
+   "question": "Which development in India in 2016 brought many new people online?",
+   "options": [
+    "Satellite radio",
+    "Cheap 4G data and UPI payments",
+    "Colour television",
+    "The first telephone"
+   ],
+   "answer": 1,
+   "explanation": "Low-cost data and UPI helped crores of users go online and pay."
+  },
+  {
+   "id": 13,
+   "unit": 1,
+   "question": "Targeting people who resemble your existing customers is called",
+   "options": [
+    "a backlink",
+    "a lookalike audience",
+    "a negative keyword",
+    "a bounce"
+   ],
+   "answer": 1,
+   "explanation": "Lookalike audiences find new people similar to current customers."
+  },
+  {
+   "id": 14,
+   "unit": 1,
+   "question": "SMART goals are",
+   "options": [
+    "Strong, Mobile, Accurate, Rapid, Tested",
+    "Sales, Marketing, Ads, Reach, Traffic",
+    "Simple, Modern, Active, Real, Timely",
+    "Specific, Measurable, Achievable, Relevant, Time-bound"
+   ],
+   "answer": 3,
+   "explanation": "SMART is the standard goal-setting checklist."
+  },
+  {
+   "id": 15,
+   "unit": 1,
+   "question": "The first banner ad appeared in",
+   "options": [
+    "2010",
+    "1994",
+    "1950",
+    "2020"
+   ],
+   "answer": 1,
+   "explanation": "The first clickable banner ad ran in 1994."
+  },
+  {
+   "id": 16,
+   "unit": 1,
+   "question": "Which statement is correct?",
+   "options": [
+    "Digital marketing needs no audience",
+    "Digital marketing always replaces traditional marketing",
+    "Digital and traditional marketing often work best together",
+    "Digital marketing cannot be measured"
+   ],
+   "answer": 2,
+   "explanation": "A mix of both usually works best."
+  },
+  {
+   "id": 17,
+   "unit": 2,
+   "question": "In SEO, a 'keyword' is",
+   "options": [
+    "a word or phrase people type into a search engine",
+    "a website colour",
+    "a password",
+    "a type of ad"
+   ],
+   "answer": 0,
+   "explanation": "Keywords connect searchers with content."
+  },
+  {
+   "id": 18,
+   "unit": 2,
+   "question": "The three steps of how a search engine works are",
+   "options": [
+    "posting, sharing, liking",
+    "design, print, publish",
+    "buying, selling, paying",
+    "crawling, indexing, ranking"
+   ],
+   "answer": 3,
+   "explanation": "Bots crawl pages, the engine indexes them, then ranks them for queries."
+  },
+  {
+   "id": 19,
+   "unit": 2,
+   "question": "Automated programs that find web pages by following links are called",
+   "options": [
+    "personas",
+    "bots or spiders",
+    "cookies",
+    "banners"
+   ],
+   "answer": 1,
+   "explanation": "Crawlers (spiders) discover and revisit pages."
+  },
+  {
+   "id": 20,
+   "unit": 2,
+   "question": "Which is an on-page SEO element?",
+   "options": [
+    "Title tag and meta description",
+    "Social media followers",
+    "Paid clicks",
+    "Backlinks from other sites"
+   ],
+   "answer": 0,
+   "explanation": "Title tags, headings, alt text and content are on-page."
+  },
+  {
+   "id": 21,
+   "unit": 2,
+   "question": "A link to your page from another website is a",
+   "options": [
+    "persona",
+    "banner",
+    "backlink",
+    "cookie"
+   ],
+   "answer": 2,
+   "explanation": "Quality backlinks signal trust to search engines."
+  },
+  {
+   "id": 22,
+   "unit": 2,
+   "question": "Keyword stuffing is an example of",
+   "options": [
+    "white-hat SEO",
+    "email marketing",
+    "black-hat SEO",
+    "analytics"
+   ],
+   "answer": 2,
+   "explanation": "Overusing keywords breaks search rules and can bring penalties."
+  },
+  {
+   "id": 23,
+   "unit": 2,
+   "question": "Long-tail keywords usually have",
+   "options": [
+    "no meaning",
+    "the highest competition always",
+    "lower volume but clearer buying intent",
+    "no use in SEO"
+   ],
+   "answer": 2,
+   "explanation": "They are specific, so visitors are closer to buying."
+  },
+  {
+   "id": 24,
+   "unit": 2,
+   "question": "Which pricing model charges the advertiser only when someone clicks?",
+   "options": [
+    "flat rent",
+    "CPM",
+    "CPC",
+    "CPA only"
+   ],
+   "answer": 2,
+   "explanation": "Cost per click means pay per click."
+  },
+  {
+   "id": 25,
+   "unit": 2,
+   "question": "In a search ad auction, ad rank (simplified) equals",
+   "options": [
+    "bid only",
+    "bid x Quality Score",
+    "bid + followers",
+    "clicks x views"
+   ],
+   "answer": 1,
+   "explanation": "Quality Score multiplies the bid."
+  },
+  {
+   "id": 26,
+   "unit": 2,
+   "question": "Quality Score depends on",
+   "options": [
+    "the colour of the ad",
+    "the advertiser's age",
+    "expected CTR, ad relevance and landing page experience",
+    "the number of employees"
+   ],
+   "answer": 2,
+   "explanation": "These three are the main factors."
+  },
+  {
+   "id": 27,
+   "unit": 2,
+   "question": "Words for which you do not want your ad shown (such as 'free') are",
+   "options": [
+    "hashtags",
+    "negative keywords",
+    "backlinks",
+    "exact keywords"
+   ],
+   "answer": 1,
+   "explanation": "Negative keywords block irrelevant searches."
+  },
+  {
+   "id": 28,
+   "unit": 2,
+   "question": "Which is TRUE about SEO compared with SEM?",
+   "options": [
+    "SEM is always free",
+    "SEO has no click cost but takes time",
+    "SEM results last forever without a budget",
+    "SEO shows results instantly"
+   ],
+   "answer": 1,
+   "explanation": "Organic results take months; paid results stop when budget stops."
+  },
+  {
+   "id": 29,
+   "unit": 2,
+   "question": "A page built for one campaign and one action is a",
+   "options": [
+    "sitemap",
+    "blog index",
+    "landing page",
+    "robots file"
+   ],
+   "answer": 2,
+   "explanation": "Landing pages remove distractions to raise conversions."
+  },
+  {
+   "id": 30,
+   "unit": 2,
+   "question": "Local SEO mainly depends on a complete",
+   "options": [
+    "Twitter bio",
+    "Google Business Profile",
+    "email footer",
+    "print brochure"
+   ],
+   "answer": 1,
+   "explanation": "It powers map and 'near me' results."
+  },
+  {
+   "id": 31,
+   "unit": 2,
+   "question": "An XML sitemap helps",
+   "options": [
+    "search engines find and understand pages",
+    "send emails",
+    "design logos",
+    "customers pay online"
+   ],
+   "answer": 0,
+   "explanation": "It lists a site's pages for crawlers."
+  },
+  {
+   "id": 32,
+   "unit": 3,
+   "question": "Social media marketing is best described as",
+   "options": [
+    "cold calling",
+    "printing posters",
+    "using social platforms to engage people and build the brand",
+    "one-way broadcasting only"
+   ],
+   "answer": 2,
+   "explanation": "It is about engagement and conversation."
+  },
+  {
+   "id": 33,
+   "unit": 3,
+   "question": "Which platform is most useful for B2B and professional networking?",
+   "options": [
+    "Snapchat",
+    "none",
+    "LinkedIn",
+    "Pinterest"
+   ],
+   "answer": 2,
+   "explanation": "LinkedIn is the professional network."
+  },
+  {
+   "id": 34,
+   "unit": 3,
+   "question": "A schedule of what to post, where and when is a",
+   "options": [
+    "sitemap",
+    "backlink",
+    "content calendar",
+    "balance sheet"
+   ],
+   "answer": 2,
+   "explanation": "It keeps posting regular and planned."
+  },
+  {
+   "id": 35,
+   "unit": 3,
+   "question": "Organic reach on social media is",
+   "options": [
+    "always larger than paid reach",
+    "paid",
+    "illegal",
+    "free but limited"
+   ],
+   "answer": 3,
+   "explanation": "Algorithms show organic posts to only part of the followers."
+  },
+  {
+   "id": 36,
+   "unit": 3,
+   "question": "Showing ads to people on your own customer list uses a",
+   "options": [
+    "negative keyword",
+    "bounce rate",
+    "meta tag",
+    "custom audience"
+   ],
+   "answer": 3,
+   "explanation": "Custom audiences are built from your own data."
+  },
+  {
+   "id": 37,
+   "unit": 3,
+   "question": "A micro-influencer typically has about",
+   "options": [
+    "under 100 followers",
+    "10,000 to 1,00,000 followers",
+    "over 10 million followers",
+    "no followers"
+   ],
+   "answer": 1,
+   "explanation": "Micro-influencers are in the tens of thousands."
+  },
+  {
+   "id": 38,
+   "unit": 3,
+   "question": "In India, which body's guidelines require influencers to disclose paid promotions?",
+   "options": [
+    "ASCI",
+    "NABARD",
+    "SEBI",
+    "RBI"
+   ],
+   "answer": 0,
+   "explanation": "The Advertising Standards Council of India issues the guidelines."
+  },
+  {
+   "id": 39,
+   "unit": 3,
+   "question": "Engagement rate is calculated as",
+   "options": [
+    "clicks / cost",
+    "followers / posts",
+    "views x likes",
+    "engagements / reach x 100"
+   ],
+   "answer": 3,
+   "explanation": "It compares actions with the audience reached."
+  },
+  {
+   "id": 40,
+   "unit": 3,
+   "question": "Tracking brand mentions and sentiment online is called",
+   "options": [
+    "A/B testing",
+    "social listening",
+    "cloaking",
+    "keyword stuffing"
+   ],
+   "answer": 1,
+   "explanation": "Social listening studies what people say."
+  },
+  {
+   "id": 41,
+   "unit": 3,
+   "question": "Content created by customers, such as photos and reviews, is",
+   "options": [
+    "outbound content",
+    "paid media only",
+    "spam",
+    "user-generated content"
+   ],
+   "answer": 3,
+   "explanation": "UGC is trusted and low cost."
+  },
+  {
+   "id": 42,
+   "unit": 3,
+   "question": "Buying directly inside a social platform is known as",
+   "options": [
+    "social commerce",
+    "SEO",
+    "outbound calling",
+    "cloaking"
+   ],
+   "answer": 0,
+   "explanation": "Shops, catalogues and live selling are social commerce."
+  },
+  {
+   "id": 43,
+   "unit": 3,
+   "question": "A vanity metric is one that",
+   "options": [
+    "looks good but may not show business results, such as follower count",
+    "is never used",
+    "is illegal",
+    "measures sales exactly"
+   ],
+   "answer": 0,
+   "explanation": "Followers do not always mean sales."
+  },
+  {
+   "id": 44,
+   "unit": 3,
+   "question": "In a social media crisis the best first step is to",
+   "options": [
+    "blame customers",
+    "delete all comments and stay silent",
+    "keep posting offers",
+    "act quickly, check facts and respond honestly"
+   ],
+   "answer": 3,
+   "explanation": "Speed and honesty protect trust."
+  },
+  {
+   "id": 45,
+   "unit": 3,
+   "question": "Reach differs from impressions because reach counts",
+   "options": [
+    "only clicks",
+    "unique people, impressions count total views",
+    "only money spent",
+    "only likes"
+   ],
+   "answer": 1,
+   "explanation": "One person can create many impressions."
+  },
+  {
+   "id": 46,
+   "unit": 3,
+   "question": "A hashtag challenge mainly supports",
+   "options": [
+    "SEO crawling",
+    "viral marketing and engagement",
+    "tax filing",
+    "inventory control"
+   ],
+   "answer": 1,
+   "explanation": "Challenges encourage sharing and participation."
+  },
+  {
+   "id": 47,
+   "unit": 4,
+   "question": "Content marketing aims to",
+   "options": [
+    "cut prices only",
+    "interrupt people with ads",
+    "hide the product",
+    "attract an audience with valuable content"
+   ],
+   "answer": 3,
+   "explanation": "It builds trust by helping first."
+  },
+  {
+   "id": 48,
+   "unit": 4,
+   "question": "Inbound marketing is a",
+   "options": [
+    "purely offline method",
+    "pull approach that attracts customers",
+    "push approach with cold calls",
+    "ban on content"
+   ],
+   "answer": 1,
+   "explanation": "Inbound brings customers in with value."
+  },
+  {
+   "id": 49,
+   "unit": 4,
+   "question": "Which is an example of outbound marketing?",
+   "options": [
+    "A cold call",
+    "An SEO guide",
+    "A helpful blog post",
+    "A tutorial video"
+   ],
+   "answer": 0,
+   "explanation": "Cold calls interrupt people."
+  },
+  {
+   "id": 50,
+   "unit": 4,
+   "question": "Content that stays useful for years is",
+   "options": [
+    "spam",
+    "trending content",
+    "outbound content",
+    "evergreen content"
+   ],
+   "answer": 3,
+   "explanation": "Evergreen content keeps bringing traffic."
+  },
+  {
+   "id": 51,
+   "unit": 4,
+   "question": "Confirming an email address by clicking a link after sign-up is",
+   "options": [
+    "double opt-in",
+    "spamming",
+    "retargeting",
+    "cloaking"
+   ],
+   "answer": 0,
+   "explanation": "It proves consent."
+  },
+  {
+   "id": 52,
+   "unit": 4,
+   "question": "Click-through rate in email = ",
+   "options": [
+    "clicks / emails delivered x 100",
+    "cost / clicks",
+    "opens / clicks",
+    "sales / emails"
+   ],
+   "answer": 0,
+   "explanation": "CTR compares clicks with delivered emails."
+  },
+  {
+   "id": 53,
+   "unit": 4,
+   "question": "An order confirmation mail is an example of a",
+   "options": [
+    "promotional email",
+    "transactional email",
+    "spam",
+    "cold email"
+   ],
+   "answer": 1,
+   "explanation": "Transactional emails confirm an action."
+  },
+  {
+   "id": 54,
+   "unit": 4,
+   "question": "In affiliate marketing the merchant pays the affiliate",
+   "options": [
+    "a fixed salary only",
+    "nothing ever",
+    "a tax",
+    "a commission for results"
+   ],
+   "answer": 3,
+   "explanation": "It is performance based."
+  },
+  {
+   "id": 55,
+   "unit": 4,
+   "question": "CPS in affiliate marketing means",
+   "options": [
+    "cost per search",
+    "cost per sale",
+    "clicks per second",
+    "content per site"
+   ],
+   "answer": 1,
+   "explanation": "The affiliate earns for each sale."
+  },
+  {
+   "id": 56,
+   "unit": 4,
+   "question": "A small file that records a visitor so an affiliate sale can be tracked is a",
+   "options": [
+    "sitemap",
+    "banner",
+    "cookie",
+    "persona"
+   ],
+   "answer": 2,
+   "explanation": "Cookies connect the click with a later purchase."
+  },
+  {
+   "id": 57,
+   "unit": 4,
+   "question": "QR codes, SMS and push notifications are examples of",
+   "options": [
+    "cloaking",
+    "print marketing only",
+    "SEO",
+    "mobile marketing"
+   ],
+   "answer": 3,
+   "explanation": "They reach users on their phones."
+  },
+  {
+   "id": 58,
+   "unit": 4,
+   "question": "Sending offers when a customer is near a shop uses",
+   "options": [
+    "link building",
+    "geo-targeting",
+    "bounce rate",
+    "A/B testing"
+   ],
+   "answer": 1,
+   "explanation": "Location data triggers nearby offers."
+  },
+  {
+   "id": 59,
+   "unit": 4,
+   "question": "Software that buys ad space automatically in real-time auctions is",
+   "options": [
+    "affiliate marketing",
+    "SEO",
+    "email marketing",
+    "programmatic advertising"
+   ],
+   "answer": 3,
+   "explanation": "Programmatic buying automates ad purchase."
+  },
+  {
+   "id": 60,
+   "unit": 4,
+   "question": "A planned series of automatic messages after a customer action is a",
+   "options": [
+    "sitemap",
+    "drip campaign",
+    "banner ad",
+    "hashtag"
+   ],
+   "answer": 1,
+   "explanation": "Drip campaigns nurture leads over time."
+  },
+  {
+   "id": 61,
+   "unit": 4,
+   "question": "Lead scoring is used to",
+   "options": [
+    "block ads",
+    "write blogs",
+    "design logos",
+    "rank leads by their readiness to buy"
+   ],
+   "answer": 3,
+   "explanation": "Points show which leads sales should call first."
+  },
+  {
+   "id": 62,
+   "unit": 5,
+   "question": "Web analytics is used to",
+   "options": [
+    "hire staff",
+    "measure and study visitor data to improve results",
+    "print brochures",
+    "set taxes"
+   ],
+   "answer": 1,
+   "explanation": "It turns visitor behaviour into insights."
+  },
+  {
+   "id": 63,
+   "unit": 5,
+   "question": "CTR = ",
+   "options": [
+    "cost / sales",
+    "impressions / clicks",
+    "sales / visitors",
+    "clicks / impressions x 100"
+   ],
+   "answer": 3,
+   "explanation": "It shows the share of viewers who click."
+  },
+  {
+   "id": 64,
+   "unit": 5,
+   "question": "Spend Rs 2,000 and get 400 clicks. CPC =",
+   "options": [
+    "Rs 5",
+    "Rs 50",
+    "Rs 800",
+    "Rs 0.2"
+   ],
+   "answer": 0,
+   "explanation": "2,000 / 400 = Rs 5."
+  },
+  {
+   "id": 65,
+   "unit": 5,
+   "question": "Spend Rs 5,000 with 1,00,000 impressions. CPM =",
+   "options": [
+    "Rs 5",
+    "Rs 500",
+    "Rs 0.05",
+    "Rs 50"
+   ],
+   "answer": 3,
+   "explanation": "5,000 / 1,00,000 x 1,000 = Rs 50."
+  },
+  {
+   "id": 66,
+   "unit": 5,
+   "question": "100 buyers from 2,000 visitors. Conversion rate =",
+   "options": [
+    "50%",
+    "20%",
+    "5%",
+    "0.5%"
+   ],
+   "answer": 2,
+   "explanation": "100 / 2,000 x 100 = 5%."
+  },
+  {
+   "id": 67,
+   "unit": 5,
+   "question": "ROAS of 4 means",
+   "options": [
+    "Rs 4 profit exactly",
+    "4% conversion",
+    "Rs 4 revenue for every Rs 1 of ad spend",
+    "4 clicks per ad"
+   ],
+   "answer": 2,
+   "explanation": "ROAS is revenue divided by ad spend."
+  },
+  {
+   "id": 68,
+   "unit": 5,
+   "question": "CAC stands for",
+   "options": [
+    "cost of all content",
+    "content and campaign",
+    "click and cost",
+    "customer acquisition cost"
+   ],
+   "answer": 3,
+   "explanation": "It is the cost of winning a new customer."
+  },
+  {
+   "id": 69,
+   "unit": 5,
+   "question": "A healthy business should keep",
+   "options": [
+    "CAC above CLV",
+    "CAC equal to revenue",
+    "CLV equal to zero",
+    "CLV well above CAC"
+   ],
+   "answer": 3,
+   "explanation": "Customers must bring more value than they cost to win."
+  },
+  {
+   "id": 70,
+   "unit": 5,
+   "question": "A/B testing means",
+   "options": [
+    "buying two domains",
+    "comparing two versions of one element on live traffic",
+    "writing two blogs",
+    "using two keywords"
+   ],
+   "answer": 1,
+   "explanation": "It finds the better version with data."
+  },
+  {
+   "id": 71,
+   "unit": 5,
+   "question": "In A/B testing you should change",
+   "options": [
+    "nothing",
+    "everything together",
+    "one element at a time",
+    "only the price list"
+   ],
+   "answer": 2,
+   "explanation": "One change keeps results clear."
+  },
+  {
+   "id": 72,
+   "unit": 5,
+   "question": "The attribution model that gives all credit to the final touchpoint is",
+   "options": [
+    "linear",
+    "time decay",
+    "first touch",
+    "last touch"
+   ],
+   "answer": 3,
+   "explanation": "Last-touch credits the final click before purchase."
+  },
+  {
+   "id": 73,
+   "unit": 5,
+   "question": "Which Act governs personal data protection in India (2023)?",
+   "options": [
+    "Sale of Goods Act",
+    "Digital Personal Data Protection Act",
+    "Companies Act",
+    "Negotiable Instruments Act"
+   ],
+   "answer": 1,
+   "explanation": "The DPDP Act, 2023 regulates personal data use."
+  },
+  {
+   "id": 74,
+   "unit": 5,
+   "question": "Under the DPDP Act the individual whose data is processed is the",
+   "options": [
+    "data fiduciary",
+    "data hacker",
+    "regulator",
+    "data principal"
+   ],
+   "answer": 3,
+   "explanation": "The organisation is the data fiduciary."
+  },
+  {
+   "id": 75,
+   "unit": 5,
+   "question": "A design trick that pushes users into unintended choices is a",
+   "options": [
+    "landing page",
+    "backlink",
+    "white hat",
+    "dark pattern"
+   ],
+   "answer": 3,
+   "explanation": "Dark patterns deceive users and are unethical."
+  },
+  {
+   "id": 76,
+   "unit": 5,
+   "question": "Which is an emerging digital marketing trend?",
+   "options": [
+    "Voice search and AI personalisation",
+    "Postal telegrams",
+    "Telegram only",
+    "Newspaper classifieds only"
+   ],
+   "answer": 0,
+   "explanation": "Voice, AI, chatbots and short video are growing."
+  }
+ ]
+}

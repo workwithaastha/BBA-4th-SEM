@@ -103,7 +103,7 @@ export default function Search({ onBack, onOpen }: { onBack: () => void; onOpen:
           ← All subjects
         </button>
         <h1>Search</h1>
-        <p className="lead">Find a topic across the syllabus, notes, Q&amp;A and MCQs of all four subjects.</p>
+        <p className="lead">Find a topic across the syllabus, notes, Q&amp;A and MCQs of all five subjects.</p>
 
         <div className="search-bar">
           <input

@@ -16,6 +16,10 @@ import pmMcqs from '../../content/subjects/production-management/mcqs.json'
 import pmNotes from '../../content/subjects/production-management/notes.md?raw'
 import pmQa from '../../content/subjects/production-management/qa.md?raw'
 import pmCards from '../../content/subjects/production-management/flashcards.md?raw'
+import dmMcqs from '../../content/subjects/digital-marketing/mcqs.json'
+import dmNotes from '../../content/subjects/digital-marketing/notes.md?raw'
+import dmQa from '../../content/subjects/digital-marketing/qa.md?raw'
+import dmCards from '../../content/subjects/digital-marketing/flashcards.md?raw'
 
 export type Mcq = { id: number; unit: number; question: string; options: string[]; answer: number; explanation: string }
 export type Unit = { no: number; title: string; notes?: string; qa?: string; cards?: string; mcqs: Mcq[] }
@@ -87,6 +91,7 @@ export const subjects: SubjectInfo[] = [
   build({ slug: 'financial-management', code: 'BBA N 402', name: 'Financial Management' }, fmNotes, fmQa, fmCards, fmMcqs.mcqs),
   build({ slug: 'production-management', code: 'BBA N 403', name: 'Production Management' }, pmNotes, pmQa, pmCards, pmMcqs.mcqs),
   build({ slug: 'sales-management', code: 'BBA N 404', name: 'Sales Management' }, smNotes, smQa, smCards, smMcqs.mcqs),
+  build({ slug: 'digital-marketing', code: 'DM Specialization', name: 'Digital Marketing' }, dmNotes, dmQa, dmCards, dmMcqs.mcqs),
 ]
 
 export const getSubject = (slug: string) => subjects.find((s) => s.slug === slug)
