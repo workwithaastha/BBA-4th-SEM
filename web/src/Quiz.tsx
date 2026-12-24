@@ -104,6 +104,9 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
     if (r.setKey) saveSetBest(slug, r.setKey, Math.round((score / r.list.length) * 100))
     const learnAfter = learnedStats(slug, ids).pct
     onDone?.(u, score, r.list.length)
+    // open the review on what she got wrong first
+    const wrongNow = r.list.filter((q, k) => r.ans[k] !== null && r.ans[k] !== q.answer).length
+    setFilter(wrongNow > 0 ? 'wrong' : r.ans.some((a) => a === null) ? 'skipped' : 'all')
     sfx.chime()
     setConfirm(false)
     setRun({ ...r, submitted: true, learnBefore, learnAfter, prevPct })
@@ -376,21 +379,42 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
         filter === 'all' ? true : filter === 'wrong' ? ans[k] !== null && ans[k] !== q.answer : filter === 'skipped' ? ans[k] === null : filter === 'right' ? ans[k] === q.answer : bm.includes(q.id),
       )
     const redo = list.filter((q, k) => ans[k] !== q.answer)
+    const grade = pct >= 90 ? 'A+' : pct >= 80 ? 'A' : pct >= 70 ? 'B' : pct >= 55 ? 'C' : pct >= 40 ? 'D' : 'E'
+    const gcls = pct >= 80 ? 'ok' : pct >= 50 ? 'mid' : 'low'
+    const avg = answeredN ? Math.round(run.used / answeredN) : 0
+    const byUnit = [...new Set(list.map((q) => q.unit))]
+      .sort((a, b) => a - b)
+      .map((u) => {
+        const ks = list.map((q, k) => ({ q, k })).filter((x) => x.q.unit === u)
+        const right = ks.filter((x) => ans[x.k] === x.q.answer).length
+        return { u, right, total: ks.length, pct: Math.round((right / ks.length) * 100) }
+      })
+    const jumpTo = (k: number) => {
+      setFilter('all')
+      setTimeout(() => document.getElementById(`qrev-${k}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60)
+    }
     return (
       <div className="qz-result">
-        <div className="quiz-setup qz-score">
+        <div className={`quiz-setup qz-score qz-grade-${gcls}`}>
+          {pct >= 80 && (
+            <div className="qz-confetti" aria-hidden>
+              {Array.from({ length: 26 }, (_, n) => (
+                <i key={n} style={{ left: `${(n * 37) % 100}%`, animationDelay: `${(n % 9) * 0.12}s`, background: ['#fbbf24', '#f472b6', '#5eead4', '#a78bfa', '#4ade80'][n % 5] }} />
+              ))}
+            </div>
+          )}
           <div className="qz-hero">
             <Ring pct={pct} label="this test" size={132} />
             <div className="qz-hero-t">
               <h2>{pct >= 80 ? 'Superb work!' : pct >= 50 ? 'Good job, keep going' : 'Not there yet, and that is fine'}</h2>
               <p className="score">
-                {correctN} / {list.length} <span>({pct}%)</span>
+                {correctN} / {list.length} <span>({pct}%)</span> <em className={`qz-grade ${gcls}`}>Grade {grade}</em>
               </p>
-              <div className="qz-stats">
-                <span className="s ok"><Icon name="check" size={16} /> {correctN} correct</span>
-                <span className="s bad"><Icon name="cross" size={16} /> {wrongN} wrong</span>
-                <span className="s skip"><Icon name="skip" size={16} /> {skipN} not answered</span>
-                <span className="s"><Icon name="clock" size={16} /> {mmss(run.used)}</span>
+              <div className="qz-tiles">
+                <div className="t ok"><Icon name="check" size={18} /><b>{correctN}</b><span>correct</span></div>
+                <div className="t bad"><Icon name="cross" size={18} /><b>{wrongN}</b><span>wrong</span></div>
+                <div className="t skip"><Icon name="skip" size={18} /><b>{skipN}</b><span>not answered</span></div>
+                <div className="t"><Icon name="clock" size={18} /><b>{mmss(run.used)}</b><span>{avg ? `${avg}s per answer` : 'time'}</span></div>
               </div>
               {run.prevPct != null && (
                 <p className={pct >= run.prevPct ? 'qz-delta up' : 'qz-delta down'}>
@@ -399,6 +423,35 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
               )}
             </div>
           </div>
+
+          <div className={list.length > 60 ? 'qz-map dense' : 'qz-map'} role="group" aria-label="Result of every question">
+            <small>Tap a square to see that question</small>
+            <div>
+              {list.map((q, k) => (
+                <button key={q.id} className={ans[k] === q.answer ? 'ok' : ans[k] === null ? 'skip' : 'bad'} onClick={() => jumpTo(k)} aria-label={`Question ${k + 1}: ${ans[k] === q.answer ? 'correct' : ans[k] === null ? 'not answered' : 'wrong'}`}>
+                  {k + 1}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {byUnit.length > 1 && (
+            <div className="qz-units">
+              <small>By unit</small>
+              {byUnit.map((x) => (
+                <div key={x.u} className="u">
+                  <span>Unit {x.u}</span>
+                  <span className={`pb ${x.pct >= 80 ? 'ok' : x.pct >= 50 ? 'mid' : 'low'}`}>
+                    <i style={{ width: `${x.pct}%` }} />
+                  </span>
+                  <b>
+                    {x.right}/{x.total}
+                  </b>
+                </div>
+              ))}
+              {byUnit.length > 1 && <p className="muted">Weakest: Unit {[...byUnit].sort((a, b) => a.pct - b.pct)[0].u} ({[...byUnit].sort((a, b) => a.pct - b.pct)[0].pct}%). Read its notes again.</p>}
+            </div>
+          )}
 
           <div className="qz-learned">
             <div>
@@ -483,7 +536,7 @@ export default function Quiz({ slug, mcqs, locked = false, empty, onBookmark, on
         </div>
         {rows.length === 0 && <p className="muted">Nothing in this list.</p>}
         {rows.map(({ q, k }) => (
-          <article key={q.id} className="qz-rev">
+          <article key={q.id} id={`qrev-${k}`} className="qz-rev">
             <header>
               <b>
                 Q{k + 1} · Unit {q.unit}
