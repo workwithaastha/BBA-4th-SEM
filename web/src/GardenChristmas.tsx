@@ -370,14 +370,14 @@ export function GiftTap(props: { x: number; z: number; w: number; h: number; d: 
 }
 
 /* ---------- snowman ---------- */
-export function Snowman({ x, z, ry = -0.5 }: { x: number; z: number; ry?: number }) {
+export function Snowman({ x, z, ry = -0.5, s = 1.7 }: { x: number; z: number; ry?: number; s?: number }) {
   const body = useRef<THREE.Group>(null)
   useFrame(({ clock }) => {
     if (body.current) body.current.rotation.z = Math.sin(clock.elapsedTime * 0.9) * 0.015
   })
   const snow = <meshStandardMaterial color="#f6f9ff" roughness={0.95} />
   return (
-    <group position={[x, 0, z]} rotation-y={ry}>
+    <group position={[x, 0, z]} rotation-y={ry} scale={s}>
       <group ref={body}>
         <mesh position={[0, 0.32, 0]} castShadow>
           <sphereGeometry args={[0.4, 20, 14]} />

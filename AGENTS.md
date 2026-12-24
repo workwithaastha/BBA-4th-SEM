@@ -86,3 +86,4 @@ From repo root: `npm run setup` once, then `npm run dev` (both forward to `web/`
 - Roses: richer bloom shape, bigger bushes with 13 blooms, more of them, rose borders along hedges, fence and path.
 - Rose blooms made smaller.
 - Sunflowers bigger (heads about 1.7x, a bit taller) in the main beds and the outer fill.
+- Snowmen 1.7x bigger.
