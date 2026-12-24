@@ -97,3 +97,4 @@ From repo root: `npm run setup` once, then `npm run dev` (both forward to `web/`
 - Wall heart: name 'Deepti' with a small heart in the middle, smaller spaced bulbs with fainter glow; right desk tree and gifts moved left.
 - Heart name text bigger (about 1.6x), still fully in view.
 - New features: Pomodoro timer in focus mode (25/5 or 50/10, saved rounds), 19 badges (badges.ts, shown in My progress, unlock pop-ups from saved activity), spaced-repetition flashcards (Leitner boxes, 'Due today' deck, next-review hints, due counts in My progress).
+- Notes reader: sections are numbered cards with Mark read ticks, reading progress bar, text size A-/A+, Mark all read, chips that follow the section and show ticks, Got it next button.

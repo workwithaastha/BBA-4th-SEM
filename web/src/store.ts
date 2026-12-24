@@ -203,3 +203,13 @@ export const resetSr = (slug: string, ids: string[]) => {
   ids.forEach((id) => delete m[id])
   set(`sr:${slug}`, m)
 }
+
+/** Note sections she has marked as read, keyed "<unit>:<section id>". */
+export const getRead = (slug: string) => get<string[]>(`rd:${slug}`, [])
+export const setRead = (slug: string, keys: string[], on: boolean) => {
+  const cur = new Set(getRead(slug))
+  keys.forEach((k) => (on ? cur.add(k) : cur.delete(k)))
+  set(`rd:${slug}`, [...cur])
+  if (on) touchDay()
+  return [...cur]
+}
