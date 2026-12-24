@@ -468,10 +468,10 @@ export function startXmasTune(): () => void {
 
 /** What each pet says when tapped: a real recording, with the old synthesised sound as the fallback. */
 export const petSfx = {
-  mochi: () => sample('mochi', sfx.boing, 0.6),
+  mochi: () => sample('mochi', sfx.boing, 1),
   honey: () => sample('honey', sfx.aww, 0.9),
   pebble: () => sample('pebble', sfx.run, 1),
-  rexy: () => sample('rexy', sfx.roar, 0.8),
+  rexy: () => sample('rexy', sfx.roar, 0.9),
   biscuit: () => sample('biscuit', sfx.meow, 1),
-  bao: () => sample('bao', sfx.munch, 0.55),
+  bao: () => sample('bao', sfx.munch, 1),
 }
