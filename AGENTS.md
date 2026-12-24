@@ -106,3 +106,4 @@ From repo root: `npm run setup` once, then `npm run dev` (both forward to `web/`
 - Q&A: every unit of all four subjects gained 'More short answers' (these also feed flashcards) and 'More long answers'; Finance also got 7 more solved numericals.
 - Mock test: added about 150 more MCQs (now PM 243, SM 243, FM 288, CB 274), spread over all units; the mock draws from the full MCQ set.
 - Flashcards: added about 275 curated term cards (flashcards.md per subject, one line per card: **front**: back), merged with the notes terms and short Q&A cards.
+- Responsive: device.ts sets data-device/orient/input/short on <html>; root font size grows on big screens (rem layout, 4K scales up); tall narrow screens crop and slowly pan the desk; safe-area insets; bigger touch targets; sticky bars relax on short/small screens; auto lite mode also for iPad. Audited 360px to 3840px with no sideways scroll.

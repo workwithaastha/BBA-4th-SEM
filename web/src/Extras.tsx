@@ -327,18 +327,24 @@ export function Confetti() {
 export function CameraFit() {
   const { camera, size } = useThree()
   const dist = useRef(8)
+  const narrow = useRef(false)
   useEffect(() => {
     const cam = camera as THREE.PerspectiveCamera
     const aspect = size.width / size.height
     const t = Math.tan((cam.fov * Math.PI) / 360)
-    dist.current = Math.max(3.9 / (t * aspect), 2.3 / t)
+    // Tall, narrow screens (phones, tablets held upright) would show a tiny desk with black above and below.
+    // There we crop the edges a little and drift the view slowly from side to side so everything is still seen.
+    narrow.current = aspect < 0.95
+    const half = narrow.current ? 2.6 : 3.9
+    dist.current = Math.max(half / (t * aspect), 2.3 / t)
   }, [camera, size])
   useFrame(({ clock }) => {
     const k = easeOutCubic(Math.min(clock.elapsedTime / 3.4, 1))
     const d = dist.current * (1 + (1 - k) * 0.8)
     const el = (20 + (1 - k) * 25) * (Math.PI / 180)
-    camera.position.set(-(1 - k) * 2.5, 0.7 + Math.sin(el) * d, 0.2 + Math.cos(el) * d)
-    camera.lookAt(0, 0.7, 0.2)
+    const pan = narrow.current ? k * (0.55 + Math.sin(clock.elapsedTime * 0.22) * 1.5) : 0
+    camera.position.set(-(1 - k) * 2.5 + pan, 0.7 + Math.sin(el) * d, 0.2 + Math.cos(el) * d)
+    camera.lookAt(pan, 0.7, 0.2)
   })
   return null
 }

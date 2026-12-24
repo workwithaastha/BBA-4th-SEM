@@ -11,7 +11,8 @@ const guess = () => {
     /* ignore */
   }
   const n = navigator as Navigator & { deviceMemory?: number }
-  return /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || (n.hardwareConcurrency ?? 8) <= 4 || (n.deviceMemory ?? 8) <= 4
+  const ipadOs = /Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1 // iPads say they are Macs
+  return ipadOs || /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || (n.hardwareConcurrency ?? 8) <= 4 || (n.deviceMemory ?? 8) <= 4
 }
 let lite = guess()
 const subs = new Set<() => void>()

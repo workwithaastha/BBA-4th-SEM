@@ -12,7 +12,7 @@ export default function Home(props: { onOpen: () => void; onGarden: () => void; 
   const lite = useLite()
   const dancing = useDancing()
   useEffect(() => () => { if (dance.on) toggleDance() }, []) // stop the party when leaving the room
-  const [dpr, setDpr] = useState(lite ? 1 : 1.5)
+  const [dpr, setDpr] = useState(lite ? 1 : Math.min(window.devicePixelRatio || 1, 2))
   const { zoom, ...desk } = props
   return (
     <main className={zoom ? 'hero zoom' : 'hero'}>
@@ -20,7 +20,7 @@ export default function Home(props: { onOpen: () => void; onGarden: () => void; 
       <div className="blob b2" />
       <div className="blob b3" />
       <div className="stage">
-        <Canvas shadows={!lite} camera={{ fov: 55, position: [0, 3, 8] }} dpr={Math.min(dpr, lite ? 1 : 1.5)}>
+        <Canvas shadows={!lite} camera={{ fov: 55, position: [0, 3, 8] }} dpr={Math.min(dpr, lite ? 1 : 2)}>
           <PerformanceMonitor onDecline={() => setDpr(1)} onFallback={() => setLite(true)} flipflops={2} />
           <CameraFit />
           <Desk {...desk} />
